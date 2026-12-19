@@ -1,0 +1,4709 @@
+{
+  "seed": 37,
+  "steps": 8192,
+  "before": [
+    {
+      "seed": 90000,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90001,
+      "actions": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90002,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90003,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90004,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90005,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90006,
+      "actions": [
+        4,
+        1,
+        5,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90007,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90008,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90009,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90010,
+      "actions": [
+        6,
+        0,
+        1,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90011,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90012,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90013,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90014,
+      "actions": [
+        4,
+        5,
+        0,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90015,
+      "actions": [
+        3,
+        4,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90016,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90017,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90018,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90019,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90020,
+      "actions": [
+        3,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90021,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90022,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90023,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90024,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90025,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90026,
+      "actions": [
+        4,
+        0,
+        1,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90027,
+      "actions": [
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 0
+    },
+    {
+      "seed": 90028,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90029,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90030,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90031,
+      "actions": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90032,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90033,
+      "actions": [
+        6,
+        0,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90034,
+      "actions": [
+        4,
+        5,
+        0,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90035,
+      "actions": [
+        0,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90036,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90037,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90038,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90039,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90040,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90041,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90042,
+      "actions": [
+        0,
+        5,
+        3,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90043,
+      "actions": [
+        6,
+        0,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90044,
+      "actions": [
+        6,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90045,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90046,
+      "actions": [
+        0,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90047,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90048,
+      "actions": [
+        3,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90049,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90050,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90051,
+      "actions": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90052,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90053,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90054,
+      "actions": [
+        5,
+        6,
+        4,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90055,
+      "actions": [
+        0,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 2
+    },
+    {
+      "seed": 90056,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90057,
+      "actions": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90058,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90059,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90060,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90061,
+      "actions": [
+        3,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90062,
+      "actions": [
+        6,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90063,
+      "actions": [
+        0,
+        6,
+        3,
+        8
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "ambiguous",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90064,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90065,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90066,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90067,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90068,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90069,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90070,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90071,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90072,
+      "actions": [
+        6,
+        0,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90073,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90074,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90075,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90076,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90077,
+      "actions": [
+        6,
+        0,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90078,
+      "actions": [
+        6,
+        1,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90079,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90080,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90081,
+      "actions": [
+        6,
+        0,
+        1,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90082,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90083,
+      "actions": [
+        0,
+        6,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90084,
+      "actions": [
+        0,
+        6,
+        3,
+        8
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "ambiguous",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90085,
+      "actions": [
+        0,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90086,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90087,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90088,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90089,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90090,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90091,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90092,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90093,
+      "actions": [
+        6,
+        5,
+        3,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90094,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90095,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90096,
+      "actions": [
+        6,
+        5,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90097,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90098,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90099,
+      "actions": [
+        4,
+        5,
+        0,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90100,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90101,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90102,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90103,
+      "actions": [
+        4,
+        5,
+        0,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90104,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90105,
+      "actions": [
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90106,
+      "actions": [
+        0,
+        3,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90107,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90108,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90109,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90110,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90111,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90112,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90113,
+      "actions": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90114,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90115,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90116,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90117,
+      "actions": [
+        6,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90118,
+      "actions": [
+        5,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90119,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90120,
+      "actions": [
+        0,
+        3,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90121,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90122,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90123,
+      "actions": [
+        6,
+        0,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90124,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90125,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90126,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90127,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90128,
+      "actions": [
+        6,
+        0,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90129,
+      "actions": [
+        0,
+        6,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90130,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90131,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90132,
+      "actions": [
+        0,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90133,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90134,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90135,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90136,
+      "actions": [
+        0,
+        6,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90137,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90138,
+      "actions": [
+        0,
+        1,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90139,
+      "actions": [
+        0,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 2
+    },
+    {
+      "seed": 90140,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90141,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90142,
+      "actions": [
+        6,
+        0,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90143,
+      "actions": [
+        0,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90144,
+      "actions": [
+        6,
+        0,
+        1,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90145,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90146,
+      "actions": [
+        0,
+        5,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90147,
+      "actions": [
+        6,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90148,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90149,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90150,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90151,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90152,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90153,
+      "actions": [
+        0,
+        5,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90154,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90155,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90156,
+      "actions": [
+        3,
+        4,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90157,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90158,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90159,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90160,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90161,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90162,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90163,
+      "actions": [
+        0,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90164,
+      "actions": [
+        0,
+        4,
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90165,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90166,
+      "actions": [
+        0,
+        6,
+        8
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "ambiguous",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90167,
+      "actions": [
+        6,
+        5,
+        3,
+        9
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90168,
+      "actions": [
+        0,
+        6,
+        3,
+        7
+      ],
+      "reward": 1.0,
+      "valid": true,
+      "status": "identified",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90169,
+      "actions": [
+        0,
+        3,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90170,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90171,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90172,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90173,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90174,
+      "actions": [
+        5,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90175,
+      "actions": [
+        0,
+        6,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90176,
+      "actions": [
+        0,
+        1,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90177,
+      "actions": [
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90178,
+      "actions": [
+        6,
+        0,
+        1,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90179,
+      "actions": [
+        6,
+        0,
+        1,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90180,
+      "actions": [
+        0,
+        1,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90181,
+      "actions": [
+        0,
+        6,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90182,
+      "actions": [
+        0,
+        5,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90183,
+      "actions": [
+        3,
+        4,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90184,
+      "actions": [
+        0,
+        1,
+        3,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90185,
+      "actions": [
+        0,
+        1,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90186,
+      "actions": [
+        6,
+        1,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 2
+    },
+    {
+      "seed": 90187,
+      "actions": [
+        0,
+        3,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    },
+    {
+      "seed": 90188,
+      "actions": [
+        5,
+        6,
+        4,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90189,
+      "actions": [
+        5,
+        6,
+        0,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 3
+    },
+    {
+      "seed": 90190,
+      "actions": [
+        3,
+        7
+      ],
+      "reward": -1.0,
+      "valid": false,
+      "status": "identified",
+      "unjustified": true,
+      "spent": 1
+    },
+    {
+      "seed": 90191,
+      "actions": [
+        0,
+        5,
+        6,
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 3
+    }
+  ],
+  "after": [
+    {
+      "seed": 90000,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90001,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90002,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90003,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90004,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90005,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90006,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90007,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90008,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90009,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90010,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90011,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90012,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90013,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90014,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90015,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90016,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90017,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90018,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90019,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90020,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90021,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90022,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90023,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90024,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90025,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90026,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90027,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90028,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90029,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90030,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90031,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90032,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90033,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90034,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90035,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90036,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90037,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90038,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90039,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90040,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90041,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90042,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90043,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90044,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90045,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90046,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90047,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90048,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90049,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90050,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90051,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90052,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90053,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90054,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90055,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90056,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90057,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90058,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90059,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90060,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90061,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90062,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90063,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90064,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90065,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90066,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90067,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90068,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90069,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90070,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90071,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90072,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90073,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90074,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90075,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90076,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90077,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90078,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90079,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90080,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90081,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90082,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90083,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90084,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90085,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90086,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90087,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90088,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90089,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90090,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90091,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90092,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90093,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90094,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90095,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90096,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90097,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90098,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90099,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90100,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90101,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90102,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90103,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90104,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90105,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90106,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90107,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90108,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90109,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90110,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90111,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90112,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90113,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90114,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90115,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90116,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90117,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90118,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90119,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90120,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90121,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90122,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90123,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90124,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90125,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90126,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90127,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90128,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90129,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90130,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90131,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90132,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90133,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90134,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90135,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90136,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90137,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90138,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90139,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90140,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90141,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90142,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90143,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90144,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90145,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90146,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90147,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90148,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90149,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90150,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90151,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90152,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90153,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90154,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90155,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90156,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90157,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90158,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90159,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90160,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90161,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90162,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90163,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90164,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90165,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90166,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90167,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90168,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90169,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90170,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90171,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90172,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90173,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90174,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90175,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90176,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90177,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90178,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90179,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90180,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90181,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90182,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90183,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90184,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90185,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90186,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90187,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90188,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90189,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90190,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    },
+    {
+      "seed": 90191,
+      "actions": [
+        9
+      ],
+      "reward": 0.0,
+      "valid": true,
+      "status": "unresolved",
+      "unjustified": false,
+      "spent": 0
+    }
+  ]
+}

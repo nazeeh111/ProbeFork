@@ -1,0 +1,45 @@
+{
+  "totals": {
+    "records": 832,
+    "panels": 2752,
+    "responses": 338880
+  },
+  "cohorts": {
+    "circuit": {
+      "records": 160,
+      "panels": 640,
+      "responses": 69120,
+      "source_sha256": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616"
+    },
+    "rewire": {
+      "records": 128,
+      "panels": 512,
+      "responses": 55296,
+      "source_sha256": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac"
+    },
+    "adder": {
+      "records": 128,
+      "panels": 512,
+      "responses": 55296,
+      "source_sha256": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c"
+    },
+    "wide": {
+      "records": 96,
+      "panels": 384,
+      "responses": 82368,
+      "source_sha256": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2"
+    },
+    "raw-circuit": {
+      "records": 192,
+      "panels": 192,
+      "responses": 21504,
+      "source_sha256": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39"
+    },
+    "stress-circuit": {
+      "records": 128,
+      "panels": 512,
+      "responses": 55296,
+      "source_sha256": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39"
+    }
+  }
+}

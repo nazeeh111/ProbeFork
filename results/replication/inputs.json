@@ -1,0 +1,12 @@
+{
+  "sha256": {
+    "reptrain": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "repoptics": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "bank": "469d218512d107b035edf6ffacb9fc3701c54556eb5f1001ea52068c2025c71b"
+  },
+  "python": "3.12.13",
+  "torch": "2.15.0",
+  "numpy": "2.5.5",
+  "safetensors": "0.8.0",
+  "platform": "macOS-27.2.1-arm64-arm-64bit"
+}

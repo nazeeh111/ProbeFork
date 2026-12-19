@@ -1,0 +1,10 @@
+{
+  "seconds": 145.93006949999835,
+  "cpu_seconds": 7.182447,
+  "coefficient": 0.0,
+  "first_gradient": "7fcb1ebf0061380d5ad2cd2a68f85733998db86285b13897030c123d3e04b990",
+  "first_trace": "b91083bbd745ccf7386b9566f9e12b9f2c3777d8fd0d5986d5a9a2dcb23b48f8",
+  "queries": 126073,
+  "episodes": 36864,
+  "solved": 23154
+}
