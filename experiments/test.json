@@ -1,0 +1,112 @@
+{
+  "optics": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 320,
+    "start": 2000000
+  },
+  "circuit": {
+    "domain": "circuit",
+    "mode": "train",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 160,
+    "start": 2100000
+  },
+  "rewire": {
+    "domain": "circuit",
+    "mode": "mechanism",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 2200000
+  },
+  "adder": {
+    "domain": "circuit",
+    "mode": "structure",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 2300000
+  },
+  "phase": {
+    "domain": "optics",
+    "mode": "mechanism",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 2400000
+  },
+  "homometry": {
+    "domain": "optics",
+    "mode": "structure",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 2500000
+  },
+  "wide": {
+    "domain": "circuit",
+    "mode": "train",
+    "kind": "paired",
+    "n": 22,
+    "m": 9,
+    "budget": 4,
+    "count": 96,
+    "start": 2600000
+  },
+  "raw-optics": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "ordinary",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 256,
+    "start": 2700000
+  },
+  "raw-circuit": {
+    "domain": "circuit",
+    "mode": "train",
+    "kind": "ordinary",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 192,
+    "start": 2800000
+  },
+  "stress-circuit": {
+    "domain": "circuit",
+    "mode": "train",
+    "kind": "stress",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 2900000
+  },
+  "stress-optics": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "stress",
+    "n": 16,
+    "m": 7,
+    "budget": 4,
+    "count": 80,
+    "start": 3000000
+  }
+}

@@ -1,0 +1,5 @@
+{
+  "matched": {"domain":"circuit","mode":"train","kind":"paired","n":16,"m":6,"budget":3,"count":1536,"start":1000000},
+  "unconditioned": {"domain":"circuit","mode":"train","kind":"ordinary","n":16,"m":6,"budget":3,"count":3072,"start":1100000},
+  "validation": {"domain":"circuit","mode":"train","kind":"paired","n":16,"m":6,"budget":3,"count":128,"start":1200000}
+}

@@ -1,0 +1,9 @@
+ProbeFork
+Copyright 2026 Nazeeh Abdul-Hadi and ProbeFork contributors
+
+The research distribution contains numerical activations and policy adapters
+derived from Hugging Face's SmolLM2-135M-Instruct (Apache License 2.0),
+using the QuantFactory Q4_1 conversion distributed with Simon Willison's
+llm-smollm2. The frozen activation bank is a derived numerical transform.
+The trainable low-rank updates and action scorers are new. The full language
+model is not redistributed. See docs/smol.md for source revisions and credit.

@@ -1,0 +1,37 @@
+{
+  "seeds": [
+    101,
+    113,
+    127,
+    139,
+    151,
+    163,
+    179,
+    191,
+    211,
+    223,
+    239,
+    251
+  ],
+  "modes": [
+    "smol",
+    "smol_standard",
+    "smol_shuffled",
+    "smol_ordinary",
+    "smol_summary",
+    "smol_frozen",
+    "random_bank",
+    "grid",
+    "paired",
+    "standard"
+  ],
+  "steps": 384,
+  "batch": 48,
+  "horizons": [
+    3,
+    4
+  ],
+  "lr": 0.005,
+  "alpha": 0.5,
+  "entropy": 0.005
+}

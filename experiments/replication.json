@@ -1,0 +1,22 @@
+{
+  "reptrain": {
+    "domain": "circuit",
+    "mode": "train",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 1536,
+    "start": 4000000
+  },
+  "repoptics": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 192,
+    "start": 4100000
+  }
+}

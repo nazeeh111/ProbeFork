@@ -1,0 +1,51 @@
+{
+  "base": {
+    "domain": "circuit",
+    "apparatus": {
+      "inputs": 6,
+      "gates": [
+        ["xor", 0, 1],
+        ["and", 4, 6],
+        ["xor", 0, 7],
+        ["xor", 2, 3],
+        ["and", 4, 9],
+        ["xor", 2, 10],
+        ["xor", 8, 11],
+        ["and", 5, 12],
+        ["xor", 8, 13]
+      ],
+      "out": 14
+    },
+    "hypotheses": [
+      {"site": 6, "pin": 1, "source": 5},
+      {"site": 10, "pin": 0, "source": 5},
+      {"site": 6, "pin": 1, "source": 2},
+      {"site": 7, "pin": 0, "source": 0},
+      {"site": 14, "pin": 1, "source": 7},
+      {"site": 10, "pin": 0, "source": 7},
+      {"site": 14, "pin": 1, "source": 6},
+      {"site": 8, "pin": 0, "source": 2},
+      {"site": 9, "pin": 1, "source": 0},
+      {"site": 12, "pin": 1, "source": 7},
+      {"site": 12, "pin": 0, "source": 9},
+      {"site": 8, "pin": 1, "source": 4}
+    ],
+    "probes": [
+      {"wire": 14, "vector": 21},
+      {"wire": 14, "vector": 33},
+      {"wire": 14, "vector": 49},
+      {"wire": 14, "vector": 57},
+      {"wire": 14, "vector": 55},
+      {"wire": 14, "vector": 39},
+      {"wire": 14, "vector": 36},
+      {"wire": 14, "vector": 53}
+    ],
+    "invert": [0, 0, 0, 0, 0, 0, 0, 0]
+  },
+  "slot": 8,
+  "arms": {
+    "left": [{"wire": 12, "vector": 59}, 0],
+    "right": [{"wire": 12, "vector": 26}, 0],
+    "control": [{"wire": 12, "vector": 21}, 0]
+  }
+}

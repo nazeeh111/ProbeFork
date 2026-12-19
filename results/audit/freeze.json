@@ -1,0 +1,82 @@
+{
+  "packet": "475619d9127e5d3b684e8e59e4ffde8fd02abceac947b1f53eddef11d1d36beb",
+  "files": [
+    {
+      "path": "experiments/PROTOCOL.md",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "72d369eda83d99eff53042c77c9570e3680e2e313725740bc776283c3986a0c0"
+    },
+    {
+      "path": "experiments/catalog.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "2760948746c1f435842b97cffb5f1c27a788f4b5d62176bfee50fac58dc3e1e8"
+    },
+    {
+      "path": "experiments/evaluate.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "fb6885d5fca7084659ac8ae0a1f2d2c035ad7ff0eab2224b60bf458ae3bb4065"
+    },
+    {
+      "path": "experiments/kernels.cpp",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "27c8772e58947fbca1cfee57f9bcd076c9b138d73e429662e50e3f79bea7f455"
+    },
+    {
+      "path": "experiments/native.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "e27cfa600f6353e2af0df6f24b374d0cd27d8c30916e75fb47f05c908fa747cf"
+    },
+    {
+      "path": "experiments/run.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "d10c6418d2e2eb440c166708dfe0b81461fd27fbe5e32b8b9520bb9918cd9e99"
+    },
+    {
+      "path": "experiments/smol.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "d89f6fcea76a32529a148b804874a3d7d9597f25c6406e132098bbe310ce90e0"
+    },
+    {
+      "path": "experiments/test.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "2bb950ee42da87f5eab06311f140e46b79c3bcbd1bab7c7eee52fdf6e9e6a671"
+    },
+    {
+      "path": "experiments/train.json",
+      "roles": [
+        "artifact"
+      ],
+      "sha256": "6fbc978dddcb694eaab56f57053e9d60e97638eee1420ed11273ead1ba13f128"
+    },
+    {
+      "path": "experiments/train.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "30b1ccf616f66e61f95e724bff1bde312b6db59156048628f3dc6dc0efefc784"
+    },
+    {
+      "path": "probefork/generate.py",
+      "roles": [
+        "evidence"
+      ],
+      "sha256": "ec150654e917c8131704d27a91c7b3d99d0243fee21ccae52c64e891aef24eef"
+    }
+  ]
+}
