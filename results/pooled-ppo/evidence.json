@@ -1,0 +1,338 @@
+[
+  {
+    "seed": 37,
+    "serial": false,
+    "training": {
+      "steps": 4096,
+      "completed": 515,
+      "solved": 141,
+      "unfinished_purchases": 6
+    },
+    "A": {
+      "initial": {
+        "solved": 140,
+        "cases": 576,
+        "purchases": 4954,
+        "distinct_inputs": 313,
+        "revisited": 576
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 224,
+        "cases": 576,
+        "purchases": 5056,
+        "distinct_inputs": 343,
+        "revisited": 576
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 71,
+        "cases": 576,
+        "purchases": 4918,
+        "distinct_inputs": 318,
+        "revisited": 576
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 224,
+        "cases": 576,
+        "purchases": 5056,
+        "distinct_inputs": 343,
+        "revisited": 576
+      }
+    }
+  },
+  {
+    "seed": 37,
+    "serial": true,
+    "training": {
+      "steps": 4096,
+      "completed": 594,
+      "solved": 111,
+      "unfinished_purchases": 2
+    },
+    "A": {
+      "initial": {
+        "solved": 104,
+        "cases": 576,
+        "purchases": 4939,
+        "distinct_inputs": 315,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 224,
+        "cases": 576,
+        "purchases": 5056,
+        "distinct_inputs": 343,
+        "revisited": 0
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 85,
+        "cases": 576,
+        "purchases": 4901,
+        "distinct_inputs": 325,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 224,
+        "cases": 576,
+        "purchases": 5056,
+        "distinct_inputs": 343,
+        "revisited": 0
+      }
+    }
+  },
+  {
+    "seed": 61,
+    "serial": false,
+    "training": {
+      "steps": 4096,
+      "completed": 525,
+      "solved": 127,
+      "unfinished_purchases": 0
+    },
+    "A": {
+      "initial": {
+        "solved": 131,
+        "cases": 576,
+        "purchases": 4982,
+        "distinct_inputs": 346,
+        "revisited": 482
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 242,
+        "cases": 576,
+        "purchases": 5070,
+        "distinct_inputs": 370,
+        "revisited": 576
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 94,
+        "cases": 576,
+        "purchases": 4772,
+        "distinct_inputs": 309,
+        "revisited": 570
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 242,
+        "cases": 576,
+        "purchases": 5070,
+        "distinct_inputs": 370,
+        "revisited": 576
+      }
+    }
+  },
+  {
+    "seed": 61,
+    "serial": true,
+    "training": {
+      "steps": 4096,
+      "completed": 608,
+      "solved": 113,
+      "unfinished_purchases": 3
+    },
+    "A": {
+      "initial": {
+        "solved": 103,
+        "cases": 576,
+        "purchases": 3304,
+        "distinct_inputs": 168,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 202,
+        "cases": 576,
+        "purchases": 5058,
+        "distinct_inputs": 345,
+        "revisited": 0
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 117,
+        "cases": 576,
+        "purchases": 3536,
+        "distinct_inputs": 215,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 202,
+        "cases": 576,
+        "purchases": 5058,
+        "distinct_inputs": 345,
+        "revisited": 0
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "serial": false,
+    "training": {
+      "steps": 4096,
+      "completed": 527,
+      "solved": 119,
+      "unfinished_purchases": 4
+    },
+    "A": {
+      "initial": {
+        "solved": 15,
+        "cases": 576,
+        "purchases": 3635,
+        "distinct_inputs": 156,
+        "revisited": 576
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 240,
+        "cases": 576,
+        "purchases": 5064,
+        "distinct_inputs": 363,
+        "revisited": 576
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 10,
+        "cases": 576,
+        "purchases": 3957,
+        "distinct_inputs": 195,
+        "revisited": 576
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 576
+      },
+      "trained": {
+        "solved": 240,
+        "cases": 576,
+        "purchases": 5064,
+        "distinct_inputs": 363,
+        "revisited": 576
+      }
+    }
+  },
+  {
+    "seed": 83,
+    "serial": true,
+    "training": {
+      "steps": 4096,
+      "completed": 613,
+      "solved": 107,
+      "unfinished_purchases": 3
+    },
+    "A": {
+      "initial": {
+        "solved": 9,
+        "cases": 576,
+        "purchases": 2435,
+        "distinct_inputs": 72,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 227,
+        "cases": 576,
+        "purchases": 5063,
+        "distinct_inputs": 354,
+        "revisited": 0
+      }
+    },
+    "B": {
+      "initial": {
+        "solved": 13,
+        "cases": 576,
+        "purchases": 2865,
+        "distinct_inputs": 98,
+        "revisited": 0
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084,
+        "distinct_inputs": 411,
+        "revisited": 0
+      },
+      "trained": {
+        "solved": 227,
+        "cases": 576,
+        "purchases": 5063,
+        "distinct_inputs": 354,
+        "revisited": 0
+      }
+    }
+  }
+]

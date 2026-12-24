@@ -1,0 +1,38 @@
+{
+  "0,2,0,2": {
+    "draws": 256,
+    "rows_with_identical_individual_joint_laws": 16,
+    "expected_gradient": "1/64",
+    "mean_conditional_alignment": "-1/64",
+    "individual_variance_times_16384": {
+      "conventional": 536,
+      "reciprocal": 515,
+      "cycle": 515,
+      "average": 475
+    },
+    "batch_variance_times_65536": {
+      "conventional": 332,
+      "reciprocal": 247,
+      "cycle": 311,
+      "average": 239
+    }
+  },
+  "0,3,0,3": {
+    "draws": 256,
+    "rows_with_identical_individual_joint_laws": 16,
+    "expected_gradient": "1/64",
+    "mean_conditional_alignment": "1/64",
+    "individual_variance_times_16384": {
+      "conventional": 536,
+      "reciprocal": 515,
+      "cycle": 515,
+      "average": 475
+    },
+    "batch_variance_times_65536": {
+      "conventional": 1356,
+      "reciprocal": 1399,
+      "cycle": 1335,
+      "average": 1327
+    }
+  }
+}

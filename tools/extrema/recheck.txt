@@ -1,0 +1,8 @@
+all trade, profile, threshold and extremum counts verified
+nontrivial completion pairs scored after reductions 155833
+rows 12 product ratio 27/16 square difference 2 pairs 15360
+rows 14 product ratio 27/16 square difference 2 pairs 92160
+rows 16 product ratio 27/16 square difference 2 pairs 469248
+rows 16 product ratio 729/256 square difference 4 pairs 21504
+rows 18 product ratio 27/16 square difference 2 pairs 92160
+rows 20 product ratio 27/16 square difference 2 pairs 15360

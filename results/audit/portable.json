@@ -1,0 +1,182 @@
+[
+  {
+    "python": "3.12.13",
+    "reports": {
+      "airfoil": [
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        },
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ],
+      "circuit": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        }
+      ],
+      "iras": [
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        },
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        }
+      ],
+      "optics": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 4,
+          "identified": 4,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ]
+    },
+    "trials": 128
+  },
+  {
+    "python": "3.13.2",
+    "reports": {
+      "airfoil": [
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        },
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ],
+      "circuit": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        }
+      ],
+      "iras": [
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        },
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        }
+      ],
+      "optics": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 4,
+          "identified": 4,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ]
+    },
+    "trials": 128
+  },
+  {
+    "python": "3.14.7",
+    "reports": {
+      "airfoil": [
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        },
+        {
+          "ambiguous": 2,
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ],
+      "circuit": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        }
+      ],
+      "iras": [
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        },
+        {
+          "identified": 6,
+          "purchases": 48,
+          "unresolved": 10
+        }
+      ],
+      "optics": [
+        {
+          "ambiguous": 2,
+          "identified": 5,
+          "purchases": 48,
+          "unresolved": 9
+        },
+        {
+          "ambiguous": 4,
+          "identified": 4,
+          "purchases": 48,
+          "unresolved": 8
+        }
+      ]
+    },
+    "trials": 128
+  }
+]

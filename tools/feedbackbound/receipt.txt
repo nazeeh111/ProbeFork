@@ -1,0 +1,106 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Decision.lean
+Checking Minimum.lean
+Checking Seeds.lean
+Checking Lift.lean
+Checking Static.lean
+Checking Paths.lean
+Checking Hierarchy.lean
+Checking Rows.lean
+Checking RowsLift.lean
+Checking RowsPrice.lean
+Checking RowsReach.lean
+Checking RowsFlags.lean
+Checking BoundReplay.lean
+Checking BoundMass.lean
+Checking FeedbackValue.lean
+Checking FeedbackBound.lean
+Checking FeedbackUnnamed.lean
+Checking FeedbackTradeoff.lean
+Checking FeedbackLift.lean
+Checking FeedbackFamily.lean
+Checking FeedbackSharp.lean
+Checking FeedbackClassCell.lean
+Checking FeedbackClasses.lean
+Checking the theorem contracts and controls
+'ProbeFork.Feedback.Allowed.fits' does not depend on any axioms
+'ProbeFork.Feedback.raw_iff' does not depend on any axioms
+'ProbeFork.Feedback.Allowed.of_mask' does not depend on any axioms
+'ProbeFork.Feedback.value_known' does not depend on any axioms
+'ProbeFork.Feedback.attained' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.le_informed' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.opening_le' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Allowed.le_value' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.active' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.raw_exact' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.ordered' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.same_success' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.replay_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.raw_ge_arm' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.price_of_replay' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.coupling' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.one_column' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.gain_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.half_rigidity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.no_early_gain' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.score_sublist' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.same_score' depends on axioms: [propext]
+'ProbeFork.Feedback.move_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.without_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.small_agree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.small_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.last_capacity' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.last_tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.tradeoff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.counts_over_mask' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.blind_map' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.value_map' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Blind.lifted' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.opening_share' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.value_lift' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.changes_lift' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Family.step' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Family.first_unmatched' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.iterate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.iterate_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.routing_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.unnamed_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.balance_seed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.sharp' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.sharp_without_names' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Examples.mask_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.endpoints' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.lost_certificate' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.order_three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.Capped.after' depends on axioms: [propext]
+'ProbeFork.Feedback.Classes.Pure.sublist' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Classes.final_constant' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.final_mono' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Classes.final_gap' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.final_bound' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.earn_le' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Feedback.Classes.last' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.compare_right' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.reverse' does not depend on any axioms
+'ProbeFork.Feedback.Classes.compare' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.exists_optimal' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.charged' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Classes.weighted' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.class_deadline' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Feedback.Controls.rounding' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting 67 theorems with all dependencies
+67 axiom reports verified, four damaged copies rejected.
+Export includes 1580 theorems and only Classical.choice, Quot.sound, propext.
+Lean default kernel accepts the solution
+Replaying the export with the independent Lean4Lean kernel
+checked 2731 declarations
+All four false claims were rejected.
+routing passed at orders 1 through 4
+unnamed passed at orders 1 through 4
+balance passed at orders 1 through 4
+Whole-class controls passed for ten asymmetric pairs and twenty parity pairs
+N=4 over 108900 ordered pairs. C>M in 5760 cases, 2688 with nonmultiple gains, 2304 with unequal caps. Verified 73 score and size tuples against FeedbackOracle.
+N=5 over 627264 ordered pairs. C>M in 67680 cases, 53040 with nonmultiple gains, 28224 with unequal caps. Verified 160 score and size tuples against FeedbackOracle.
+Feedback bounds and finite controls verified.

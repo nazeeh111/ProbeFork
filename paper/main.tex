@@ -1,0 +1,156 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.93]{helvet}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.94in,bottom=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{sea}{HTML}{006C5A}
+\definecolor{rust}{HTML}{A64522}
+\definecolor{quiet}{HTML}{506475}
+\usepackage[colorlinks,allcolors=sea,breaklinks=true,bookmarksnumbered=true,
+  pdftitle={When Every Fixed Batch Agrees},
+  pdfsubject={Adaptive diagnosis and matched experimental design in ProbeFork},
+  pdfauthor={Nazeeh Abdul-Hadi}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfgentounicode
+  \IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\fi
+\renewcommand\thefootnote{\arabic{footnote}}
+\makeatletter
+% The LaTeX file hooks would start a new row before booktabs rules.
+\newcommand{\readrows}[1]{\@@input #1.tex }
+
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.5ex minus -.2ex}%
+  {1.05ex plus .2ex}{\sffamily\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}%
+  {.7ex plus .15ex}{\sffamily\normalsize\bfseries\color{ink}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{1ex plus .3ex minus .2ex}%
+  {-.65em}{\sffamily\normalsize\bfseries\color{ink}}}
+\renewcommand{\@makecaption}[2]{\vspace{4pt}\begingroup\small
+  \noindent\textsf{\bfseries\color{ink}#1.}\enspace #2\par\endgroup\vspace{2pt}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\bibsep}{3pt plus .3pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.74}
+\renewcommand{\arraystretch}{1.08}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PF}{\textsf{ProbeFork}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\diff}{\Delta^{2}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\file}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\hi}[1]{\textbf{\color{sea}#1}}
+\newcommand{\shead}[1]{{\small\sffamily\bfseries\color{ink}#1}}
+\newcommand{\pct}{\,\%}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+\begin{document}
+\begin{center}
+  {\sffamily\bfseries\fontsize{23}{27}\selectfont\color{ink}When Every Fixed Batch Agrees\par}
+  \vspace{4pt}
+  {\sffamily\large\color{sea}Adaptive diagnosis and verifiable uncertainty in \PF\par}
+  \vspace{10pt}
+  {\normalsize Nazeeh Abdul-Hadi\par}
+\end{center}
+\input{abstract}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/starts.pdf}
+  \caption{\textbf{The best first test changes.} Among 38 possible aperture masks,
+  every fixed batch identifies exactly the same masks on both instruments.
+  Only the reference field of test 6 changes, from $+2i$ to $-2i$.
+  Circles are tests, edges are readings and grids show the actual mask geometries
+  in the model. We show only successful paths. The table gives the optimal
+  counts after committing to each first test, with three measurements in total.}
+  \label{fig:starts}
+\end{figure}
+\vfill
+\noindent\begingroup\small\sffamily\color{quiet}
+\hyperref[sec:named]{Named cases, p.~\pageref*{sec:named}}\hfill
+\hyperref[sec:generate]{Environment, p.~\pageref*{sec:generate}}\hfill
+\hyperref[sec:findings]{Transfer, p.~\pageref*{sec:findings}}\hfill
+\hyperref[sec:read]{Reporting, p.~\pageref*{sec:read}}\hfill
+\hyperref[app:guide]{Appendices, p.~\pageref*{app:guide}}\par
+\endgroup
+\clearpage
+\input{opening}
+\input{limits}
+\input{rows}
+\input{halfgap}
+\input{pooled}
+\input{error-main}
+\input{design}
+\input{study}
+\input{findings}
+\input{discussion}
+\clearpage
+\appendix
+\input{guide}
+\input{theory}
+\input{proofs}
+\input{opening-proof}
+\input{named-proof}
+\input{rows-proof}
+\input{highstarts}
+\input{calibration}
+\input{feedback}
+\input{masks}
+\input{catalog}
+\input{swaps}
+\input{budget-two}
+\input{protection}
+\input{halfgap-proof}
+\input{first-horizon}
+\input{deadline-tight}
+\input{dense}
+\input{mixture}
+\input{density}
+\input{pooled-proof}
+\input{tolerance-proof}
+\input{other-studies}
+\input{other-reports}
+\input{supplement}
+\input{extra}
+\input{census-proof}
+\input{suffix}
+\input{twoleft}
+\input{pairing-proof}
+\input{correspondence-proof}
+\input{joint-proof}
+\input{incentives-proof}
+\input{matched-priority}
+\input{hardware-proof}
+\clearpage
+\begingroup
+\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

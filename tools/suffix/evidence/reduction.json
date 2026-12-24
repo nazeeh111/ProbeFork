@@ -1,0 +1,10 @@
+{
+  "anchored_assignments": {
+    "distinct": 65399,
+    "other": 16940,
+    "triples": 67080
+  },
+  "buckets": 80,
+  "portable_features": 3102,
+  "representatives": 8081
+}

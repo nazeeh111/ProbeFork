@@ -1,0 +1,28 @@
+Full projections and adaptive optima
+k=3 N=54 subsets=128 words=2187 F=2 opt=6,5 A=5,5,3,5,5,5,6 B=5,5,3,5,5,5,4
+k=4 N=166 subsets=256 words=6561 F=2 opt=8,7 A=6,5,3,7,7,7,6,8 B=6,5,3,7,7,7,5,6
+k=5 N=386 subsets=512 words=19683 F=2 opt=10,9 A=9,5,7,9,9,5,8,8,10 B=9,5,7,9,9,5,7,7,8
+k=6 N=866 subsets=1024 words=59049 F=2 opt=10,9 A=9,7,7,9,9,5,8,8,8,10 B=9,7,7,9,9,5,7,7,7,8
+k=7 N=1826 subsets=2048 words=177147 F=2 opt=10,9 A=9,9,7,9,9,5,8,8,8,8,10 B=9,9,7,9,9,5,7,7,7,7,8
+k=8 N=3746 subsets=4096 words=531441 F=2 opt=10,9 A=9,9,7,9,9,7,8,8,8,8,8,10 B=9,9,7,9,9,7,7,7,7,7,7,8
+k=9 N=7586 subsets=8192 words=1594323 F=2 opt=10,9 A=9,9,7,9,9,9,8,8,8,8,8,8,10 B=9,9,7,9,9,9,7,7,7,7,7,7,8
+k=10 N=15252 subsets=16384 words=4782969 F=2 opt=12,11 A=11,11,9,11,11,11,10,10,10,10,8,8,10,12 B=11,11,9,11,11,11,9,9,9,9,7,7,9,10
+k=11 N=30598 subsets=32768 words=14348907 F=2 opt=14,13 A=13,13,11,13,13,13,12,10,10,12,12,10,10,12,14 B=13,13,11,13,13,13,11,9,9,11,11,9,9,11,12
+
+Budget cells and fixed optima
+k=9 N=7586 triples=286 direct=18769 dense=274095 F=2 retained=4
+k=10 N=15252 triples=364 direct=28848 dense=716624 F=2 retained=6
+k=11 N=30598 triples=455 direct=42336 dense=1821344 F=2 retained=8
+k=16 N=982904 triples=1140 direct=139981 dense=149282099 F=2 retained=10
+k=17 N=1965930 triples=1330 direct=181367 dense=348470153 F=2 retained=12
+k=18 N=3930820 triples=1540 direct=1579674 dense=805823846 F=2 retained=182
+k=19 N=7862686 triples=1771 direct=2238344 dense=1854789752 F=2 retained=224
+k=20 N=15726614 triples=2024 direct=3200080 dense=4241435568 F=2 retained=280
+k=21 N=31454750 triples=2300 direct=4572212 dense=9642326988 F=2 retained=352
+
+Feasible strategy replay
+k=3 N=54 faces=0 budget=4 achieved=6,5
+k=9 N=7586 faces=2 budget=10 achieved=10,9
+k=10 N=15252 faces=3 budget=11 achieved=12,11
+k=11 N=30598 faces=4 budget=12 achieved=14,13
+k=18 N=3930820 faces=91 budget=19 achieved=188,187

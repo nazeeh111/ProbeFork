@@ -1,0 +1,435 @@
+\section{Independent devices under one deadline}
+\label{app:pooled}
+
+We give the argument for Theorem~\ref{thm:pooled}. A complete tree
+stops when the signature class is known on each device. A policy
+aimed at a deadline can be extended to such a tree. Deleting tests
+whose answers are already determined can only help. A serial policy
+that gives up can finish the current device first in this extension.
+We always use independent devices, one binary reading per purchase,
+full public predictions and the exact reader. Guesses do not count.
+Any success function at a negative deadline is defined as zero.
+
+\subsection{A finite certificate and its lift}
+
+In the 24-case example, the five common column masks in order are
+\[
+15945702,\quad 16547064,\quad 12611712,\quad 8421120,\quad 16744448.
+\]
+The final test is 7006805 on A or 10131125 on B.
+The two tables give the same counts in every entry below.
+\begin{center}\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Budget & 1 & 2 & 3 & 4 & 5 & 6\\
+\midrule
+Optimum & 0 & 1 & 5 & 12 & 22 & 24\\
+First 0 & 0 & 0 & 3 & 11 & 20 & 24\\
+First 1 & 0 & 0 & 3 & 11 & 20 & 24\\
+First 2 & 0 & 0 & 3 & 10 & 18 & 24\\
+First 3 & 0 & 1 & 5 & 12 & 20 & 24\\
+First 4 & 0 & 1 & 3 & 11 & 22 & 24\\
+First 5 & 0 & 0 & 4 & 12 & 22 & 24\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For a live set $S$ let $\mathcal H(S)$ be the histograms
+of completion depth on its rows attainable by deterministic
+complete trees using only currently informative tests.
+Use generating polynomials whose
+coefficient of $z^j$ counts rows of depth $j$. At a resolved cell
+take $\{|S|\}$. Otherwise take the union, over splitting tests, of
+\[
+  \{z(P+Q): P\in\mathcal H(S_0),\ Q\in\mathcal H(S_1)\}.
+\]
+The test cannot split again in a child. Either child tree can be
+used with any tree in the other, proving the recursion by induction.
+For the displayed pair it gives 44 and 43 histograms. For the
+single-device deadline table, replace a polynomial by a count, sum
+the two child counts at one less purchase and maximize over tests.
+Applying this count algorithm to the expanded 576-row, twelve-test
+table yields, in order of increasing budget from zero,
+\[
+ 0,0,0,0,1,7,27,77,202,\ \boxed{390\ \text{or}\ 384},\
+ 530,572,576.
+\]
+The code in \file{tools/poolcheck/finite.py} also compares all 64
+profiles, labeled counts through pairs and all named singletons.
+For each initial batch $J$, sum the optimal counts with $r$ further
+tests over the cells of $J$. The two tables agree in all
+$\sum_J(7-|J|)=256$ comparisons, $0\le r\le6-|J|$.
+The finite calculation is given in \file{tools/poolcheck/initial.py}.
+Products preserve these matches. For a fixed batch every cell is
+a Cartesian product of local cells, so its count is the product
+of their counts. A named tuple is isolated exactly when each
+of its components is isolated.
+
+To increase the matching order to $k$, replace the last test on
+each device by its $d+1$ parity shares with $d=k-2$, as in
+Lemma~\ref{lem:lift}. A successful path needs at least $d$
+shares on \emph{each} device. Run the tape simulation independently
+on each, paying for the final share and all ordinary queries.
+Truncate after the pooled budget less $nd$ paid queries.
+Every original success is simulated, since it respects this bound
+and the remaining seed information then suffices. Conversely
+measure $d$ shares on each device and use any seed policy, buying
+the auxiliary bits just before starting each device in the serial
+case. Hence both pooled optima translate exactly by $nd$.
+
+More generally give test $j$ its own $q_j+1$ shares using independent
+extra bits, $Q=\sum_j q_j$ in all. For any partial assignment write
+$t_j$ for its numbers of purchased shares. Let $J$ contain the
+completed groups with parities $y$, and put $a=\sum_{j\notin J}(q_j-t_j)$.
+Each compatible seed row has $2^a$ extensions. With $r$ more purchases
+the conditional optimal count is
+$2^a C(J,y,r-a)$, where $C$ is the seed count given $y$.
+Indeed the tape simulation uses exactly $a$ free answers on any
+successful path, and conversely they can all be bought first.
+For a fixed batch each feasible $y$ occurs in $2^{Q-a}$ assignments.
+Thus the total is $2^Q\sum_y C(J,y,r-a)$, equal in both menus.
+The same multiplicities preserve profiles. A fixed batch isolates
+a named row exactly if $a=0$ and $J$ isolates its seed row.
+
+Taking $q_5=d$ and the other $q_j=0$ gives the stated width and
+labeled laws through $k$ as before. Taking all $q_j=q$ instead
+allows an additional match. After \emph{any} history of length at
+most $q$, all groups remain incomplete. The bits observed so far
+are independent and fair. Even prescribing a further fixed batch
+before adapting gives equal conditional optimal counts, since
+the same number of extensions per feasible $y$ remains after
+conditioning on these bits. Labeled laws agree through $3(q+1)-1$
+readings, which can complete at most two groups. The cost is
+$6(q+1)$ tests and $24\cdot2^{6q}$ rows. Both scheduling optima
+translate by $nQ$ as before.
+
+\subsection{The success exponent}
+
+Write $\mu=\min\E D$, and for $0<z\le1$ put
+$M(z)=\max\E z^D$ over complete local trees. Let $P_n(B)$ denote
+the optimal probability of finishing all $n$ devices within $B$
+purchases. For $r\ge0$,
+\begin{equation}\label{eq:exponent}
+ \lim_{n\to\infty}\frac1n\log P_n(\lfloor nr\rfloor)
+  =\inf_{0<z\le1}\{\log M(z)-r\log z\}.
+\end{equation}
+We use natural logarithms and permit $\log0=-\infty$.
+The same formula holds with a serial restriction. For that restriction,
+the convex hull of the one-device laws gives a special case of
+large deviations under uncertain conditional laws
+\citep[Section~1.2]{lacker2016}. We give a direct proof covering
+both scheduling rules.
+
+\begin{proof}
+Conditionally on a transcript the surviving rows have product law.
+For a complete interleaved tree of total duration $T$,
+$\E z^T\le M(z)^n$. This is the mandatory-completion analogue of
+discounted-score tensorization \citep[Lemma 5]{benblais2025}.
+Here an incomplete search has zero score, as in a witness problem
+\citep[Section~8.1]{drucker2010}. At any state take the
+product of the conditional single-device optima. A query changes
+just one factor. Multiplying its expected new value by $z$ gives
+at most the old value by the single-device recursion. At completion
+the product is one. Thus
+$P_n(B)\le z^{-B}M(z)^n$.
+
+Let $d_*$ be the least depth attainable on any row. For $r<d_*$
+the claim follows by taking $z$ to zero. At equality the bound
+is the $n$th power of the largest mass at $d_*$, attained by
+repeating a maximizing tree. For $r\ge\mu$ a minimum-mean tree
+gives exponent zero, by the law of large numbers, or the central
+limit theorem at equality if the variance is positive.
+
+For $d_*<r<\mu$ use $t=\log z$. The objective is a maximum of
+finitely many convex log moment functions minus $rt$. It grows at
+$-\infty$ and its left derivative at zero is $\mu-r>0$.
+At a minimizer $t<0$, two active trees, possibly identical, have
+exponentially tilted mean depths bracketing $r$. Choose a mixture
+of the trees whose tilted mean is $r$. Both have the same normalizer
+$M(z)$, so mixing and tilting commute. Repeat this mixture independently.
+Under the tilted law the interval $[nr-\sqrt n,nr]$ has probability
+bounded away from zero by the central limit theorem, also true
+for a constant depth. Returning to the original law multiplies this
+probability by at least $M(z)^n z^{-nr+\sqrt n}$. Taking logarithms
+gives the reverse bound.
+\end{proof}
+
+In particular if $r<\mu$ the exponent is negative. For $r>\mu$
+the failure probability decreases at least exponentially by using
+$z>1$ sufficiently close to one on independent minimum-mean trees.
+
+\paragraph{Exactly which rates give different exponents?}
+For $0<z\le1/2$ both values of $24 M(z)$ equal
+$z^2+2z^3+3z^4+2z^5+16z^6$. For $1/2\le z\le1$ the respective
+maxima are
+\[
+ 9z^4+13z^5+2z^6,\qquad 10z^4+10z^5+4z^6.
+\]
+For an integer certificate, subtract each competing histogram
+from its proposed maximum. Substitute $z=x/(1+2x)$ on the first
+interval and $z=(1+x)/(2+x)$ on the second, then multiply by the
+sixth power of the denominator. All coefficients are nonnegative
+in all $2(44+43)$ comparisons, checked by
+\file{tools/schedulecheck/reference.py}. This suffices for $x\ge0$
+and the endpoints follow by continuity.
+
+At $t=\log(1/2)$ the left derivative of $\log M(e^t)$ is
+$61/16$ in both menus. The right derivatives are $143/32$ and
+$71/16$. Thus for $r\le71/16$ the two infima in~\eqref{eq:exponent}
+agree on the first interval. For $71/16<r\le143/32$ A minimizes at
+the kink while B does strictly better to its right in the
+minimization. For $143/32<r<113/24$ the A minimizer has
+$1/2<z<1$, where $24(M_A-M_B)=z^4(1-z)(2z-1)>0$.
+Evaluate B at that same $z$. For $113/24\le r<19/4$ only B
+has negative exponent. Both have zero exponent from $19/4$ on.
+Hence the exponents differ exactly for $71/16<r<19/4$, shifted
+by $d$ under the stated lift.
+
+\paragraph{A finite gap.}
+Repeat A's minimum-mean tree. With $9{,}600$ devices and
+$45{,}400$ purchases this gives
+\[
+ P^A_{9600}(45400)\ \ge\
+ \frac{\sum_{j=0}^{7000}[x^j](9+13x+2x^2)^{9600}}{24^{9600}}
+ > 0.999588605379 .
+\]
+Taking $z=24/25$ gives
+$P^B_{9600}(45400)\le(7277/7500)^{9600}(25/24)^{7000}
+<0.018031813573$. Exact integer comparison certifies a gap
+exceeding $0.981556791806$.
+
+A smaller example drops equality of single-device deadline scores.
+Use masks $(64510,\allowbreak 33784,\allowbreak 58144,\allowbreak 64960,\allowbreak 65024)$ followed by 45165
+or 21397 on sixteen rows. Profile, pair and named matches persist.
+A finishes every device in four. In B, $M(3/4)/(3/4)^4=95/96$
+from the 37 possible histograms. Even the optimal interleaved
+success at $4n$ purchases is at most $(95/96)^n$.
+
+\subsection{Which choices matter near the deadline?}
+
+Consider $B_n=\lfloor n\mu+s\sqrt n\rfloor$ for fixed real $s$.
+Call a full policy efficient if every choice minimizes conditional
+expected completion depth on the device it tests. It can adapt its
+choices among minimizers. We first justify this restriction on
+the $\sqrt n$ scale.
+
+\begin{lemma}\label{lem:efficient}
+For a fixed finite menu let $H_n(s)$ be the optimal probability at
+$B_n$ under efficiency. For every $\varepsilon>0$,
+\[
+ H_n(s)\le P_n(B_n)\le H_n(s+\varepsilon)+o(1).
+\]
+This holds also when both optima are restricted to serial policies.
+\end{lemma}
+
+\begin{proof}
+Let $m(S)$ be the least expected remaining number of tests in
+the local state $S$. For a move $S\to S'$ set
+\[
+ a=1+\E[m(S')\mid\text{past},\text{move}]-m(S),\qquad
+ \xi=m(S')-\E[m(S')\mid\text{past},\text{move}].
+\]
+Here $a\ge0$, with a fixed positive lower bound on nonzero values
+if any exist. Sum over moves to obtain
+$T=n\mu+\sum a+\sum\xi$. The $\xi$ are bounded martingale
+differences. There are at most $nm$ moves for width $m$, so
+$\E(\sum\xi)^2=O(n)$. On-time completion after at least
+$\lceil n^{3/4}\rceil$ positive costs $a$ therefore has probability
+$o(1)$. Replace the original policy by one using efficient
+actions after this many deviations. The replacement keeps all
+other successes.
+
+Couple this capped policy to an efficient one. Use the same real
+answers on each device until the first proposed deviation there.
+At that moment simulate the rest of that device for the capped
+policy with a fresh conditional row. Finish the real device with
+an efficient tree. Continue to follow the capped policy on units
+where it has not deviated. The virtual observations are generated
+by the efficient policy's private randomness, using the shared
+prefix. The real and virtual completions can be run consecutively
+in the serial case. More generally, the efficient policy can
+finish a deviating device immediately, then resume the capped
+simulation without feeding it the extra real outcomes.
+
+Expose answers successively, retaining the virtual row by deferred
+sampling. Both processes have their required conditional distributions.
+The centered increments on shared moves agree. In the difference
+of the two centered sums only the two completions on at most
+$\lceil n^{3/4}\rceil$ devices remain. They are signed martingale
+differences in the joint history, hence their sum has second moment
+$O(m^3 n^{3/4})$. With probability tending to one, the difference
+is below $\varepsilon\sqrt n$ in magnitude. The efficient process
+has zero drift and the capped process has nonnegative drift, proving
+the upper bound.
+\end{proof}
+
+\paragraph{Controlled sums.}
+Suppose successive trials permit a choice of finitely many bounded
+cost laws with common mean, minimum standard deviation $l>0$ and
+maximum $h$. Each choice can use all past results. The optimal
+probability of a total centered cost at most $s\sqrt n$ tends to
+\[
+ F_{l,h}(s)=
+ \begin{cases}
+ \frac{2h}{l+h}\Phi(s/h) & s<0,\\[2pt]
+ 1-\frac{2l}{l+h}\Phi(-s/l)& s\ge0 ,
+ \end{cases}
+\]
+where $\Phi$ is the standard normal distribution function.
+This is the upper half-line probability for negated costs in
+\citet[preprint, Corollary A.3]{chen2023clt}. For completeness,
+let $u(t,x)=F_{l,h}(x/\sqrt t)$. It has two continuous spatial
+derivatives, with second derivative positive for $x<0$ and negative
+for $x>0$. Thus
+$u_t=\frac12\max_{\sigma\in\{l,h\}}\sigma^2u_{xx}$.
+For $t$ bounded away from zero the second derivative is Lipschitz
+in $x$. Taylor expansion of
+$\max_D\E u(t,x-(D-\E D)/\sqrt n)$
+agrees with $u(t+1/n,x)$ up to $O(n^{-3/2})$ uniformly in $x$.
+Iterate $n$ times from $t=\delta>0$ using nonexpansiveness in
+supremum norm. For $\eta>0$ sandwich the indicator of $x\ge0$
+between $u(\delta,x\pm\eta)$ up to an additive error bounded by
+$\max\{F_{l,h}(-\eta/\sqrt\delta),1-F_{l,h}(\eta/\sqrt\delta)\}$.
+Take $n\to\infty$, then $\delta\downarrow0$ and $\eta\downarrow0$.
+Continuity also gives uniform convergence of the distribution
+functions, by monotonicity.
+
+\subsection{The price of finishing one device at a time}
+
+A's unique minimum-mean histogram was given above. In B, the only
+minimum-mean histograms, in order of depths three through six, are
+\[
+ L=(1,6,15,2),\qquad H=(0,10,10,4).
+\]
+Both sum to 24, with mean $19/4$ and variances $7/16$ and $25/48$.
+First tests 4 and 3 respectively force these laws among efficient
+trees. Only test 5 allows both. The complete list of mean-minimizing
+first tests is $3,4,5$. For an efficient serial strategy each device
+therefore acts as one trial in the controlled sum. A deterministic
+tree can be chosen upon arrival, since all within-device contingencies
+can be planned conditional on past devices. Random mixtures cannot
+improve an optimum. Lemma~\ref{lem:efficient} now gives serial
+limit $F_{\sqrt{7/16},\sqrt{25/48}}(s)$.
+
+Test 5 leaves 13 rows on answer one, with remaining depth counts
+$(4,7,2)$ at three through five. On zero it leaves eleven. The
+only efficient choices there are 4 and 3, giving respectively
+$(1,2,8,0)$ and $(0,6,3,2)$ at two through five. Both have mean
+$40/11$. The enumeration verifies that every other state reached
+under efficiency has only one remaining depth law.
+
+\paragraph{Revealing the fixed part first.}
+It suffices under efficiency to ask test 5 everywhere, complete
+all the 13-row branches, then process the eleven-row branches
+serially. To see the upper bound, allow a scheduler to know at
+the outset each device's test-5 answer and the remaining depth
+on each 13-row branch. The only further draws needed are the
+eleven-row depths, one draw from either law at the scheduler's
+discretion per such device.
+
+This information can simulate any efficient interleaving with
+the same total cost distribution. At a node with one remaining
+depth law, its depth can be sampled immediately. Given a proposed
+efficient test and this depth, sample its outcome with conditional
+probabilities proportional to the child counts at depth one less.
+Each child also has a unique law, since changing a child law would
+change the parent law for that test. Repeat as needed. This draws
+the correct transcript, even when tests are chosen between visits
+to other devices.
+
+For an opening 5, simulate the revealed branch directly and defer
+the draw on eleven rows until its first test there. For an opening
+4 or 3, use the concealed test-5 data, drawing the eleven-row cost
+if needed with the corresponding low or high variance. The sum
+including test 5 has exactly the required law $L$ or $H$. Generate
+the actual opening and later replies conditional on this total
+as above. The simulated policy does not see a device's advance data
+before first touching it, so these data are independent of the
+opening choice. This proves the relaxation is an upper bound.
+Conversely the proposed schedule reveals the advance information by
+legal purchases. It can execute the remaining decisions in draw
+order. Additional random choices for simulation confer no advantage.
+
+\paragraph{Limit and finite check.}
+Let $X$ include the initial purchase and either the actual cost of
+the 13-row branch or the \emph{mean} cost on eleven rows. Then
+$\mathrm{Var}(X)=v=131/528$. The number of eleven-row draws divided
+by $n$ tends to $11/24$. Their two variances multiplied by $11/24$
+are $l^2=25/132$ and $h^2=3/11$.
+Condition first on all advance information. The uniform convergence
+for the controlled sums, the law of large numbers for the draw count
+and the ordinary central limit theorem for the sum of $X$ now give
+\[
+ \lim_{n\to\infty}P_n(B_n)
+ =\E F_{l,h}(s-Z),\qquad Z\sim\mathcal N(0,v).
+\]
+The limit is continuous, so the efficiency restriction drops out by
+Lemma~\ref{lem:efficient}. At $s=0$ integration over the two Gaussian
+half-planes gives
+\[
+ \frac12+
+ \frac{h\arctan(h/\sqrt v)-l\arctan(l/\sqrt v)}{\pi(h+l)}
+ =0.53657\ldots
+ \quad\text{versus}\quad
+ \frac{\sqrt{25/48}}{\sqrt{25/48}+\sqrt{7/16}}=0.52178\ldots .
+\]
+For instance the integral of $\Phi(-x/h)$ over positive $x$ against
+the $Z$ density equals $\arctan(h/\sqrt v)/(2\pi)$ by rotational
+symmetry of two independent standard normals.
+
+\paragraph{Strictness throughout the critical window.}
+Write $L_t=\sqrt{l^2+t}$, $H_t=\sqrt{h^2+t}$,
+$q_t=H_t/(H_t+L_t)$, $G(t,x)=F_{L_t,H_t}(x)$.
+Then $q'_t=(L_t-H_t)/(2L_tH_t(H_t+L_t))<0$. Each normal
+distribution function in the two branches satisfies the heat
+equation in the added variance. At zero the value and first two
+spatial derivatives agree between branches. Hence
+\[
+ (\partial_t-\tfrac12\partial_{xx})G(t,x)
+ =2q'_t\Phi(-|x|/\sigma_t(x))<0,\qquad
+ \sigma_t(x)=
+ \begin{cases}
+  H_t & x<0,\\
+  L_t & x\ge0 .
+ \end{cases}
+\]
+For a standard normal $Y$, differentiate
+$\E G(v-u,s+\sqrt u\,Y)$ on $0<u<v$. By Gaussian integration
+by parts its derivative is the expectation of
+$(\tfrac12\partial_{xx}-\partial_t)G$, strictly positive.
+The derivatives of $G$ are bounded here. By continuity at the
+endpoints, the interleaved limit at $u=v$ strictly exceeds
+the serial limit at $u=0$ for every fixed real $s$.
+
+\paragraph{Finite comparisons.}
+For any set of allowed
+histograms $\mathcal A$ define
+\[
+ S_k(b)=\max_{a\in\mathcal A}\sum_j a_j S_{k-1}(b-j),
+ \qquad S_0(b)=\ind[b\ge0].
+\]
+Taking all 43 histograms gives the unrestricted serial count.
+Taking the two eleven-row laws gives the continuation count $R_k$.
+The efficient interleaving count is then
+\[
+ \sum_{k=0}^n \binom nk
+ \sum_j [z^j](4z^3+7z^4+2z^5)^{n-k}\,R_k(B-n-j).
+\]
+At $n=128,B=608$ this feasible policy succeeds with probability
+$0.580645$ versus $0.572853$ for the best serial strategy, to
+six decimal places. The code in \file{tools/poolcheck/schedule.py}
+uses integer coefficients throughout. We do not claim this interleaving
+is optimal among all finite, unrestricted policies.
+
+A shorter witness works at $n=2,B=9$. The best serial count
+is $10\cdot22+10\cdot12+4\cdot5=360$. Ask test 5 on both devices.
+Finish a one-answer device first when available, using the
+$(4,7,2)$ law. After two zeros finish either with the $(6,3,2)$
+law at depths three through five. On the other device use the
+optimal remaining-deadline strategy. Given two, three or four
+more readings it resolves $(2,7,11)$ rows from a zero
+and $(2,5,11)$ from a one. The counts on $00,01,10,11$ are
+$91,97,97,83$. Thus $368>360$. The last device is allowed a
+mean-suboptimal policy here. With efficiency imposed throughout
+the best interleaved count is only 334. The unrestricted optimum
+is 384.

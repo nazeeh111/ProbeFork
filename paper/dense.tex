@@ -1,0 +1,910 @@
+\subsubsection{The sharp upper limit for the count difference}
+\label{app:deadline-large}
+
+\begin{proposition}\label{prop:deadline-large}
+In the setting of Theorem~\ref{thm:deadline-tight}, including
+equal profiles for every batch, a sequence of instances
+at order $k$ and budget $k+1$ has
+\[
+          N/K\to9/2,\qquad V_A/K\to4/3,\qquad V_B/K\to2/3 .
+\]
+In particular $2/3$ is the supremum of $g/K$.
+\end{proposition}
+
+\paragraph{Idea.}
+The address construction of Theorem~\ref{thm:deadline-tight}
+forces B to choose between successes in different parts of the
+population. Here a second conflict occurs even at addresses
+where the better strategy can fill almost every leaf.
+An unchanged doubleton and two unchanged singletons agree on
+most readings, including their whole payload. A wrong choice of
+address copy leaves a triple of these rows together. One can
+recover at most one. The fourth row reaches a different class
+of addresses. To keep the losses in the triple from being offset
+by gains there, we give the payload two ways to be read.
+One uses its original order, the other a permutation determined
+by the data. We will bound how often a successful path can mix
+them. We give both an existence proof and an explicit choice.
+
+\paragraph{Parameters.}
+Write $\theta=2/3$ and $\mu=1/3$.
+Fix $n=2^r$ with $r\ge2$. As above take $s$ an odd prime
+tending to infinity, $d=s^4$, $q=d$, $m=q-1$, $k=d+q$,
+$K=2^k$. We also use $q$ growing polynomially with $d$ in
+the explicit variant. Addresses have $d$ bits. The raw
+payload $p=(z,v)$ has $m$ bits $z$ and a single bit $v$.
+Two small positive parameters $\delta,\epsilon$ will be used
+for address and payload estimates respectively. First take
+$s\to\infty$, then $\delta,\epsilon\downarrow0$ with $n$
+fixed, then $n\to\infty$.
+
+\paragraph{Hidden address labels.}
+Use the $s$ blocks of length $s^3$ and majority rule of
+Lemma~\ref{lem:deadline-hidden}. Request the following
+independent labels of an address $x$.
+\begin{itemize}
+\item A type in $\mathcal L,\mathcal H$ with
+probabilities $\theta,\mu$.
+\item A uniform ordered sample without replacement of $2n+2$
+positions among the $d$ indices. Denote the first two by
+$j_L,j_G$, and use the rest as lists $B,I$ each indexed by
+$\mathbb F_2^r$ in binary order.
+\item A uniform offset $\xi\in\mathbb F_2^r$.
+\end{itemize}
+These laws are approximated by the same moment construction.
+Use four consecutive residues for each position, and two
+further residues for the type and offset by division into
+consecutive ranges with rounding. In case of repeated positions
+use a fixed legal list. Under independent uniform residues this
+exception has probability $O_n(1/d)$. For fixed $n$ the polynomial
+degree is fixed and the proof of the lemma applies with the
+following details. Replace five by the new degree in the
+preimage bound and decrease the width of the excluded residue
+interval accordingly. The error for the whole residue vector
+before rounding is exponentially small in $s$ for fixed
+$n,\delta$. Indeed the count of blocks crossing the partial-sum
+threshold has an exponential tail by the Chernoff bound for
+independent indicators. The conditional character product
+is exponentially small off this exceptional event.
+Thus after at most $T=\lfloor(1-\delta)d\rfloor$ adaptive
+address readings the expected conditional error from the
+displayed label law is $o(1)$, also with independent side
+information.
+
+We will once allow advice giving $j_G$ to a procedure.
+For this step, guess each of its $d$ values separately and
+keep the joint event of a correct guess. Compare each guessed
+procedure to independent uniform residues before the label
+map. The exponential absolute errors still sum to $o(1)$.
+In the independent model the correct-guess events are disjoint
+for the same address and residues, so the rounding and repetition
+errors are incurred only once.
+
+Keep an address if the absolute sign sum in each block
+\emph{outside} the $2n+2$ selected positions exceeds $2n+2$.
+Changing any subset of the selected positions preserves all
+labels and this keep condition. The two types below comprise
+only kept addresses. Use the following parity and syndrome at all
+addresses
+\[
+ \Gamma(x)=\bigoplus_c x_{B[c]},\qquad
+ \sigma(x)=\xi\oplus\bigoplus_c x_{B[c]}c ,
+                \qquad c\in\mathbb F_2^r .
+\]
+Write $\mathcal G$ for the even part and $\mathcal W$ for
+the odd part of $\mathcal H$. They have equal size by a single
+selected flip. Addresses with a block margin at most $100(n+1)$
+have uniform probability $O_n(s/\sqrt{s^3})=o(1)$ by the
+central binomial bound. Away from these addresses the labels
+and keep condition persist under any bounded number of flips
+used below.
+
+\paragraph{Two payload orders.}
+Write $g_0(z)$ for the $r$ majorities on consecutive disjoint
+blocks of the largest odd length at most $m/r$. Ignore any
+leftover positions in this calculation. Let $L(c)$ be the
+$m$-bit mask complementing the blocks specified by $c$, so
+$g_0(z\oplus L(c))=g_0(z)\oplus c$. For a source address
+$x\in\mathcal G$ put
+\[
+ W=z\oplus L(\sigma(x)),\qquad
+ b_* = B[g_0(W)],\qquad \sigma(x\oplus\mathbf e_{b_*})=g_0(z).
+\]
+
+Choose $J=\lceil\epsilon^{-4}\rceil$ permutations $\phi_a$
+of the $m$ positions with the following property. For every
+two sets $S_1,S_2$ of size at least $\epsilon m/2$, at most
+$O(\epsilon^{-2})$ list indices $a$ satisfy
+$|S_1\cap\phi_a(S_2)|\le1$, with an absolute constant.
+Indeed for one uniform permutation the probability of this
+event is at most $m\exp(-c\epsilon^2m)$ for large $m$, by
+allowing one exception and exposing all other images without
+replacement. Take $J$ independent permutations. For any fixed
+subset of $\lceil C\epsilon^{-2}\rceil$ indices multiply
+these probability bounds. A union bound over at most $4^m$
+pairs of sets and $2^J$ choices of indices tends to zero
+for large absolute $C$ at fixed $\epsilon$.
+
+Define the marker word $Y$ by
+\[
+ b_0=\lfloor m^{1/4}\rfloor,\qquad
+ a_0=\lfloor |W|/b_0\rfloor\bmod J,\qquad
+ Y_l=W_{\phi_{a_0}(l)},
+\]
+where $|W|$ is Hamming weight. The map is invertible as it
+preserves the weight. At uniform $z$, any change of at most
+two bits preserves $g_0(z)$ and the permutation index except
+on a set of probability $o(1)$. For the majorities this is
+the central binomial estimate. For the weight it follows by
+summing the probabilities within two places of a block
+boundary. A unimodal binomial law changes in total variation
+by at most its largest mass under a unit shift. Modulo $b_0$
+it differs from uniform by at most $O(b_0/\sqrt m)$, by
+averaging over the shifts. These estimates also allow
+conditioning on a specified $g_0(z)$ at fixed $n$, at cost
+of a factor $n$. We call inputs away from all these exceptions
+and the address boundaries regular.
+
+\paragraph{Population.}
+Write $a,b$ for the two address copies. For each label $i$,
+the own copy is $a$ at $i=0$ and $b$ at $i=1$. There is a
+global triple of flags $F$ and one group per address index.
+A group consists of bits $h,t$, an indicator and $m$ marker
+bits. Unspecified bits are zero. At a doubleton site give its
+two names opposite $e$ readings. A changed row has $e_A=1-e_B$,
+an unchanged one has $e_A=e_B$.
+
+Put a changed singleton P at $a=b=x$ for every $x,p$, with
+$e_B=\pi(x)\oplus\pi(p)$ for parity $\pi$. Use only P at
+addresses that were not kept. In
+$\mathcal L,\mathcal G,\mathcal W$ use the primary index
+$j=j_L,j_G,j_D$ respectively, where
+\[
+                           j_D=I[g_0(z)] .
+\]
+Fix the other $d-1$ bits identically on the two copies and
+write $\alpha=a_j$, $\beta=b_j$ and
+$f=v\oplus\pi(\text{other bits})\oplus\pi(z)$.
+In particular $e_B=\alpha\oplus f$ on P. The following table
+specifies changed doubletons D by the triples $(\alpha,\beta,h)$,
+with $h$ in group $j$. Set $t=f$ in that group in the
+$\mathcal G$ row only. In each column use all the displayed
+triples.
+\begin{center}\small
+\begin{tabular}{@{}ccc@{}}
+\toprule
+Type & $f=0$ & $f=1$\\
+\midrule
+$\mathcal L$ & $001,\ 111,\ 010,\ 100,\ 011$ & $101$\\
+$\mathcal G$ & $001,\ 111$ & $010,\ 100$\\
+$\mathcal W$ & $001,\ 111,\ 010$ & $100,\ 101,\ 011$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two endpoints of a primary edge have the same labels and
+type since the primary position is selected and outside $B$.
+
+Add a family U of unchanged rows. For every source address
+$x\in\mathcal G$ and every $z,v$, let $x'=x\oplus\mathbf e_{j_G}$
+and use $f$ for the primary index $j_G$. Start with
+$(a,b)=(x,x')$. Give group $j_G$ the bits $h=1-f$, $t=f$,
+indicator one and marker word $Y$. Put an unchanged doubleton
+E at this site. Add a row $\mathrm R_i$ for each $i=0,1$
+with $e=i$, obtained from this site by flipping $b_*$ on
+the own copy and setting $F=111$. All four rows have identical
+payloads and marker data.
+
+The own address of either E member is in $\mathcal G$, and
+that of $\mathrm R_i$ is in $\mathcal W$. At each fixed $i$
+and own address in $\mathcal H$, every $Y,t$ occurs exactly
+once on U. Indeed, undo the permutation to obtain $W$.
+In $\mathcal G$ we know the source by undoing the primary
+flip for $i=1$, so $W$ gives $z$ and $t$ gives $v$.
+In $\mathcal W$ undo the additional flip at $B[g_0(W)]$
+first. For an own address $y$, the resulting source has
+syndrome $\sigma(y)\oplus g_0(W)$, so the reconstructed $z$
+has $g_0(z)=\sigma(y)$ and gives exactly the prescribed flip.
+This proves both existence and uniqueness. The indicator
+separates U from P and D. Thus all full words are distinct.
+
+In units of $K$ the base size tends to
+\[
+                 4\theta+(5+6)\mu/2=9/2 .
+\]
+Indeed there are three D doubletons per two payloads on
+average at each address in $\mathcal L$ or $\mathcal W$,
+two in $\mathcal G$, and two U rows per marker pair $(Y,t)$
+at each own address in $\mathcal H$, counting both labels.
+At an own address $y\in\mathcal W$, a fixed raw payload
+$(z,v)$ instead has multiplicity $n\ind\{g_0(z)=\sigma(y)\}$
+per label on U.
+A buys $e=i$ and the own address. On $\mathcal L$ read $p$,
+giving the earlier count of one per $f=1$ payload per label.
+On $\mathcal H$ read $Y,t$ in group $j_G$. This solves all
+U rows with $Y\ne0$, since P and D have zero marker words.
+Thus the A count is at least $(\theta+2\mu-o(1))K$.
+
+\paragraph{Sparse additions.}
+The following changes cost $O(K/n)+o(K)$ rows with an
+absolute constant on the first term. Repeated specifications
+of the same site are made only once.
+\begin{enumerate}
+\item For the D sites in $\mathcal W$ with address $y$
+satisfying $\sigma(y)=g_0(z)$, complete the pairs under
+toggling $j_G$ on both address copies. Leave all other
+readings fixed and use changed doubletons. Here either
+address copy gives the same syndrome.
+\item For each $y\in\mathcal W$ satisfying that syndrome
+condition, take the ordered pair
+$(y,y\oplus\mathbf e_{j_G})$ and its reverse, with this $z$,
+either $v$, and either complementary pair $h,t$ in group
+$j_G$. At each put two doubletons with $F=100,110$,
+changed and unchanged respectively. Their indicators and
+marker words are zero.
+\item At any $\mathcal G$ source $x$ where some block margin outside
+the selected positions is at most $10(2n+4)$, take the
+two address copies and payload of each $\mathrm R_i$ from
+$x$. For \emph{each} of $(h,t)=(1,0),(0,1)$ put the two
+flag doubletons just specified, using its $j_G$ group.
+\end{enumerate}
+All the new sites are distinct from the base sites. In the
+first step the copies preserve a nonzero $h$ or unequal
+addresses and cannot coincide with P. The first two steps
+cost $O(K/n)$ since for each address precisely $1/n$ of the
+payloads have the specified majority vector. The third costs
+$o(K)$ at fixed $n$ by the central binomial estimate.
+All additions preserve pairing under the simultaneous
+$j_G$ toggle. In particular the last step uses both values
+of the source bit and the toggle does not affect $b_*$ or
+the margin test. Each added row can spoil at most one old
+singleton, or add at most one new one to any fixed tree.
+Hence it suffices to prove the B bound on the base rows.
+
+\paragraph{Named matches.}
+We check the mixed-cell criterion. The interval of two ordinary
+sites consists of all words agreeing on their common bits.
+It suffices that the interval of opposite colors contain a
+doubleton of each color. For two doubletons this is automatic.
+For one of the flag doubletons and an opposite singleton, its
+flag partner supplies the other color, since the singleton
+has $F=000$ or $111$ as appropriate.
+
+For P and E, use the changed doubleton in $\mathcal G$ at
+the E payload. When $f=0$ take the diagonal address choice
+matching the primary P bit. When $f=1$ take the off-diagonal
+choice matching E. The indicator and marker bits of D are
+zero, so in both cases this changed site is in the interval.
+
+It remains to pair an $\mathrm R_i$ with P or D, including
+a D copy from step 1. First suppose the changed endpoint has
+equal copies at the flipped position $b_*$. If their common
+value is the source bit, the corresponding E site is in
+the interval. For P use also the preceding P-to-E argument.
+If the common value is the flipped bit, flip that position
+in both source copies. The resulting pair has the required
+syndrome $g_0(z)$, and both flag doubletons from step 2 are
+in the interval. They use the R payload and $h,t$, with
+indicator and marker bits zero as on the changed endpoint.
+
+If the changed endpoint has unequal copies at $b_*$, its
+address block majorities differ from those of the source.
+Indeed at equal majority vectors its only possible inequality
+would be at a primary index, outside $B$. Choose a block
+with opposite majorities. Move the source toward the changed
+endpoint by flipping positions in this block where both
+copies of the changed endpoint agree and differ from the
+source. Avoid all selected positions of the source.
+There are enough such positions to bring the absolute margin
+outside the selected positions to at most $10(2n+4)$ while
+keeping it greater than $2n+2$ on the same side. To see this,
+if that margin is $M>10(2n+4)$, at least $(M-2n-2)/2$
+disagreements outside the selected positions are needed
+for the opposite majority, and at most one must be excluded
+for unequal copies. Otherwise no move is needed. Stopping
+on first entry into the band preserves the majority labels,
+the syndrome and the flip position. Use the step 3 doubletons
+there with the original R values of $h,t$, even if the
+move changed $f$. They lie in the required interval since
+only coordinates with the specified disagreements were moved.
+This finishes the named check.
+
+\paragraph{Counts and profiles.}
+Only P changes labeled counts. As before, a discrepancy
+requires $e$, a copy of every address position and all of $p$.
+This proves the order-$k$ assertion. On any such batch a cell
+of ordinary readings containing P needs a profile check only
+if it also meets R, since all other old sites are doubletons.
+Such a cell omits $F$. It measures just one copy at each of
+the R site's two unequal positions $j_G,b_*$. Its P address
+is the G source with a subset of those positions toggled.
+If this address is in $\mathcal W$ it satisfies the sparse
+syndrome condition of step 1.
+
+Pair the cells by toggling the measured $j_G$ bit. Every site
+under consideration has the same selected labels as the P
+address, because all its unequal positions are selected and
+changing those preserves the labels. The toggle therefore
+pairs the E and R occurrences by toggling the source, preserving
+their groups, payloads, flip positions and $e$ counts. In
+$\mathcal G$ it pairs the D sites directly since $f$ omits
+$j_G$. In $\mathcal W$ it pairs them by step 1, and the flag
+doubletons are paired by construction. On P the toggle exchanges
+the two menus. Thus every fixed batch has the same profile.
+
+\paragraph{Budget restrictions.}
+We bound any deterministic B policy on the base population.
+Extend it to arbitrary replies, with no repeated purchase.
+Use counts divided by $K$. Put $T=\lfloor(1-\delta)d\rfloor$.
+An error $O_n(\delta)+o(1)$ will be allowed throughout. In
+particular the contribution of irregular inputs is negligible.
+All estimates are uniform over the policies.
+
+On a U success the index $j_G$ must be read in some copy.
+Flipping its source bit preserves every other reply.
+There are $d-n-1$ address positions outside $B,j_G$.
+Together with the $m$ bits of $z$ and $t$, these form
+$d+q-n-1$ freely variable bits for changes of up to two
+of them. Indeed, with the source block fixed, a $Y$ reading
+is a possibly complemented $z$ bit under the fixed permutation
+index, $h=1-t$, and $v$ is the parity of the listed bits up to
+a fixed phase. The regularity conditions keep all labels,
+majorities and the permutation index fixed under the indicated
+changes. Thus a missing variable requires the parity reading
+and two missing variables allow a pair flip. At least
+$d+q-n-1$ tests of these variables, their copies or the
+parity are required. A second reading of an exterior address
+position or of a $z$ bit in the two payload orders is
+redundant in this count.
+
+Once all $n$ positions of $B$ have been read, these requirements
+use $k$ purchases. There is room for only one more test, for
+example $e$, a second reading of an address position, or
+a global flag. Even without this condition any successful U
+path must read at least $d-n-1$ distinct address positions
+and hence reaches $T$ for large $d$.
+
+For successful E paths we can assume that all $B$ positions
+have been read by $T$. Given $z,v$, all side observations
+and both address copies can be simulated from individual
+source bits using the advice
+$j_G,\sigma(x),\pi(x),x_{j_G},i$.
+Except for $j_G$ this advice has bounded range for fixed $n$.
+Guess the bounded part, dropping any requirement of a correct
+guess for an upper bound on the omission probability. For $j_G$
+use the polynomial number of guesses as explained above.
+In the independent label law the exposure procedure that knows
+$j_G$ still has probability $O_n(\delta)+o(1)$ to leave a
+position from the uniform remaining list $B$ unexposed.
+This argument covers E even if the policy has already asked
+for group or flag data.
+
+\paragraph{A common simulation.}
+Fix a deterministic B tree with no repeated tests, extended
+arbitrarily to unused paths. For each label $i$ use the
+diagonal simulation with independent uniform $y,z,v$,
+$a=b=y$, $e=i$ and all group and flag bits zero. This is a
+space of $K$ inputs for each $i$. Call a group or flag test,
+or the second copy of any address index, a departure. Keep
+track of whether a departure occurs before the cap $T$ on
+distinct address positions. We can pad shorter simulations
+by arbitrary fresh positions to apply the exposure bound.
+
+\paragraph{Successes on P and D.}
+Call these the raw successes. For a preliminary count exclude
+the entire list $B$ and the primary index $j$ from the
+address positions. This keeps $\Gamma$ fixed under the
+following changes. The remaining address positions and $z$
+give $k-n-2$ variables. Two missing variables allow a pair
+flip. If one is missing and $v$ is unread, flip it together
+with $v$. These operations preserve $f$ and all labels at
+regular inputs, including $j_D$ when changing $z$, and
+produce a raw competitor. Thus at least $k-n-2$ readings
+of these variables and $v$ are needed. In particular a raw
+success reaches $T$ and has at most $n+3$ group or flag
+purchases and doubled indices in total.
+
+A raw row agrees with the diagonal simulation up to its first
+departure using as $y$ the address observed on the first
+copy of each position. At an unread primary index use an
+arbitrary fixed choice of copy. The multiplicity for any
+input is bounded by the size of the local table.
+On raw successes we may now assume every selected position
+has been exposed by the cap, that no question hits a live
+group before the cap and that no selected position is doubled
+before the cap. Up to the first such hit all the diagonal
+replies agree. The probability that any of the first $n+3$
+guesses through the cap names a selected position is $o(1)$
+by the exposure estimate, giving the payload as independent
+side information. The probability of leaving any selected
+position unread by the cap is $O_n(\delta)+o(1)$.
+Multiplicity and the two label simulations cost only an
+absolute factor.
+
+With $B$ exposed, every missing inactive address position
+is outside $B$. We can therefore apply the exact local
+rules below without changing type. In the local calculation a
+fixed $z$ and fixed inactive positions leave the six bits
+$\alpha,\beta,h,t,v,e$. One missing position permits both
+parity phases, so that the budget leaves at most four of
+the six readings. Changing one $z$ bit at regular inputs
+preserves $j_D$. Two missing positions allow a pair flip.
+Here are the possible raw successes when at least one copy
+of the primary position is bought. Write $c$ for the
+\emph{first} such copy and use $c$ also for its value in
+the condition column.
+\begin{center}\small
+\begin{tabular}{@{}ccll@{}}
+\toprule
+Type & Name & Local purchases & Condition\\
+\midrule
+$\mathcal L$ & P or D & $c,v,e$ & $f=1$, $c$ other for $e$\\
+             & P & $\alpha,\beta,v$ or $c,h,v$ & $f=1$\\
+             & P & $c,v$ & $f=1$, $\alpha=0$ or $\beta=1$ on the chosen copy\\
+$\mathcal G$ & P & $c,h,v$ & $f=0$\\
+             & P & $c,t,v$ or $\alpha,\beta,v$ & $f=1$\\
+$\mathcal W$ & D & $c,v,e$ & $c$ own for $e$, at most one per $c,v$\\
+             & P & $c,h,v$ & one of the two $f$ values for that $c$\\
+             & P & $\alpha,\beta,v$ & $f=1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The two-reading line allows one unused or extraneous purchase.
+For clarity, the table gives necessary possibilities and can
+be checked by this finite rule. For each type form the P entries
+$(w,w,0,0,v,w\oplus f)$, $w=0,1$, add each listed D
+triple with its $t,v$ and both $e$ values, and in $\mathcal G$
+include both E labels at $(w,1-w,1-f,f,v)$.
+Project onto each set of at most three positions, testing
+which P or D entries occur once. If fewer than three are
+used, allow all E entries to be removed by an extra question.
+For one missing inactive or $z$ position take the union with
+multiplicities of both phase tables, writing $v=f$ on the
+first and $v=1-f$ on the second. Test sets of at most four
+positions, allowing E removal below four. None isolates a
+raw entry in that union. Removing other U competitors throughout
+only relaxes the test.
+
+For raw successes on $\mathcal L$, assign
+the position $(i,y,p)$ as in Appendix~\ref{app:deadline-tight},
+making the first primary copy the other copy for $i$ if $e$
+was omitted. The assignment is injective by the same argument
+using the path of the doubleton.
+
+We record two consequences of the exposure estimate. At the cap
+write $p_i$ for the fraction of first copies that are other
+copies for $i$. For any event $C_i$ of the diagonal transcript
+through that cap, the joint probability of $C_i$, type
+$\mathcal L$ and measuring the other copy first at $j_L$ is
+$\theta\E[\ind_{C_i}p_i]$ up to the allowed errors.
+Requiring $f=1$ halves this. Flip the first unexposed address
+bit outside the selected positions in a fixed ordering.
+Except near a boundary this involution preserves the transcript,
+labels and type and reverses $f$.
+
+The joint probability of $C_i$, type $\mathcal G$ and the
+other copy first at $b_*$ is $(\mu/2)\E[\ind_{C_i}p_i]$ up to the same
+errors. To see this, replace the labels by their independent
+law conditional on the cap transcript and payload.
+The offset chooses $b_*$ uniformly from $B$ when all its
+bits are exposed. Moreover $\Gamma$ is fair up to the
+allowed errors even after designating one position of $B$.
+Indeed the exposed address bits include
+$d/2+O(\delta d)+o(d)$ bits of each sign except on an
+event of probability $o(1)$, by the binomial bound for the
+complete address. Sampling a fixed number without replacement
+differs by $o(1)$ from sampling with replacement. Even with
+one designated position, the remaining $n-1$ bits give
+the parity estimate. These calculations use only absolute
+probability errors, also on rare events.
+
+\paragraph{Paying for successes on $\mathcal L$ and $\mathcal G$.}
+We start by counting all U rows, of normalized mass $2\mu+o(1)$,
+as possible successes. We pay for the raw successes with
+distinct misses on U.
+
+Up to a departure E rows have the diagonal readings. The
+diagonal address $y$ differs from the source only by toggling
+$j_G$ if the $b$ copy was read first there. This is a
+bijection with $\mathcal G$ inputs, since the first choice
+there is made before seeing its bit. At an early stop before
+this position use the source bit. Payload and syndrome are
+preserved.
+
+Suppose a departure occurs strictly before the cap.
+There is no raw gain if $e$ has already been read.
+Otherwise the local table leaves only the two-reading
+possibility on $\mathcal L$. The first-copy orientation at
+$j_L$ must predict its value and $f=1$. Among the first
+$T$ positions the count whose first-copy orientation gives
+the prescribed value differs from $T/2$ by $O(\sqrt T)$
+in mean absolute error. Each prediction precedes a fresh
+fair bit. By the cap and parity arguments, gains are thus at
+most $\theta/4$ times the probability of this common event.
+On the same diagonal event both E labels miss. Except for
+negligible guesses, the departure is redundant on E and
+a successful E path also needs $e$. The earlier argument
+for successful E paths guarantees all $B$ positions even
+after the departure. These losses contribute $\mu$ times
+the event probability, sufficient since $\mu>\theta/4$.
+
+Now reach the cap without departing. If $e=i$ has been read,
+call this event $C_i$. The $\mathcal L$ gain is at most
+$(\theta/2)\E[\ind_{C_i}p_i]$. There is no raw gain on
+$\mathcal G$. For every diagonal input of type $\mathcal G$
+where the first copy at $b_*$ is other for $i$, both the E
+member and $\mathrm R_i$ from this source reach the same cap.
+They differ only at a global flag or the unread copy of $b_*$.
+Neither can spend the extra purchase to distinguish them since
+$e$ has already been used. The two misses contribute
+$\mu\E[\ind_{C_i}p_i]$, as required.
+
+If $e$ is still unknown at the cap, call the common event $C$.
+The total $\mathcal L$ gain across both assignments is at most
+$(\theta/2)\Pr(C)$ since $p_0+p_1=1$. Each $\mathcal G$
+input here yields a triple of both E members and the one R
+member whose other copy was read at $b_*$. They agree through
+the cap and differ only at $e$, the flags and the second copy
+of $b_*$. There is room for only one such distinction.
+At most one member can succeed, even adaptively, since after
+a split the two together would need a second distinction.
+The two misses per triple give $\mu\Pr(C)$, paying for
+$\mathcal L$.
+
+Every additional raw success on $\mathcal G$ here uses P and
+omits $e$. It reads every address position and all payload
+bits, with one further purchase. We associate it to a triple
+losing all three members. If the additional purchase is the
+second primary copy, use the same diagonal input. That purchase
+does not distinguish the triple and consumes the one
+discretionary slot. If the extra test is $h$ or $t$ read
+last, again use the same input, since all three agree on
+that answer.
+
+In the remaining case, flip the final address or payload
+reading of the successful P path. This is after the cap,
+hence outside the selected positions if an address reading.
+The flip preserves the labels at regular inputs and reverses
+$f$. The P success using $h$ needed $f=0$ and the one
+using $t$ needed $f=1$. Thus on the flipped input the
+triple answers zero on the early $h$ or $t$ purchase,
+just as P did. It agrees all the way to the final question,
+then all three give the opposite of P's answer. The triple
+therefore misses completely. Each such transcript is the
+sibling of a unique P success. It neither contains a doubled
+primary nor ends at $h,t$, so cannot conflict with either
+preceding case. This pays for the raw gains on $\mathcal G$
+with no reuse of a miss.
+
+\paragraph{The remaining class.}
+Only raw gains on $\mathcal W$ remain. The R rows previously
+charged projected to $\mathcal G$, because the flipped position
+was observed on the other copy. We now use R rows projecting
+to $\mathcal W$, so that at $b_*$ the first copy read was
+their own. Use only paths reaching the cap before departure
+and observing every selected position by then. Restricting
+to this coverage in the diagonal calculations costs at most
+$O_n(\delta)+o(1)$ even with the bounded multiplicity below.
+
+For a diagonal input $(y,z,v)$ of type $\mathcal W$ define
+$s_B(i)$ and $s_I(i)$ as the fractions in $B,I$ respectively
+on which the first copy was own for $i$. If $e=i$ has been
+asked, the number of R preimages with this projected address
+and payload through the cap is
+\[
+                n\,s_B(i)\,\ind\{g_0(z)=\sigma(y)\}.
+\]
+For each index in $B$ first read on the own copy, undo its
+flip and the primary displacement indicated by the first copy
+at $j_G$. The resulting source is in $\mathcal G$, has
+syndrome $\sigma(y)\oplus c$ for the chosen index $B[c]$,
+and gives exactly this shift if and only if
+$g_0(z)=\sigma(y)$. This also proves uniqueness.
+If $e$ is still unasked, replace $n s_B(i)$ by $n$, using
+the one compatible label per index. The formulas continue
+to hold as more raw readings and possibly $e$ are made after
+the cap, until a departure. The full projected address and
+payload are used for counting even when some bits are unread.
+
+At most one raw success is assignable per projected input.
+A D success must read $e=i$ with its own copy first at
+$j_D$. Only one label qualifies and at most one D row for
+that label. The P row at the projected input agrees on every
+purchase of that path other than $e$, so could not omit $e$
+in this case.
+
+Set the threshold at $\lceil\epsilon m\rceil$ distinct raw
+$z$ readings. We pay with R inputs that reach this threshold.
+We will show below that among the R inputs used for payment,
+the normalized number of successes is at most
+\[
+                  O(1/n)+o_{\epsilon\downarrow0,n}(1)+o(1),
+\]
+where the middle term tends to zero at fixed $n$.
+
+\paragraph{Threshold by the cap.}
+On a cap event $C_i$ restricted to cases reaching the
+threshold by the cap, the R arrivals projecting to
+$\mathcal W$ contribute
+\[
+              (\mu/2)\E[\ind_{C_i}(1-p_i)]
+\]
+up to our error convention. Indeed use the preimage formula
+and the exposure estimate, giving the entire payload as
+side information. The offset averages
+$n\ind\{g_0(z)=\sigma(y)\}$ to one. The parity estimate
+with a designated position averages $s_B(i)$ to the fraction
+of first copies that were own, with $\mathcal W$ having
+mass $\mu/2$. The same expression bounds the raw gains
+because $I[g_0(z)]$ is a uniform selected position in the
+independent model, and its first copy must be own.
+On the common cap event still omitting $e$, restricted in
+the same way, R arrivals have mass $\mu/2$ times its
+probability, by the same calculation without the orientation
+condition. This bounds the raw gains by the one-per-input
+property.
+
+\paragraph{Threshold after the cap.}
+Given a fixed diagonal address, the conditional law of
+$g_0(z)$ through at most $\lceil\epsilon m\rceil$ adaptive
+raw bits has expected distance
+$o_{\epsilon\downarrow0,n}(1)+o(1)$ from uniform.
+Indeed pre-sample each block in order of revelation. By the
+maximal inequality the observed sign sum in each block is
+at most $\epsilon^{1/4}\sqrt m$ in absolute value except
+with probability $O_r(\sqrt\epsilon)+o(1)$. For small
+$\epsilon$ at fixed $r$, the remaining signs have central
+mass $O_r(1/\sqrt m)$, giving a majority bias
+$O_r(\epsilon^{1/4})$ outside this exception. The block
+majorities are conditionally independent. This estimate
+allows the independent bit $v$ and the label simulation,
+and still vanishes after multiplication by fixed $n$.
+
+A raw success cannot stop before the threshold.
+A post-cap departure before it would require guessing exactly
+$j_D=I[g_0(z)]$ to double that position or buy $h$ in the
+corresponding group. This first guess costs at most
+$1/n+o_{\epsilon\downarrow0,n}(1)+o(1)$ in probability per
+simulation. Continue the remaining diagonal paths up to
+the threshold, retaining only paths with no departure.
+Require $\mathcal W$ and complete selected-position coverage
+at the cap. Denote by $D_i$ the resulting event with $e=i$
+known by the threshold. Use $D_*$ for the common event with
+$e$ still unknown there.
+
+The R mass through $D_i$ is
+$\E[\ind_{D_i}s_B(i)]$ up to the preceding errors, by
+the preimage formula and the conditional estimate. Raw
+gains are at most $\E[\ind_{D_i}s_I(i)]$ up to the same
+errors, since the first copy at $I[g_0(z)]$ must be own.
+For $D_*$ both expressions have coefficient one, even if
+$e$ is asked later.
+
+The orientation fractions are determined at the cap. On
+the event of reaching the cap without departure and with
+all selected positions exposed, their expected absolute
+difference is $O(n^{-1/2})+O_n(\delta)+o(1)$, counting
+zero outside the event. Indeed use the exposure lemma
+there, assigning arbitrary orientations to the unexposed
+positions. Under the independent label law the two lists
+are samples of size $n$ from the same population. Each
+sample fraction has variance at most $1/(4n)$.
+Restriction to any subset of later transcripts can only
+reduce the absolute-error bound. This pays also for the
+remaining raw gains. The two threshold comparisons concern
+disjoint histories.
+
+\paragraph{Successes on the selected R paths.}
+An input used here has already read all selected positions
+by the cap with no departure. It has to use at least $m-1$
+distinct latent $z$ positions in the two orders. At most
+one may be read in both orders, by the necessary-test count.
+Among \emph{all} R rows, before selecting any paths,
+fix the true own target $y$, label, source index $b_*$ and $v$.
+The conditional $z$ law is uniform with $g_0(z)=\sigma(y)$,
+since the source is fixed and the shift must give this target.
+In particular it costs at most a factor $n$ to drop the
+condition. Throughout, the event being bounded includes both
+path selection and success. We impose any necessary conditions
+on an unrestricted uniform word using the fixed-source
+formula, then bound its probability times $n$. We never assume
+the payload is uniform after the adaptive selection.
+Guess $t$ for an additional factor two. Apart
+from raw $z$ and live $Y$ tests all answers are now prescribed.
+
+First suppose both orders are used on at least $\epsilon m$
+positions. Stop after $l=\lfloor(1-\epsilon/4)m\rfloor$
+raw or live marker purchases together. On a successful path
+of this kind each order has supplied at least $\epsilon m/2$
+positions by that time for large $m$, since there is at
+most one repeated latent position. Each transcript of these
+$l$ readings permits at most $O(\epsilon^{-2})$ permutation
+indices by the intersection property.
+
+For each permitted index the transcript fixes at least
+$l-1$ independent bits of an unrestricted uniform $W$.
+Given these prescribed bits, the chance of this permutation
+index is at most $(1+o(1))/J$. Indeed the weight is a shifted
+binomial with at least $\epsilon m/4$ trials. Its residue
+modulo $Jb_0$ differs from uniform by at most
+$O(Jb_0/\sqrt{\epsilon m})$ in total variation by the unit
+shift estimate. This is $o(1/J)$ here. Thus each transcript
+has unrestricted probability at most
+$O(\epsilon^{-2})2^{-l+1}(1+o(1))/J$.
+There are at most $2^l$ transcripts since the intervening
+answers and the policy are fixed. The normalized count of
+these successes is $O_n(\epsilon^2)+o(1)$.
+
+It remains to treat paths using mostly the raw order, missing
+at most $\epsilon m+1$ raw positions. Predict $g_0(z)$ from
+the exposed raw positions in each block, breaking ties in
+a fixed way. Even though marker answers may depend on unseen
+raw bits, this prediction is correct except for normalized
+mass $o_{\epsilon\downarrow0,n}(1)+o(1)$ on the successes
+being counted.
+
+To prove this, first discard actual inputs with any complete
+block margin at most $4\epsilon^{1/4}\sqrt m$, at cost
+$O_n(\epsilon^{1/4})+o(1)$ by the central binomial bound.
+Then, with the earlier parameters fixed, also guess the
+permutation index. In the unrestricted uniform model with
+that guess, every marker reveals a possibly complemented raw
+bit at a prescribed position. In each block track the sum
+of the signs of raw bits first revealed via markers. Each
+fresh sign is fair conditional on the past because its
+index was selected before seeing it. Stop at
+$\lceil\epsilon m\rceil+2$ such signs. The probability that
+the absolute running sum ever exceeds $\epsilon^{1/4}\sqrt m$
+is $O(\exp(-c/\sqrt\epsilon))$. Indeed the exponential of
+the signed sum times $u$, divided by $(\cosh u)$ to the
+number of steps, is a martingale. Stopping at a crossing
+or the step limit and using $\cosh u\le\exp(u^2/2)$ gives
+the claim with $u$ equal to the threshold divided by the
+step limit, for each sign. This tail absorbs the factor
+$O_n(J)$ for the guesses and restrictions. On these paths
+there are at most $\epsilon m+2$ marker readings and at
+most one overlap with later raw readings. Removing such an
+overlap changes the sum by at most one, and at most one
+further raw bit is completely unobserved. This proves the
+prediction bound. The factor $J$ was applied only to the
+exponential tail.
+
+Finally run a virtual experiment giving every purchased
+answer a fresh fair bit. As before, assign an independent
+uniform address to first-copy answers and a full independent
+uniform $z$ to raw readings. Every other answer, including a
+second address copy or a marker, uses a new coin. Each actual
+successful leaf has virtual probability at least $1/(2K)$.
+On the leaves under consideration every selected position
+was exposed at the cap. The observed address can differ from
+the true own address at $j_G$, but this does not affect the
+syndrome. At most one unseen exterior position can change
+on completion and this preserves the labels at regular inputs.
+Thus a leaf with a correct prediction requires the predicted
+vector to equal the completed virtual address syndrome.
+
+Under the virtual law the prediction again agrees with the
+complete $g_0(z)$ up to $o_{\epsilon\downarrow0,n}(1)+o(1)$
+on paths with this few raw bits missing. Here the missing
+bits are independent fair signs conditional on the transcript,
+so the same margin estimate and Chebyshev's inequality suffice.
+The complete virtual address and $z$ are independent, and
+the probability of equality between their syndrome and
+majority vector is exactly $1/n$. The normalized number of
+these successful leaves is at most
+$2/n+o_{\epsilon\downarrow0,n}(1)+o(1)$, as required.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:deadline-large}]
+The misses used at $\mathcal W$ were disjoint from the
+triple and earlier losses. Combining the estimates, including
+the sparse modifications, gives
+\[
+ V_B/K\le 2\mu+O(n^{-1/2})+O_n(\delta)
+                 +o_{\epsilon\downarrow0,n}(1)+o(1).
+\]
+The stated order of limits gives an upper limit of $2/3$.
+The A strategy gives a lower limit of $4/3$.
+Proposition~\ref{prop:first-deadline} forces both limits to
+be attained along the resulting sequence and gives the
+count supremum.
+\end{proof}
+
+\paragraph{An explicit family of permutations.}
+The permutation list can also be given succinctly.
+Take $\ell=\lceil\log_2 d\rceil$, $Q=2^\ell$, $m=Q^2$ and
+$q=m+1$. Nothing in the proof required equal address and
+payload lengths. Use $\epsilon=\ell^{-4}$ and identify the
+marker positions with $\mathbb F_Q^2$.
+
+For a binary dimension $b=\ell$ or $2\ell$, let $P_b$ be
+the smallest power of two at least $b\ell^{20}$. Use all
+ordered pairs $z_0,v_0$ of elements of a field of size $P_b$
+to form the list of binary vectors from the powering construction
+of \citet[Construction 3]{aghp1992}, with bits
+\[
+         \langle \operatorname{bits}(v_0),
+                    \operatorname{bits}(z_0^j)\rangle
+                       \pmod 2,\qquad 0\le j<b .
+\]
+Here the coordinates are in a fixed binary basis and the
+zeroth power is one. For example one may use the polynomial
+basis from the first monic irreducible polynomial of the
+appropriate degree in binary order. Every nontrivial binary
+character has mean of modulus at most
+$\rho=b/P_b\le\ell^{-20}$ on this list. Indeed averaging
+over $v_0$ leaves only roots of a nonzero polynomial of
+degree less than $b$. By the orthogonal basis of binary
+characters, averaging translations by this list differs
+from uniform translation-averaging in Euclidean operator
+norm by at most $\ell^{-20}$. This also holds for every
+invertible binary linear image of the list.
+
+Choose independently two length-$\ell$ entries $a_1,a_2$
+and one length-$2\ell$ entry $c$. Apply in order the
+permutations
+\[
+   (u,v)\mapsto(u+a_1v,v),\qquad
+   (u,v)\mapsto(u,v+a_2u),\qquad
+   (u,v)\mapsto(u,v)+c .
+\]
+Enumerate all choices including repetitions. Their number
+$J=P_\ell^4 P_{2\ell}^2$ is polynomial in $\ell$.
+On points the translation alone brings the average operator
+within $\ell^{-20}$ of uniform averaging. On ordered pairs
+of distinct points use the first point and the nonzero
+difference as coordinates. Replacing the final translation
+by a uniform one costs at most $\ell^{-20}$ in norm on
+each fixed difference. It remains to mix the difference.
+Each shear average on differences differs from its
+uniform-coefficient version by at most $\ell^{-20}$.
+It is the identity on fibers with zero multiplier, and
+an invertible linear image of the translation average
+on every other fiber.
+
+The two uniform shear averages have product norm at most
+$Q^{-1/2}$ on mean-zero functions on nonzero differences.
+After the first average such a function has entries $a_v$
+at $(u,v)$ with $v\ne0$ and $b_u$ at $(u,0)$ with $u\ne0$.
+For $A=\sum_{v\ne0}a_v$ we have $\sum_{u\ne0}b_u=-QA$.
+Its squared norm after the second average is
+\[
+ \sum_{v\ne0}|a_v|^2+\frac1Q\sum_{u\ne0}|A+b_u|^2
+      \le \sum_{v\ne0}|a_v|^2+\frac1Q\sum_{u\ne0}|b_u|^2,
+\]
+at most $1/Q$ times its previous squared norm. Hence the
+pair operator is within $Q^{-1/2}+3\ell^{-20}$ of uniform.
+
+For fixed sets $S_1,S_2$ of densities $s_1,s_2$, put
+$Z_0=|S_1\cap\phi(S_2)|/m$ for a uniform list entry.
+Applying the point and pair estimates to their indicators
+and using Cauchy--Schwarz gives
+\[
+ \E Z_0=s_1s_2+O(\ell^{-20}),\qquad
+ \E Z_0^2=s_1^2s_2^2+O(1/m+Q^{-1/2}+\ell^{-20}).
+\]
+Indeed the equal-index terms in the second moment cost at
+most $1/m$, and conditioning two independent indices
+to be distinct changes a probability by at most $1/m$.
+Thus when $s_1,s_2\ge\epsilon/2$, the fraction of list
+indices giving intersection at most one is
+$O((1/m+Q^{-1/2}+\ell^{-20})/\epsilon^4)=o(1)$.
+
+Use this last fraction in place of $O(\epsilon^{-2}/J)$
+in the mixed-order estimate. The weight residue error
+$O(Jb_0/\sqrt{\epsilon m})$ is still $o(1/J)$ and the
+polynomial factor $J$ in the other tail estimate is absorbed
+by $\exp(-c\ell^2)$. Thus one can send $s$ to infinity
+with this choice of $\epsilon$ and then take the remaining
+limits as before.
+
+\paragraph{Checking finite ingredients.}
+The separate implementation in \file{tools/densitycheck}
+checks the character sums, the action on ordered pairs,
+address multiplicities and local path counts on small inputs.
+In a reduced 27-test example with 3,136 rows, grouping the
+fixed observations by their effect verifies all three matching
+conditions across $2^{27}$ subsets. The two prescribed
+policies certify 512 and 256 rows. We have no optimality result
+for this finite example. The simpler 320-row example in
+\file{tools/tightdeadline} illustrates the danger of inferring
+one. Its prescribed policies score 32 and 24, while both
+optima are 56.

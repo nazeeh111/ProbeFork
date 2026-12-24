@@ -1,0 +1,142 @@
+{
+  "datasets/adder.jsonl.gz": {
+    "generated": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "released": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "rows": 128
+  },
+  "datasets/circuit.jsonl.gz": {
+    "generated": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "released": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "rows": 160
+  },
+  "datasets/homometry.jsonl.gz": {
+    "generated": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "released": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "rows": 128
+  },
+  "datasets/matched.jsonl.gz": {
+    "generated": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "released": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "rows": 1536
+  },
+  "datasets/optics.jsonl.gz": {
+    "generated": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "released": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "rows": 320
+  },
+  "datasets/phase.jsonl.gz": {
+    "generated": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "released": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "rows": 128
+  },
+  "datasets/raw-circuit.jsonl.gz": {
+    "generated": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "released": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "rows": 192
+  },
+  "datasets/raw-optics.jsonl.gz": {
+    "generated": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "released": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "rows": 256
+  },
+  "datasets/repoptics.jsonl.gz": {
+    "generated": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "released": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "rows": 192
+  },
+  "datasets/reptrain.jsonl.gz": {
+    "generated": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "released": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "rows": 1536
+  },
+  "datasets/rewire.jsonl.gz": {
+    "generated": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "released": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "rows": 128
+  },
+  "datasets/stress-circuit.jsonl.gz": {
+    "generated": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "released": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "rows": 128
+  },
+  "datasets/stress-optics.jsonl.gz": {
+    "generated": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "released": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "rows": 80
+  },
+  "datasets/unconditioned.jsonl.gz": {
+    "generated": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "released": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "rows": 3072
+  },
+  "datasets/validation.jsonl.gz": {
+    "generated": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "released": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "rows": 128
+  },
+  "datasets/wide.jsonl.gz": {
+    "generated": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+    "released": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+    "rows": 96
+  },
+  "oracles/adder-34.jsonl.gz": {
+    "generated": "8524df3c8d50d89dc61f4cae04c426f1739c80136090784efc021b0d4079c306",
+    "released": "8524df3c8d50d89dc61f4cae04c426f1739c80136090784efc021b0d4079c306",
+    "rows": 256
+  },
+  "oracles/circuit-34.jsonl.gz": {
+    "generated": "06c7e1db096fdda95f19e3262f1a9b746d9cb62667208fe1859e9f8cfef4dbc5",
+    "released": "06c7e1db096fdda95f19e3262f1a9b746d9cb62667208fe1859e9f8cfef4dbc5",
+    "rows": 320
+  },
+  "oracles/homometry-34.jsonl.gz": {
+    "generated": "af2bbbfbda41cb190b38142ae5cf2ed06d491d7b7bb2752c38cfe9efdae72ad2",
+    "released": "af2bbbfbda41cb190b38142ae5cf2ed06d491d7b7bb2752c38cfe9efdae72ad2",
+    "rows": 256
+  },
+  "oracles/optics-34.jsonl.gz": {
+    "generated": "a6c1f1ffe5df26909c255d5ca81281d432eb012b160fb1afeaf9c8babdeb7b0a",
+    "released": "a6c1f1ffe5df26909c255d5ca81281d432eb012b160fb1afeaf9c8babdeb7b0a",
+    "rows": 640
+  },
+  "oracles/phase-34.jsonl.gz": {
+    "generated": "ffc4cdf0e445c431bfce9346cb70059fce12ab0185d87798a8c21c91f3104c92",
+    "released": "ffc4cdf0e445c431bfce9346cb70059fce12ab0185d87798a8c21c91f3104c92",
+    "rows": 256
+  },
+  "oracles/raw-circuit-34.jsonl.gz": {
+    "generated": "c0d3b3e91afa40fa644fe99eb6b0ac26f79ba2e18723f128450e65eea0f98cda",
+    "released": "c0d3b3e91afa40fa644fe99eb6b0ac26f79ba2e18723f128450e65eea0f98cda",
+    "rows": 384
+  },
+  "oracles/raw-optics-34.jsonl.gz": {
+    "generated": "40b47fb7b7442e5f4e190560d65e336a49c9f0010d9bc0416b1d6eac53f3ede2",
+    "released": "40b47fb7b7442e5f4e190560d65e336a49c9f0010d9bc0416b1d6eac53f3ede2",
+    "rows": 512
+  },
+  "oracles/repoptics-34.jsonl.gz": {
+    "generated": "74a2aacb8d652edfd351033aee5ec09328c3c1e459232bc89cdf98c6def3a419",
+    "released": "74a2aacb8d652edfd351033aee5ec09328c3c1e459232bc89cdf98c6def3a419",
+    "rows": 384
+  },
+  "oracles/rewire-34.jsonl.gz": {
+    "generated": "891a5eb937b948a4de4e0ec68723de19f8d2a5aa65136a5fa2b855fe9b600760",
+    "released": "891a5eb937b948a4de4e0ec68723de19f8d2a5aa65136a5fa2b855fe9b600760",
+    "rows": 256
+  },
+  "oracles/stress-circuit-34.jsonl.gz": {
+    "generated": "8a582ac3171330bb892e4dc601cc375f1b4a76463af17feb81fbf06492afe38b",
+    "released": "8a582ac3171330bb892e4dc601cc375f1b4a76463af17feb81fbf06492afe38b",
+    "rows": 256
+  },
+  "oracles/stress-optics-34.jsonl.gz": {
+    "generated": "df1929affa44d42f32fb5f9782b4f0e4b522cc7a757f37d579bd63718e6d35aa",
+    "released": "df1929affa44d42f32fb5f9782b4f0e4b522cc7a757f37d579bd63718e6d35aa",
+    "rows": 160
+  },
+  "oracles/wide-34.jsonl.gz": {
+    "generated": "a41c80e5582a4b99f44217602012d234501ddb4bf325662bccd0b0e6230ec500",
+    "released": "a41c80e5582a4b99f44217602012d234501ddb4bf325662bccd0b0e6230ec500",
+    "rows": 192
+  }
+}

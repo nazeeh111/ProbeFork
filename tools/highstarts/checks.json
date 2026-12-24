@@ -1,0 +1,345 @@
+{
+  "full_enumerations": [
+    {
+      "k": 3,
+      "width": 7,
+      "budget": 4,
+      "rows": 54,
+      "batches": 128,
+      "assignments": 2187,
+      "different_budget_laws": [
+        120
+      ],
+      "fixed": 2,
+      "A": [
+        5,
+        5,
+        3,
+        5,
+        5,
+        5,
+        6
+      ],
+      "B": [
+        5,
+        5,
+        3,
+        5,
+        5,
+        5,
+        4
+      ],
+      "A_after_e_then_4_or_3": [
+        4,
+        2
+      ]
+    },
+    {
+      "k": 4,
+      "width": 8,
+      "budget": 5,
+      "rows": 166,
+      "batches": 256,
+      "assignments": 6561,
+      "different_budget_laws": [
+        248
+      ],
+      "fixed": 2,
+      "A": [
+        6,
+        5,
+        3,
+        7,
+        7,
+        7,
+        6,
+        8
+      ],
+      "B": [
+        6,
+        5,
+        3,
+        7,
+        7,
+        7,
+        5,
+        6
+      ]
+    },
+    {
+      "k": 5,
+      "width": 9,
+      "budget": 6,
+      "rows": 386,
+      "batches": 512,
+      "assignments": 19683,
+      "different_budget_laws": [
+        504
+      ],
+      "fixed": 2,
+      "A": [
+        9,
+        5,
+        7,
+        9,
+        9,
+        5,
+        8,
+        8,
+        10
+      ],
+      "B": [
+        9,
+        5,
+        7,
+        9,
+        9,
+        5,
+        7,
+        7,
+        8
+      ]
+    },
+    {
+      "k": 6,
+      "width": 10,
+      "budget": 7,
+      "rows": 866,
+      "batches": 1024,
+      "assignments": 59049,
+      "different_budget_laws": [
+        1016
+      ],
+      "fixed": 2,
+      "A": [
+        9,
+        7,
+        7,
+        9,
+        9,
+        5,
+        8,
+        8,
+        8,
+        10
+      ],
+      "B": [
+        9,
+        7,
+        7,
+        9,
+        9,
+        5,
+        7,
+        7,
+        7,
+        8
+      ]
+    },
+    {
+      "k": 7,
+      "width": 11,
+      "budget": 8,
+      "rows": 1826,
+      "batches": 2048,
+      "assignments": 177147,
+      "different_budget_laws": [
+        2040
+      ],
+      "fixed": 2,
+      "A": [
+        9,
+        9,
+        7,
+        9,
+        9,
+        5,
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "B": [
+        9,
+        9,
+        7,
+        9,
+        9,
+        5,
+        7,
+        7,
+        7,
+        7,
+        8
+      ]
+    },
+    {
+      "k": 8,
+      "width": 12,
+      "budget": 9,
+      "rows": 3746,
+      "batches": 4096,
+      "assignments": 531441,
+      "different_budget_laws": [
+        4088
+      ],
+      "fixed": 2,
+      "A": [
+        9,
+        9,
+        7,
+        9,
+        9,
+        7,
+        8,
+        8,
+        8,
+        8,
+        8,
+        10
+      ],
+      "B": [
+        9,
+        9,
+        7,
+        9,
+        9,
+        7,
+        7,
+        7,
+        7,
+        7,
+        7,
+        8
+      ]
+    }
+  ],
+  "nonzero_slice_lower_bounds": [
+    4,
+    2,
+    1
+  ],
+  "layouts_and_formula_predictions": [
+    {
+      "d": 6,
+      "blocks": [
+        3,
+        3
+      ],
+      "faces": 2,
+      "rows": 7586,
+      "fixed": 2,
+      "optima": [
+        10,
+        9
+      ],
+      "batch_count": 286
+    },
+    {
+      "d": 7,
+      "blocks": [
+        3,
+        4
+      ],
+      "faces": 3,
+      "rows": 15252,
+      "fixed": 2,
+      "optima": [
+        12,
+        11
+      ],
+      "batch_count": 364
+    },
+    {
+      "d": 14,
+      "blocks": [
+        7,
+        7
+      ],
+      "faces": 6,
+      "rows": 1965930,
+      "fixed": 2,
+      "optima": [
+        18,
+        17
+      ],
+      "batch_count": 1330
+    },
+    {
+      "d": 15,
+      "blocks": [
+        7,
+        8
+      ],
+      "faces": 91,
+      "rows": 3930820,
+      "fixed": 2,
+      "optima": [
+        188,
+        187
+      ],
+      "batch_count": 1540
+    },
+    {
+      "d": 16,
+      "blocks": [
+        8,
+        8
+      ],
+      "faces": 112,
+      "rows": 7862686,
+      "fixed": 2,
+      "optima": [
+        230,
+        229
+      ],
+      "batch_count": 1771
+    },
+    {
+      "d": 21,
+      "blocks": [
+        9,
+        12
+      ],
+      "faces": 304,
+      "rows": 251653918,
+      "fixed": 2,
+      "optima": [
+        614,
+        613
+      ],
+      "batch_count": 3276
+    },
+    {
+      "d": 32,
+      "blocks": [
+        12,
+        20
+      ],
+      "faces": 1360,
+      "rows": 515396056414,
+      "fixed": 2,
+      "optima": [
+        2726,
+        2725
+      ],
+      "batch_count": 9139
+    },
+    {
+      "d": 48,
+      "blocks": [
+        14,
+        34
+      ],
+      "faces": 6348,
+      "rows": 33776997205189782,
+      "fixed": 2,
+      "optima": [
+        12702,
+        12701
+      ],
+      "batch_count": 26235
+    }
+  ]
+}

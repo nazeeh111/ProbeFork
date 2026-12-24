@@ -1,0 +1,129 @@
+\subsection{Paying for information on the benchmark instruments}
+\label{app:catalog}
+
+The worst-case prices in Theorem~\ref{thm:masks} are large.
+How often do the extra observations help on the actual tasks?
+We repeated the planning problem while hiding the setting on
+the 1,296 paired and stress systems in the original evaluation, 640 in
+the later response-table study and two censuses with disjoint
+optimal starts. We retained the paired presentation and
+averaged over both settings and all names within each system.
+No policies were fitted here. The original training comparisons
+give the controller the actual menu. In those comparisons a
+split mask can be computed from public data.
+
+We fixed the comparison in \file{experiments/disclosure/PROTOCOL.md}
+after seeing the known-setting results and constructing the
+examples in the previous section. The primary quantities
+were the three successive gains and fractions of strictly
+improved systems at three purchases on the original 320
+positive apertures. Intervals are pointwise 95\% percentiles
+from 20,000 shared resamples of 320 whole systems. The other
+populations and deadlines are descriptive. The complete
+censuses use multiplicities of ordered pairs, with no sampling
+interval. A win includes conclusive ambiguity. Among maximum
+win counts minimize total purchases, including failures.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/disclosure.pdf}
+\caption{\textbf{A price of information can arise at different stages.}
+Left, the limiting region for distinct words and the finite
+threshold designs at $k=34$. Overlapping points occur. The
+marked point minimizes squared distance to a requested gain
+of 20 and 5 percentage points within this family at this order.
+Right, successive gains on selected benchmark populations at
+three purchases, allowing repeated words. Setting is the
+increment from revealing the setting at the start instead of
+providing only the counts at realized histories. The full
+comparison is in Table~\ref{tab:disclosure}.}
+\label{fig:disclosure}
+\end{figure}
+
+On the primary apertures the four counts out of 10,240
+were $5{,}707$, $5{,}768$, $5{,}781$ and $5{,}785$.
+The mask closed 61 of the 78 cases in the net gap. Relative
+to the stored raw policy it gained 186 and lost 125.
+Its gain was $0.596$ points $[0.332,0.898]$ on average,
+with 23 systems improving ($7.19\pct$ $[4.38,10.00]$).
+Counts added $0.127$ points $[0.059,0.215]$,
+with 11 improving ($3.44\pct$ $[1.56,5.63]$).
+Knowing the setting in advance added $0.039$ points
+$[0.010,0.078]$, with four improving
+($1.25\pct$ $[0.31,2.50]$).
+Some systems permitted a saving at equal success. At four
+purchases the mask increased the count on 31 of the 320
+and reduced cost without increasing the count on another 70.
+
+\paragraph{What can a mask miss?}
+Take the first primary system. After tests 4 and 1 both
+read one, five names remain on each instrument and every
+unused test splits them in both settings. Test 5 predicts
+branch sizes $(2,3)$ on A and $(3,2)$ on B. On A its zero
+branch certifies the tie $\{9,11\}$. On B neither branch
+is conclusive, but a zero on test 0 would identify name 5.
+No common test earns more than two pooled successes here.
+The counts disclose the setting and allow three. For the
+whole system the corresponding optima are 16 and 17 out of 32.
+
+\begin{table}[ht]
+\centering\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{\textbf{Change the information available to the controller.}
+Raw gives the percentage certified. The next columns give
+successive increases in percentage points for the informative
+mask, the exact counts and the setting known at the start.
+The last two populations count ordered pairs. The stress
+samples were selected for incompatible openings at three tests
+on circuits and four on optics.}
+\label{tab:disclosure}
+\begin{tabular}{@{}lrrrrrrrrr@{}}
+\toprule
+& & \multicolumn{4}{c}{Three purchases}&\multicolumn{4}{c}{Four purchases}\\
+\cmidrule(lr){3-6}\cmidrule(l){7-10}
+Population & Pairs & Raw & Mask & Counts & Setting & Raw & Mask & Counts & Setting\\
+\midrule
+\readrows{generated/disclosure}
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Value of seeing the setting earlier.}
+In the five- and six-test censuses no pair gains a certificate
+from the mask. Giving counts improves the rate by $0.188$
+points and zero respectively, with lower mean expenditure in
+both. Knowing the setting before choosing raises the count
+on \emph{every} pair, by construction. In the six-test census
+the full gap of $1.726$ points is already forced by sharing the
+first choice. In the five-test census sharing that choice costs
+$3.327$ points, and sharing the second costs another $0.124$.
+These last comparisons are an additional decomposition.
+With distinct words the counts suffice for optimal behavior
+after a shared two-purchase prefix by
+Proposition~\ref{prop:feedback}.
+
+\paragraph{Identifications among ties.}
+An exploratory check held both optimal certification and
+minimum expenditure fixed, then minimized and maximized the
+number of individual identifications among tied trees. On the
+320 apertures the stored raw and known trees at three purchases
+identified 2,559 and 2,524 individual names respectively.
+The attainable extremes were 2,445 and 2,675 under raw
+information, 2,430 and 2,654 under known. Either ordering
+is possible. At four purchases those totals are invariant
+among optima, 5,527 and 5,596. Treating the first drop as
+a necessary loss would confuse one implementation's choice
+among ties with the effect of information.
+
+\paragraph{Checks.}
+The release preserves all 991,024 paths over the 5,424
+unweighted representatives and their applicable budgets,
+including the terminal surviving sets. The separate solver in
+\file{tools/disclosurecheck} uses explicit words, re-evaluates
+the gate and diffraction responses and checks the ordered-pair
+weights. At every public history all compatible settings
+and names must take the same action, including any decision
+to stop. Reproducing the terminal totals alone would miss a
+controller that uses private information to choose the order
+of its tests. The solver also checks the two objectives and
+recomputes the whole-system intervals.\par

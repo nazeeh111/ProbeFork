@@ -1,0 +1,220 @@
+{
+  "checkpoints": {
+    "smol-101.safetensors": "a17644dd056359c4022307a54655b53fe25a50b7d0e4163b104f767da77ada7e",
+    "smol-113.safetensors": "2602e6d9e277fffd88397bcba30e0fdef96cd8bfdda42864adde1b7c2280b63d",
+    "smol-127.safetensors": "c387ae36bc39e5a53a00b8506a30e02f5d0c6489b028fa87acd5bbf4ed0e6ed1",
+    "smol-139.safetensors": "a7c46a8b7d9146cf4cfb0e75cae4d797fa938a1399bd76c54d5c2b5f44c2e570",
+    "smol-151.safetensors": "0b90ae06f06d17f5cf98c1b7a4d6ac9eae5a255e66912c1c71a39dbf077d3086",
+    "smol-163.safetensors": "1e9c5dc466529c1863be6039d504a7cda4b1308c1edb91dc1309fd7bd7a4951a",
+    "smol-179.safetensors": "62dbf0039eba6d9f3236977230cbc62ed0564172cc5055a686da7c80a1de65a4",
+    "smol-191.safetensors": "78136ae6b3536accb7adc958e7ad213027567312adea1bcafce78cefc09f2628",
+    "smol-211.safetensors": "01a21d43c52434fa6331f0c31cf5129459dba250e8115316fff09be833c90c0c",
+    "smol-223.safetensors": "858e2331759ef8b5914777c08ad8b5918b5fc3a87cb744d6a20581095e0c6ae5",
+    "smol-239.safetensors": "32bb1fc8546b4e32b694414708ebd51b648e4f9bb52059bf5ed131d377b91b28",
+    "smol-251.safetensors": "32a386a3752afd9a74a1a948e02d24980f30e4fe1c1423562302011e7095e980",
+    "smol_ordinary-101.safetensors": "6143ca0498ea4f7e88766028739585bb0b6e058488157395a0f5e3db2311adf5",
+    "smol_ordinary-113.safetensors": "1137d7e56827384a159475987cf98251ce32b1516e51f4e7bacf467951934d91",
+    "smol_ordinary-127.safetensors": "dd0ea47dce114b4f8f49ba2febb4abee2c08719d9ae521822ff3ae5ac07cced0",
+    "smol_ordinary-139.safetensors": "a70d8899e6f64853f83204e1fb707e817525febe582be5c18b28a96a7c0d87df",
+    "smol_ordinary-151.safetensors": "84115e05773d292c84d2a328514e4279ae45c8d04e5fb038ac0926d49f6f96cc",
+    "smol_ordinary-163.safetensors": "45ca08088a8a1b515ba0a31414ea97199d96f2c265df5949bed47b6ea59fddb4",
+    "smol_ordinary-179.safetensors": "580478e4bada9dfa7a30c16644e1f830d5f6204fba2e1142531117b2846b87bd",
+    "smol_ordinary-191.safetensors": "7baf9594a7f9cb4bcc82627c54516fcb8a4832db4cd9d25a30d53e0fedaf2710",
+    "smol_ordinary-211.safetensors": "750159000d1bad2223cda1f1d53df0be4becb6542f5ab26200a94ea8af6b7d04",
+    "smol_ordinary-223.safetensors": "ffa0a07db909f772ba656f7bb678e1570e83d76d3e3888b1880d32d1a3a8b60e",
+    "smol_ordinary-239.safetensors": "ca0125123c9b8bf433bebae9f8e5960a6c9440e16b586dc2b95f50296bcc7bd5",
+    "smol_ordinary-251.safetensors": "278b9156b530dde594df9d0e8b58e6f06f710c5dfff40653539a88ce38512acb",
+    "smol_standard-101.safetensors": "180d3018461fc5df1faa1861df56ae70eb9c6681f85fe73d9f73c07a5779ed3b",
+    "smol_standard-113.safetensors": "095d7069f317c67f43eb160306cec399cb96e5e1efe188e5bb905640cd841dc5",
+    "smol_standard-127.safetensors": "2ec94b8611d31b0b17ecf3c799ce43602d4248da6d61f899baf2cf196297e49c",
+    "smol_standard-139.safetensors": "ec1ae5db671a73106af1fe2c5f97d53b291504af9ba3d29256547ea1b3494950",
+    "smol_standard-151.safetensors": "75304587376dc5c83cbd33d50d50207dfcf19968253eae795fd02f735e2a6cdb",
+    "smol_standard-163.safetensors": "2fa5c0be9a0ff4760fa895a227604f0b7f04d8f356511f299e7600b5fb82af40",
+    "smol_standard-179.safetensors": "42d2fda4dbeac8c5b58aa771d6e748f74c85f61972316ae5a89eef231eed2542",
+    "smol_standard-191.safetensors": "e986e4b6946453c405e2266ab65884ac900032a801245d352e1ef82978ff06e3",
+    "smol_standard-211.safetensors": "1193061a577146445b62405605c2429d65ab523ef42425da266b0e0b7b3b81f8",
+    "smol_standard-223.safetensors": "9b6c75c7ecf172b82d06d2b120c8bab94398eed4f1ef8f544ae2733c176769db",
+    "smol_standard-239.safetensors": "de875e94c5f552d9fe0ddf063535424f692222f44fbee8326f4e13f963442342",
+    "smol_standard-251.safetensors": "65a04e856d46c495d50e01051edae425754839a4d2af7dd7bafe832c174af034"
+  },
+  "cohorts": "d456e36ca8123b87a0410895b4e78ff43b5001fd70b05339dcd9b8c480adaf8a",
+  "data": {
+    "adder.jsonl.gz": "ff5b14fbe1d9bc8d196d403eb43a299512d28e2dd8c8e9718fbf29f99987c505",
+    "aperture.jsonl.gz": "c64058b90be4156fc8773ae609ea45ff284fca7a539d7204811946a25b314de3",
+    "phase.jsonl.gz": "ddfbfb840c48cc1a9b5f31827ce15f38ea3d2fbf2c629027829361174bc6bd41"
+  },
+  "exclude": {
+    "adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2"
+  },
+  "panels": {
+    "adder-3-left.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3584,
+        16574
+      ],
+      "paths": "6736eee6e4defb1446347ffb9fef3e15ce27e0741a4a4055ced8ee9640f83542",
+      "scores": "9c78c4dc93c0bdaad70fca782cdd99084e036467fbe21c5260c9643676baf3d6",
+      "vectors": 19066
+    },
+    "adder-3-right.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3584,
+        16547
+      ],
+      "paths": "4685b598cbae409bac83c66dd04f1cc078a330fedaf1303f92edcebd93ebc3c5",
+      "scores": "c6c16edb6fa34792de73702055dc153d562a9f3e7d3996e70677768194ee1d1a",
+      "vectors": 18975
+    },
+    "adder-4-left.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3584,
+        16574,
+        22558
+      ],
+      "paths": "7c86daa0e93ba3431538b5debe1618ad8313c70bcc82531529992d885a417795",
+      "scores": "e1e67c146205d9a3beaed3a94b9759c33d089c787c6ba9fb333a405d92a7c6f3",
+      "vectors": 19882
+    },
+    "adder-4-right.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3584,
+        16547,
+        22475
+      ],
+      "paths": "e618ebbf874bff7416d77d88f63c259f43e41158d3f6cbf55bf4f9eb0fc1cd93",
+      "scores": "3d71023ac5e51086796a9c4905df261cbd47c94da488ccfc6f04c12560b5df66",
+      "vectors": 19788
+    },
+    "aperture-3-left.npz": {
+      "episodes": 1441792,
+      "histories": [
+        512,
+        6666,
+        23898
+      ],
+      "paths": "371dd45d9bff6d5583d473c42c9d603281707b3d4171df0bbcaeedee13ac546f",
+      "scores": "24ecfb6447628fd60e9272e7ae3476adcc763ecd9852b9e9c7a6e78b5dc5a278",
+      "vectors": 41288
+    },
+    "aperture-3-right.npz": {
+      "episodes": 1441792,
+      "histories": [
+        512,
+        6666,
+        23879
+      ],
+      "paths": "1dcaafa4e7c1c113f172d71bb121af66ca4bf79c368c4a2c8ea407edb5d6d9a1",
+      "scores": "47d62176a9bade059bbf213ee5422f63259783ec01f5387dc8dc7beea5b3e7ca",
+      "vectors": 41399
+    },
+    "aperture-4-left.npz": {
+      "episodes": 1441792,
+      "histories": [
+        512,
+        6666,
+        23898,
+        32838
+      ],
+      "paths": "3bf5fd3676f0bd0921d9bd6f2eeb3f25c0ff1913cbc727e12abeaf295cc209ac",
+      "scores": "0181cbf3e01c25918f2d3d3435ba850f8aea056a8ba7a7726b52ef03b2d29f68",
+      "vectors": 45299
+    },
+    "aperture-4-right.npz": {
+      "episodes": 1441792,
+      "histories": [
+        512,
+        6666,
+        23879,
+        32769
+      ],
+      "paths": "d3888f5edd021b99aaddff68af1b1395e0c225c530b66085befe18c7631a7f4f",
+      "scores": "accc9f1415805cefbd87b89b5f0c7b492c97c02be1bef3fdc934c0abb7345f3a",
+      "vectors": 45373
+    },
+    "phase-3-left.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3340,
+        12180
+      ],
+      "paths": "eb0851c67760e1cea09332ee1a47a53b1b7356d25d7e49f100ca547e3729dba2",
+      "scores": "46455dda07bd0e42adc62730599af88ffbfc7f95ee2e01c4664b456bb7421f8a",
+      "vectors": 23024
+    },
+    "phase-3-right.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3340,
+        12177
+      ],
+      "paths": "209cd1678b5e565b30760c8956304d1ef72b46ac0f934b8cb19f8c3d68138ea8",
+      "scores": "a33bf53ba7c99a54c04a4ac55822e6d192cdc70b8bb04a48e20228e6ebc91b2d",
+      "vectors": 23080
+    },
+    "phase-4-left.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3340,
+        12180,
+        16646
+      ],
+      "paths": "8a9e5264c6f6faccbc12d6c77548720d101d147c41dd38b18904031fd46fa8c3",
+      "scores": "6ed76a24a3e12d2612f451dc8c35f5f3c1583be022d9702feb15920e97679fb3",
+      "vectors": 25826
+    },
+    "phase-4-right.npz": {
+      "episodes": 720896,
+      "histories": [
+        256,
+        3340,
+        12177,
+        16665
+      ],
+      "paths": "eb75122108961c3ff322ccc02aa11d5a3e3da79949909f66ac4a3a92fa3c01f0",
+      "scores": "f3e51d50aa69308035995f8bf3038183193329c81ceafc04abdb6925d5409a95",
+      "vectors": 25855
+    }
+  },
+  "protocol": "d9a078a5461e18c76e048410c4e1729dec8791f66c5cbfddd5036903ed165bea",
+  "schema": 1,
+  "seeds": [
+    101,
+    113,
+    127,
+    139,
+    151,
+    163,
+    179,
+    191,
+    211,
+    223,
+    239,
+    251
+  ]
+}

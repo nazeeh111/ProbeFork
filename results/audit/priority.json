@@ -1,0 +1,668 @@
+{
+  "verilog": true,
+  "changes": {
+    "optics": [
+      {
+        "cut": 10,
+        "ref": [
+          0,
+          2
+        ],
+        "u": 0,
+        "v": 1
+      },
+      {
+        "cut": 10,
+        "ref": [
+          0,
+          -2
+        ],
+        "u": 0,
+        "v": 1
+      }
+    ],
+    "circuit": [
+      {
+        "vector": 1578,
+        "wire": 28
+      },
+      {
+        "vector": 1577,
+        "wire": 28
+      }
+    ],
+    "grating": [
+      {
+        "cut": 320,
+        "ref": [
+          0,
+          8
+        ],
+        "u": 1,
+        "v": 4
+      },
+      {
+        "cut": 320,
+        "ref": [
+          0,
+          -8
+        ],
+        "u": 1,
+        "v": 4
+      }
+    ]
+  },
+  "subsets": [
+    {
+      "tests": [],
+      "certified": []
+    },
+    {
+      "tests": [
+        0
+      ],
+      "certified": []
+    },
+    {
+      "tests": [
+        1
+      ],
+      "certified": []
+    },
+    {
+      "tests": [
+        2
+      ],
+      "certified": []
+    },
+    {
+      "tests": [
+        3
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        4
+      ],
+      "certified": []
+    },
+    {
+      "tests": [
+        0,
+        1
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        2
+      ],
+      "certified": [
+        6,
+        7
+      ]
+    },
+    {
+      "tests": [
+        0,
+        3
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        4
+      ],
+      "certified": [
+        3
+      ]
+    },
+    {
+      "tests": [
+        1,
+        2
+      ],
+      "certified": [
+        6,
+        7
+      ]
+    },
+    {
+      "tests": [
+        1,
+        3
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        1,
+        4
+      ],
+      "certified": [
+        5
+      ]
+    },
+    {
+      "tests": [
+        2,
+        3
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        2,
+        4
+      ],
+      "certified": []
+    },
+    {
+      "tests": [
+        3,
+        4
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        2
+      ],
+      "certified": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        3
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        4
+      ],
+      "certified": [
+        0,
+        1,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        2,
+        3
+      ],
+      "certified": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        2,
+        4
+      ],
+      "certified": [
+        3,
+        6,
+        7
+      ]
+    },
+    {
+      "tests": [
+        0,
+        3,
+        4
+      ],
+      "certified": [
+        3,
+        8
+      ]
+    },
+    {
+      "tests": [
+        1,
+        2,
+        3
+      ],
+      "certified": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        1,
+        2,
+        4
+      ],
+      "certified": [
+        5,
+        6,
+        7
+      ]
+    },
+    {
+      "tests": [
+        1,
+        3,
+        4
+      ],
+      "certified": [
+        5,
+        8
+      ]
+    },
+    {
+      "tests": [
+        2,
+        3,
+        4
+      ],
+      "certified": [
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "certified": [
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        2,
+        4
+      ],
+      "certified": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        3,
+        4
+      ],
+      "certified": [
+        0,
+        1,
+        3,
+        5,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        2,
+        3,
+        4
+      ],
+      "certified": [
+        2,
+        3,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "certified": [
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    },
+    {
+      "tests": [
+        0,
+        1,
+        2,
+        3,
+        4
+      ],
+      "certified": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8
+      ]
+    }
+  ],
+  "sides": [
+    {
+      "columns": [
+        332,
+        432,
+        192,
+        256,
+        42
+      ],
+      "forced": [
+        5,
+        5,
+        4,
+        3,
+        6
+      ],
+      "optima": [
+        [
+          1,
+          3,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "cases": [
+        {
+          "row": 0,
+          "status": "costly",
+          "minimum_tests": 3,
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "witness": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "row": 1,
+          "status": "mandatory",
+          "minimum_tests": 3,
+          "solve_loss": 0,
+          "miss_loss": 2,
+          "witness": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "minimum_tests": null,
+          "solve_loss": null,
+          "miss_loss": 0,
+          "witness": null
+        },
+        {
+          "row": 3,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            0
+          ]
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "minimum_tests": null,
+          "solve_loss": null,
+          "miss_loss": 0,
+          "witness": null
+        },
+        {
+          "row": 5,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "row": 6,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "row": 7,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "row": 8,
+          "status": "mandatory",
+          "minimum_tests": 1,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            3
+          ]
+        }
+      ],
+      "keep": {
+        "solved": 5,
+        "kept": 1
+      },
+      "total": {
+        "solved": 6,
+        "kept": 0
+      }
+    },
+    {
+      "columns": [
+        332,
+        432,
+        192,
+        256,
+        41
+      ],
+      "forced": [
+        5,
+        5,
+        4,
+        3,
+        6
+      ],
+      "optima": [
+        [
+          0,
+          3,
+          5,
+          6,
+          7,
+          8
+        ]
+      ],
+      "cases": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "minimum_tests": 3,
+          "solve_loss": 0,
+          "miss_loss": 2,
+          "witness": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "row": 1,
+          "status": "costly",
+          "minimum_tests": 3,
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "witness": [
+            0,
+            1,
+            4
+          ]
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "minimum_tests": null,
+          "solve_loss": null,
+          "miss_loss": 0,
+          "witness": null
+        },
+        {
+          "row": 3,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            0
+          ]
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "minimum_tests": null,
+          "solve_loss": null,
+          "miss_loss": 0,
+          "witness": null
+        },
+        {
+          "row": 5,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            0,
+            1
+          ]
+        },
+        {
+          "row": 6,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "row": 7,
+          "status": "mandatory",
+          "minimum_tests": 2,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            0
+          ]
+        },
+        {
+          "row": 8,
+          "status": "mandatory",
+          "minimum_tests": 1,
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "witness": [
+            4,
+            2,
+            3
+          ]
+        }
+      ],
+      "keep": {
+        "solved": 6,
+        "kept": 1
+      },
+      "total": {
+        "solved": 6,
+        "kept": 1
+      }
+    }
+  ]
+}

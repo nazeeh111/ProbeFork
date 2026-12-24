@@ -1,0 +1,38 @@
+{
+  "replaced": {
+    "records": {
+      "all_profiles": 5,
+      "all_three": 4,
+      "disjoint": 231,
+      "labeled_pairs": 17,
+      "original_set": 4,
+      "total": 1560
+    },
+    "weighted": {
+      "all_profiles": 480,
+      "all_three": 416,
+      "disjoint": 22096,
+      "labeled_pairs": 1536,
+      "original_set": 416,
+      "total": 161280
+    }
+  },
+  "strict": {
+    "records": {
+      "all_profiles": 1560,
+      "all_three": 1560,
+      "disjoint": 1560,
+      "labeled_pairs": 1560,
+      "original_set": 1560,
+      "total": 1560
+    },
+    "weighted": {
+      "all_profiles": 161280,
+      "all_three": 161280,
+      "disjoint": 161280,
+      "labeled_pairs": 161280,
+      "original_set": 161280,
+      "total": 161280
+    }
+  }
+}

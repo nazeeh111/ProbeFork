@@ -1,0 +1,223 @@
+{
+  "add8u_0FP": {
+    "actual": {
+      "signal": "n_18",
+      "site": 20,
+      "stuck": 1
+    },
+    "budget": 3,
+    "detector": {
+      "bit": 0,
+      "control": 3084,
+      "pin": 1,
+      "sentinel": 0
+    },
+    "detector_report": {
+      "candidates": [
+        16
+      ],
+      "separator": null,
+      "verdict": "identified"
+    },
+    "detector_word": 2,
+    "group": 6,
+    "id": "add8u_0FP-pins-002/ordinary",
+    "policy": "smol:101",
+    "prefix": [
+      {
+        "answer": 1,
+        "stimulus": 4688,
+        "test": 0,
+        "word": 100
+      },
+      {
+        "answer": 1,
+        "stimulus": 59332,
+        "test": 1,
+        "word": 429
+      }
+    ],
+    "two_pin_input": 0,
+    "two_pin_report": {
+      "candidates": [
+        0,
+        2,
+        3,
+        5,
+        7,
+        8,
+        9,
+        11,
+        12,
+        14,
+        15
+      ],
+      "separator": 3,
+      "verdict": "unresolved"
+    },
+    "two_pin_word": 2
+  },
+  "add8u_5HQ": {
+    "actual": {
+      "signal": "N[40]",
+      "site": 21,
+      "stuck": 1
+    },
+    "budget": 3,
+    "detector": {
+      "bit": 1,
+      "control": 1,
+      "pin": 0,
+      "sentinel": 0
+    },
+    "detector_report": {
+      "candidates": [
+        16
+      ],
+      "separator": null,
+      "verdict": "identified"
+    },
+    "detector_word": 2,
+    "group": 3,
+    "id": "add8u_5HQ-pins-002/ordinary",
+    "policy": "smol:101",
+    "prefix": [
+      {
+        "answer": 0,
+        "stimulus": 28828,
+        "test": 3,
+        "word": 270
+      },
+      {
+        "answer": 1,
+        "stimulus": 37037,
+        "test": 1,
+        "word": 318
+      }
+    ],
+    "two_pin_input": 0,
+    "two_pin_report": {
+      "candidates": [
+        0,
+        1,
+        2,
+        3,
+        5,
+        6,
+        8,
+        9,
+        12,
+        13,
+        15
+      ],
+      "separator": 2,
+      "verdict": "unresolved"
+    },
+    "two_pin_word": 2
+  },
+  "mul8u_1JFF": {
+    "actual": {
+      "signal": "N[32]",
+      "site": 18,
+      "stuck": 1
+    },
+    "budget": 3,
+    "detector": {
+      "bit": 0,
+      "control": 0,
+      "pin": 0,
+      "sentinel": 1040
+    },
+    "detector_report": {
+      "candidates": [
+        16
+      ],
+      "separator": null,
+      "verdict": "identified"
+    },
+    "detector_word": 65,
+    "group": 2,
+    "id": "mul8u_1JFF-pins-000/ordinary",
+    "policy": "smol:101",
+    "prefix": [
+      {
+        "answer": 0,
+        "stimulus": 20043,
+        "test": 0,
+        "word": 5851
+      },
+      {
+        "answer": 0,
+        "stimulus": 36635,
+        "test": 2,
+        "word": 3861
+      }
+    ],
+    "two_pin_input": 259,
+    "two_pin_report": {
+      "candidates": [
+        1,
+        2,
+        3,
+        4,
+        7,
+        8,
+        10,
+        11,
+        14
+      ],
+      "separator": 3,
+      "verdict": "unresolved"
+    },
+    "two_pin_word": 3
+  },
+  "mul8u_2AC": {
+    "actual": {
+      "signal": "sig_134",
+      "site": 78,
+      "stuck": 1
+    },
+    "budget": 3,
+    "detector": {
+      "bit": 0,
+      "control": 0,
+      "pin": 0,
+      "sentinel": 257
+    },
+    "detector_report": {
+      "candidates": [
+        16
+      ],
+      "separator": null,
+      "verdict": "identified"
+    },
+    "detector_word": 97,
+    "group": 106,
+    "id": "mul8u_2AC-pins-000/ordinary",
+    "policy": "smol:101",
+    "prefix": [
+      {
+        "answer": 1,
+        "stimulus": 62326,
+        "test": 3,
+        "word": 28703
+      },
+      {
+        "answer": 0,
+        "stimulus": 59181,
+        "test": 0,
+        "word": 10413
+      }
+    ],
+    "two_pin_input": 259,
+    "two_pin_report": {
+      "candidates": [
+        0,
+        13
+      ],
+      "separator": 2,
+      "verdict": "unresolved"
+    },
+    "two_pin_word": 97
+  }
+}

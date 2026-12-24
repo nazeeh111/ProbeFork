@@ -1,0 +1,568 @@
+{
+  "cli": {
+    "optical_exports": 1,
+    "overwrite_rejected": true,
+    "paired_runs": 3,
+    "seeded_order_40": 4318211190524,
+    "specimen_sha256": "4e965cf1b1f6daaca8038209b95a7c610c984a1c69fc4be0f0f7110e1a7b9de3",
+    "verdicts": {
+      "base": "ambiguous",
+      "left": "identified",
+      "right": "identified"
+    }
+  },
+  "dense-3": {
+    "arms": {
+      "base": {
+        "ambiguous": 148,
+        "empty": 97,
+        "identified": 43,
+        "patterns": 729,
+        "ranks": 3456,
+        "splits": 1378,
+        "unresolved": 441
+      },
+      "left": {
+        "empty": 334,
+        "identified": 474,
+        "patterns": 2187,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            5,
+            5,
+            3,
+            5,
+            5,
+            5,
+            6
+          ],
+          "spent": 216,
+          "states": 31,
+          "wins": 6
+        },
+        "ranks": 6912,
+        "splits": 4720,
+        "unresolved": 1379
+      },
+      "right": {
+        "empty": 334,
+        "identified": 474,
+        "patterns": 2187,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            5,
+            5,
+            3,
+            5,
+            5,
+            5,
+            4
+          ],
+          "spent": 216,
+          "states": 31,
+          "wins": 5
+        },
+        "ranks": 6912,
+        "splits": 4720,
+        "unresolved": 1379
+      }
+    },
+    "rows": 54,
+    "shared": {
+      "left": {
+        "states": 31,
+        "wins": [
+          6,
+          4
+        ]
+      },
+      "right": {
+        "states": 31,
+        "wins": [
+          5,
+          5
+        ]
+      }
+    }
+  },
+  "dense-4": {
+    "arms": {
+      "base": {
+        "ambiguous": 252,
+        "empty": 111,
+        "identified": 52,
+        "patterns": 2187,
+        "ranks": 21248,
+        "splits": 5010,
+        "unresolved": 1772
+      },
+      "left": {
+        "empty": 385,
+        "identified": 770,
+        "patterns": 6561,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            6,
+            5,
+            3,
+            7,
+            7,
+            7,
+            6,
+            8
+          ],
+          "spent": 830,
+          "states": 63,
+          "wins": 8
+        },
+        "ranks": 42496,
+        "splits": 17059,
+        "unresolved": 5406
+      },
+      "right": {
+        "empty": 385,
+        "identified": 770,
+        "patterns": 6561,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            6,
+            5,
+            3,
+            7,
+            7,
+            7,
+            5,
+            6
+          ],
+          "spent": 830,
+          "states": 63,
+          "wins": 7
+        },
+        "ranks": 42496,
+        "splits": 17059,
+        "unresolved": 5406
+      }
+    },
+    "rows": 166,
+    "shared": {
+      "left": {
+        "states": 63,
+        "wins": [
+          8,
+          6
+        ]
+      },
+      "right": {
+        "states": 63,
+        "wins": [
+          7,
+          7
+        ]
+      }
+    }
+  },
+  "dense-5": {
+    "arms": {
+      "base": {
+        "ambiguous": 449,
+        "empty": 140,
+        "identified": 75,
+        "patterns": 6561,
+        "ranks": 98816,
+        "splits": 17380,
+        "unresolved": 5897
+      },
+      "left": {
+        "empty": 495,
+        "identified": 1371,
+        "patterns": 19683,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            9,
+            5,
+            7,
+            9,
+            9,
+            5,
+            8,
+            8,
+            10
+          ],
+          "spent": 1772,
+          "states": 71,
+          "wins": 10
+        },
+        "ranks": 197632,
+        "splits": 58507,
+        "unresolved": 17817
+      },
+      "right": {
+        "empty": 495,
+        "identified": 1371,
+        "patterns": 19683,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            9,
+            5,
+            7,
+            9,
+            9,
+            5,
+            7,
+            7,
+            8
+          ],
+          "spent": 1444,
+          "states": 55,
+          "wins": 9
+        },
+        "ranks": 197632,
+        "splits": 58507,
+        "unresolved": 17817
+      }
+    },
+    "rows": 386,
+    "shared": {
+      "left": {
+        "states": 71,
+        "wins": [
+          10,
+          8
+        ]
+      },
+      "right": {
+        "states": 55,
+        "wins": [
+          9,
+          9
+        ]
+      }
+    }
+  },
+  "dense-6": {
+    "arms": {
+      "base": {
+        "ambiguous": 723,
+        "empty": 138,
+        "identified": 103,
+        "patterns": 19683,
+        "ranks": 443392,
+        "splits": 58936,
+        "unresolved": 18719
+      },
+      "left": {
+        "empty": 517,
+        "identified": 2288,
+        "patterns": 59049,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            9,
+            7,
+            7,
+            9,
+            9,
+            5,
+            8,
+            8,
+            8,
+            10
+          ],
+          "spent": 4078,
+          "states": 87,
+          "wins": 10
+        },
+        "ranks": 886784,
+        "splits": 196303,
+        "unresolved": 56244
+      },
+      "right": {
+        "empty": 517,
+        "identified": 2288,
+        "patterns": 59049,
+        "policy": {
+          "fixed": 2,
+          "q": [
+            9,
+            7,
+            7,
+            9,
+            9,
+            5,
+            7,
+            7,
+            7,
+            8
+          ],
+          "spent": 3270,
+          "states": 63,
+          "wins": 9
+        },
+        "ranks": 886784,
+        "splits": 196303,
+        "unresolved": 56244
+      }
+    },
+    "rows": 866,
+    "shared": {
+      "left": {
+        "states": 87,
+        "wins": [
+          10,
+          8
+        ]
+      },
+      "right": {
+        "states": 63,
+        "wins": [
+          9,
+          9
+        ]
+      }
+    }
+  },
+  "gym": {
+    "episodes": {
+      "ambiguous": 11,
+      "identified": 41,
+      "unresolved": 44
+    },
+    "order_65_rows": 553402322211286315034,
+    "paired_observations": {
+      "counts": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "history": [
+        [
+          3,
+          0
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          5,
+          0
+        ]
+      ],
+      "next_test": 6
+    },
+    "purchases": 498
+  },
+  "large-17": {
+    "arms": {
+      "base": {
+        "empty": 7,
+        "inverted_ranks": 239,
+        "queries": 93
+      },
+      "left": {
+        "empty": 36,
+        "inverted_ranks": 314,
+        "policy": {
+          "attained": 18,
+          "covered_per_arm": 1965930,
+          "nodes": 479,
+          "opposite_arm_wins": 16
+        },
+        "queries": 197
+      },
+      "right": {
+        "empty": 36,
+        "inverted_ranks": 314,
+        "policy": {
+          "attained": 17,
+          "covered_per_arm": 1965930,
+          "nodes": 267,
+          "opposite_arm_wins": 17
+        },
+        "queries": 197
+      }
+    },
+    "counts": {
+      "budget": 18,
+      "faces": 6,
+      "fixed": 2,
+      "left": 18,
+      "order": 17,
+      "right": 17,
+      "rows": 1965930,
+      "tests": 21
+    }
+  },
+  "large-18": {
+    "arms": {
+      "base": {
+        "empty": 7,
+        "inverted_ranks": 238,
+        "queries": 93
+      },
+      "left": {
+        "empty": 37,
+        "inverted_ranks": 312,
+        "policy": {
+          "attained": 188,
+          "covered_per_arm": 3930820,
+          "nodes": 4603,
+          "opposite_arm_wins": 186
+        },
+        "queries": 197
+      },
+      "right": {
+        "empty": 37,
+        "inverted_ranks": 312,
+        "policy": {
+          "attained": 187,
+          "covered_per_arm": 3930820,
+          "nodes": 2499,
+          "opposite_arm_wins": 187
+        },
+        "queries": 197
+      }
+    },
+    "counts": {
+      "budget": 19,
+      "faces": 91,
+      "fixed": 2,
+      "left": 188,
+      "order": 18,
+      "right": 187,
+      "rows": 3930820,
+      "tests": 22
+    }
+  },
+  "large-40": {
+    "arms": {
+      "base": {
+        "empty": 7,
+        "inverted_ranks": 238,
+        "queries": 93
+      },
+      "left": {
+        "empty": 37,
+        "inverted_ranks": 312,
+        "policy": {
+          "attained": 26,
+          "opposite_arm_wins": 24,
+          "selected_per_arm": 74
+        },
+        "queries": 197
+      },
+      "right": {
+        "empty": 37,
+        "inverted_ranks": 312,
+        "policy": {
+          "attained": 25,
+          "opposite_arm_wins": 25,
+          "selected_per_arm": 74
+        },
+        "queries": 197
+      }
+    },
+    "counts": {
+      "budget": 41,
+      "faces": 2310,
+      "fixed": 2,
+      "left": 4626,
+      "order": 40,
+      "right": 4625,
+      "rows": 16492674384234,
+      "tests": 44
+    }
+  },
+  "large-9": {
+    "arms": {
+      "base": {
+        "empty": 7,
+        "inverted_ranks": 229,
+        "queries": 89
+      },
+      "left": {
+        "empty": 37,
+        "inverted_ranks": 294,
+        "policy": {
+          "attained": 10,
+          "covered_per_arm": 7586,
+          "nodes": 135,
+          "opposite_arm_wins": 8
+        },
+        "queries": 185
+      },
+      "right": {
+        "empty": 37,
+        "inverted_ranks": 294,
+        "policy": {
+          "attained": 9,
+          "covered_per_arm": 7586,
+          "nodes": 87,
+          "opposite_arm_wins": 9
+        },
+        "queries": 185
+      }
+    },
+    "counts": {
+      "budget": 10,
+      "faces": 2,
+      "fixed": 2,
+      "left": 10,
+      "order": 9,
+      "right": 9,
+      "rows": 7586,
+      "tests": 13
+    }
+  },
+  "negative-18": {
+    "alternative_separator_accepted": true,
+    "mutated_reports_rejected": 304,
+    "opposite_instrument_witnesses_rejected": 2
+  },
+  "negative-3": {
+    "alternative_separator_accepted": true,
+    "mutated_reports_rejected": 304,
+    "opposite_instrument_witnesses_rejected": 2
+  },
+  "optics-18": {
+    "full_episodes": 9,
+    "masks": 12,
+    "readings": 780
+  },
+  "optics-3": {
+    "full_episodes": 9,
+    "masks": 54,
+    "readings": 1080
+  },
+  "optics-4": {
+    "full_episodes": 9,
+    "masks": 166,
+    "readings": 3818
+  },
+  "optics-40": {
+    "full_episodes": 9,
+    "masks": 12,
+    "readings": 1572
+  },
+  "optics-5": {
+    "full_episodes": 9,
+    "masks": 386,
+    "readings": 10036
+  },
+  "optics-6": {
+    "full_episodes": 9,
+    "masks": 866,
+    "readings": 25114
+  }
+}

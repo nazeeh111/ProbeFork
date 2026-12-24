@@ -1,0 +1,194 @@
+\section{Which measurement should come first?}
+\label{sec:intro}
+
+A detector has time for three binary readings. Pick any three in
+advance and it can identify at most one of 38 possible masks.
+An engineer changes the reference field of one test. For every
+fixed batch, even those too large to afford, the list of masks
+it can identify stays exactly the same. So does the distribution
+of the number of surviving masks. Even the frequencies of all
+pairs of readings agree.
+
+Yet the optimal first measurement changes from test 4 to test 6
+and the best adaptive count increases from three to four
+(Figure~\ref{fig:starts}). To see why, start with test 6.
+Consider four targets and the two remaining tests each would need.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Mask & 0 & 36 & 14 & 29\\
+\midrule
+Required pair & $\{1,5\}$ & $\{4,5\}$ & $\{3,4\}$ & $\{1,3\}$\\
+Test 6 on A & 0 & 1 & 0 & 1\\
+Test 6 on B & 0 & 0 & 1 & 1\\
+\bottomrule
+\end{tabular}
+\end{center}
+On B, a zero lets us measure 5, a one lets us measure 3.
+Either choice separates its two targets and leaves one test to
+finish each diagnosis. On A the targets grouped together have
+\emph{disjoint} requirements. No second test serves both.
+The same identifying subsets are available but they fit together
+differently. Appendix~\ref{app:named} checks the optima over
+\emph{all} targets and tests.
+
+Can a learned scoring rule see the difference? In one natural
+representation, the records used to score tests 4 and 6 each
+remain unchanged. A clue in the record for test 3 is enough to
+recover both optimal openings. Proposition~\ref{prop:incidence}
+shows exactly what sharing one bit among the scores can buy
+on this example and a family of larger ones.
+
+The distinction matters in failure diagnosis. If two proposed faults still fit the evidence,
+naming the true one by chance cannot establish which fault occurred. A defensible answer may
+instead be that no reading on this instrument can distinguish the faults. A third possibility
+is that a separating test exists but would exceed the remaining budget. These conclusions
+require different evidence.
+
+We study how far agreement on simpler experiments can constrain
+a more demanding decision. Three questions organize the paper.
+
+\paragraph{What can fixed experiments determine?}
+Section~\ref{sec:theory} characterizes exactly which convex costs are
+determined one purchase beyond the matched joint laws. With $k$-way
+matching, the smallest width allowing a certification gap is $k+3$.
+It rises to $k+4$ when one column changes and every fixed batch must
+also identify the same named cases (Section~\ref{sec:named}).
+Even with that stronger match, the gap at unrestricted widths
+and budgets can approach $1/2$, the sharp upper bound.
+At the first budget beyond the matched orders the corresponding
+supremum over orders is $1/6$ (Theorem~\ref{thm:deadline-tight}). We also
+find the exact width required to change both the optimal count and
+the choice of first test (Theorem~\ref{thm:starts}).
+
+\paragraph{Who is served, and by when?}
+Identical optimal counts can hide large differences in the cost of
+protecting earlier diagnoses. Even matching the entire adaptive
+deadline curve for one device can leave an almost maximal gap for
+several devices sharing a deadline (Section~\ref{sec:pooled}).
+Allowing a reading error changes the width threshold again
+(Section~\ref{sec:tolerance}).
+
+\paragraph{Which distinctions does a trained policy use?}
+Sections~\ref{sec:generate}--\ref{sec:read} develop \PF, train
+policies on digital faults and test them on coherent diffraction.
+We separate learning from the effect of matched partners, then ask
+what is gained by simulating possible observations before acting.
+The theory describes exact constructions. Our large training samples
+use weaker matching constraints. We reserve a separate experiment
+for agents that must construct and defend their own conclusions.
+
+\subsection{Objects, evidence and resolution}
+\label{sec:objects}
+
+Let $H$ be uniform on $N$ candidate mechanisms. A public binary table
+$T\in\{0,1\}^{N\times m}$ gives all their predictions.
+Purchasing column $j$ reveals $T_{Hj}$, costs one unit and leaves the mechanism unchanged.
+Tests cannot be repeated. The prior, menu, models and costs are known. A policy can
+condition only on its public input, earlier purchases and readings, and private randomness
+independent of $H$. It has a hard budget $B$ on each path.
+
+A transcript $h$ gives the surviving set $S(h)$ of all rows predicting every purchased bit.
+Two mechanisms are equivalent if their complete rows agree. Write $\cP$ for this partition.
+For every realizable $h$, $S(h)$ is a nonempty union of blocks of $\cP$. A report names
+the \emph{entire} set and one verdict.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item \textbf{Identified.} Exactly one mechanism survives.
+\item \textbf{Ambiguous.} Multiple mechanisms survive and every column of the instrument,
+including unaffordable tests, is constant
+on that set. The complete rows witness irreducible ambiguity.
+\item \textbf{Unresolved.} Some column separates two survivors. The report supplies such
+a column, even if no further purchase is affordable.
+\end{itemize}
+The verifier reconstructs $S(h)$ from the trusted transcript. A correct identification or
+ambiguity certificate earns $+1$, a valid unresolved report $0$, any invalid report $-1$.
+There is one submission. A correct report can always be constructed from the table.
+In the \emph{selection} experiment that computation is supplied. Learned reporting is a
+separate task. Throughout, \emph{certification} means either of the first two valid verdicts.
+
+For a fixed subset $J$, write $n_J(w)$ for the number of rows with response word $w$.
+The \emph{profile} $P(J)$ is the multiset of its positive counts. The indices in $J$ are
+retained, the assignment of counts to words is discarded. Two tables with the same action
+indices are \emph{matched at order $k$} in our theorems when
+\begin{equation}
+\label{eq:match}
+ n^A_J(w)=n^B_J(w)\quad (|J|\le k,\ \text{all }w),
+ \qquad P_A(J)=P_B(J)\quad(\text{all }J).
+\end{equation}
+The first equality controls labeled joint laws. The second fixes the distribution of
+posterior size of every batch, since a cell of size $s$ is reached with probability $s/N$.
+It does not generally preserve named-hypothesis utilities or early stopping costs.
+We use three different controls. The strongest constructions preserve
+the names identified by each batch as well. The main training and transfer
+cohorts instead use the weaker requirement in the first row below.
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}Xccc@{}}
+\toprule
+Population & Labeled pairs & All profiles & Fixed names\\
+\midrule
+Sampled circuits and diffraction & Yes, by class size & No & No\\
+Figure~\ref{fig:pair} and five-test census & Yes & Yes & No\\
+Figure~\ref{fig:starts} and six-test census & Yes & Yes & Yes\\
+\bottomrule
+\end{tabularx}
+\end{center}
+The last column concerns the identities of the cases certified by each
+fixed batch. Matching them need not preserve the readings on those cases.
+
+\subsection{What prior work already supplies}
+\label{sec:related}
+
+Classical optimal diagnosis and active learning already use test trees, version spaces,
+equivalence classes and decision regions
+\citep{moore1956gedanken,hyafil1976trees,nowak2011geometry,golovin2010equivalence,javdani2014regions}.
+Circuit fault equivalence and active diagnosis precede this benchmark
+\citep{veneris2005,feldman2009}. Recent work also studies certification under a
+task-dependent target \citep{zhang2026certified}. Our resolution criterion is relative to
+the declared measurement menu. A single added test can both improve evidence and refine
+what the agent must prove.
+
+For a fixed batch, label every row by its full response class. Certified rows
+then form exactly the rough-set positive region. Maximizing their number is
+the unit-cost instance of \citet[Problem~8]{min2014test}. Costs for a selected
+batch can differ from realized costs after early stopping. Related localization
+and identification problems study robustness of signatures and adaptive
+tests \citep{ray2004location,junnila2012adaptive}.
+
+There are close precedents for matching. Thakor, Chan and Grant
+\citep[Example 1]{thakor2013networks} and James and Crutchfield
+\citep{james2017multivariate} give distributions with indistinguishable subset information
+and different structure. In their relevant examples each projection has equal-sized nonempty
+cells. For such a support, a single successful adaptive path to a unique row already identifies
+a fixed subset whose \emph{every} nonempty cell is a singleton
+\citep[cf.\ the quasi-uniform property in][]{chan2001combinatorial}. This precludes the
+singleton-certification gap studied here. Hwang and Seok \citep{hwang2026marginals} match
+per-query outcome distributions in a different recovery problem with a multiclass separation.
+Sengupta \citep{sengupta2026depth} relates lookahead, parity and the descriptive content
+of a policy input. We require binary outcomes, the two conditions in~\eqref{eq:match},
+and a difference between optimal adaptive values at the next purchase.
+
+The construction draws on established results. After canceling common response words,
+matching the labeled laws is a combinatorial trade condition
+\citep{krotov2018gaps,ghorbani2020trades}. Parity embedding and raising trade strength
+have precedents \citep[\S4]{james2017multivariate}
+\citep[preprint, Lemma 9]{ghorbani2020trades}. Simulating
+a query only when its last component is requested is related to query composition
+\citep{montanaro2014composition,anshu2018composition}. Here the common rows surrounding
+a trade are essential. They preserve every fixed profile while changing which conditional
+splits can be assembled into a tree. Our claim concerns this conjunction and its proved
+thresholds. The search cannot establish priority.
+
+Neural experimental design and active feature acquisition already amortize sequential
+decisions \citep{foster2021dad,blau2022rlboed,janisch2019,li2026synergy}.
+Interactive model-discovery and scientific-agent benchmarks include
+\citet{gandhi2025boxinggym,shetty2026idea,lorup2026openhagen,khanzadeh2026iss,xie2026labgames,yuh2026bayesian}.
+We evaluate the narrower setting in which all mechanisms are executable and all predictions
+are available. The repository audit also compares predecessor code, including CryoSelect,
+MatterDecode and CausalOS \citep{cryoselect,matterdecode,causalos}.
+WireWitness already uses indistinguishable executions to certify
+failure of event detection and varies the observation delay on the
+same circuit \citep{wirewitness}. AlgoFoundry searches for a smallest
+distinguishing input \citep{algofoundry}. We do not claim to
+introduce scientific simulation, active diagnosis, matched tasks, abstention or optimal tree
+search.

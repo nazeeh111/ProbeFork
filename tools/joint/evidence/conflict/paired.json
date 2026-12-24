@@ -1,0 +1,8167 @@
+[
+  {
+    "budget": 3,
+    "families": {
+      "circuit": {
+        "arms": {
+          "control": [
+            {
+              "vector": 25550,
+              "wire": 40
+            },
+            0
+          ],
+          "left": [
+            {
+              "vector": 29176,
+              "wire": 40
+            },
+            0
+          ],
+          "right": [
+            {
+              "vector": 31822,
+              "wire": 40
+            },
+            0
+          ]
+        },
+        "base": {
+          "apparatus": {
+            "gates": [
+              [
+                "and",
+                0,
+                13
+              ],
+              [
+                "and",
+                1,
+                13
+              ],
+              [
+                "and",
+                2,
+                13
+              ],
+              [
+                "and",
+                3,
+                13
+              ],
+              [
+                "and",
+                4,
+                13
+              ],
+              [
+                "and",
+                5,
+                13
+              ],
+              [
+                "and",
+                6,
+                13
+              ],
+              [
+                "and",
+                7,
+                13
+              ],
+              [
+                "and",
+                8,
+                13
+              ],
+              [
+                "and",
+                9,
+                13
+              ],
+              [
+                "and",
+                10,
+                13
+              ],
+              [
+                "and",
+                11,
+                13
+              ],
+              [
+                "and",
+                12,
+                13
+              ],
+              [
+                "xor",
+                15,
+                16
+              ],
+              [
+                "xor",
+                17,
+                18
+              ],
+              [
+                "xor",
+                19,
+                20
+              ],
+              [
+                "xor",
+                21,
+                22
+              ],
+              [
+                "xor",
+                23,
+                24
+              ],
+              [
+                "xor",
+                25,
+                26
+              ],
+              [
+                "xor",
+                27,
+                14
+              ],
+              [
+                "xor",
+                28,
+                29
+              ],
+              [
+                "xor",
+                30,
+                31
+              ],
+              [
+                "xor",
+                32,
+                33
+              ],
+              [
+                "xor",
+                35,
+                36
+              ],
+              [
+                "xor",
+                37,
+                34
+              ],
+              [
+                "xor",
+                38,
+                39
+              ]
+            ],
+            "inputs": 15,
+            "out": 40
+          },
+          "domain": "circuit",
+          "hypotheses": [
+            {
+              "site": 15,
+              "stuck": 0
+            },
+            {
+              "site": 16,
+              "stuck": 0
+            },
+            {
+              "site": 17,
+              "stuck": 0
+            },
+            {
+              "site": 18,
+              "stuck": 0
+            },
+            {
+              "site": 19,
+              "stuck": 0
+            },
+            {
+              "site": 20,
+              "stuck": 0
+            },
+            {
+              "site": 21,
+              "stuck": 0
+            },
+            {
+              "site": 22,
+              "stuck": 0
+            },
+            {
+              "site": 23,
+              "stuck": 0
+            },
+            {
+              "site": 24,
+              "stuck": 0
+            },
+            {
+              "site": 25,
+              "stuck": 0
+            },
+            {
+              "site": 26,
+              "stuck": 0
+            },
+            {
+              "site": 27,
+              "stuck": 0
+            }
+          ],
+          "invert": [
+            0,
+            0,
+            0
+          ],
+          "probes": [
+            {
+              "vector": 11832,
+              "wire": 40
+            },
+            {
+              "vector": 12224,
+              "wire": 40
+            },
+            {
+              "vector": 11702,
+              "wire": 40
+            }
+          ]
+        },
+        "slot": 3
+      },
+      "optics": {
+        "arms": {
+          "control": [
+            {
+              "cut": 7,
+              "ref": [
+                3,
+                0
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ],
+          "left": [
+            {
+              "cut": 10,
+              "ref": [
+                0,
+                2
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ],
+          "right": [
+            {
+              "cut": 10,
+              "ref": [
+                0,
+                -2
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ]
+        },
+        "base": {
+          "apparatus": {
+            "period": 4,
+            "radius": 2
+          },
+          "domain": "optics",
+          "hypotheses": [
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  0,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            }
+          ],
+          "invert": [
+            0,
+            0,
+            0
+          ],
+          "probes": [
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 0,
+              "v": 2
+            },
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 2,
+              "v": 0
+            },
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 2,
+              "v": 2
+            }
+          ]
+        },
+        "slot": 3
+      }
+    },
+    "menus": {
+      "left": {
+        "actual": [
+          11,
+          3,
+          8
+        ],
+        "coverage": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            }
+          ],
+          "total": [
+            11,
+            3,
+            8
+          ]
+        },
+        "frontier": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            5,
+            1,
+            4
+          ],
+          [
+            7,
+            3,
+            4
+          ],
+          [
+            8,
+            2,
+            6
+          ],
+          [
+            10,
+            4,
+            6
+          ],
+          [
+            11,
+            3,
+            8
+          ]
+        ],
+        "optima": [
+          [
+            11,
+            -5
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        "positive": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            }
+          ],
+          "total": [
+            10,
+            4,
+            6
+          ]
+        },
+        "signed": {
+          "all_splitting": false,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            1,
+            1,
+            0
+          ]
+        },
+        "trajectories": [
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                12
+              ],
+              "separator": 3,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                3
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                6
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                9
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                12
+              ],
+              "separator": 3,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          }
+        ]
+      },
+      "right": {
+        "actual": [
+          11,
+          3,
+          8
+        ],
+        "coverage": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            }
+          ],
+          "total": [
+            11,
+            3,
+            8
+          ]
+        },
+        "frontier": [
+          [
+            10,
+            4,
+            6
+          ],
+          [
+            11,
+            3,
+            8
+          ]
+        ],
+        "optima": [
+          [
+            11,
+            -5
+          ],
+          [
+            -2,
+            10
+          ],
+          [
+            11,
+            3
+          ],
+          [
+            4,
+            10
+          ]
+        ],
+        "positive": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            }
+          ],
+          "total": [
+            10,
+            4,
+            6
+          ]
+        },
+        "signed": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            10,
+            4,
+            6
+          ]
+        },
+        "trajectories": [
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                12
+              ],
+              "separator": 3,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                3
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                6
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                9
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 3,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                2,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                12
+              ],
+              "separator": 3,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 3,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          }
+        ]
+      }
+    },
+    "openings": 11,
+    "orders": [
+      "S_R",
+      "R_S",
+      "S_P",
+      "P_S"
+    ],
+    "rows": 13,
+    "verilog": true,
+    "withheld": {
+      "cut": 5,
+      "ref": [
+        0,
+        0
+      ],
+      "u": 1,
+      "v": 0
+    }
+  },
+  {
+    "budget": 4,
+    "families": {
+      "circuit": {
+        "arms": {
+          "control": [
+            {
+              "vector": 104391630,
+              "wire": 76
+            },
+            0
+          ],
+          "left": [
+            {
+              "vector": 132149752,
+              "wire": 76
+            },
+            0
+          ],
+          "right": [
+            {
+              "vector": 121314382,
+              "wire": 76
+            },
+            0
+          ]
+        },
+        "base": {
+          "apparatus": {
+            "gates": [
+              [
+                "and",
+                0,
+                25
+              ],
+              [
+                "and",
+                1,
+                25
+              ],
+              [
+                "and",
+                2,
+                25
+              ],
+              [
+                "and",
+                3,
+                25
+              ],
+              [
+                "and",
+                4,
+                25
+              ],
+              [
+                "and",
+                5,
+                25
+              ],
+              [
+                "and",
+                6,
+                25
+              ],
+              [
+                "and",
+                7,
+                25
+              ],
+              [
+                "and",
+                8,
+                25
+              ],
+              [
+                "and",
+                9,
+                25
+              ],
+              [
+                "and",
+                10,
+                25
+              ],
+              [
+                "and",
+                11,
+                25
+              ],
+              [
+                "and",
+                12,
+                25
+              ],
+              [
+                "and",
+                13,
+                25
+              ],
+              [
+                "and",
+                14,
+                25
+              ],
+              [
+                "and",
+                15,
+                25
+              ],
+              [
+                "and",
+                16,
+                25
+              ],
+              [
+                "and",
+                17,
+                25
+              ],
+              [
+                "and",
+                18,
+                25
+              ],
+              [
+                "and",
+                19,
+                25
+              ],
+              [
+                "and",
+                20,
+                25
+              ],
+              [
+                "and",
+                21,
+                25
+              ],
+              [
+                "and",
+                22,
+                25
+              ],
+              [
+                "and",
+                23,
+                25
+              ],
+              [
+                "and",
+                24,
+                25
+              ],
+              [
+                "xor",
+                27,
+                28
+              ],
+              [
+                "xor",
+                29,
+                30
+              ],
+              [
+                "xor",
+                31,
+                32
+              ],
+              [
+                "xor",
+                33,
+                34
+              ],
+              [
+                "xor",
+                35,
+                36
+              ],
+              [
+                "xor",
+                37,
+                38
+              ],
+              [
+                "xor",
+                39,
+                40
+              ],
+              [
+                "xor",
+                41,
+                42
+              ],
+              [
+                "xor",
+                43,
+                44
+              ],
+              [
+                "xor",
+                45,
+                46
+              ],
+              [
+                "xor",
+                47,
+                48
+              ],
+              [
+                "xor",
+                49,
+                50
+              ],
+              [
+                "xor",
+                51,
+                26
+              ],
+              [
+                "xor",
+                52,
+                53
+              ],
+              [
+                "xor",
+                54,
+                55
+              ],
+              [
+                "xor",
+                56,
+                57
+              ],
+              [
+                "xor",
+                58,
+                59
+              ],
+              [
+                "xor",
+                60,
+                61
+              ],
+              [
+                "xor",
+                62,
+                63
+              ],
+              [
+                "xor",
+                65,
+                66
+              ],
+              [
+                "xor",
+                67,
+                68
+              ],
+              [
+                "xor",
+                69,
+                70
+              ],
+              [
+                "xor",
+                71,
+                72
+              ],
+              [
+                "xor",
+                73,
+                64
+              ],
+              [
+                "xor",
+                74,
+                75
+              ]
+            ],
+            "inputs": 27,
+            "out": 76
+          },
+          "domain": "circuit",
+          "hypotheses": [
+            {
+              "site": 27,
+              "stuck": 0
+            },
+            {
+              "site": 28,
+              "stuck": 0
+            },
+            {
+              "site": 29,
+              "stuck": 0
+            },
+            {
+              "site": 30,
+              "stuck": 0
+            },
+            {
+              "site": 31,
+              "stuck": 0
+            },
+            {
+              "site": 32,
+              "stuck": 0
+            },
+            {
+              "site": 33,
+              "stuck": 0
+            },
+            {
+              "site": 34,
+              "stuck": 0
+            },
+            {
+              "site": 35,
+              "stuck": 0
+            },
+            {
+              "site": 36,
+              "stuck": 0
+            },
+            {
+              "site": 37,
+              "stuck": 0
+            },
+            {
+              "site": 38,
+              "stuck": 0
+            },
+            {
+              "site": 39,
+              "stuck": 0
+            },
+            {
+              "site": 40,
+              "stuck": 0
+            },
+            {
+              "site": 41,
+              "stuck": 0
+            },
+            {
+              "site": 42,
+              "stuck": 0
+            },
+            {
+              "site": 43,
+              "stuck": 0
+            },
+            {
+              "site": 44,
+              "stuck": 0
+            },
+            {
+              "site": 45,
+              "stuck": 0
+            },
+            {
+              "site": 46,
+              "stuck": 0
+            },
+            {
+              "site": 47,
+              "stuck": 0
+            },
+            {
+              "site": 48,
+              "stuck": 0
+            },
+            {
+              "site": 49,
+              "stuck": 0
+            },
+            {
+              "site": 50,
+              "stuck": 0
+            },
+            {
+              "site": 51,
+              "stuck": 0
+            }
+          ],
+          "invert": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "probes": [
+            {
+              "vector": 48467512,
+              "wire": 76
+            },
+            {
+              "vector": 50073536,
+              "wire": 76
+            },
+            {
+              "vector": 50327552,
+              "wire": 76
+            },
+            {
+              "vector": 47934902,
+              "wire": 76
+            }
+          ]
+        },
+        "slot": 4
+      },
+      "optics": {
+        "arms": {
+          "control": [
+            {
+              "cut": 7,
+              "ref": [
+                3,
+                0
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ],
+          "left": [
+            {
+              "cut": 10,
+              "ref": [
+                0,
+                2
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ],
+          "right": [
+            {
+              "cut": 10,
+              "ref": [
+                0,
+                -2
+              ],
+              "u": 0,
+              "v": 1
+            },
+            0
+          ]
+        },
+        "base": {
+          "apparatus": {
+            "period": 4,
+            "radius": 2
+          },
+          "domain": "optics",
+          "hypotheses": [
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  -1,
+                  2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  0,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -2,
+                  2,
+                  1
+                ],
+                [
+                  -1,
+                  -1,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  -2,
+                  1
+                ],
+                [
+                  2,
+                  -1,
+                  1
+                ],
+                [
+                  2,
+                  1,
+                  1
+                ]
+              ]
+            },
+            {
+              "sites": [
+                [
+                  -2,
+                  -2,
+                  1
+                ],
+                [
+                  -2,
+                  -1,
+                  1
+                ],
+                [
+                  -2,
+                  0,
+                  1
+                ],
+                [
+                  -2,
+                  1,
+                  1
+                ],
+                [
+                  -1,
+                  -2,
+                  1
+                ],
+                [
+                  -1,
+                  1,
+                  1
+                ],
+                [
+                  0,
+                  -2,
+                  1
+                ],
+                [
+                  0,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  -2,
+                  1
+                ],
+                [
+                  1,
+                  -1,
+                  1
+                ],
+                [
+                  1,
+                  2,
+                  1
+                ]
+              ]
+            }
+          ],
+          "invert": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "probes": [
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 0,
+              "v": 2
+            },
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 2,
+              "v": 0
+            },
+            {
+              "cut": 1,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 2,
+              "v": 2
+            },
+            {
+              "cut": 5,
+              "ref": [
+                0,
+                0
+              ],
+              "u": 1,
+              "v": 0
+            }
+          ]
+        },
+        "slot": 4
+      }
+    },
+    "menus": {
+      "left": {
+        "actual": [
+          23,
+          7,
+          16
+        ],
+        "coverage": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            23,
+            7,
+            16
+          ]
+        },
+        "frontier": [
+          [
+            1,
+            1,
+            0
+          ],
+          [
+            2,
+            0,
+            2
+          ],
+          [
+            4,
+            2,
+            2
+          ],
+          [
+            5,
+            1,
+            4
+          ],
+          [
+            7,
+            3,
+            4
+          ],
+          [
+            8,
+            2,
+            6
+          ],
+          [
+            10,
+            4,
+            6
+          ],
+          [
+            11,
+            3,
+            8
+          ],
+          [
+            13,
+            5,
+            8
+          ],
+          [
+            14,
+            4,
+            10
+          ],
+          [
+            16,
+            6,
+            10
+          ],
+          [
+            17,
+            5,
+            12
+          ],
+          [
+            19,
+            7,
+            12
+          ],
+          [
+            20,
+            6,
+            14
+          ],
+          [
+            22,
+            8,
+            14
+          ],
+          [
+            23,
+            7,
+            16
+          ]
+        ],
+        "optima": [
+          [
+            23,
+            -9
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            8,
+            22
+          ]
+        ],
+        "positive": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            22,
+            8,
+            14
+          ]
+        },
+        "signed": {
+          "all_splitting": false,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            }
+          ],
+          "total": [
+            1,
+            1,
+            0
+          ]
+        },
+        "trajectories": [
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                24
+              ],
+              "separator": 4,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                3
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                6
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                9
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                12
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                13,
+                14
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                13,
+                14
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                15
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                16,
+                17
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                16,
+                17
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                18
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                19,
+                20
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                19,
+                20
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                21
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                22,
+                23
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                22,
+                23
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                24
+              ],
+              "separator": 4,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          }
+        ]
+      },
+      "right": {
+        "actual": [
+          23,
+          7,
+          16
+        ],
+        "coverage": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            23,
+            7,
+            16
+          ]
+        },
+        "frontier": [
+          [
+            22,
+            8,
+            14
+          ],
+          [
+            23,
+            7,
+            16
+          ]
+        ],
+        "optima": [
+          [
+            23,
+            -9
+          ],
+          [
+            -6,
+            22
+          ],
+          [
+            23,
+            7
+          ],
+          [
+            8,
+            22
+          ]
+        ],
+        "positive": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 3
+            }
+          ],
+          "total": [
+            22,
+            8,
+            14
+          ]
+        },
+        "signed": {
+          "all_splitting": true,
+          "branches": [
+            {
+              "history": [],
+              "test": 0
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ]
+              ],
+              "test": 1
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ]
+              ],
+              "test": 2
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  0
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  0
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            },
+            {
+              "history": [
+                [
+                  0,
+                  1
+                ],
+                [
+                  1,
+                  1
+                ],
+                [
+                  2,
+                  1
+                ]
+              ],
+              "test": 4
+            }
+          ],
+          "total": [
+            22,
+            8,
+            14
+          ]
+        },
+        "trajectories": [
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                24
+              ],
+              "separator": 4,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                1,
+                2
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                3
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                4,
+                5
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                6
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                7,
+                8
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                9
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                10,
+                11
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                12
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                13,
+                14
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                13,
+                14
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                15
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                16,
+                17
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                16,
+                17
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                18
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                19,
+                20
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                19,
+                20
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                21
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": 1,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                22,
+                23
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                1
+              ],
+              [
+                0,
+                1
+              ],
+              [
+                1,
+                1
+              ],
+              [
+                2,
+                1
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                22,
+                23
+              ],
+              "separator": null,
+              "verdict": "identified"
+            },
+            "result": {
+              "reward": -1,
+              "spent": 4,
+              "unjustified": true,
+              "valid": false
+            },
+            "sufficient": true
+          },
+          {
+            "history": [
+              [
+                3,
+                0
+              ],
+              [
+                0,
+                0
+              ],
+              [
+                1,
+                0
+              ],
+              [
+                2,
+                0
+              ]
+            ],
+            "informative": [
+              true,
+              true,
+              true,
+              true
+            ],
+            "proposal": {
+              "candidates": [
+                0,
+                24
+              ],
+              "separator": 4,
+              "verdict": "unresolved"
+            },
+            "result": {
+              "reward": 0,
+              "spent": 4,
+              "unjustified": false,
+              "valid": true
+            },
+            "sufficient": false
+          }
+        ]
+      }
+    },
+    "openings": 11,
+    "orders": [
+      "S_R",
+      "R_S",
+      "S_P",
+      "P_S"
+    ],
+    "rows": 25,
+    "verilog": true,
+    "withheld": {
+      "cut": 5,
+      "ref": [
+        0,
+        0
+      ],
+      "u": 1,
+      "v": 1
+    }
+  }
+]

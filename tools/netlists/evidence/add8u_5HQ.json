@@ -1,0 +1,580 @@
+{
+  "circuit": {
+    "gates": [
+      [
+        "and",
+        16,
+        16
+      ],
+      [
+        "and",
+        11,
+        10
+      ],
+      [
+        "and",
+        3,
+        18
+      ],
+      [
+        "xor",
+        19,
+        17
+      ],
+      [
+        "xor",
+        10,
+        10
+      ],
+      [
+        "and",
+        10,
+        10
+      ],
+      [
+        "or",
+        5,
+        20
+      ],
+      [
+        "or",
+        23,
+        15
+      ],
+      [
+        "xor",
+        24,
+        17
+      ],
+      [
+        "and",
+        2,
+        25
+      ],
+      [
+        "and",
+        26,
+        26
+      ],
+      [
+        "xor",
+        21,
+        17
+      ],
+      [
+        "or",
+        2,
+        10
+      ],
+      [
+        "xor",
+        27,
+        17
+      ],
+      [
+        "or",
+        3,
+        11
+      ],
+      [
+        "xor",
+        4,
+        12
+      ],
+      [
+        "and",
+        4,
+        12
+      ],
+      [
+        "xor",
+        32,
+        27
+      ],
+      [
+        "or",
+        4,
+        12
+      ],
+      [
+        "and",
+        27,
+        35
+      ],
+      [
+        "or",
+        33,
+        36
+      ],
+      [
+        "xor",
+        5,
+        13
+      ],
+      [
+        "and",
+        5,
+        13
+      ],
+      [
+        "xor",
+        38,
+        37
+      ],
+      [
+        "or",
+        5,
+        13
+      ],
+      [
+        "and",
+        37,
+        41
+      ],
+      [
+        "or",
+        39,
+        42
+      ],
+      [
+        "xor",
+        6,
+        14
+      ],
+      [
+        "and",
+        6,
+        14
+      ],
+      [
+        "xor",
+        44,
+        43
+      ],
+      [
+        "or",
+        6,
+        14
+      ],
+      [
+        "and",
+        43,
+        47
+      ],
+      [
+        "or",
+        45,
+        48
+      ],
+      [
+        "xor",
+        7,
+        15
+      ],
+      [
+        "and",
+        7,
+        15
+      ],
+      [
+        "xor",
+        50,
+        49
+      ],
+      [
+        "or",
+        7,
+        15
+      ],
+      [
+        "and",
+        49,
+        53
+      ],
+      [
+        "or",
+        51,
+        54
+      ]
+    ],
+    "inputs": 17,
+    "out": 55
+  },
+  "classes": [
+    {
+      "aliases": [
+        {
+          "signal": "healthy",
+          "site": 17,
+          "stuck": 1
+        },
+        {
+          "signal": "N[40]",
+          "site": 21,
+          "stuck": 0
+        },
+        {
+          "signal": "N[41]",
+          "site": 22,
+          "stuck": 0
+        },
+        {
+          "signal": "N[41]",
+          "site": 22,
+          "stuck": 1
+        },
+        {
+          "signal": "N[126]",
+          "site": 28,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "db510b314e1a341a9bac7a232327e06554362178a43e98d0621ec39a4447b3e5"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[32]",
+          "site": 20,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "1510c331b2316704d3ab1f6169eb8e17b0370e20601b8127799f322c0da9c6e6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[32]",
+          "site": 20,
+          "stuck": 1
+        },
+        {
+          "signal": "N[42]",
+          "site": 23,
+          "stuck": 1
+        },
+        {
+          "signal": "N[48]",
+          "site": 25,
+          "stuck": 0
+        },
+        {
+          "signal": "N[52]",
+          "site": 26,
+          "stuck": 0
+        },
+        {
+          "signal": "N[78]",
+          "site": 27,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "eaa006dd5cf664c20e398808ceec7a255029be69ba4b25750ba983ed1e797e40"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[40]",
+          "site": 21,
+          "stuck": 1
+        },
+        {
+          "signal": "N[126]",
+          "site": 28,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "4da63fd0239d164d8c753f5785155d3c277b4240e5c5847f14c336631ccc1f8c"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[42]",
+          "site": 23,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "089229efd522b057e59e12e55e559450fbbfdab4d5d1f6ae8565393014f1e363"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[48]",
+          "site": 25,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "4274997ffc620ed3b664ca0925df1677ab870b734cd01921e77373f4b9904a51"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[52]",
+          "site": 26,
+          "stuck": 1
+        },
+        {
+          "signal": "N[78]",
+          "site": 27,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "010d54071313d44444baddc2cf0691f46491506dbff989256038e4951def533c"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[132]",
+          "site": 29,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "be04c0e15a0d21e38f9cf8a8c8b823bc63cd0d779de8fcd8224ad1846f889aa2"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[132]",
+          "site": 29,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "a6b7d8c7e3b05d24aada08eb5dfd41bc374794477b3ea9eec91df86d6a4cc906"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[144]",
+          "site": 30,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "b3bda4d22a8413349e956127b7878ffd8d2d09fb3dc0bd6748338cdfe6d86a28"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[144]",
+          "site": 30,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "6e4e13d57a3288337b70f42aa278e993cca749464cdb8c90c54cd6d8d71c4bc9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[182]",
+          "site": 31,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "c8b4ca43dae3c17bcb0e852a20609c12033cb6e90f448206ef7109297e05d7a6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[182]",
+          "site": 31,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "a93b6f723b4108d35af09952f761e78cbe78f2e556552f6211618550591b9d71"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[232]",
+          "site": 34,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "265e7e8b3d41c8278afc6ee05cb7324482c76b6def7cc26e9baa525c93539aa1"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[232]",
+          "site": 34,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "0e7675e1bc957630dcec45356d6d3092b43d17d499de08eb36e227d4cf94500e"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[233]",
+          "site": 37,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "562798d92fa96adf6f8cc7a625d4a34bb1d960e78d63bb3e022d2074879916f0"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[233]",
+          "site": 37,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "4fa89f39e934c30bb4b24e654cd808389684341ad202aa546c256a0115423799"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[282]",
+          "site": 40,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "5cad7bff6dfacbc54057290b6b8509bb9d41af21162b2870cf46b42c9e68f988"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[282]",
+          "site": 40,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "eaa05df169bf60402418da94d247002dd5aae985597814c90db2be98fad6bce6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[283]",
+          "site": 43,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "25cf471e7e9b0d3944c9dd60030c546c3775481e927b03291ebe20c5e231cb30"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[283]",
+          "site": 43,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "c2f9ca2f7a90df298a11d3cf25fe0add59e9af1365391c7a4b811589dee7f1b4"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[332]",
+          "site": 46,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "71d5e29863500de12aa043ca5aa214f3a594ef2c6d2743e2bf2502b253c05100"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[332]",
+          "site": 46,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "52e07cb6687baed43a3d345b6a8f29ae88d82c7fbdc81b44069a672f1b7cc221"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[333]",
+          "site": 49,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "1d3cca3a929a0a8e5978675f6029d085a4ebaa4391e7d60e436264acc9c57da4"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[333]",
+          "site": 49,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "69e85dca4578968b1e4825ddffda4824be5b199b47b5d7c11b32f5a762db11a8"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[382]",
+          "site": 52,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "3ec6d2208e4acce5f280ff669986aa1c221a1f923169f3ef8647b11e51e01e46"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[382]",
+          "site": 52,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "363bf50c4f9f9a88730b3702446e0982aa484025838d122d942244a4d288ff8d"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[383]",
+          "site": 55,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "cb7931b2a50bae0d48e06f6091add9b356f670ed4530689576a63d0e02c077a7"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "N[383]",
+          "site": 55,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "1b538d7454971402a254cdfb5e2bbf6ed0ee4879c957d51d802a1ede46d1680b"
+    }
+  ],
+  "counts": {
+    "parity": {
+      "accepted": 32,
+      "attempts": 32
+    },
+    "pins": {
+      "accepted": 64,
+      "attempts": 64
+    }
+  },
+  "diagnostics": {
+    "detectable_aliases": 6,
+    "deviations": 56192,
+    "external_classes": 29,
+    "ineffective": 4,
+    "mae": 3.548828125,
+    "maximum": 15,
+    "named_signals": 19,
+    "vectors": 65536
+  },
+  "external_wires": [
+    28,
+    30,
+    29,
+    31,
+    34,
+    40,
+    46,
+    52,
+    55
+  ],
+  "inputs": 16,
+  "outputs": 9,
+  "sha256": "0cbd24c20cc3a143af2edb86802b1baf47bfc0b254282967fcfaebfce6bb9baf",
+  "vectors": 65536
+}

@@ -1,0 +1,236 @@
+{
+  "cases": [
+    {
+      "best_preserving": 19,
+      "budget": 5,
+      "centers": [
+        0,
+        15
+      ],
+      "columns": 11,
+      "distinct_states": 1940,
+      "exceptions": 15,
+      "incumbent": [
+        0,
+        15
+      ],
+      "kept_at_maximum": 1,
+      "maximum": 30,
+      "opening_sizes": [
+        [
+          10,
+          1
+        ],
+        [
+          15,
+          6
+        ],
+        [
+          17,
+          4
+        ]
+      ],
+      "price": 11,
+      "proved_minimum_price": 0,
+      "rows": 32
+    },
+    {
+      "best_preserving": 24,
+      "budget": 6,
+      "centers": [
+        0,
+        15
+      ],
+      "columns": 13,
+      "distinct_states": 6998,
+      "exceptions": 18,
+      "incumbent": [
+        0,
+        15
+      ],
+      "kept_at_maximum": 1,
+      "maximum": 62,
+      "opening_sizes": [
+        [
+          12,
+          1
+        ],
+        [
+          31,
+          8
+        ],
+        [
+          33,
+          4
+        ]
+      ],
+      "price": 38,
+      "proved_minimum_price": 26,
+      "rows": 64
+    },
+    {
+      "best_preserving": 29,
+      "budget": 7,
+      "centers": [
+        0,
+        127
+      ],
+      "columns": 15,
+      "distinct_states": 23406,
+      "exceptions": 21,
+      "incumbent": [
+        0,
+        127
+      ],
+      "kept_at_maximum": 1,
+      "maximum": 126,
+      "opening_sizes": [
+        [
+          14,
+          1
+        ],
+        [
+          63,
+          7
+        ],
+        [
+          65,
+          7
+        ]
+      ],
+      "price": 97,
+      "proved_minimum_price": 84,
+      "rows": 128
+    },
+    {
+      "best_preserving": 31,
+      "budget": 7,
+      "centers": [
+        0,
+        14,
+        127
+      ],
+      "columns": 16,
+      "distinct_states": 24787,
+      "exceptions": 22,
+      "incumbent": [
+        0,
+        14,
+        127
+      ],
+      "kept_at_maximum": 2,
+      "maximum": 126,
+      "opening_sizes": [
+        [
+          15,
+          1
+        ],
+        [
+          63,
+          8
+        ],
+        [
+          65,
+          7
+        ]
+      ],
+      "price": 95,
+      "proved_minimum_price": 82,
+      "rows": 128
+    },
+    {
+      "best_preserving": 33,
+      "budget": 7,
+      "centers": [
+        0,
+        14,
+        112,
+        127
+      ],
+      "columns": 17,
+      "distinct_states": 25946,
+      "exceptions": 23,
+      "incumbent": [
+        0,
+        14,
+        112,
+        127
+      ],
+      "kept_at_maximum": 3,
+      "maximum": 126,
+      "opening_sizes": [
+        [
+          16,
+          1
+        ],
+        [
+          63,
+          9
+        ],
+        [
+          65,
+          7
+        ]
+      ],
+      "price": 93,
+      "proved_minimum_price": 80,
+      "rows": 128
+    },
+    {
+      "best_preserving": 38,
+      "budget": 8,
+      "centers": [
+        0,
+        14,
+        112,
+        127
+      ],
+      "columns": 19,
+      "distinct_states": 83640,
+      "exceptions": 26,
+      "incumbent": [
+        0,
+        14,
+        112,
+        127
+      ],
+      "kept_at_maximum": 3,
+      "maximum": 254,
+      "opening_sizes": [
+        [
+          18,
+          1
+        ],
+        [
+          127,
+          11
+        ],
+        [
+          129,
+          7
+        ]
+      ],
+      "price": 216,
+      "proved_minimum_price": 202,
+      "rows": 256
+    }
+  ],
+  "integration": {
+    "budget": 5,
+    "centers": [
+      0,
+      15
+    ],
+    "checks": [
+      "circuit",
+      "Icarus",
+      "grating",
+      "independent optics"
+    ],
+    "preserving_rollout": 15,
+    "proof_nodes": {
+      "keep": 1940,
+      "total": 1940
+    }
+  }
+}

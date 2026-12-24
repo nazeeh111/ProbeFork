@@ -1,0 +1,20 @@
+enumeration.tsv all reported trade, orbit and row-count columns agree
+5 tests. Minimum rows {'gap': 10, 'benefit': 10, 'disjoint': 12, 'gap_disjoint': 14, 'benefit_disjoint': None} matched ordered pairs 19590876
+max_gap (Fraction(1, 8), 16)
+max_penalty (Fraction(1, 14), 14)
+max_joint_penalty (Fraction(1, 28), 14)
+all ratios, signs and counts agree 705792 uncertainty gaps
+normalized entropy and size gaps, in units log2(27/16) and 2 respectively [Fraction(1, 20), Fraction(1, 18), Fraction(1, 16), Fraction(1, 14), Fraction(1, 12), Fraction(1, 8)]
+eighteen.tsv all reported trade, orbit and row-count columns agree
+six.tsv all reported trade, orbit and row-count columns agree
+6 tests. Minimum rows {'gap': 16, 'benefit': 18, 'disjoint': 18, 'gap_disjoint': None, 'benefit_disjoint': None} matched ordered pairs 13232454320
+41 reported witness and cost records checked from labeled projections
+hierarchy seed and two common policies agree. Conditional histories checked through k=5 90
+all 80 last-purchase entries, forced counts, fixed and adaptive costs and convex hinges agree
+simultaneous information witness lifted through k=7, including convex hinges
+(2249810405, 2250596825) all lifts checked through k=6 conditional histories 301
+(3458189184, 3348090384) all lifts checked through k=6 
+(3894318976, 3784220176) all lifts checked through k=6 
+(2452219244218237078, 2452219437491765353) all lifts checked through k=6 
+(4629713155826723945, 4629712962553195670) all lifts checked through k=6 
+(6829711367870825, 6829518094342550) all lifts checked through k=6 

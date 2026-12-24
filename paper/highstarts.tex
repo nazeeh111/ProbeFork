@@ -1,0 +1,227 @@
+\section{Minimum width for a change in both value and optimal start}
+\label{app:highstarts}
+
+\begin{proposition}\label{prop:highstarts}
+For every $k\ge3$, the minimum width permitting unequal optimal counts
+and disjoint optimal openings in the same pair at budget $k+1$ is $k+4$.
+We require binary tests, a uniform prior, distinct complete words,
+one replaced column, matching labeled counts through order $k$, matching
+profiles of every subset and $D_A(i)=D_B(i)$ for every named row.
+The best fixed count can be two at this width.
+\end{proposition}
+
+\begin{proof}
+The lower bound follows from Theorem~\ref{thm:named}.
+The parity lift gives common optimal openings. Here we keep a
+single copy of a seven-test example. When there are at least
+six extra bits, certifying a row of this copy requires reading
+all of them. Opening with any one of them sacrifices other successes.
+
+\paragraph{Seed.}
+Let $d=k-3$. Use ordinary bits $0,\ldots,5$ forming a word
+$w=8x+f$ with $x,f\in\{0,\ldots,7\}$, then $d$ bits $z$,
+then the replacement $e$. Bit zero is least significant. A doubleton
+at $(w,z)$ has two rows, one of each $e_A$ reading. Set
+$e_B=1-e_A$ at changed sites and $e_B=e_A$ elsewhere.
+Write $\pi$ for binary parity. At $z=0$ use these sites,
+leaving the rest empty.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+$w$ & Rows & Changed\\
+\midrule
+$8x+7$, all $x$ & singleton, $e_A=\pi(x)$ & yes\\
+$0,56$ & singleton, $e_A=1$ & no\\
+$3,6,11,14,20,26,29,37,41,46,51,59,62$ & doubleton & yes\\
+$2,4,25,40,42,44,50,58,60$ & doubleton & no\\
+\bottomrule
+\end{tabular}
+\end{center}
+On these 54 rows with four purchases, A can start with $e$ and
+use test 4 on zero, test 3 on one, attaining four and two
+successes respectively. B can start with test 3. Both strategies
+are optimal by the finite checks below.
+
+\paragraph{Additional sites.}
+At each $z\ne0$, put a changed singleton with
+$e_A=\pi(x)\oplus\pi(z)$ at each $8x+7$. Fill every other
+site with a doubleton, unchanged at $0,56$ and changed elsewhere.
+For $d=1$ delete the four doubletons at $w=24,26,28,30$ on
+this new slice. For $d\ge2$ use the following deletions.
+
+Split the $z$ coordinates into consecutive blocks 0 and 1 of
+lengths $\lfloor d/2\rfloor,\lceil d/2\rceil$. On side
+$\beta\in\{0,1\}$ call block $\beta$ the marker and the
+other block the payload. Use $w_0=1$ and $w_1=25$. Group
+the payload positions into consecutive triples. If a final group
+is short, replace it by the last three payload positions, or
+by the entire payload if its length $s$ is less than three.
+There are $\lceil s/3\rceil$ distinct groups, at most the marker
+length. Number them from zero. For group $i$ start at $w_\beta$
+with marker the $i$th unit vector and payload zero. Vary the three
+bits of the group to give a face of eight sites. For $s=2$
+include old test 5 as the third bit. For $s=1$ include old
+tests 1 and 5. Delete the seven doubletons other than the starting
+one. Call the starting doubleton the retained pair. Faces on the
+same side have distinct markers. The sides are disjoint since bits
+3 and 4 of $w_\beta$ both equal $\beta$.
+
+\paragraph{Finite checks.}
+For $0\le d\le5$, \file{tools/highstarts} checks the labeled
+counts through order $k$, and profiles and named successes at
+every order. Give an assignment fixing $k+1$ bits score one
+if it has exactly one row, zero otherwise. At lesser depth take
+the largest sum of child scores over the unfixed tests. At the
+root retain every possible sum. For the specified second purchases
+in A use the corresponding sums at depth one. The best fixed
+count is two throughout. The table reports every prescribed
+score, using one entry for all $z$ bits since they agree here.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{A} & \multicolumn{3}{c}{B}\\
+\cmidrule(lr){3-5}\cmidrule(l){6-8}
+$d$ & $N$ & Tests 0--5 & $z$ & $e$ & Tests 0--5 & $z$ & $e$\\
+\midrule
+0 & 54   & $5,5,3,5,5,5$ & -- & 6 & $5,5,3,5,5,5$ & -- & 4\\
+1 & 166  & $6,5,3,7,7,7$ & 6 & 8 & $6,5,3,7,7,7$ & 5 & 6\\
+2 & 386  & $9,5,7,9,9,5$ & 8 & 10 & $9,5,7,9,9,5$ & 7 & 8\\
+3 & 866  & $9,7,7,9,9,5$ & 8 & 10 & $9,7,7,9,9,5$ & 7 & 8\\
+4 & 1826 & $9,9,7,9,9,5$ & 8 & 10 & $9,9,7,9,9,5$ & 7 & 8\\
+5 & 3746 & $9,9,7,9,9,7$ & 8 & 10 & $9,9,7,9,9,7$ & 7 & 8\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Matching for $d\ge6$.}
+Deletions now vary only payload bits. Doubletons contribute
+both readings. Omitting any of the $k$ bits of $(x,z)$ cancels
+the changed singleton contribution by parity. Once all are
+included, any additional bit of $f$ separates the two singleton
+colors, giving identical profiles after adding $e$. For $(x,z,e)$
+alone the only mixed singleton cells before $e$ are $z=0$,
+$x=0,7$. Each has four doubletons, one unchanged singleton
+reading one and one changed singleton. The changed readings
+are opposite, so exchanging them preserves the profile.
+
+For the named match use the mixed-cell criterion of
+Appendix~\ref{app:named-proof}. A mixed ordinary cell containing
+a changed singleton at $f=7$ and any unchanged seed site also
+contains the corresponding changed singleton at $z=0$. The seed
+criterion supplies both required doubletons. An unchanged site
+outside the seed is a doubleton at $f=0$. In a cell with a
+changed singleton all three $f$ bits are then free, so at that
+unchanged site's $(x,z)$ we also have the changed doubleton
+at $f=6$. It remains to pair an unchanged singleton in the seed
+with a changed doubleton. Inside the seed the criterion already
+holds. Outside it, the unchanged singleton's $w$ at the changed
+doubleton's $z$ supplies an unchanged doubleton.
+
+\paragraph{Only two kinds of success for $d\ge6$.}
+Pad paths to $k+1$ distinct tests, leaving three bits free.
+We show that every successful leaf either fixes all $z$ bits
+to zero or isolates a member of a retained pair by leaving
+precisely its three payload positions free.
+
+If $e$ is omitted, only a singleton can succeed. A changed
+singleton requires every $(x,z)$ bit because the sites at $f=7$
+cover every such assignment. On a nonzero slice the other two
+free bits of $f$ would give three more sites, at least one
+still occupied. An unchanged singleton requires every $z$ bit
+because its $w$ has a doubleton on every other slice.
+
+Now suppose $e$ is fixed. On a fixed nonzero slice, three old
+bits remain free. If $f$ is fixed at 7, parity gives four
+compatible rows. Otherwise at least four of the eight sites
+have $f\ne7$, and at most two sites in a slice are deleted.
+With two $z$ bits free, at least three nonzero slices occur.
+The two old sites in each such slice differ in one bit.
+With $f$ fixed at 7 they give one matching singleton. Otherwise
+at least one site is a doubleton, since the two possible deleted
+words differ in two bits and neither is adjacent to $f=7$.
+
+With one $z$ bit free, take a nonzero slice. Its four old sites
+form a square. If all have $f=7$, parity supplies two rows.
+If two have $f=7$, these give one row and the two adjacent
+sites are doubletons. If just one has $f=7$, its two neighbors
+are doubletons. Otherwise at least two doubletons remain.
+
+Finally let all three free bits be in $z$. For $f=7$ parity
+again suffices. For $f\ne7$ and $w\notin\{1,25\}$ there are
+at least seven doubletons. At $w=w_\beta$, if any
+marker bit is free, four of the eight sites have even marker
+parity. At least three of these are nonzero slices with
+doubletons. With the marker fixed only a designated marker
+can have deletions. Its seven deleted sites lie on one
+three-dimensional face. Any other three-dimensional face
+meets it in at most four sites. Only the designated face can
+therefore isolate a row.
+
+\paragraph{Values and openings for $d\ge6$.}
+Let $T$ count the faces. The number of seed successes is at
+most six in A or five in B. Restrict to $z=0$, simulate those
+answers for free and truncate after four other purchases.
+Every seed success survives since its path reads every $z$ bit.
+This preserves any prescribed seed opening. The other successes
+number at most $2T$.
+
+Start A with the specified two purchases and B with test 3.
+The last of these purchases is test 3 or 4, whose answer $\beta$
+distinguishes the sides. Read its marker. If this selects a
+face, buy every remaining test except its three payload bits.
+Both rows in that pair succeed. Otherwise read the remaining
+$z$ bits and continue the seed tree at zero. Thus the optima
+are $6+2T$ and $5+2T$. Each $z$ bit belongs to a designated
+triple, so starting with it precludes both successes on at least
+one face. Any optimal opening must therefore be optimal on the
+seed. These openings are disjoint.
+
+A fixed batch may also be padded to the budget. If it includes
+all $z$ bits, it certifies exactly the seed successes for its
+four other tests. Otherwise its three omitted positions must be
+the triple of a retained pair to have any success. Each triple
+occurs once within a side and the two payloads are disjoint.
+Thus the best fixed count remains two.
+\end{proof}
+
+\begin{corollary}[Adaptive gain with matching named successes]
+\label{cor:highstarts}
+Under Proposition~\ref{prop:highstarts} at width $k+4$ and
+budget $k+1$, let $F>0$ be the best fixed count. In a single
+family with unequal values and disjoint openings, both ratios
+$V_A/F$ and $V_B/F$ can be asymptotic to $\binom{k+4}{3}$,
+the universal upper bound.
+\end{corollary}
+
+\begin{proof}
+A successful path uses a set of tests that certifies its row.
+Extend this set to $k+1$ tests. The union of the fixed successes
+over all such sets therefore covers every adaptive success.
+There are $\binom{k+4}{3}$ sets, each contributing at most $F$ rows.
+The comparison here fixes a hard deadline and counts successes.
+In stochastic Boolean function evaluation the adaptivity gap
+instead compares expected test costs \citep{hellerstein2022gaps}.
+
+For $d=k-3\ge15$ change just the block lengths and face assignment
+above. Choose the smallest $p$ between 3 and $\lfloor d/2\rfloor$
+with $2^{p-1}\ge\binom{d-p}{3}$ and put $s=d-p$.
+The balanced split works at $d=15,16$, and increasing both block
+lengths by one doubles capacity while the triple count grows by
+a factor $(s+1)/(s-2)\le2$. Since $s\ge p$, the opposite
+capacity also suffices. On each side use \emph{every} payload
+triple. Match triples in lexicographic order to distinct odd-parity
+marker words on that side in increasing integer order.
+
+The argument used only distinct markers of odd parity, coverage
+of every payload bit and a single use of each chosen triple.
+Thus, with $T=\binom{p}{3}+\binom{s}{3}$, we have
+\[
+ N=54+120(2^d-1)-14T,\qquad
+ F=2,\qquad V_A=6+2T,\qquad V_B=5+2T .
+\]
+Finally $p=O(\log d)$ since for large $d$ one may take
+$1+\lceil\log_2\binom d3\rceil$ in the defining inequality.
+Thus $T\sim\binom{k+4}{3}$, proving the claim. Both adaptive
+success probabilities are $\Theta(d^3/2^d)$ and their absolute
+difference is $1/N$.
+\end{proof}

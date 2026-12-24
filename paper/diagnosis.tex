@@ -1,0 +1,47 @@
+\subsection{Which diagnoses did the selector miss?}
+\label{sec:missed}
+
+The distinction in Section~\ref{sec:prices} gives a retrospective audit of
+the 29,203,456 main numerical episodes. We computed both individual prices
+on every menu and checked them against a separate enumeration tracking
+the union of cases that can be solved or missed at each attainable count.
+A third check enumerated fixed subsets to verify the minimum depth for
+each case. Across 11,264 menu--budget combinations with 184,832 candidate
+positions, the counts of impossible, costly, optional and mandatory
+positions were 13,369, 14,801, 42,898 and 113,764 respectively.
+These are repeated evaluations of fixed systems, with no independence
+assumption across positions.
+
+\begin{table}[ht]
+\centering\small
+\caption{Primary optical trials with the direct paired selector and
+the exact reader. Each position is evaluated on all twelve checkpoints.
+``Missed'' means that the final survivor set still admits a split.
+Status is defined by the set of count-optimal trees before any purchase.}
+\label{tab:missed}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Initial status & Trials & Certified & Missed \\
+\midrule
+\readrows{generated/missed}
+\bottomrule
+\end{tabular}
+\end{table}
+
+Of the 72,690 missed optical cases, 20,700 were impossible at the
+outset. For the remaining 51,990, we located the first purchase
+after which even a policy designed to save that one row could no
+longer do so. The counts were 14,126, 21,109, 11,130 and 5,625 in
+order of purchase. Only the longer budget contributes to the fourth
+count. These times do not identify an optimal action without
+knowledge of the true row.
+
+Every optimum certifies 160,284 mandatory and 26,400 optional cases
+over the same trials. The trained policy missed 18,721 mandatory cases
+but certified 657 more optional cases than the optimal count allocation,
+as well as 4,450 costly cases. The net deficit was therefore
+$18{,}721-657-4{,}450=13{,}614$. The observed improvement of 1,863
+certificates over conventional RL consists of 1,531 additional mandatory
+and 593 additional optional successes, offset by 261 fewer costly
+successes. This describes the realized difference, with its uncertainty
+as in the primary contrast.

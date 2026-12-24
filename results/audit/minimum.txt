@@ -1,0 +1,15 @@
+seed=16  prefix=deb  all final-purchase scores verified
+seed=10  prefix=eca  all final-purchase scores verified
+m=4  all 65535 nonempty supports  61418 labeled pair-count laws
+k=2  m=4  adaptive=8/8 each  common sum=8/16
+k=2  m=5  seed=16  adaptive counts=(5, 4)
+k=2  m=5  seed=10  adaptive counts=(7, 6)
+k=3  m=5  adaptive=16/16 each  common sum=16/32
+k=3  m=6  seed=16  adaptive counts=(10, 8)
+k=3  m=6  seed=10  adaptive counts=(14, 12)
+k=4  m=6  adaptive=32/32 each  common sum=32/64
+k=4  m=7  seed=16  adaptive counts=(20, 16)
+k=4  m=7  seed=10  adaptive counts=(28, 24)
+k=5  m=7  adaptive=64/64 each  common sum=64/128
+k=5  m=8  seed=16  adaptive counts=(40, 32)
+k=5  m=8  seed=10  adaptive counts=(56, 48)

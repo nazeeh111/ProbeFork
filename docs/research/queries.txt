@@ -1,0 +1,599 @@
+Additional mathematical prior-art queries, 19 December 2026. Each line lists the index, batch ID and query.
+Web q1 same entropy vector entropy profile nonisomorphic distributions conditional entropy of every subset adaptive decision trees guessing
+Web q1 same marginal distributions up to permutation all subsets probability distribution ambiguities identical entropy profile partitions discrete variables
+Web q1 adaptive vs nonadaptive hypothesis identification decision tree probability of identification budget maximizing singleton leaves
+Web q2 "same entropy" "all subsets" different joint distributions information diagrams
+Web q2 "same entropy vector" "distributions" structure entropy functions characterize joint entropy
+Web q3 "same information" entropy "different" structure triadic dyadic James Crutchfield
+Web q3 "same entropy profile" distribution distinguish entropy vectors characterizing random variables
+ArXiv l1 adaptive hypothesis testing budgeted decision tree maximize probability of identification target expected hypothesis exact identification
+Web q4 James Crutchfield "Multivariate Dependence beyond Shannon Information" Dyadic Triadic
+Web q5 same entropy functions different network coding capacities correlated sources Chan Grant
+ArXiv q6 same entropy vector "different" guessing probability probability distributions entropy profile equality all subsets variables limitations non-Shannon entropy
+Web q7 "dependency diffusion" "dyadic" information beyond Shannon examples entropy distinguish binary
+Web q8 "same entropy" "binary variables" distributions isomorphic structure Shannon information profile nonisomorphic marginals
+Web q9 "same entropy functions" "different" distributions multiple random variables probability distribution identical information diagrams guessing
+Web q10 "higher-order interactions and their duals" parity camouflage binary examples primary
+Web q11 "same entropy vector" "entropy function" network coding correlated sources Thakor Chan Grant examples
+Web q12 "same entropy vectors" different distributions multisets entropy profile characterize distributions binary entropy functions all subsets
+Web q13 "same information diagram" distinguish distributions isomorphic variables Shannon measure entropy joint probabilities different
+Web q14 "dyadic" "triadic" "Shannon" James Crutchfield dit package different distributions Blackwell order
+Web q15 Chan Yeung "quasi-uniform" random variables entropy functions group law combinatorial characterization
+Web q16 "adaptive" "quasi-uniform" guessing random variables information adaptive queries entropy measurements
+Web q17 "Lattice of Information" Shannon lattice random variables partition information elements refinement Li Chong
+Web q18 "equivalent" "partitions" experiment informativeness Blackwell deterministic statistical comparison equivalent relation same information
+Web q19 "The Lattice Theory of Information" Shannon 1953 primary PDF
+Web q20 "A Group Theoretic Model for Information" Li Chong lattice information elements partition random variables arxiv
+Web q21 David Blackwell "Equivalent Comparisons of Experiments" DOI 1953
+Web q22 "quasi-uniform" Chan "group" entropy functions definition entropy equality random variables pdf
+Web q23 Terence H Chan "A Combinatorial Approach to Information Inequalities" DOI 2001
+Web q24 "Small" trades "2" Ghorbani Kamali Khosrovshahi Krotov 8367
+Web q25 "trade" "trades" "smallest" combinatorial designs t-unitrade minimum volume Hwang Krotov proof signed designs
+Web q26 site:arxiv.org "On the volumes and affine types of trades"
+Web q27 "t-equivalent" set systems equal s intersections projection cardinalities equivalent binary arrays trades Hwang
+Web q28 trades discrete tomography orthogonal arrays projection spectra strength "marginal" same all t binary factorial design switch
+Web a1 "budgeted" "identification" fixed budget finite hypotheses adaptive decision tree probability of identification tests
+Web a2 optimal binary decision tree maximize "identification probability" limited number tests decision trees questions finite
+Web a3 "maximizing" "identified" "tests" optimal decision trees fixed budget maximize probability unique identification objects partial
+Web a4 "budgeted" "optimal decision tree" optimal identification probability number of hypotheses distinguish limited budget universal tests
+ArXiv al1 "decision tree" "budget" adaptive identification finite hypothesis problem optimal decision tree tests binary attack budget identify target minimize identification error limited questions
+ArXiv al2 "probability of identifying" "decision tree" maximize success probability "binary" identification hypotheses noiseless active search generalised binary search cost budget
+ArXiv al3 "adaptivity gap" hypotheses adaptive experiment design limited queries decision tree value of information adaptivity gap exact identification
+ArXiv al4 "identical" "marginals" "adaptive" querying finite hypothesis identification decision trees information gain matched families counterexample adaptive vs nonadaptive exact finite hypotheses
+ArXiv al5 "same marginal" "hypotheses" adaptive testing number of queries active learning instance indistinguishability adaptive query complexity
+ArXiv al6 "same" "joint distribution" "non-adaptive" "adaptive" distinguishing adaptivity gap hypothesis decision trees exact identification ambiguity
+ArXiv al7 "identical" information gain all subsets different optimal policy adaptive non-adaptive experiment design restricted observations counterexample Bayesian decision trees higher order dependency
+Web m1 "k-wise indistinguishable" "decision trees" adaptive queries projections k-wise marginals distributions boolean cube
+Web m2 "k-wise indistinguishability" "adaptive" query distributions decision tree k marginals pseudorandomness exact
+Web m3 "k-way marginals" "sparse distributions" support size 2^k identifiability reconstruction mixture products binary
+Web m4 "k-wise" "marginals" "support" "2^k" binary distributions reconstruct distinguish density hypercube low degree
+ArXiv ml1 reconstruction sparse distributions via local marginal distributions learning distributions from low-order marginals binary support uniqueness k-wise marginals sparse moment matching
+ArXiv ml2 reconstructing a point set from its projections binary cube low-dimensional projections uniqueness discrete marginal tables tomography sparse support
+ArXiv ml3 low-degree moments learning mixture of subcubes uniform distribution Boolean hypercube indistinguishable marginal projections sparse
+ArXiv ml4 "exactly matches" low-degree polynomials adaptive decision tree matching decision tree distributions moment matching
+ArXiv ml5 matched marginal distributions adaptive policy discrete test budget model selection higher-order interactions all pairwise marginals oracle gap
+ArXiv ml6 "same marginals" "oracle" "joint" model routing prediction complementarity adaptivity conditional distribution oracle diversity fixed budget model selection
+ArXiv ml7 "identical" projection histograms "adaptive" exact identification pairwise marginals policy experiment design decision tree hierarchical parity noiseless
+ArXiv ml8 "sparse distribution" exact identification learning marginal queries distributions Boolean cube projection lower bound logarithmic support reconstruction
+Web eco1 "adaptive" "non-adaptive" "value of information" observation plans subset observations Krause Guestrin decision trees conditioning maximizing expected reward
+Web eco2 "sequential" "information structure" comparison experiments Blackwell finite horizon garbling dynamic information decision problems adaptation static signals
+Web eco3 adaptive test selection active learning pairwise correlation "adaptivity gap" prior knowledge stochastic submodular maximizing under dependent outcomes same marginals
+Web eco4 "adaptive" "nonadaptive" "same" information acquisition constrained experiment decision trees fixed budget information gain experiments sequential design identifiability
+Web eco5 "Optimal Value of Information" "conditional plans" Krause Guestrin graphical models
+Web eco6 "Adaptive Data Fusion" optimal nonmyopic information acquisition "decision trees" optimal policy active learning loss fixed budget test finite noiseless observation
+Web eco7 "active diagnosis" "budget" "fault identification" maximizing number of faults testing diagnosis under budget tests isolation probabilities sequential
+Web eco8 "maximum" "test cover" singleton subsets unique identification tests maximize distinguish unique items test collection fixed number
+Web opt1 "Randomized Adaptive Test Cover" adaptive bounded depth testing
+Web opt2 "maximize the number of" "distinguished" items tests "test cover" maximizing singleton separated vertices
+Web opt3 "Maximizing" "uniquely identified" binary test selection "sensors" weighted number of nodes identifiable localization fixed budget
+Web opt4 "maximum" unique identification maximizing "singleton" columns binary matrix rows distinctive minimum tests sensor placement
+Web b1 "Greedy Algorithms" "Active Learning" "Optimal Decision Trees" "identification" Generalized Binary Search Dasgupta Nowak approximation query greedy expected cost
+Web b2 "Near-Optimal Bayesian Active Learning with Noisy Observations" EC2 Golovin classes experiments decision trees selection
+Web b3 "Decision Region Determination" active learning generalized binary search adaptive utility decision feasible cost
+Web b4 "Optimal decision trees" general binary tests various "unrestricted" query expected cost NP complete Hyafil Rivest 1976
+Web b5 site:proceedings.mlr.press Javdani near optimal Bayesian active learning decision making value information
+Web b6 "Average-Case Active Learning with Costs" Guillory Bilmes Dasgupta "budget" fixed budget exact identification probability
+Web b7 "fixed budget" "equivalence class determination" "probability" exact active learning adaptive Bayesian test selection noise free utility maximization
+Web b8 site:proceedings.mlr.press "budget" decision region probability active learning information gain test selection cost expected utility
+Web id1 "fixed budget" "identification probability" adaptive tests unique diagnosis ambiguity tests set expected candidate error finite model identification
+Web id2 "maximizing" "identification probability" "decision trees" "20 questions" fixed number of questions adaptive hypothesis discrimination finite noiseless
+Web id3 "maximizing" "probability of correctly identifying" tree twenty questions restricted binary decision tree target hard budget identification binary queries
+Web id4 "optimal decision tree" "budget" uniform depth singleton leaves certificate uncertainty coverage abstain general active learning finite hypothesis
+ArXiv id5 "number of queries" "probability of identifying" "uniform" "decision tree" deterministic binary restricted query 20 questions hypothesis testing guess budget
+ArXiv id6 "failure probability" "unresolved" greedy identification matching pairwise laws experiments "version space" Bayesian active learning candidate target probabilities binary test queries finite state
+ArXiv id7 "identification" depth-bounded decision trees budgeted active learning terminal identification with abstention coverage error-free goal exact identification expected cost
+ArXiv id8 "pure leaves" maximize number pure leaves classification cost-sensitive abstain budget optimal decision tree test features limited depth
+ArXiv rl1 "value of adaptivity" "fixed subsets" "adaptive" experiment design equivalent matched tests information acquisition benchmark identification exact query
+ArXiv rl2 "adaptive feature acquisition" "static" "same" value of adaptivity information gain feature selection optimal policies hard budget conditional predictions acquisition order value
+ArXiv rl3 "active feature acquisition" "greedy" "suboptimal" XOR synergy non-myopic benchmark budget joint selection rule pairwise conditional information gain
+ArXiv rl4 "identical" non-adaptive subset performance matched adaptive policy hidden mechanisms experiment design number of tests query optimal allocation regret fixed set functions
+ArXiv ep1 "marginal entropies" adaptive decision trees information gain same subsets joint entropy vector conditional entropy selection all subsets optimal observations
+ArXiv ep2 "all subsets" "same entropy" information theory identical marginal entropies decisions online adaptivity "fixed" observations
+ArXiv ep3 "entropy vector" "adaptive" "quer" sequential design adaptive probes order information acquisition optimal joint permutation
+ArXiv ep4 "same entropy" "adaptivity" unique identification decision tree "questions" feedback questions information selection expected value fixed
+Web bb1 "Equivalent comparisons of experiments" Blackwell 1953 full pdf experiment more informative garbling blackwell theorem primary page
+Web bb2 "Coarse-Graining and the Blackwell Order" deterministic Blackwell equivalent channels theorem Garbling
+Web bb3 "a combinatorial approach" "null t-design" Frankl Pach number of sets in a null t-design theorem pdf
+Web bb4 "On the structure of" Hwang "trades" 1986 minimum volume 2^t design primary
+Web deck1 "same" "cell sizes" binary arrays joint distributions marginal projection frequency design isomorphic classification arrays generalized aberration test columns designs
+Web deck2 "all projections" factorial designs "projection frequency" isomorphism nonisomorphic multiset level counts two-level designs margins
+Web deck3 "projection type" "same" orthogonal arrays isomorphism "projection" sorted projected design frequencies OA schedule
+Web deck4 "nonisomorphic" "same projections" contingency tables projections margins reconstruction factorial designs binary vectors subsets design
+Web j1 "J-characteristics" "isomorphic" equivalent "absolute" "same" two-level designs nonisomorphic absolute values projections order
+Web j2 "J characteristics" projections "same" "nonisomorphic" designs orthogonal array two levels criterion absolute value minimum aberration
+Web j3 "homometric" "Boolean cube" sets same autocorrelation homometry binary vectors all projections finite abelian groups
+Web j4 "homometric" "binary" design projections joint entropy quasi-uniform arrays autocorrelation reconstruction Z2
+Web j5 Complete enumeration two level orthogonal arrays strength d d+2 Stufken Tang J characteristic projection classification pdf arxiv
+Web j6 "d + 3" "orthogonal arrays" two level strength d enumeration single columns projections classification J-characteristics d+3 factors
+Web j7 "J-characteristics" factorial designs projections orthogonal arrays isomorphism minimum aberration Deng Tang criterion J-characteristics derivation
+Web j8 "homometric" "finite abelian groups" counterexample indistinguishable autocorrelation finite retrieval projection
+Web j9 "Theory of J" "projection justification" "Tang" 401 DOI fractional factorial designs orthogonal arrays
+Web j10 "A projection" "frequency" "generalized resolution" projection frequency tables two-level designs Groemping relative projection counts J
+Web j11 "distribution" "same J-characteristics" two-level fractional factorial designs absolute J-characteristics projection binary design nonisomorphic
+Web tree1 "perfect" classification binary decision tree identical entropy marginal mutual information same distribution different tree depth adaptive querying toy examples
+Web tree2 "Decision Tree" "identical" entropy "lookahead" choice of information gain parity XOR k-wise feature dependencies examples myopic same conditional
+Web tree3 "query complexity" "same" "k-wise" moments lower bound adaptive query trees from matching marginals noiseless concept classes Boolean target distinct
+Web tree4 "adaptive distinguishing sequence" "preset" finite state machines "same" input output sequence budget distinguishing static functions distinguishability no transitions
+Web fsm1 Lee Yannakakis 1994 "Testing finite-state machines: state identification and verification" adaptive preset distinguishing sequence finite-state machines primary
+Web fsm2 Moore 1956 Gedanken experiments on sequential machines adaptive distinguishing sequences original paper distinguishing terminal
+Web fsm3 "Optimal Decision Trees" binary tests "NP-complete" Hyafil Rivest pdf author archive
+Web fsm4 "The Geometry of Generalized Binary Search" Robert Nowak IEEE 2011 binary tests noise free expected costs question selection primary
+Web code1 site:github.com/dit/dit "dyadic" "triadic" distributions examples Python same entropy
+Web code2 site:github.com AFABench CUBE-NM AFAContext tests benchmark dataset acquisition LinusAronsson
+Web code3 site:github.com adaptive "equivalence class determination" "EC2" testing hypothesis Bayesian experimental design version space
+Web code4 site:github.com "Depth or Description" context parity proactive information acquisition adaptive fixed scores
+Web meta1 "Optimal Value of Information in Graphical Models" doi 35 557 JAIR 2009
+Web meta2 "Adaptive submodularity" theory and applications JAIR DOI 2011 pages
+Web meta3 "Geometry of Generalized Binary Search" Nowak 2011 doi pages published
+Web meta4 "Constructing optimal binary decision trees is NP-complete" Rivest Hyafil doi pages 1976
+Web cla1 "budget" "test cover" optimizing number distinguished identifiable individual items maximum singleton identification sensor networks unique signatures
+Web cla2 "number of uniquely identified" "measurements" tests distinguishability sensor placement maximize distinct signatures distinguishable elements
+Web cla3 "maximizing the number" "uniquely identifiable" test selection identifying codes sensor localization static fault signatures budget weighted unidentifiable
+Web cla4 "probability" "unique identification" binary search unresolved uniform membership query test fixed adaptive generalized binary search "noiseless"
+Web metaa "AFABench" "Schütz" ICLR AISTATS benchmark venue 2026 proceedings
+Web metab "Beyond the Low-Degree Algorithm" "Moitra" Sitan Chen proceedings 2019 DOI
+Web metac "Randomized Adaptive Test Cover" authors conference DOI 2006 adaptive test cover
+Web metad "Multiscale structure of more-than-binary variables" Stacey entropy 2017 doi
+Web ad1 "Power of Adaptivity" stochastic submodular cover hypotheses prior decision tree rounds hard instance adaptivity gap selection partial adaptivity queries
+Web ad2 "adaptive submodular" "adaptivity gap" hypotheses "decision trees" Bayesian identification fixed adaptive separation adaptivity useful
+Web ad3 "active hypothesis testing" "adaptivity gain" nonsequential active passive binary hypothesis tests finite N Naghshvar Javidi random responses
+Web ad4 "controlled sensing for multihypothesis testing" causal "fixed sample" advantage open-loop adaptive Nitinawarat Atia Veeravalli
+Web metae "Sequentiality and Adaptivity Gains in Active Hypothesis Testing" IEEE DOI 2013 pages
+Web metaf "Controlled Sensing for Multihypothesis Testing" 2013 volume IEEE doi pages
+Web metag "The power of adaptivity for stochastic submodular cover" "DOI" authors publication
+Web thm1 "Capacity Bounds for Networks with Correlated Sources" Grant Thakor Chan DOI entropy 2017 IEEE transactions Information Theory
+Web thm2 "On the Capacity of Networks with Correlated Sources" Thakor Grant Chan 2013 2014 ISIT DOI 2018
+Web thm3 "Characterising correlation via entropy functions" Chan Grant Thakor earlier example network entropy 2012
+ArXiv lim1 "limited information" "adaptivity gap" stochastic optimization precommitment expected utility distributions known only marginal correlations adaptive probing non-adaptive value oracle
+ArXiv lim2 "marginals" "adaptive" dependent stochastic optimization submodular unknown correlation fixed set function optimal adaptive policy observations sets stochastic probing
+ArXiv lim3 "adaptivity gap" correlated outcomes stochastic tests black-box value oracle conditional adaptive policy selection information gathering
+ArXiv lim4 "expected value" "all subsets" "adaptive policies" Bayesian diagnosis sequential experimental design uncertainty identical information costs
+Web odd1 "odd cardinality" homometric sets "Boolean" cube group elementary abelian same autocorrelation translation finite sets
+Web odd2 "odd" binary vectors "absolute" J-characteristics factorial designs isomorphism absolute Walsh transforms odd run size
+Web odd3 "homometric" pairs "elementary abelian" finite group same interval vectors support difference reconstruction translation
+Web odd4 "odd number" rows binary matrix reconstruct projection histograms marginal frequency unlabeled probabilities sign ambiguity
+Web comp1 "A composition theorem for decision tree complexity" Montanaro weighted query complexity XOR substitution direct cost
+Web comp2 "decision tree" "parity" replacing inputs by XOR gadgets query lower bound random bits simulate adaptive query parity lifting composition classical
+Web comp3 "composition" "parity" "inner function" query complexity XOR gadget simulate deterministic query histories random bits all but final input
+ArXiv comp4 "parity" "last" "simulation" "bit" inner XOR query decision tree block composition random queries cost distributional query complexity
+ArXiv comp5 "XOR gadget" "uniform" reduction bit block query simulation all queries until last parity decision tree complexity randomized XOR composition
+ArXiv comp6 "simulation" "parity function" querying all but one bit simulate inner cost query decision tree composition independent uniform random bits parity hidden outer function
+Web comp7 Anshu Gavinsky Jain Kundu "A composition theorem for randomized query complexity" DOI proceedings archive 2018
+Web krt1 site:arxiv.org Krotov "On the gaps of the spectrum of volumes of trades"
+Web krt2 "On the gaps of the spectrum of volumes of trades" Krotov 2019 DOI Journal Combinatorial Designs
+Web conv1 "majorization" "decision tree" adaptive partition optimizing all entropies binary questions fixed budget indistinguishability experiments convex posterior
+Web conv2 "optimal" "majorization" Rényi entropy queries partition decision tree adaptive response guessing list size maximizing information finite hypotheses
+Web conv3 "Schur-concave" "adaptive" "decision trees" maximization information Bayesian optimal experiment sequential binary probes entropy partition queries
+Web conv4 "all convex" "posterior" decision trees mutual information bounds experiment design marginal entropy fixed subsets adaptive query profiles
+ArXiv conv5 "majorization" "list" "guessing" optimal decisions maximum posterior uncertainty adaptive queries Bayesian experimental design partition conditional entropy
+ArXiv conv6 "fixed" "convex costs" "adaptive" tree optimal partition maximizing information gain response laws all orders test selection entropy additivity
+ArXiv conv7 "list decoding" "adaptive" deterministic binary query noiseless hypothesis identification entropy generalized binary search query complexity matching marginals
+ArXiv conv8 probabilities guessing list posterior affine Blackwell entropy characterization majorization partition conditional decision utility equivalent query channels
+Web conv9 "Tight Bounds on the Rényi Entropy via Majorization" Sason arxiv observed compressed guessing Shannon theorem
+Web conv10 "Maximizing Entropy" "function of random variable" Cicalese Gargano Vaccaro majorization partitions aggregation grouping
+Web conv11 "Karamata" optimal partition "majorization" convex functions balanced integer partition discrete entropy maximizing fixed leaves
+Web conv12 "posterior separable" "decision problems" value of information generalized entropy optimal experiment purchase adaptive "joint" marginals
+Web qifid site:lmcs.episciences.org Boreale Pampaloni 2015 generic information flow Volume issue DOI
+Web sasonverify "Tight Bounds on the Rényi Entropy" Sason DOI 10.3390/e20120896 entropy 896 2018
+
+Web q1 "adaptive attacker" "non-adaptive" quantitative information flow equality attack order conditional entropy optimal strategy deterministic actions
+Web q1 "min entropy" "adaptive attack" quantitative information flow Bayes vulnerability deterministic passive equivalent outputs channels adaptive query leakage equivalence
+Web q1 "adaptive leakage" nonadaptive equivalent measurements same leakage decision tree information flow H gain uncertainty adaptive attacks
+Web q2 "optimal strategies" "deterministic" Boreale guessing entropy quantitative information flow nonadaptive mutual information
+Web q2 "adaptive and non-adaptive" "Boreale" non adaptive action input choose deterministic entropy vulnerability
+Web q3 "adaptivity" "same" "nonadaptive" maximal entropy partition search game testing guessing sparse order adaptive marginals information elicitation
+Web q3 "Adaptive" "same entropy" Shannon cover correlated questions identification with feedback twenty questions fixed budget
+Web q3 "all subset entropies" identical adaptive search attribute selection decision trees multivariate measures information equal
+Web q4 "same entropy vectors" "network" correlated sources indistinguishable distributions extraction Thakor Chan quasi-uniform marginals
+Web q4 "same entropy" "all subsets" marginal PMFs different applications random variables same joint entropies blackwell
+Web qb "optimal" "twenty questions" "at most" candidate set uniform prior query limited sets adaptive binary queries maximizing probability of guessing
+Web qb "weaker" "twenty questions" "adaptive" entropy lower bound restricted questions list optimal queries nonadaptive
+Web qb "adaptive algorithms" "separating systems" non-adaptive family of tests distinguishing adaptive test collection
+Web qc "adaptive" "defective" "transcript" lies non-repeating tests Hamming prefix one error binary adaptive identification nonseparating families
+Web qc non-repeating subset "liars" questions search games identifying response strings one lie adaptive combinatorial query admissible tests
+Web qc "non-repeating" "one lie" binary columns restricted set questions adaptive Ulam search game
+Web qd "adaptive" "identifying codes" Hamming identifying vertices adaptive queries minimum number tests robust with errors
+Web qd "adaptive" "localization" "probe" "hamming distance" binary responses fault tolerant identifying codes systems one error probabilistic graceful degradation
+Web qd Adaptive identifying code disambiguation unknown vertex one lie fixed number rounds identification likelihood
+Web qe "adaptive" "identification" "lies" identifying codes graphs errors balls one faulty processor adaptive identification unreliable query path
+Web qe "adaptive identification" "errors" identifying codes robust adaptive vertices known queries noisy faulty
+Web qe "adaptive" "identification" one lying answer processor diagnosis Karpovsky Lobstein adaptive test ball
+Web qf "codes" "identification" false answer "lie" graph adaptive diagnosis binary tests constrained pool one liar
+Web qf "one lie" "combinatorial search" family of tests non-adaptive containment number choices probability identification guaranteed partial aims subset success
+Web qf "one lie" location faulty vertex adaptive testers Hamming one errors
+Web qg "nonadaptive" "adaptive" "equivalent" sequential optimization utility information actions indistinguishable decision tree "experiment" Blackwell game design maximum information gain
+Web qg experiment sequential nonadaptive equivalent adaptive blackwell finite sets design deterministic pairwise equivalent experiments causal model equivalence information gain history-dependent adaptation
+Web qg "Blackwell" dynamic experiments adaptivity equivalence "information structures" same marginals order experiments adaptive value
+Web qh "Hamming space" "unique" "identifying" adaptive test cover identification budget uncertainty test faults no repetition
+Web qh "adaptive" "identification" defective processor identification budget limited number probes unresolved maximum probability under uniform prior identification full signature one error
+Web qh "adaptive test cover" "noise" distinct probes Hamming distance one error adaptive set cover identifying codes
+Web qi "Comparison of sequential experiments" equivalent nonsequential experiments sequential comparison informativeness dynamic blackwell dependent tests
+Web qi "Sequential experiments" "Blackwell" "adaptive" conditional admissible measurements fixed prior decision maker optimal action sequence menus adaptation
+Web qi "sequential experiments" "information structures" Dynamic Blackwell theorem adaptive information design fixed experiments trees equivalence
+Web qj "dual" "identifying code" faulty vertices adaptive identifying sufficient test one error ball fault-tolerant identifying code graph robust
+Web qj "adaptive" "fault tolerance"  "identifying codes" graph adaptive error-correcting radius-one identifying
+Web qk "distribution" "same posterior" "partitions" experiments entropy same distributions sequential diagnostic testing Blackwell anonymous repeated questions permutations proportions
+Web qk "marginal entropies" "Blackwell" multivariate entropy profiles joint marginals equivalent laws mutual information partial decisions permutation invariant information experiments
+arXiv ql "identical" "marginal" "adaptive identification" experiment general deterministic binary probes fixed budget distinguishability non-adaptive
+arXiv ql "equivalent" "non-adaptive" "adaptive" experiments statistical information sequences optimal experiment as multi-armed bandits Bayesian decision fixed budget shared action
+Web m1 "optimal decision tree" "forced root" regret lookahead best split impurity bounds adaptive identification bad root
+Web m1 "optimal decision trees" first split penalty upper bound bad root regret optimal depth constrained classification forcing feature
+Web m1 "decision trees" "first split" approximation loss fixing root compare to optimal randomized decision tree sensitivity constrained
+Web m2 "shared root" decision trees adaptive optimal feature policies data feature selection root nonanticipativity tied first action
+Web m2 "price of nonanticipativity" common first action value versus perfect-information first action regret model identical scenarios stochastic program
+Web m2 Expected value of perfect information root regret two-stage stochastic programming here-and-now decisions wait-and-see value Birge
+Web m3 "pairs" "same" "marginals" "different" decision trees depth bounded fixed set conditional entropy k-wise indistinguishable data tree partition
+Web m3 "indistinguishable" "decision trees" "k-wise" low-degree distribution entropy binary output all projections max-probability decisions
+Web m3 "non-adaptive" "adaptive" "indistinguishable" partitions "k-wise independence" test query distributions tree marginals
+Web m4 "query" "all subsets" "adaptive" entropy "anonymous" indistinguishable "signal structures" posterior separable information choice complements substitutability minimax regret initial choice
+Web m4 "posterior separable" "all" "same cost" "Blackwell" symmetric permutation equivalent experiments distributions anonymous priors
+Web u1 "budgeted" "diagnosis" "ambiguity" tests failure isolation benchmark decision tree indistinguishable optimal RL github
+Web u1 "fault diagnosis" "diagnostic resolution" adaptive tests reinforcement learning github fault dictionary test matrix optimal diagnosis ambiguous
+Web u1 site:github.com "equivalence class determination" active testing adaptive information under uncertainty certificate
+Web u2 site:github.com "adaptive" "measurement" "identifiability" RL challenge scientific agent distinction mechanisms active identification oracle impossible
+Web u2 site:github.com "adaptive" "testing" "test cover" decision trees detection diagnosis adaptive test selection optimization
+Web u2 site:github.com "adaptive" "diagnosis" declarative finite candidate explanations diagnostic query test budget discriminating observations system
+Web u3 site:github.com "experimental design" sequential "hypotheses" active Bayesian model discrimination distinguishability action spaces Bayesian adaptive budget
+Web u3 site:github.com RL benchmark "learn to experiment" hidden mechanisms oracle experiment inverse design identifiability agent
+Web u3 site:github.com "adaptive" "optimal first" decision tree game worst case queries budget guess guarantee
+Web u4 site:github.com "optimal" "opening" decision tree word game hard mode depth wins guaranteed guess bound adaptive first move information gain
+Web u4 arxiv wordle "maximum probability of winning" optimal strategy identification depth limited number guesses first guess probability successful hidden actions fully solved code github
+Web u5 "adaptive" "nonadaptive" identification "identical" static test descriptions posterior "twenty questions" coding hard cutoff adaptive payoff family of tests
+Web u5 "adaptive" "maximum" identifying codes non-responsive fixed number queries "partial identification" static decision trees number of distinguished rows
+Web u6 "maximum test cover" "singleton" class vertices class distinct equivalent fault isolation maximize number of distinguished objects static sensors "test cover" optimized
+Web u6 "number of isolated" "test cover" maximal identifiable objects singleton classes target budget sensors
+Web u6 "maximum" "unique identification" "test cover" singleton items testing attributes
+Web u7 "adaptive" "diagnostic resolution" test compaction "fault dictionary" dynamic distinguishing input stuck at systems decision tree optimal diagnosis
+Web u7 "adaptive" "probabilistic diagnosis" "ambiguity group" fault isolation optimal decision tree binary diagnostic resolution full-response network probes class probabilities
+Web u8 "active hypothesis testing" "minimax" same first action precedents regret information sequential observation experiments "optimal actions" identical absence of adaptivity
+Web u8 "probability" "hypothesis identification" based active decision region testing budget "probability of success" one bad sensor list
+Web u8 "Bayes" "active hypothesis" "adaptive testing" budget maximization test weights rank certificates exploration stopping diagnosis uncertainty classification
+Web r1 "positive region" "adaptive" "test cost" rough sets decision trees measurement selection sequential bounded classification incomplete positive region feature reduction
+Web r1 "decision table" "positive region" "test cost constraint" maximize rough set sub reduct depth bounded feature selection heuristic
+Web r1 site:arxiv.org "test cost constraint" "positive region" rough set cost sensitive feature selection decision tree
+Web r2 "maximum number of singletons" column selection database uniqueness anonymity quasi identifier attribute sets data privacy optimal subset k-anonymity
+Web r2 "maximize" rate "record uniqueness" attribute selection k-anonymity singling out risk data privacy unique records subsets
+Web r2 privacy identifying rows "singleton" "attribute selection" number of unique records combinations profiling tables
+Web r3 "adaptive fingerprints" uniqueness browser adaptive fingerprinting identifying users subsets attributes decision tree matching anonymity set entropies information gain
+Web r3 "adaptive" "uniqueness" "anonymity" attribute fingerprinting adaptive queries tree relative optimal singleton identification users n guesses
+Web r4 site:github.com rough set cost-sensitive "positive region" test attribute reduction costs constraints decision table Feature selection rough sets
+Web r4 site:github.com "active feature acquisition" "test" diagnosis cost uncertainty informative test decision tree evidence exact dynamic program
+Web ry "Feature selection with test cost constraint" authors doi site:sciencedirect.com OR site:arxiv.org
+Web ry "test cost constraint" "decision trees" feature acquisition sequential three-way decision rough sets positive region incremental optimal classifiers certification with limited queries
+Web rz "test cost constraint" "decision trees" "rough sets" sequential positive region decision tree maximization equivalence diagnosis
+Web rz site:github.com "test cost" "cost-sensitive" Min rough set attribute reductions Coser
+Web rz site:github.com FANS rough set test cost constraint feature selection Coser FAN Min
+Web rk "sequential" "rough set" positive region cost-sensitive "decision tree" rough sets decision lists certainty coverage resource constrained feature selection
+Web rk "positive region" "optimal decision trees" rough sets direct decision table maximum positive region multicriteria planning
+Web h1 "projection frequencies" "nonisomorphic" orthogonal design fractional factorial J-characteristics designs classification frequencies vector projections all subsets equivalent sorted table of projected rows
+Web h1 "nonisomorphic" "same absolute" "J-characteristics" "designs" examples GR resolution J-characters projections same word lengths strength
+Web h1 "two-level" "J-characteristics" "same" properties relationship "projection" designs isomorphic rankings factor subsets signs classification
+Web h2 "trade" equal distributions "Walsh" degree m minus 2 classifications Hamming parity indicators t-trades low volume characterization unitrades orthogonal arrays
+Web h2 "Fourier" signed trades low degree "simple" binary t-trades classification volume of trades m= t+2 projections cube
+Web h2 "t-trades" "Boolean" classification spectrum small volume Frankl null designs majority
+Web h3 "projection" "indistinguishable" discrete tomography finite binary vectors k-deck same distributions reconstruction unlabeled marginals cardinality profile Hamming cube
+Web h3 reconstruction "unlabeled marginals" binary contingency tables distributions all projections unlabeled frequency counts multiset contingency
+Web h3 "distribution" "projection multiplicities" orthogonal arrays J-characteristics isomorphism same unordered levels equivalent permutation discrete
+Web h4 "same" "projection" "same" "frequency distributions" reconstructions non-isomorphic binary words multiset code "projection numbers" identification dimensional tests designs Boolean cube
+Web h4 "Boolean functions" "same autocorrelation" all restrictions on variables projections classes balanced correlation-immune non-equivalent entropy subset binary functions equal magnitudes
+Web h5 "On the Volumes and Affine Types of Trades" arxiv theorem Krotov 2020 smallest volume 3*2^(t-1) characterization simple trades
+Web h5 "On the gaps of the spectrum" Krotov arXiv t-trades theorem v Hamming minimum unitrades
+Web h5 "t-trades" "volumes" simple affine type classification low-volume disjoint support hypercube Krawtchouk
+Web h6 "strength d" "d + 3" "orthogonal arrays" methodology J frequencies arxiv classification independent
+Web h6 "complete enumeration" "d + 2" constraints two-level J-characteristics orthogonal arrays statistical papers DOI arxiv
+Web h6 "orthogonal arrays" "J-characteristics" assignment signs absolute values isomorphism classification relative projections
+Web h7 site:github.com "orthogonal arrays" projection statistics classification source signs J-characteristics oapackage C++
+Web h7 site:github.com "k-wise" "indistinguishable" distributions same projection all binary marginals decisions depth function algorithm
+Web h7 site:github.com "decision tree" "optimal" hidden objects conditional reachability ambiguity twenty questions entropy
+Web h8 "k-wise indistinguishable" "decision trees" limited depth marginals uncertainty distributions nonadaptive vs adaptive tree outcomes distribution theory low degree Paturi
+Web h8 "k-wise indistinguishable" distributions "adaptive" selections queries algorithm matching moments identical size entropy law k+1
+Web b1 "state aliasing" "optimal action" Bayes policy aggregation upper bound partial observability action value average grouped decision contexts POMDP memoryless
+Web b1 "perceptual aliasing" "upper bound" action value aggregate reinforcement learning observation groups optimal decision exact hidden state one step
+Web b1 "state aggregation" "Q*" weighted average actions information loss action value performance loss abstraction POMDP utility first move
+Web b2 "action aliasing" action representations identical observations Bayes risk upper bound "optimal" state aggregation weighted q values hidden goals partially observed policy
+Web b2 "value of information" "perfect information" difference max expected net benefit conditional expectation "partial perfect information" value measures action
+Web b2 "EVPPI" "max" value perfect information partial perfect information unknown parameters first choice expectation maximum formulas online decision analysis POMDP
+Web b3 "symmetry" "action space" equivariant stochastic policies ties unavoidable uniform actions policy optimality machine learning state stabilizer action orbital policy distribution
+Web b3 "optimal policy" permutation equivariant symmetry ties stochastic actions value set pooling multiset feature policy deep sets expressivity randomized choice invariances generalizing actions
+Web b3 "deterministic" "equivariant" optimality stochastic policies impossibility resolving ties action labels anonymity permutation
+Web b4 "upper bound" "distinguishable" graph neural network classification dataset Weisfeiler-Lehman equivalence classes dataset expressivity maximum achievable accuracy count labels aliasing graph benchmark
+Web b4 "upper bound" "maximum achievable accuracy" graph neural network equivalence classes same feature vector distribution graph classification datasets example collisions count aggregation representation power
+Web b5 Littman Cassandra Kaelbling 1995 *Learning policies* QMDP next step perfect observation original paper 1995 pdf
+Web b5 QMDP upper bound fully observable after one step POMDP decision action value directly weighted conditional optimal policies QMDP-net 2017 primary source
+Web b5 site:github.com QMDP policies alpha vector POMDP qmdp solver code optimal belief information upper bound
+Web b7 "1-WL Expressiveness" upper bound empirical exact class membership machine learning signatures graphs best possible outcomes
+Web b7 "GNN" "upper bound" "dataset" "equivalence classes" distinguishable maximum accuracy github WL empirical classification
+Web b7 "theoretical upper bound" "equivalence" classification "Weisfeiler" accuracy dataset graph code github
+Web b8 "QMDP" "upper bound" "perfect" observations first action POMDP QMDP expected utility policy fully observable query after one step
+Web b8 "QMDP" "fully observable after" information gathering limitation belief exploration optimal POMDP action value Adelson
+Web b11 "Learning policies for partially observable" "Q-MDP" Cassandra Kaelbling AAAI proceedings 1995 QMDP pdf Littman
+Web b11 "learning policies for partially observable environments" 1995 Littman AAAI pdf Bellman upper bound QMDP primary author
+Web e1 "partial error correction" "single error" most codewords identifiable protection level fraction codewords distance one
+Web e1 "codes" "fraction of codewords" "minimum distance" one error UEP protecting subset of inform messages “graceful” Hamming
+Web e1 "unequal error protection" "subset of codewords" distance minimum extra protection binary Hamming spheres selective decoding probabilities
+Web e2 "partial identifying codes" maximize number of identified vertices identifying sets optimality uniqueness partial identification bounds adaptive error
+Web e2 robust identifying codes adaptive sensor coverage "non-unique" "maximizing" minimum number queries guaranteed maximum fraction of vertices identified one error
+Web e2 "partial identification" "identifying codes" budget "unique" identifying fraction coding theory sensors one-dominating desired subset
+Web e3 "adversarial noise" binary tests "adaptive" unknown object "one" game questions errors subsets upper bound volume classification identification candidate Ulam fixed menu
+Web e3 "restricted" "one lie" "nonadaptive" search graph identification information table adaptive sets transitions uncertainty coverage
+Web e3 lie detection game time-limited subset questions partial success cover game generalized failure probability binary lies Ulam expected searching
+Web e4 "diagnosis" "detection" "discriminating" "partial" maximization test set distinguishing fault pairs same fault equivalence signatures nonadaptive one-error diagnostic fault dictionaries entropy
+Web e4 "distance" "error correcting" "fault dictionary" "distinguishability" error tolerant test compaction identifying rows system diagnosis digital fault diagnosis dictionary
+Web e5 minimum dominating set hypercube asymptotic covering code radius one all n "Kabatyanskii Panchenko" Griggs lim lower PDF
+Web e5 "maximal neighborhood" subset size hypercube "minimum neighborhood" Hamming balls radius one maximum difference coverage Hamming spaces cardinality
+Web e5 vertex isoperimetric hypercube smallest neighborhood size Harper hypercube asymptotic majority cardinality 2^n/n
+Web e6 "Unequal" "optimal" "adaptive" queries *Ulam* liar location majority tree comparison binary questions non-repeated questions twenty questions lie adversarial questions expected number restricted strategies
+Web e6 "binary search" "one lie" nonrepeating queries single fault coverage "twenty questions" robust hypothesis proof prior likelihood
+Web e7 "partial identification" "identifying codes" adaptive or robust identification probability low coverage uncertainty unresolved limit false negative false positive
+Web e7 "identification" "codes" "non-unique" adaptive identification maximization sensors location biconnected sets vertices signatures bounded ambiguity model finite population
+Web e7 "robust identification" graphs adaptive questions detection identification "cover" maximum fraction resolved
+Web e8 "Adaptive" "identification" "graphs" Charon errors faulty adaptive process one faulty question code one vertex "search" errors locating dominating graph adaptive
+Web e8 "identifying codes" "errors" "faults" Karpovsky robust identifying binary signatures hamming distance code unknown sensor wrong one error graph
+Web s1 "family of partitions" "same cardinality" decision tree distinguishing questions experiment fixed depth different optimal observational identifiability binary guessing
+Web s1 "adaptive" "optimal partitions" "same" posterior distributions design Shannon subsets decision trees subset count all labels no entropy
+Web s1 "input" "entropy" "projection" "multiset" lower dimensional marginals uniform distinguish Boolean nonisomorphic classification experiment cost binary answers
+Web s2 "multiset" "pre-image sizes" decision tree leakages guessing privacy adaptive probes all queries equal outputs partitions weighted posterior size distributions
+Web s2 "multisets" "partitions" "leakage" Shannon min entropy guessing entropy conditional deterministic channels compare same leakage all compositions side channel question selectivity entropy fixed subsets adaptive
+Web s3 "all subsets" "same joint entropies" multivariate information distributions probability permutation same marginal distributions up to permutations binary information diagrams Chan Grant theorem
+Web s3 "same entropies" "different" "adaptive" James Crutchfield pairwise projections entropy adaptive sets distributions optimal guessing probability higher order marginals
+Web s3 "same Shannon" information diagram different properties distributions identical global joint entropy vector all subsets inference indistinguishable binary
+Web s4 "value of adaptivity" "entropy" "weighing" multiple tests identifying objects non-adaptive static uniform measure hypothesis order fixed budgets adaptive search
+Web s4 partial adaptivity "optimal testing" "hypothesis identification" budgeted uniform adaptive testing same transcript depth singleton mass top q estimation
+Web s4 "partial identification" "decision tree" "hypothesis" confidence optimal tree case uniform budget adaptive testing desired probability only pure leaves counting
+Web re1 "same Rényi entropies" "marginals" joint entropies all subsystems classical probability distributions reconstruction ambiguity permutation distributions all marginals
+Web re1 "same Renyi" "all marginals" distributions nonisomorphic marginal distributions sorted simultaneous marginal profiles Rényi complete
+Web re1 "same marginal spectra" "different" classical systems distributions classical quantum states all reduced density matrices spectra dynamic measurements
+Web re2 "isospectral" classical probability distributions "marginal" isospectral reduced density matrices distributions rearrangements classical discrete probability distributions joint entropies same rank
+Web re2 "same marginal spectra" probability distributions "classical" states families Shannon multiple distributions all subsets partition
+Web re2 "joint distribution" "marginals" permutations Rényi spectrum profiles fixed measurements guessing monotonicity Tomography
+Web re3 "equientropic" multivariate random variables "marginal" entropy arrays quasigroup same entropy vector homogeneous equidistant partitions
+Web re3 "quasi-uniform" binary distributions same subset probabilities support "entropy vector" pattern quasi uniform marginals orthogonal arrays identification law measurements
+Web re3 "quasi-uniform" "same entropies" different random variables hierarchy trees network coding adaptive probes posterior size entropy
+Web re4 "adaptive" "information gain" "twenty questions" "same" non-adaptive entropy function pathological global conditional distributions posterior shape selection
+Web re4 "sequentially equivalent" comparison experiments adaptive queries Fisher Rao Blackwell *information structure* sequential garbling joint payoff exogenous endogenous observations
+Web p8 "optimal sub-reducts with test cost constraint" online Min Zhu 2011 RSKT Springer
+Web p8 "attribute reduction with test cost constraint" "positive region" Min Zhu 2011 definitions PDF
+Web c1 "identifying codes" "robust" "Hamming distance" identifying code vertex errors "2r" sensor failures signatures symmetric difference
+Web c1 "robust identifying codes" "fault" Hamming distance 2r + 1 minimum distance graphs signature channels
+Web c2 "one lie" "searching" "constraint" single answers questions adaptation winning strategy Rényi-Ulam "How to play" algorithm primary pdf perfect
+Web c2 "nonadaptive" one lie "Ulam" 1997 characterizing winning conditions fixed questions coding theory sphere ordinary capacity query partial benefit
+Web c3 "a nonadaptive version" Ulam 1997 original title author pdf code ISBN one lie restrictions
+Web c3 "Error-correcting identifying codes" one detector false negative closed neighborhood distance self locating robust exact signatures adaptive identifying
+Web c4 "adaptive identification" "vertices" Junnila "fault" faulty answer number of tests location adaptive search class single tests set binary yes no
+Web c4 "adaptive identification" graph one lie search systematic one failed answer coding theory location fault sensitivity adjacent Hamming
+Web c10 "Identifying codes and covering problems" pdf robust r 2r+1 Karpovsky minimum Hamming distance paper vertices
+Web c10 "Robust" "identifying codes" "symmetric difference" 2r+1 sensor localization theorem primary pdf papers graph
+Web c13 "robust location detection" ray starobinski jsac 2004 pdf 2r+1 theorem distance symmetric difference code PDF publisher location sensor networks
+Web c18 "Robust location detection with sensor networks" 2004 Ray doi JSAC 1016 pdf minimum symmetric distance Sensors
+Web variance REINFORCE joint return covariance same different gradient variance baseline across trajectories policy gradient variance of paired actions common random numbers leave one out
+Web variance policy gradient variance reduction using paired returns correlated samples baselines matched random seeds multi-sample reinforcement learning tasks covariance return control variate antithetic coupling
+Web variance same joint distribution of rewards variance optimal control variate policy gradient sample covariance multiple samples score function estimators pairwise dependence reinforcement learning
+Web variance group relative policy optimization RLOO covariance cross terms variance return weights zero baseline gradient norm exact analysis multi sample
+Web variance "RLOO" "variance" covariance terms estimator gradient leave one out baseline variance decomposition reinforcement learning site:arxiv.org
+Web variance "variance" correlation trajectories policy gradients multiple trajectories shared randomness control variates returns reinforcement learning cross covariances site:arxiv.org
+Web variance policy gradient score functions correlated reward optimal baselines multi-agent contribution variance team reward other agents counterexample increase variance reinforcement learning
+Web variance "covariance" variance "RLOO" policy gradient group baseline cross-sample covariance term leave-one-out RLVR estimator negative reward
+Web variance policy gradient variance "cyclic" baseline other trajectories return leave one out covariance shared rewards policy gradient correlated reward paired controls group variance relative optimization
+Web variance policy gradient covariances cross-sample baseline gradient variance score terms leave one out trajectories iid score weighted estimator reinforcement learning
+Literature variance variance RLOO baseline leave-one-out group estimator cross terms policy gradient
+Literature variance multi sample variance policy gradient shared randomness baseline other sample score rewards variance
+Literature pairing policy gradients cross-fitting independent groups trajectories fully symmetrized leave-one-out variance reduction REINFORCE common random inputs other batch control variate Rao Blackwell RLVR baseline pairing
+Literature pairing reinforcement learning policy gradient trajectory paired reward baseline reciprocal versus cyclic assignment dependent trajectories gradient covariance sharing other rollouts group leave one out baselines
+Literature pairing Rao Blackwell leave one out reinforcement learning baseline multi sample gradients unbiased RLOO U-statistics optimal symmetrization group estimators conditional variance
+Web diagnosis optimal decision trees "Rashomon" prediction multiplicity per individual optimal decision tree disagree possible necessary outcomes classification objective
+Web diagnosis active diagnosis "certificate complexity" decision tree pointwise row cost optimal identifying questions version space teaching dimension minimum adaptive tests
+Web diagnosis optimal decision trees individual diagnoses forcing correct prediction constraint possible optimal classification disagreement discrepancy prediction multiplicity optimal trees identification active learning
+Web diagnosis teaching dimension exact learning finite concept class shortest teaching set Goldman Kearns teaching worst-case pointwise certificate original
+Web diagnosis decision tree classifier multiplicity near optimal individual predictive discrepancy solution sets difference assigned predictions Marx TreeFARMS decision tree
+Web diagnosis "nonadaptive" "adaptive" "teaching sets" instance identification decision tree same certificates complexity separating test sets adaptive gap binary hypotheses specification
+Web diagnosis same certificate complexity adaptive decision tree group testing "minimal certificates" separation all subsets distinguishability hypergraph hitting set test cover
+Web diagnosis given set system identical minimal keys unique column combinations different adaptive querying minimum test sets record identity database privacy individual uniqueness projection query strategies
+Web diagnosis Boolean concept classes "same teaching sets" membership queries adaptive identical teaching dimension different decision tree complexity optimal query tree
+Web diagnosis adaptive algorithms disambiguation query same certificate structure individual inputs different decision trees Boolean function instance complexity certificate set system
+Web diagnosis "On the Complexity of Teaching" Goldman Kearns primary 1995 pdf teaching set concept class
+Web diagnosis "Instance Complexity and Unlabeled Certificates" definitions certificate count decision tree Grossman Tal ITCS 2020
+
+equivalent teaching sets same teaching sets pointwise distinguishability matrix minimum decision tree adaptive test selection diagnostic rough set object reducts matching
+discernibility matrix hitting sets object reduct positive region decision trees rough sets adaptive cost tests local reduct object specific reducts Skowron Rauszer
+"local reducts" decision rules rough set single object discernibility table reduct cost constrained tests papers local discernibility functions objects
+decision tree instance optimal certificate sets matching "certificate complexity" equivalent certificates hidden instance optimality depth function rank adaptive identification
+same local reducts tables "decision trees" adaptive cost budget object reducts certificate sets binary experiment separating same families of tests optimal identification tree
+
+lexicographic reinforcement learning scalarization bounds weight finite objectives reward hacking preserving primary reward lexicographic multi objective policy maximum orders weighted sum absolute reward
+reinforcement learning information gathering agent terminal classifier training active feature acquisition separate reward classification reinforcement acquisition intrinsic reward oracle value learning cooperative feature prediction epistemic reward
+reinforcement learning penalizing invalid answers rewards incentivize deliberate ignorance experiment science adaptive data acquisition fallible reader reward hacking theorem
+reinforcement learning feature acquisition classifier mismatch "joint" reward hacking active costly features failure poor classifier acquisition exploiting feature selection predictions surrogate reward spurious
+"lexicographic" optimal weights "linear scalarization" finite discrete achievement objective selecting scalar lexicographic dominance Markov order ethical embedding theorem minimum sufficient weights
+Reinforcement learning reward hacking information avoidance desire epistemic ignorance proper scoring rule experiment certify rejection ignorance avoiding learning bad news adaptive classifier intrinsic reward optimal guarantees
+
+safe policy improvement preserving all baseline successes rollout algorithm instance-wise dominance every scenario Pareto adaptive testing active diagnosis decision trees policy switching on common random numbers
+Pareto improving policy reinforcement learning policy dominance same states "pathwise" policy improvement rollout baseline every scenario multivariate utility assignment
+sequential feature acquisition no harm individual guarantees preserving correct classifications decision trees individual decisions negative flips model updates Pareto improvement
+rollout method deterministic policy improvement heuristic Bertsekas safe baseline guarantee combinatorial optimization policy switching
+model updates negative flips positive congruent training compatible classifiers backward compatibility per-example regression minimization paper CVPR 2021 model update regression
+RL policy improvement over baseline every realization scenario Safe Policy Improvement with Baseline Bootstrapping Laroche safety individual constraints Pareto rollout high confidence
+
+Named diagnoses, shared deadlines, preservation, order and gradient controls, 20 December 2026.
+Web composition-01 "interleaving" "direct product" adaptive query complexity shared budget optimal success query cost decision trees
+Web composition-02 serial strategies "interleaving" completion probability deadline Markov decision processes advance computation scheduling independent stochastic tasks maximizing probability all projects completed
+Web composition-03 "interleaving" "deadline" optimal probability "serial" task stochastic project completion scheduling independent lotteries game all tasks must finish
+Web composition-04 "A Nearly Quartic Separation" "Lemma 4.1" direct product capped queries pdf
+Web composition-05 "quartic-query-lean" lemma 4.1 Github adaptivity capped cslib direct products input
+Web composition-06 "discounted score" "direct product" decision tree interleaving optimal probability query complexity strong converse bound 2026 adaptivity
+Web composition-07 "discounted score" "amortized" task query complexity exact exponential rates distributional strong direct product 2026
+Web composition-08 "interleave" "query complexity" serial k products independent direct sum randomized success probability single instance optimal
+ArXiv composition-09 "discounted score" amortized query complexity strong direct product cost success exponent randomized decision trees
+ArXiv composition-10 interleaved adaptive algorithms query complexity strong direct product randomized decision trees exact exponent Bernoulli optimization
+ArXiv composition-11 "direct product" "discounted score" amortized query complexity distributional loss amplification strong converse
+Web composition-12 "large deviations" "bandits" controlled independent random variables optimal exponent average wins strategy maximize probability choice distributions Chernoff bounds
+Web composition-13 optimal policy "gambler" "large deviations" probability target sum multiple random variables risk sensitive Markov decision process Dembo Zeitouni max tail
+Web composition-14 "large deviations" "optimistic" multi-armed bandits "large deviation principle" choice of distribution upper probability equal mean
+Web composition-15 "Large deviations" "sublinear expectations" Cramér weakly compact set independent variables logarithmic moment generating function rate lower bound
+Web composition-16 "large deviations" "bandit" Epstein Chen strategic large deviation Bellman principles preference risk sample average
+Web composition-17 Gärtner-Ellis theorem sublinear expectation upper regular capacities Cramer controlled random variables adaptive optimism large deviation principle Peng Chinese
+Web composition-18 "large deviation principle" "bandit" "Chen" strategic sample sums large deviations strategic limit theorem known distributions
+Web composition-19 "large deviation principle" "Cramér" maximizing probability for "sublinear expectations" i.i.d. control m-dependent Riedel Bartl Lacker
+Web composition-20 "independence" "large deviations" sublinear expectation "Cramér" IID Lacker convex duality
+Web composition-21 "Cramér" "strategy-driven" large deviations "bandit" adaptive laws beyond two arms known conditional distributions strategy-driven large deviations
+Web composition-22 nonlinear Cramér theorem robust Sanov product sets distributions "Lacker" i.i.d. Peng laws large deviations multiarmed bandits controlled probability sum
+Web composition-23 site:arxiv.org Daniel Lacker "Sanov’s theorem" "robust" non-exponential extension
+Web composition-24 site:arxiv.org "Cramér’s theorem" "sublinear expectations" independent capacity theorem rate function exposed points Cramér Lacker Li
+ArXiv composition-25 "A non-exponential extension of Sanov" Daniel Lacker Laplace theorem dual probabilities set model uncertainty robust Sanov
+Web composition-26 "feedback" "dispersion" multiple unequal variances capacity achieving inputs random walk controlled second order feedback channel coding compound dispersion timid bold
+Web composition-27 "interleaving" "dispersion" feedback compound channel coding variance control power allocation multi armed bandit deadline controlled Brownian information
+Web composition-28 "interleaving" "serial strategy" information theory variable length feedback multiple experiments observations side information channel dispersion scheduler
+Web composition-29 "preemption" "stochastic knapsack" problem adaptivity nonpreemptive preemptive optimum jobs Markov rewards binary tasks all complete
+Web composition-30 "preemption" "multi-armed bandit" "stochastic knapsack" Markovian jobs sequential scheduling value of adaptivity play continuously Gittins index Bellman revisiting arms
+Web composition-31 all jobs completed "before a deadline" probability scheduling controlled stochastic durations decision preemption choice of mode minimizing probability of delay dynamic allocation stochastic makespan single machine
+Web composition-32 "time-bounded" reachability probability equivalent processes "not a congruence" Markov decision processes nondeterminism composition testing probabilities through all deadlines tradeoff
+Web composition-33 "reachability probabilities" "not a congruence" compositional equivalence Markov decision processes parallel deadline deadlines schedulers
+Web composition-34 "deadline" time bounded probabilistic reachability component interface compositional reasoning Markov decision processes "Pareto" all deadlines chance constrained satisfaction scheduling
+Web composition-35 "local reducts" "discernibility" "decision trees" same reducts discernibility matrices equivalence identical rough set preservation decision table local positive region
+Web composition-36 "discernibility matrix" "equivalent" "same reducts" simplification core minimal elements object reduct per object all discernibility sets Boolean row simplifying pairs
+Web composition-37 rough sets "equivalent" "local reducts" minimal sets table indistinguishability decision tree optimal depth preserving all reducts attribute values local covering reducts
+Web composition-38 "same" "positive regions" "local reducts" "decision trees" object reducts all attribute subsets equivalent algorithms input instance testing classification
+Web composition-39 "adaptive" "discernibility matrix" decision trees decision tables identical local reduct class object reduced discernibility strategy minimum cost rough sets
+Web composition-40 "local reducts" "decision trees" optimal decision strategy depth limited trees rough sets Bshouty Moshkov short decision rules
+Web composition-41 "same teaching sets" labeled restricted coordinates identification adaptive membership queries concept class same teaching set family examples
+Web composition-42 "same certificate" "instance complexity" "unlabeled certificates" location oracle query complexity decision trees same certificate structure zero error
+Web composition-43 "adaptive" "identification" "same test sets" decision trees decision table matching test coverage batch all hypotheses separating codes exact adaptive success optimal
+Web composition-44 Drucker improved direct product theorem randomized query complexity Section 1.3 Lemma 3.1 Lemma 3.2 Shaltiel per instance bounded cap
+ArXiv composition-45 "errorless" "direct product" randomized "search problems" query complexity direct sum success probability threshold preprint 2026
+ArXiv composition-46 "query complexity" "search problems" "strong" direct product distributional amortized "discounted" randomized errorless heuristics
+ArXiv composition-47 "exact" "direct product" randomized query complexity direct sum optimal probability hard cap expected error amplification search relation hardness threshold
+Web composition-48 Ronen Shaltiel Towards proving strong direct product theorems pdf fair allocation prior Section 3 strong counterexample query complexity
+Web composition-49 "Bayes vulnerability" "number of outputs" "gain function" multiplicative g leakage bound finite channels theorem guessing gain attacker optimal arbitrary actions
+Web composition-50 "number of signals" cardinality multiplicative "value of information" decision problem utility nonnegative guessing upper bound posterior vulnerability "channel"
+Web composition-51 "value of information" "at most" number of signals prior utility ratio decision payoff multiplicative maximal leakage alphabet size decision trees
+Web composition-52 "additive" "g-leakage" "capacity" deterministic channel cardinality total variation upper bound additive gain finite methods g-leakage universal bounds
+Web composition-53 "additive capacity" channels "g-leakage" formula g-vulnerability gain additive deterministic channel "leakage" bounded
+Web composition-54 "additive g-leakage" deterministic channel upper bound multiplicative Bayes vulnerability total variation capacity information theory advantage g-prior gain maximal value of information
+Web composition-55 "Miracle Theorem" generalized gain functions 2012 Alvim Andrés Chatzikokolakis 2012 Theorem PDF arxiv generalized gain functions channel capacity min entropy
+Web composition-56 "non-preempting" "arbitrarily" Markovian Bandits approximation algorithms Gupta Krishnaswamy Molinaro Ravi appendix A.3 preemption
+Web composition-57 Gupta Krishnaswamy Molinaro Ravi "preemption" 2011 pdf arxiv Stochastic Knapsack Markov bandits "A.3"
+Web composition-58 "optimal" "overflow probability" binary questions "expected length" optimal decision tree test generalized binary search length distribution minimization probability source coding
+Web composition-59 "deadline" "optimal decision tree" identification "expected" maximizing probability queries binary tests zero error Huffman coding cumulative distribution
+Web composition-60 source coding "probability of overflow" "twenty questions" restricted questions length probabilistic decision trees expectation optimum alphabetic codes bounded depth
+Web composition-61 "stochastic on-time arrival" station "probability" "optimal policy" "path" all departure times different strategy expected time non compositional dominance prefix function
+Web composition-62 "stochastic shortest path" "optimal policy" all budgets arrival probability optimal cumulative distribution time budget stochastic dominance "routing" same probability curves
+Web composition-63 "time budget" maximizing probability of arrival "stochastic dominance" "optimal path" CDF convolution policy envelope mean criterion different optimal paths
+Web composition-64 distributional reinforcement learning stochastic dominance "all" policies CDF "return distribution" threshold maximizing probability unreachable policies upper envelope CDF optimal
+Web composition-65 "Pareto" "distributional" planning cumulative distribution dominance probability threshold optimal Bellman non scalar MDP policy attainable laws expected return all distributions discounting
+Web composition-66 "optimal cdf" Markov decision processes fortuitous distributions multi-objective stochastic dominance loss functions policies goals maximize probability time threshold
+ArXiv composition-67 "decision trees" "parity" "until the last" simulation query composition random bits direct sum XOR lifting last bit adaptivity query lower bound deterministic
+ArXiv composition-68 "query" "last" parity blocks composition decision tree indistinguishable fresh randomness Yao XOR outer function exact randomized query complexity simulation
+ArXiv composition-69 "zero-error" "XOR" "decision tree complexity" direct sum individual copies composition parity query complexity gadget random input simulation
+Web composition-70 "query" "last bit" "parity" "decision tree" simulation lower bound composition parity gadget distributional algorithm query complexity until all bits
+Web composition-71 "parity" "until the last" randomized query complexity composing XOR "inner" uniformly decision tree
+Web composition-72 "randomized query complexity" XOR parity inner function composition exact simulation uniformly random bits query complexity equality
+Web composition-73 site:github.com roughsets local discernibility matrix "indiscernibility" row reduct R IS.discernibility row reduct decision table positive region
+Web composition-74 site:github.com "local reducts" rough sets Discernibility object reducts RSES per object decision table minimal sets
+Web composition-75 site:github.com "positive region" roughsets prediction decision matrix reduct test subsets preserve roughset attribute minimal exact R package
+Web same-batch reinforcement learning paired training common random numbers control variate shared exogenous random variables policy gradient baselines same trajectories coupling episodes variance
+Web same-batch paired contexts within batch matched pairs policy gradient counterfactual optimal action learning REINFORCE comparison partners shared experiment
+Web same-batch training curriculum paired task counterfactual twin environments matched data ordering batch effect controlled contrast gradient reinforcement learning
+Web training-order paired contrastive training same batch versus different batch correlation gradient noise order experimental design active learning curriculum counterfactual batch composition effects
+Web training-order sample ordering gradient descent fixed dataset minibatch diversity Shumailov GraB order training random reshuffling paired examples
+Web training-order negative flips training order paired RL examples randomized batches grouping same samples scientific data
+Web diagnostic-rl decision tree adaptive diagnosis near optimal generalization over table sizes network learned policies feature acquisition deep reinforcement learning diagnosis active test selection binary outputs uniform version space
+Web diagnostic-rl reinforcement learning learning to branch optimal decision tree active diagnosis portfolio generalization across problem sizes cost-sensitive diagnostic policies adaptive testers
+Web retention retaining set of solvable cases after detector change exact decision trees per instance guarantees price of fairness negative flips preserving diagnoses
+Web retention adaptive tests preserving correct cases robust per instance guarantees simultaneous learning certificate budgets minimum-depth tree local reducts
+Web adaptive-fixed "adaptivity gap" "identification" hypothesis adaptive non-adaptive budget probability correctly identify active learning decision tree exact recovery finite hypotheses
+Web adaptive-fixed adaptive nonadaptive testing decision tree maximizing probability of unique identification budget singleton cell diagnostic tests gap combinatorial upper bound n choose k
+Web adaptive-fixed active query adaptive decision tree gap non-adaptive probability of recovering noiseless individual partial identification adaptive vs nonadaptive tests bounded budget
+Web adaptive-fixed adaptive versus non-adaptive teaching sets cost of adaptivity few tests identify maximum number of items fixed tests singleton competing explanations decision tree
+Web adaptive-fixed "adaptivity gap" "decision trees" query subsets guess probability identification nonadaptive function subset projection
+Web adaptive-fixed budgeted active learning exact identification probability decision tree adaptivity gap binary identification fixed test subsets certificate separations worst case deterministic tests
+Web decision-depth Kakade Langford approximately optimal approximate reinforcement learning Performance Difference Lemma theorem 2002 performance difference lemma finite horizon RL source
+Web decision-depth adaptivity gap budgeted testing maximize probability identifying hypothesis optimal nonadaptive fixed batch identification success probability decision tree adaptive test set isolation queries pure leaves
+Web decision-depth adaptive vs nonadaptive decision trees hypothesis identification finite budget isolation concept teaching set certificate complexity decision tree exact learning adaptive direct sum binomial ratio Bshouty Haddad Zaknoon
+Web decision-depth stochastic boolean function evaluation adaptivity gaps Grammel Hellerstein Kletenik expected cost order optimal DNF arXiv exact
+Web decision-depth "number of distinguished" adaptive identification codes adaptive testing individual objects tests non-adaptive locating vertices identifying codes Junnila
+Web arm-calibration David Blackwell 1953 equivalent comparisons of experiments theorem stochastic matrices pdf
+Web arm-calibration controlled sensing multihypothesis testing Nitinawarat Atia Veeravalli binary fixed sample size open loop adaptive 2013 arxiv
+Web arm-calibration adaptive hypothesis testing limited observations statistical experiments Blackwell comparison adaptive subcollections observations parity projection queries k-wise independence decision trees
+Web arm-calibration parity functions k-wise independent fool adaptive decision tree exact lower bound d-wise decision trees Yao original references
+Web arm-calibration "Equivalent Comparisons of Experiments" David Blackwell Project Euclid 1953 DOI
+Web arm-calibration adaptive query lower bounds k-wise independent distributions decision tree exact k queries parity deterministic decision tree polynomial Nisan Szegedy sensitivity
+Web arm-calibration statistical experiments Blackwell adaptive selective observations oracle comparison finite samples Neyman Pearson experiments controlled sensing selected features fixed budget
+Web arm-calibration active feature acquisition classification statistical decision Blackwell optimal test selection learn sensor calibration adaptive instance multiple samples hidden parameters adaptive classification policy oracle sequential hypothesis binary fixed samples
+Web arm-calibration value of adaptivity active hypothesis testing adaptivity gain binary fixed length learning acquisition Naghshvar Javidi Blackwell
+Web arm-calibration finite fixed horizon controlled sensing binary nonadaptive adaptive detection error finite time active hypothesis testing dynamic programming binary hypothesis choice experiments
+Web arm-calibration "Equivalent Comparisons of Experiments" "Blackwell" pdf 1953 matrix garbling download static Stanford
+Web arm-calibration "Controlled Sensing for Multihypothesis Testing" 2451 2464 2013 and "Sequentiality and Adaptivity Gains" pages Javidi 2013
+Web selection-formula Kakade Langford Approximately optimal approximate reinforcement learning 2002 ICML 267 274 lemma 6.1 performance difference
+Web selection-formula Adaptive queries learning decision trees Hellerstein Kletenik Liu Witter adaptivity gaps expected cost 2208.03810
+Web sensing-feedback "Adaptive versus non-adaptive strategies for quantum channel discrimination" PhysRev A 81.032339 Example 3
+Web sensing-feedback "Discrimination of two channels by adaptive methods" Masahito Hayashi 2009 DOI statistical classical discrimination asymptotic
+Web first-deadline "adaptive" "identification" "same" binary tests singleton subset profiles decision tree fixed signatures probability diagnosis budget equivalence classes one-sixth ceiling
+Web first-deadline "adaptive" decision trees probability identification "one sixth" binary tests teaching sets match low order marginals same discernibility matrix local reducts adaptive diagnosability
+Web first-deadline Adaptive diagnostic testing changing one test preserving same individual identifying sets "decision tree" cost distinguishability switching attribute active learning
+Web first-deadline labeled samples local reduct systems identical discernibility function decision trees adaptive test theory cost changes preserving decision rules and statistical margins
+Web odd-population "homometric" "odd cardinality" sets elementary abelian 2-groups covariogram uniqueness Boolean cube
+Web odd-population "homometric" "odd" hypercube subsets binary Hamming space translation reconstruction autocorrelation 2 group discrete tomography
+Web odd-population "odd cardinality" subset Boolean cube autocorrelation unique up to translation finite Abelian 2 group homometric pair
+Web odd-population reconstructing subset finite group F2 even orders from pairwise differences deck odd size patterns image phase retrieval
+Web odd-population "deck" "odd" elementary abelian 2-group "reconstructible" 2-deck subset size odd Pebody
+Web odd-population "odd" "2-deck" Boolean cube reconstruction Radcliffe Scott elementary abelian groups stabilizer
+Web odd-population "reconstruction" of subsets Z_2^n with odd number elements k-deck autocorrelation pair sums elementary abelian group
+Web odd-population reconstruction odd sets 2-deck Boolean group homometric odd cardinality autocorrelation Walsh 'odd' Radcliffe Scott Pebody 2-reconstructible subsets hypercube translations
+Web odd-population "odd" "reconstructible" hypercube translations pair differences 2-deck multisets Fourier Boolean group Pebody
+Web odd-population "odd cardinality" binary Fourier magnitude phase retrieval Boolean functions translation group reconstruction
+Web incidence active feature acquisition graph neural network data matrix bipartite tests candidates observations feature selection reinforcement learning acquisition Graph instance-wise
+Web incidence graph neural network active testing hypothesis identification matrix test object adaptive feature selection pooling conditional acquisition learned decision trees deep reinforcement learning
+Web incidence exchangeable matrix layers rows columns Hartfords Deep Models relational data permutation equivariant DSS bipartite matrices NeurIPS
+Web incidence adaptive experiment design graph neural network conditional active hypothesis testing discrete test subset policy combinations supervised selection query rows PIRL Bayesian experimental design
+Web incidence decision tree reinforcement learning test selection graph optimal branching bipartite policy variables constraints learning combinatorial Gasse 2019
+Web incidence neural adaptive binary question selection reinforcement learning Twenty Questions matrix hypothesis candidate attribute table decision tree game guessing learned agent 20Q
+Web incidence active hypothesis testing identify object binary queries deep reinforcement learning test selection twenty questions graph decision trees known matrix adaptive diagnosis RL candidates symptoms
+Web incidence deep reinforcement learning optimal decision trees generic datasets split function representation numerical feature instance permutation equivariant learning to split trees on any dataset table meta-learning
+Web incidence learning split rules with neural network decision tree amortized tabular transformer active query PITree TreeFormer MetaTree
+Web incidence "Learning-To-Measure" In-context active feature acquisition public github binary matrix reinforcement learning MetaTree
+Web incidence active feature acquisition "in-context" decision tree measurements transfer training arbitrary datasets order statistics tabular policies zero shot knowledge
+Web incidence "20Q" "Generic" Attributes reinforcement learning active query training representation policy gradient generic questions Zhang challenge dataset matrix; optimal questioning github
+Web incidence PNA principal neighbourhood aggregation moments variance graph neural networks Corso 2020 NeurIPS arxiv
+GitHub repositories "Learning-To-Measure" active feature acquisition
+GitHub repositories MetaTree transformer decision tree
+GitHub code stonyhu/Q20-DeepRL policy
+Web density small bias spaces explicit construction polynomial powers inner product finite field iid parity Alon Goldreich Hastad Peralta simple constructions almost k wise independent random variables 1992 primary pdf
+Web density KNR almost k-wise independent permutations Kaplan Naor Reingold 2009 explicit permutation family k-wise epsilon pairwise mixing operator norm Feistel
+Web density permutation t-designs efficient classical permutations almost pairwise independent operator norm Hoory Brodsky 2008 k-wise independence explicit Kassabov
+Web density Alon Goldreich Hastad Peralta "Simple constructions of almost" random structures algorithms 3 289 pages 1992 doi
+
+Additional exchangeability checks, 21 December 2026.
+Web mixture "adaptive" "fixed" "decision trees" symmetric variables query complexity optimal identification exchangeable binary tests partial
+Web mixture sequential hypothesis testing active classification adaptive feature acquisition permutation exchangeable adaptive test order symmetrization decision trees value information
+Web mixture group testing adaptive parity design "k-wise" marginal statistics decision tree incompressible nonadaptive identification diagnostic tests
+Web mixture "adaptive" "decision trees" "permutation" group symmetry testing partially symmetric Boolean functions query complexity symmetrization oracle
+Web mixture large symmetric partially exchangeable POMDP count compression policy decision tree exact exchangeable test selection diagnosis
+Web mixture "partially exchangeable" tractable inference key counting exchangeability Niepert Van den Broeck conditional probabilities
+Web mixture POMDP symmetric symmetry exploiting partially observable decision processes exact symmetry reduction policy exchangeable agents observation optimal automorphism
+Web mixture optimal sequential testing stochastic Boolean function evaluation symmetric functions nonadaptive variables testing order Deshpande Hellerstein symmetric testing costs adaptive
+Web mixture "Tractability through Exchangeability" Niepert "AAAI" 2014 volume pp
+
+Feedback availability, 21 December 2026.
+Web feedback "value of perfect information" bound probability of optimal action decision problem value of information maximally informative binary Blackwell loss
+Web feedback Bayesian adaptive diagnosis privileged information reinforcement learning observation feedback likelihood features active testing policy information leakage oracle reward POMDP hidden dynamics
+Web feedback "information leakage" "action masking" reinforcement learning observation POMDP privileged information benchmark agent hidden state
+Web feedback "active feature acquisition" information leakage learned feature selector sequential greedy predictions observed features Bayes classifiers
+Web feedback "privileged information" "POMDPs" reinforcement learning partial observability student teacher arXiv information gap belief state optimal policy
+Web feedback "information leakage" "adaptive" "test selection" active feature selection spy signaling missing features learning leakage
+Web feedback "leakage" "action masks" partially observable environment RL game information exploitable hints legal actions privileged
+Web feedback Littman Sutton Singh predictive representations of state probabilities predictions tests past history dynamical system POMDP predictive state representation Neurips pdf
+Web feedback "value of information" 1-1/n finite states Bayesian expected utility upper bound perfect information probability Blackwell adaptive evidence informativeness theorem
+Web feedback Cai "Provable Partially Observable Reinforcement Learning with Privileged Information" NeurIPS 2024 proceedings papers abstract
+
+Informative masks, matched conditional counts and deployment, 24 December 2026.
+Web mask "action masks" "hidden information" action masking leaks information partial observability legal actions
+Web mask "action masking" "information leakage" invalid action masks POMDP state information revealed
+Web mask "action masking" "partial observability" privileged state information mask observation agent cue available actions
+Web mask "kL5F9sRssn" action masking learning
+Web mask "masking" "hidden state" "invalid action" partial observability revealing hidden state information leakage games action masks
+Web mask "invalid action masking" "information" privileged information POMDP valid actions agent additional information masking RL invalid decision set prior
+Web mask bounded information gain adaptive binary decision trees test equivalence classes last step benefit experiment design "value of information" partial label feedback
+Web mask counterfactual test experiments fixed marginals "adaptive" decision tree payoff test selection under model uncertainty active diagnosis ambiguity instruments
+Web mask "action mask" "leak" information imperfect information game mask invalid actions reveal state game RL -cyber
+Web mask "action mask" "partial observability" masking leaking unobserved information hidden position game actions "leakage" reinforcement learning games
+Web mask "action masking" reveals information under partial observability "valid actions" agent reinforcement learning  arxiv
+Web mask "kL5F9sRssn" openreview

@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · The value of one bit</title>
+<style>
+:root{--ink:#142f3b;--muted:#435d68;--paper:#f8f8f4;--line:#c9d6d3;--a:#006858;--b:#a54320;
+ --wash:#e2f2ec;--sand:#f8eae3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.52 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1210px;padding-inline:clamp(16px,4vw,56px);margin:auto}
+header,footer,.row,.brand,.switch,.rate,.tools,.buttons,.tags,.channel{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.rate,.tools{justify-content:space-between}
+header{min-height:69px}
+.brand{font-weight:720;font-size:18px;color:var(--ink);text-decoration:none}
+.brand svg{width:27px;color:var(--a)}
+header small,footer,.note{color:var(--muted);font-size:14px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,4.3vw,60px)/1.09 Georgia,serif;letter-spacing:-.045em;text-wrap:balance}
+h2{font-size:21px;line-height:1.32;letter-spacing:-.025em}
+h3{font-size:17px;line-height:1.36}
+p{color:var(--muted);text-wrap:pretty}
+a{color:var(--a);text-underline-offset:3px}
+.intro{border-top:1px solid var(--ink);padding:25px 0 23px}
+.intro p{margin-top:10px;max-width:88ch}
+button,select{font:inherit;border:1px solid #98aaa9;border-radius:6px;background:white;color:inherit;padding:8px 13px;min-height:42px;cursor:pointer}
+button{font-size:14px;font-weight:660}
+button:hover:not(:disabled),select:hover{border-color:var(--a);background:var(--wash)}
+button:disabled{cursor:default;color:#647983;background:#f2f4f4;border-color:var(--line)}
+:focus-visible{outline:3px solid #286494;outline-offset:3px}
+.primary{background:var(--a);color:white;border-color:var(--a)}
+.primary:hover:not(:disabled){color:white;background:#064e43}
+.board{background:white;border:1px solid #b9cdca;border-radius:12px;overflow:hidden;margin-bottom:22px}
+.controls,.panel,.tools,.plot,.cost-panel{padding:clamp(16px,2.4vw,27px)}
+.controls{border-bottom:1px solid var(--line);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:clamp(18px,5vw,70px);background:#fbfcfa}
+.switch{gap:3px;padding:4px;border-radius:8px;background:#eaf1ee;width:fit-content}
+.switch button{border-color:transparent;background:transparent;min-height:37px}
+.switch button[aria-pressed=true]{border-color:#9fb7b0;background:#fff;color:var(--a)}
+label{font-size:15px;font-weight:660}
+input[type=range]{width:100%;cursor:pointer;accent-color:var(--a);min-height:25px;margin:3px 0 0}
+.rate output{font-size:18px;font-family:var(--mono);color:var(--a)}
+.tick{border:0;min-height:30px;padding:2px 6px;font-size:13px;color:var(--a);background:none}
+.tick[aria-pressed=true]{background:var(--wash);box-shadow:inset 0 -2px var(--a)}
+.gauge .row{gap:3px}
+.channel{display:grid;gap:7px;align-content:center}
+.split{display:grid;grid-template-columns:1.16fr 1fr}
+.split .panel+section{border-left:1px solid var(--line)}
+.panel h2+p,.plot h3+p,.tools h2+p{margin-top:5px}
+.tags{gap:8px;margin:15px 0}
+.tags span{font:14px var(--mono);color:#305463;padding:6px 9px;border:1px solid var(--line);border-radius:4px;background:#f8faf9}
+table{border-collapse:collapse;width:100%;font-size:14px;text-align:right}
+th,td{padding:6px 8px;border-top:1px solid #dfe8e6}
+thead th{border:0;color:var(--muted);font-weight:600}
+th:first-child,td:first-child{text-align:left}
+th:nth-child(2),td:nth-child(2){text-align:center}
+tbody tr:nth-child(-n+2) th,.a{color:var(--a)}
+tbody tr:nth-child(n+3) th,.b{color:var(--b)}
+.hit{background:var(--wash);font-weight:750}
+tr[data-kept="false"]{color:#61737a;background:#f3f5f4}
+.table-note{margin-top:11px}
+.meter{margin:18px 0 14px}
+.track{display:flex;height:10px;border-radius:4px;overflow:hidden;background:var(--b);margin:8px 0}
+.track div{background:var(--a);width:50%}
+.meter span{font-size:15px;font-weight:730}
+.buttons{gap:9px;margin:13px 0}
+.buttons button{flex:1}
+.notice{border-left:3px solid var(--a);background:#f1f7f4;padding:10px 12px;margin:12px 0;font-size:15px}
+.notice strong{display:block;margin-bottom:2px}
+.result{min-height:50px;font-size:15px}
+.tools{border-bottom:1px solid var(--line)}
+.tools label{display:flex;align-items:center;gap:10px}
+.compare{display:grid;grid-template-columns:1.65fr 1fr}
+.plot{min-width:0}
+svg.chart{display:block;width:100%;height:auto;margin:10px auto 0;overflow:visible}
+.score{background:#f4f8f5;border-left:1px solid var(--line);padding:clamp(16px,2vw,25px);min-width:0}
+.score strong{font:normal 42px/1.38 Georgia,serif;color:var(--a)}
+.score p{margin-top:9px}
+.formula{font:14px/1.6 var(--mono);overflow-wrap:anywhere}
+#formula{margin:12px 0;padding:9px 10px;background:#fff;border-radius:5px;border:1px solid var(--line)}
+#fraction{overflow-wrap:anywhere}
+.legend{display:flex;gap:16px;flex-wrap:wrap}
+.legend span{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:13px}
+.legend i{display:inline-block;border-top:3px solid var(--a);width:22px}
+.legend span+span i{border-top:2px dashed #667982}
+.cost-panel{border-top:1px solid var(--line)}
+.costs{display:grid;grid-template-columns:minmax(0,1.15fr) 1fr;gap:28px}
+.bar{height:9px;background:#dfe9e6;border-radius:5px;overflow:hidden;margin:5px 0 11px}
+.bar div{height:100%;background:var(--a)}
+#cost-flip{background:var(--b)}
+.cost-panel h3{margin-bottom:8px}
+.cost-panel .row{font-size:14px}
+details{border-top:1px solid var(--line);padding:14px 20px}
+summary{cursor:pointer;font-weight:660;font-size:15px}
+details p{max-width:93ch;margin-top:10px;font-size:15px}
+footer{padding-block:5px 32px}
+footer .row{justify-content:start;gap:16px}
+noscript{display:block;padding:1em;border:1px solid var(--line)}
+@media(max-width:790px){
+ .controls,.split,.compare,.costs{grid-template-columns:1fr}
+ .controls,.costs{gap:16px}
+ .split .panel+section,.score{border-left:none;border-top:1px solid var(--line)}
+ .tools{align-items:start}
+ header small{font-size:13px}
+ .result{min-height:0}
+ .plot{padding-inline:12px}
+ .plot .note{padding-inline:4px}
+ .switch button{font-size:13px;padding-inline:10px}
+}
+@media(max-width:430px){.tags{gap:5px}.tags span{font-size:12px}header small{max-width:130px;text-align:right}th,td{padding-inline:5px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 24V13L15 5 25 13V24M15 5V20" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="5" cy="24" r="3.5"/><circle cx="15" cy="20" r="3.5"/><circle cx="25" cy="24" r="3.5"/></g></svg>ProbeFork</a>
+<small>Experimental design · Information access</small>
+</header>
+<main>
+<div class="intro">
+<h1>What is one forecast worth?</h1>
+<p>One optical mask is hidden. You have one reading left. Which detector could settle its identity depends on a setting you cannot see. Try the decision yourself, then inspect the best achievable score across the entire experiment.</p>
+</div>
+<noscript>Enable JavaScript to run these calculations. The experiment works offline.</noscript>
+<div class="board">
+<div class="controls">
+  <div class="gauge">
+    <div class="rate"><label for="strength">Signal strength</label><output id="strengthLabel" for="strength">1/4</output></div>
+    <input id="strength" type="range" min="0" max="60" value="15" aria-describedby="noise">
+    <div class="row">
+      <button class="tick" id="q0">No signal</button>
+      <button class="tick" id="q10">1/6</button>
+      <button class="tick" id="q15">1/4</button>
+      <button class="tick" id="q20">1/3</button>
+      <button class="tick" id="q60">Perfect</button>
+    </div>
+  </div>
+  <div class="channel">
+    <div class="switch" role="group" aria-label="Noise model">
+      <button id="flip" aria-pressed="true">Sometimes wrong</button>
+      <button id="erase" aria-pressed="false">Sometimes missing</button>
+    </div>
+    <p class="note" id="noise"></p>
+  </div>
+</div>
+<div class="split">
+  <section class="panel" aria-labelledby="caseTitle">
+    <h2 id="caseTitle">One purchase left</h2>
+    <p>Three tests gave the same readings on both settings. Each setting is equally likely. These are all four remaining possibilities.</p>
+    <div class="tags"><span>Context 0 · 0</span><span>Context 1 · 0</span><span>Reference · 0</span></div>
+    <table aria-label="Predicted readings for each surviving mask">
+      <thead><tr><th scope="col">Setting</th><th scope="col">Mask</th><th scope="col" id="headX">Test X</th><th scope="col" id="headY">Test Y</th></tr></thead>
+      <tbody id="candidates"></tbody>
+    </table>
+    <p class="note table-note">The verifier knows the setting and checks whether your reading isolates one mask under that setting. Only a proven identification scores.</p>
+  </section>
+  <section class="panel" aria-labelledby="choiceTitle">
+    <div class="row"><h2 id="choiceTitle">Choose X or Y</h2><button id="next">New draw</button></div>
+    <div class="meter">
+      <div class="row"><span class="a" id="pa">A · 50%</span><span class="b" id="pb">B · 50%</span></div>
+      <div class="track" aria-hidden="true"><div id="probability"></div></div>
+      <p id="chances" class="note">Under A only X separates the two masks. Under B only Y does.</p>
+    </div>
+    <div class="notice" aria-live="polite"><strong>Would X separate the masks?</strong><span id="reply">You may request one forecast before purchasing.</span></div>
+    <button id="ask" class="primary">Ask for one bit</button>
+    <div class="buttons"><button id="buyX">Buy X</button><button id="buyY">Buy Y</button></div>
+    <p id="result" class="result" role="status">You can also choose without asking. Changing the noise model or strength starts a new draw.</p>
+  </section>
+</div>
+</div>
+<div class="board" id="population">
+  <div class="tools">
+    <div><h2>What if we plan the whole experiment?</h2><p class="note">Add eight masks to the simple family. Now the two instruments differ even after relabeling.</p></div>
+    <label>Order <select id="order"><option>3</option><option>4</option><option>5</option><option selected>6</option><option>12</option><option>34</option></select></label>
+  </div>
+  <div class="compare">
+    <section class="plot" aria-labelledby="chartTitle">
+      <h3 id="chartTitle">Optimal certification rate</h3>
+      <p class="note" id="populationSize"></p>
+      <svg class="chart" id="curve" viewBox="0 0 620 310" role="img" aria-labelledby="chartTitle curveText"></svg>
+      <div class="legend"><span><i></i>Optimal policy</span><span><i></i>Line between endpoints</span></div>
+      <p class="note" id="curveText"></p>
+    </section>
+    <section class="score" aria-labelledby="scoreTitle" aria-live="polite">
+      <h3 id="scoreTitle">At this strength</h3>
+      <strong id="percent"></strong>
+      <div id="fraction"></div>
+      <p id="penalty"></p>
+      <div class="formula" id="formula"></div>
+      <p id="reading" class="note"></p>
+      <label for="strength2">Adjust strength <span class="formula" id="strengthMirror"></span></label>
+      <input id="strength2" type="range" min="0" max="60" value="15">
+    </section>
+  </div>
+  <section class="cost-panel">
+    <h3>Identical success, different cost</h3>
+    <div class="costs">
+      <p>In the separate <a href="starts.html">38-mask example</a>, hiding the setting limits both channels to 6 successes in 76 setting–mask combinations. Compare the fewest measurements needed to reach that score. Costs also include failures.</p>
+      <div>
+        <div class="row"><span>Sometimes wrong</span><strong id="wrong"></strong></div>
+        <div class="bar"><div id="cost-flip"></div></div>
+        <div class="row"><span>Sometimes missing</span><strong id="missing"></strong></div>
+        <div class="bar"><div id="cost-erase"></div></div>
+        <p id="costNote" class="note"></p>
+      </div>
+    </div>
+  </section>
+  <details>
+    <summary>Where the numbers come from</summary>
+    <p>At order k, all joint reading distributions through k tests agree. After k readings the two settings are still equally likely. The last test can be better under one setting than the other. Here one forecast bit can tell you which one to use.</p>
+    <p>The strength λ is the total variation distance between the two message distributions when the correct answers differ. The bit is correct with probability (1 + λ) / 2 in the flip model. The erasure model gives a correct answer with probability λ and no answer otherwise. Both give the same best chance of choosing the right setting before observing the message.</p>
+    <p>For a fixed initial strategy the expected count is a straight line in λ. The first number in its formula is the raw count. Its slope counts the benefit of knowing the setting for the last choice. The best of these lines gives the green curve. A change of slope means a different earlier strategy becomes preferable.</p>
+    <p>The first exercise samples a four-case branch from the 16-mask core at order three. The counts below it cover every mask in the extended family, using exact formulas checked against the planner. The 38-mask cost illustration uses its own pair of instruments. Simulated point apertures and detector settings are described in the <a href="../docs/feedback.md">research guide</a>.</p>
+  </details>
+</div>
+</main>
+<footer><div class="row"><a href="index.html">Experiment bench</a><a href="starts.html">Decision trees</a><a href="calibration.html">Calibration</a></div><span>Runs locally · No network or storage</span></footer>
+<script id="engine">
+const Bench = (() => {
+  const cases = [
+    {arm:0,name:0,x:0,y:0},{arm:0,name:4,x:1,y:0},
+    {arm:1,name:16,x:0,y:0},{arm:1,name:24,x:0,y:1}
+  ]
+  function check(test){if(!test)throw new Error("Invalid experiment input")}
+  function fraction(n,d) {
+    check(Number.isSafeInteger(n)&&Number.isSafeInteger(d)&&d>0)
+    let a=Math.abs(n),b=d
+    while(b){const m=a%b;a=b;b=m}
+    const v=(n/a).toLocaleString("en-US")
+    return d===a?v:v+"/"+(d/a)
+  }
+  function percentage(n,d){
+    check(Number.isSafeInteger(n)&&Number.isSafeInteger(d)&&d>0&&n>=0&&n<=d)
+    const a=BigInt(n),b=BigInt(d)
+    const rounded=(20000n*a+b)/(2n*b)
+    if(rounded===10000n&&a<b)return ">99.99%"
+    return String(rounded/100n)+"."+String(rounded%100n).padStart(2,"0")+"%"
+  }
+  function message(index,mode,tick,coin) {
+    check(cases[index]&&["flip","erase"].includes(mode)&&Number.isInteger(coin)&&coin>=0&&coin<120)
+    check(Number.isInteger(tick)&&tick>=0&&tick<=60)
+    const yes=1-cases[index].arm
+    return mode==="flip"?(coin<60+tick?yes:1-yes):(coin<2*tick?yes:null)
+  }
+  function posterior(mode,tick,reply){
+    if(reply===null)return .5
+    if(mode==="erase")return reply
+    return .5+(reply===1?1:-1)*tick/120
+  }
+  function buy(index,test){
+    check(cases[index]&&["x","y"].includes(test))
+    const truth=cases[index],bit=truth[test]
+    const names=cases.filter(c=>c.arm===truth.arm&&c[test]===bit).map(c=>c.name)
+    return {arm:truth.arm,bit,names,reward:Number(names.length===1)}
+  }
+  function design(k){
+    check(Number.isInteger(k)&&3<=k&&k<=34)
+    const n=2**(k+1)+8
+    const rows=k===3?[[24,2]]:k===4?[[44,4],[42,12],[40,18]]:
+      [[n+8,n-56],[n+6,n-44],[n+2,n-28],[n,n-22]]
+    return {n,rows}
+  }
+  function value(k,tick){
+    check(Number.isInteger(tick)&&tick>=0&&tick<=60)
+    const {n,rows}=design(k)
+    const totals=rows.map(([r,d])=>60*r+tick*d)
+    const best=Math.max(...totals)
+    const chord=(60-tick)*rows[0][0]+tick*(rows.at(-1)[0]+rows.at(-1)[1])
+    const cost=tick===60?[188*60,188*60]:[228*60,228*60-17*tick]
+    return {n,best,chord,lines:rows.filter((_,i)=>totals[i]===best),cost}
+  }
+  return {cases, fraction, percentage, message, posterior, buy, design, value}
+})()
+</script>
+<script id="interface">
+(() => {
+  const el=id=>document.getElementById(id)
+  const put=(id,s)=>{el(id).textContent=s}
+  const num=n=>n.toLocaleString("en-US")
+  const fmt=n=>Number(n.toFixed(2)).toString()+"%"
+  const frac=Bench.fraction
+  const settings=["A","B"]
+  const stops=[0,10,15,20,60]
+  const uniform=n=>{
+    const box=new Uint32Array(1)
+    do {crypto.getRandomValues(box)} while (box[0]>=4294967296-4294967296%n)
+    return box[0]%n
+  }
+  let tick=15,channel="flip",order=6
+  let truth,coin,asked,reply,done,test,result
+  function reset(){
+    truth=uniform(4);coin=uniform(120);asked=false;done=false;reply=null;test=null;result=null
+    present()
+  }
+  function present(){
+    const p=Bench.posterior(channel,tick,reply)
+    put("pa","A · "+fmt(100*p));put("pb","B · "+fmt(100*(1-p)))
+    el("probability").style.width=100*p+"%"
+    el("candidates").innerHTML=Bench.cases.map(c=>{
+      const stays=!done||(result.arm===c.arm&&result.names.includes(c.name))
+      const cell=j=>'<td'+(test===j&&stays?' class="hit"':'')+'>'+c[j]+'</td>'
+      return '<tr data-kept="'+stays+'"><th scope="row">'+settings[c.arm]+'</th><td>'+c.name+'</td>'+cell("x")+cell("y")+'</tr>'
+    }).join("")
+    el("ask").disabled=done||asked
+    el("buyX").disabled=el("buyY").disabled=done
+    put("ask",asked?"Forecast received":"Ask for one bit")
+    put("reply",!asked?(done?"No forecast requested.":"You may request one forecast before purchasing."):
+        reply===null?"Missing. Both settings remain equally likely.":
+        (reply?"Yes. ":"No. ")+(channel==="erase"||tick===60?"This answer is certain.":"The answer may be wrong."))
+    put("chances",!asked?"Under A only X separates the two masks. Under B only Y does.":
+      "Before buying, your chance of choosing correctly is "+fmt(100*Math.max(p,1-p))+" if you use the better option.")
+    if(!done){
+      put("result","You can also choose without asking. Changing the noise model or strength starts a new draw.")
+      return
+    }
+    const intro="Setting "+settings[result.arm]+". Test "+test.toUpperCase()+" read "+result.bit+". "
+    put("result",intro+(result.reward?"Only mask "+result.names[0]+" remains. Certified, +1.":
+         "Masks "+result.names.join(" and ")+" both fit. The other detector would separate them, but no readings remain. Unresolved, 0."))
+  }
+  function chart(){
+    const {n,rows}=Bench.design(order)
+    const v=Bench.value(order,tick)
+    const left=62,right=589,top=30,bottom=242
+    const X=t=>left+(right-left)*t/60
+    const low=order===3?48:order===4?45:40
+    const high=order===3?56:order===4?75:100
+    const Y=p=>bottom-(bottom-top)*(p-low)/(high-low)
+    const percent=c=>c/(120*n)*100
+    const y=t=>Y(percent(Bench.value(order,t).best))
+    const line=(x1,y1,x2,y2,attrs)=>'<line x1="'+x1+'" x2="'+x2+'" y1="'+y1+'" y2="'+y2+'" '+attrs+'/>'
+    const txt=(x,y,s,anchor="middle")=>'<text x="'+x+'" y="'+y+'" text-anchor="'+anchor+'" font-size="16" fill="#435d68">'+s+'</text>'
+    const turns=[0,...(order===3?[]:order===4?[15,20]:[10,15,20]),60]
+    const path=turns.map(t=>X(t)+","+y(t)).join(" ")
+    let svg=""
+    const labels=order===3?[48,50,52,54,56]:order===4?[45,55,65,75]:[40,55,70,85,100]
+    for (const z of labels){
+      svg+=line(left,Y(z),right,Y(z),'stroke="#d7e1dd"')+txt(left-9,Y(z)+5,z+"%","end")
+    }
+    for(const t of [0,15,30,45,60]){
+      svg+=txt(X(t),bottom+26,frac(t,60))
+    }
+    for(const t of turns.slice(1,-1))svg+=line(X(t),y(t),X(t),bottom,'stroke="#8caca5" stroke-dasharray="4 4"')
+    svg+=txt((left+right)/2,300,"Signal strength")
+    svg+=line(left,y(0),right,y(60),'stroke="#526975" stroke-width="2" stroke-dasharray="6 6"')
+    svg+='<polyline points="'+path+'" stroke="#006858" stroke-width="4" stroke-linejoin="round" fill="none"/>'
+    for (const t of turns)svg+='<circle cx="'+X(t)+'" cy="'+y(t)+'" r="4.5" stroke="#006858" stroke-width="2.5" fill="white"/>'
+    svg+=line(X(tick),y(tick),X(tick),bottom,'stroke="#a54320" stroke-width="1.7"')
+    svg+='<circle cx="'+X(tick)+'" cy="'+y(tick)+'" r="7" stroke="white" stroke-width="2.5" fill="#a54320"/>'
+    el("curve").innerHTML=svg
+    put("populationSize",num(n)+" masks on each setting · "+(order+4)+" tests · "+(order+1)+" purchases")
+    put("percent",Bench.percentage(v.best,120*n))
+    put("fraction",frac(v.best,60)+" expected successes in "+num(2*n)+" setting–mask pairs")
+    const delta=v.chord-v.best
+    put("penalty",delta===0?"This point lies on the line through the two endpoint scores.":
+        "Interpolating the endpoint scores would overstate success by "+frac(delta,60)+" expected cases.")
+    put("formula",v.lines.map(([r,d])=>num(r)+" + "+num(d)+" × λ").join("  =  "))
+    put("reading",v.lines.length===2?"Two strategies tie in expected diagnoses here. Their sensitivity to the forecast differs.":
+        "The active line gives the expected count. Its first term is what those earlier choices earn without a useful forecast.")
+    put("curveText",rows.length===1?"One initial strategy is sufficient at every strength.":
+        "Earlier choices change at "+turns.slice(1,-1).map(t=>frac(t,60)).join(", ")+". Both noise models give this curve.")
+    put("wrong",frac(v.cost[0],60)+" purchases");put("missing",frac(v.cost[1],60)+" purchases")
+    el("cost-flip").style.width=v.cost[0]/(228*60)*100+"%"
+    el("cost-erase").style.width=v.cost[1]/(228*60)*100+"%"
+    put("costNote",tick===60?"At perfect reliability, a cheaper earlier strategy can reach six.":tick===0?
+      "At zero strength neither channel can save a purchase.":
+      "A delivered, error-free answer can tell the policy to stop. A fallible answer still leaves a chance of success.")
+  }
+  function configure(value,mode){
+    tick=value;channel=mode
+    for(const id of ["strength","strength2"]){
+      el(id).value=tick
+      el(id).setAttribute("aria-valuetext",frac(tick,60))
+    }
+    for(const id of ["strengthLabel","strengthMirror"])put(id,frac(tick,60))
+    for(const t of stops)el("q"+t).setAttribute("aria-pressed",String(t===tick))
+    for(const m of ["flip","erase"])el(m).setAttribute("aria-pressed",String(m===channel))
+    put("noise",mode==="flip"?"The answer is correct "+fmt((60+tick)/1.2)+" of the time.":
+       "A reliable answer arrives "+fmt(tick/.6)+" of the time.")
+    reset();chart()
+  }
+  for(const id of ["strength","strength2"])el(id).addEventListener("input",e=>configure(Number(e.target.value),channel))
+  for(const t of stops)el("q"+t).addEventListener("click",()=>configure(t,channel))
+  for(const c of ["flip","erase"])el(c).addEventListener("click",()=>configure(tick,c))
+  el("order").addEventListener("change",e=>{order=Number(e.target.value);chart()})
+  el("next").addEventListener("click",reset)
+  el("ask").addEventListener("click",()=>{
+    if(asked||done)return
+    asked=true;reply=Bench.message(truth,channel,tick,coin);present()
+  })
+  for(const j of ["X","Y"])el("buy"+j).addEventListener("click",()=>{
+    if(done)return
+    test=j.toLowerCase();result=Bench.buy(truth,test);done=true;present()
+  })
+  configure(15,"flip")
+})()
+</script>
+</body>
+</html>

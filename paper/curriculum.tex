@@ -1,0 +1,36 @@
+\subsection{Training on disagreements did not repair the opening}
+\label{sec:curriculum}
+
+Only three of the 640 main optical system--budget pairs required
+different starts. To test whether sparsity in the training signal
+explains the poor opening decisions, we changed the training distribution. For each budget build
+512 new circuit systems. Give each chip two contexts, both matched
+families. In one context the two tap settings require different
+count-optimal first purchases. In the other a common optimum exists.
+The change between contexts is one output stimulus in the ordinary
+menu, allowing an inversion. Keep the chip, faults, taps, control,
+test order, single-test counts and all four equivalence partitions.
+Hold fixed even the optimal certificate count on \emph{each}
+refined menu between contexts.
+
+Train only on the first context or only on the second, each with
+both conventional and paired updates at the original step budget.
+Couple all draws across these four runs for each of twelve seeds.
+Optimal actions and values enter the sampling design, never the
+policy input or training labels. Evaluate on two fresh optical sets,
+128 systems per budget, each selected for disjoint optimal openings.
+Use separate system draws per budget and common seed draws in
+10,000 bootstrap replicates. We average over the two update rules.
+
+Training on disjoint openings gave a \emph{lower} margin on the
+optical challenge, $-2.60$ versus $-2.04$ points. The difference
+was $-0.56$ points (pointwise $95\pct$ interval $[-0.86,-0.29]$).
+Final certification was $63.61\pct$ versus $64.61\pct$, a difference
+of $-1.00$ points ($[-1.32,-0.68]$). All twelve seed averages
+favored training on shared openings on both measures. The
+opening changed across arms about $14\pct$ of the time under either
+curriculum. This second study was motivated by the earlier results.
+The comparison concerns the two training populations. In 1,023 of
+1,024 chips at least one two-test law also changed \emph{between}
+contexts, even though the two refinements \emph{within} each context
+matched on every such law.

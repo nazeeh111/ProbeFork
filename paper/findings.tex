@@ -1,0 +1,439 @@
+\section{What transfers?}
+\label{sec:findings}
+
+\subsection{Learning improves optical selection, with little evidence for a partner benefit}
+
+After circuit training, the numerical selector certified $70.42\pct$ of cases on
+the 320 optical systems, compared with $43.72\pct$ at initialization and $69.66\pct$
+under conventional training. The two primary differences in percentage points
+were $+26.70$ ($97.5\pct$ interval $[22.10,31.30]$) and $+0.76$
+($[-0.37,2.14]$). The improvement over initialization appeared on all twelve seeds.
+Eight of twelve favored pairing over conventional training. The data leave room
+for small effects of either sign in the latter comparison (Figure~\ref{fig:transfer}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/transfer.pdf}
+\caption{\textbf{Two different comparisons of the same trained policy.}
+Dots give within-seed differences in optical certification, with vertical
+offsets for visibility. Diamonds and bars give means and two-sided $97.5\pct$
+crossed bootstrap intervals. Each column has its own scale. The replication
+uses new training chips, evaluation systems and optimization seeds.}
+\label{fig:transfer}
+\end{figure}
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Primary optical task.} Certification rates at each budget
+and equal-weight means, in percent. A certificate either identifies one
+mask (ID) or proves irreducible ambiguity (Tie). Tests is the mean number
+purchased. Yield is certificates per purchase across all trials. Each learned
+policy has $12\times320\times2\times2\times16=245{,}760$ evaluations.
+Reference policies use the same systems.}
+\label{tab:main}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Selector & $B=3$ & $B=4$ & ID & Tie & Certified & Tests & Yield\\
+\midrule
+\readrows{generated/primary}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Of 173,070 successful paired-selector trials, 98,893 identified a single
+mask and 74,177 proved irreducible ambiguity. Counting each ambiguous leaf
+once within each seed, system, arm and budget yields 34,152 leaves.
+The selector used 817,982 measurements. An exact tree
+earned $75.96\pct$ at a lower mean cost (Table~\ref{tab:main}). Row entropy
+alone trailed paired RL by 4.22 points, but replanning after simulating that
+same greedy rule led paired RL by 2.85 points ($95\pct$ interval $[2.14,3.58]$).
+
+\paragraph{Unique diagnoses depend on tie breaking.}
+Of 1,863 net certificates gained by the paired selector over the
+conventional one, 380 were singleton identifications and 1,483 were
+proofs of ambiguity. The exact planner first maximized certificates
+and then minimized purchases. Across 20,480 case positions, every
+such optimum yields 15,557 certificates using 67,056 measurements.
+The singleton count can still vary from 8,026 to 8,250
+($39.19$--$40.28\pct$). The archived tree attained 8,120.
+The learned rule's $40.24\pct$ falls inside that range.
+On 642 of 1,280 menu--budget tasks no tree maximized both singleton
+and total certificates (\file{tools/studychecks/components.py}).
+
+\paragraph{Training distribution versus partner credit.}
+Keeping conventional RL fixed, training on matched menus trailed
+training on ordinary menus by 1.44 points ($95\pct$ interval for
+matched minus ordinary $[-2.45,-0.51]$). One of twelve seeds favored
+the matched population. Ordinary training led on all eleven cohort
+means, which share checkpoints. With the partner baseline added back,
+paired minus ordinary was $-0.68$ points ($[-1.38,0.10]$). These
+comparisons are descriptive. The ordinary pool used twice as many
+independently drawn systems, different screening and arbitrary
+grouping. They cannot isolate a causal effect of matching alone.
+
+\paragraph{Other controls.}
+An independently learned grid scored $71.21\pct$, a 0.79-point
+advantage over the paired pretrained model ($95\pct$ interval
+$[0.05,1.49]$). The restricted inputs and frozen adapter also gave
+similar average scores. The experiment provides little evidence that
+either the pretrained representation or high-order inputs are
+essential for this level of average performance. Appendix~\ref{app:additional}
+examines smaller models and additional controls.
+
+\paragraph{Learning from the response matrix.}
+A separate network trained from scratch on candidate
+intersections gained 21.14 points over initialization on
+320 new optical systems. Most of this gain came from
+certifying ties. It trailed greedy entropy by 1.01 points.
+Pooling away information about individual rows made little
+difference to the mean. On three-purchase adders, performance
+fell after training (Appendix~\ref{app:incidence-results}).
+In a different test of size transfer, our original numerical
+selector gained 3.00 points over initialization when given
+a reduction to at most 242 names (Appendix~\ref{app:scale}).
+
+\paragraph{Structural generalization.}
+The gains over initialization persisted with miswired pins, carry propagation,
+signed aperture weights and homometric pairs. Among the eleven cohort means,
+the direct numerical policy outperformed entropy rollout only on the larger
+circuits, by 3.48 points ($[2.37,4.57]$). This shift changes both the number of
+hypotheses and the test count. No separate size effect is identified.
+Table~\ref{tab:generalization} shows all cohorts.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Generalization of selection.} Mean certification in percent over
+both budgets. Initial, standard and paired use the same numerical architecture.
+Grid uses trainable scalar embeddings from scratch. Rollout simulates row entropy.
+The stress rows pool the two horizons here only for comparability. The
+opening-choice analysis uses the screening horizon separately.}
+\label{tab:generalization}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Evaluation & Initial & Standard & Paired & Grid & Rollout & Optimal\\
+\midrule
+\readrows{generated/generalization}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Independent reimplementation within the project.}
+On the fresh optical sample the paired policy certified $70.98\pct$ of cases,
+conventional training $70.32\pct$ and the initial model $40.57\pct$.
+Paired minus initial was $30.42$ percentage points
+($97.5\pct$ interval $[21.09,37.15]$). Paired minus conventional
+was $0.66$ points ($[-1.02,2.11]$). Four of the six paired comparisons to
+conventional training were positive. This tests reproducibility across a fresh
+sample and a second implementation. Shared modeling assumptions and common
+feature code still allow correlated failures.
+
+\paragraph{Which measurements benefit from learning?}
+Replaying the original experiments with an optimal continuation
+after each prefix attributes 13.71 of the 26.70 points gained
+over initialization to decisions between the first and last.
+To test a replacement directly, we fixed three comparisons and
+drew 512 new aperture systems (Appendix~\ref{app:handoff}).
+Open with entropy and optimize the final test for the number
+certified. Using the paired selector in between increased
+certification from $70.18\pct$ to $72.45\pct$ relative to entropy
+in those slots (Figure~\ref{fig:handoff}). Relative to using
+the learned selector throughout, the hybrid gained 1.38 points
+on average, losing 0.43 at three tests and gaining 3.20 at four.
+It still trailed entropy rollout by 1.63 points.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/handoff.pdf}
+\caption{\textbf{Where to delegate measurements.} Dots are
+optimization seeds. Diamonds and bars give means and two-sided
+$98.33\pct$ crossed intervals. The first two comparisons average
+the budgets equally. The last uses four tests only, since at
+three the opening and exact ending already specify the whole
+policy. The last two columns show results separately by budget.
+With an exact two-test ending the gain from a learned second
+test is inconclusive.}
+\label{fig:handoff}
+\end{figure}
+
+\paragraph{What the totals omit.}
+Of 72,690 optical misses by the paired selector, 20,700 were
+impossible under the budget. Another 18,721 were cases that
+\emph{every} count-optimal tree would have solved. The rest
+were costly or optional diagnoses (Table~\ref{tab:missed}).
+Furthermore, a sensor that splits a formerly ambiguous class
+creates a more demanding certification target. At three readings
+the old optical instruments averaged $65.84\pct$ optimal
+certification. The strictly finer instruments achieved $56.49\pct$.
+A control preserving the partition achieved $68.83\pct$
+(Table~\ref{tab:upgrades}).
+
+\subsection{A change in action need not earn its cost}
+\label{sec:margin}
+
+The direct paired selector switched its opening measurement in $15.00\pct$
+of the main optical comparisons, but its mean margin $M$ was $-3.45$ points.
+Only three out of 640 system--budget cases had disjoint count-optimal starts,
+each worth one extra certificate. Even perfect opening choices can therefore
+earn just $100(3/20{,}480)=0.01465$ points on average. A bootstrap draw
+misses all three affected systems with probability $(317/320)^{320}\simeq0.049$.
+In 511 of 10,000 draws with 12 seeds there was no opportunity for improvement.
+The lower endpoint of the proposed $95\pct$ interval cannot be strictly
+positive even for an oracle on this sample.
+
+The selected stress sets have substantially more room, 3.22 points for
+circuits at three tests and 4.06 points for diffraction at four.
+The paired numerical selector attained $-2.39$ and $-1.30$ points respectively.
+Its first query was optimal on both arms in just $2.28\pct$ and $3.44\pct$
+of comparisons. The restricted selector never switched. These are direct
+failures on the decision targeted by the matching design, despite the large
+average transfer gain.
+
+\subsection{Simulating the next observation changes the picture}
+\label{sec:planning}
+
+Can a rule that fails at the opening still help a planner? We simulated
+one candidate purchase at a time. For each answer, execute a base policy
+on the remaining virtual experiment and count the rows it would certify.
+Add the two counts and choose the largest sum, breaking ties by greater
+row balance and then lower index. Discard the simulations, buy the test and
+replan. A portfolio takes the largest base count \emph{on each branch}
+before summing. The four classical bases are entropy, class balance,
+EC$^2$ and entropy with a final purchase maximizing immediate certifications.
+The hybrid replaces class balance with the paired selector.
+
+This is one-step policy improvement \citep{rollout1997}. With a fixed
+deterministic base, the policy can always simulate the base's own first
+choice. By induction, replanning at the children cannot lower the total
+certified count, since the replanned policy there weakly dominates every
+base. Individual rows and measurement costs have no such guarantee.
+A restricted base that cannot distinguish two initial menus can still give
+different values to \emph{hypothetical} branches on those menus.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/planning.pdf}
+\caption{\textbf{Beating a shared first move.} The circle gives the mean
+opening margin $M$ with optimal continuation. The diamond gives the
+realized difference from the same reference when the policy also finishes
+the tree. Bars denote pointwise $95\pct$ crossed bootstrap intervals. The
+dashed line gives the largest achievable mean gain. These systems were
+selected for disagreement at the indicated horizon.}
+\label{fig:planning}
+\end{figure}
+
+Figure~\ref{fig:planning} uses two scores. Alongside $M$, we subtract the best
+common-root value from the actual fraction of certified rows across the two
+arms. This second score can only be smaller or equal. A positive score beats
+\emph{every} policy with a common first-action distribution in expectation,
+including policies with perfect adaptive continuation. The common-root
+reference was $41.11\pct$ on circuits and $86.13\pct$ on optical systems.
+
+With the paired base, rollout achieved opening margins of $+1.61$ and
+$+3.29$ percentage points. Even with its own continuations, the gains over
+the common-root reference were $+1.38$ ($[0.81,1.86]$) and $+3.26$
+($[2.78,3.74]$). With the restricted base the realized gains were
+$+1.38$ and $+3.39$. The conventional base also gave positive gains.
+Thus a positive margin is compatible with a learned rule that, used
+directly, \emph{never} switches. The extra computation can supply the
+missing conditional information (Table~\ref{tab:planning}).
+
+Rollout with the ordinary-menu learner beat the common-root
+reference by $1.39$ and $3.40$ points on circuit and optical
+stress respectively. Rollout with entropy alone scored $-4.08$
+and $+1.13$. Thus the gain from simulation is also present without
+partner training. On the primary optics sample, paired rollout
+certified $75.52\pct$ and its advantage over conventional rollout
+was $0.10$ points ($[-0.10,0.37]$). These comparisons allow more
+computation, with the same measurement budget. On small instances
+a classical dynamic program can afford the exact optimum.
+
+\input{census}
+\paragraph{Testing stronger matches and unfamiliar sizes.}
+We then trained on the five-test census at 16 rows, holding out the
+195,072 ordered pairs of every other size. In twelve fresh runs per
+condition, subtracting the paired baseline gained $0.84$ points
+$[0.10,1.76]$ over conventional training on the same examples.
+The other two planned contrasts left the direction uncertain.
+We then tested the positive finding in 64 further seeds on the
+same populations. The estimate changed sign, to $-0.15$ points
+$[-0.44,0.16]$. It did not replicate. Using the correct partner
+also gave no clear gain over rotating the credit assignments
+($+0.27$ points $[-0.11,0.68]$). See
+Appendix~\ref{app:confirmation} for the decision rules and
+all three conditions.
+
+The result changed again when we required every fixed batch to
+preserve its \emph{named} diagnoses. All 1,520,640 ordered six-test
+pairs with incompatible starts have equal optimal counts.
+Averaging over these pairs, the circuit-trained paired selector
+certified $5.49\pct$ directly and $8.60\pct$ with rollout.
+Even the latter falls short of the $9.13\pct$ shared-opening
+reference. Rollout with a classical base that maximizes balance
+until using the exact final purchase reached $10.00\pct$,
+against an optimum of $10.85\pct$. Pure entropy identified no case,
+even with arbitrary resolution of ties.
+Appendix~\ref{sec:six-transfer} separates limits of the inputs,
+the scoring rule and the learned policy.
+
+\subsection{Keeping every earlier diagnosis}
+\label{sec:keep-main}
+A higher total can conceal losses on individual cases. On the
+245,760 primary optical trials, replanning from the paired selector
+added 27,503 certificates and lost 14,986. To prevent this, simulate
+the original selector on all rows surviving the current readings.
+Keep a proposed next test only if following it with the original
+selector still certifies every case on this list. The original choice
+is feasible. Induction over the remaining horizon proves that applying
+the same rule after the next reading can only expand the list.
+
+This constrained rollout gained 2.72 points ($95\pct$ interval
+$[2.23,3.24]$) without losing a single certificate. With full retention,
+even exact replanning could gain only 3.11 points ($[2.57,3.66]$).
+Conversely, attaining the maximum total would require losing at least
+7,086 earlier successes (Table~\ref{tab:retention}). These are
+retrospective results on a fixed instrument and exact reader.
+The guarantee relies on an accurate model and identical decisions
+in simulation and deployment.
+
+\paragraph{Additional checks.}
+Concentrating training on disagreements lowered average certification
+on a fresh optical challenge by 1.00 point
+(Appendix~\ref{sec:curriculum}). Six tasks on archived measurements
+showed transfer from initialization, with little evidence of a partner
+benefit. The alternative text scorers, the effect of covariance on
+the gradient, and the distinct objective of solving the \emph{same}
+case twice are examined in Appendix~\ref{app:additional}.
+
+\section{Interpreting the record}
+\label{sec:read}
+
+A useful measurement sequence still leaves two separate risks. An agent
+can misstate what follows from the readings. Even a correct logical
+deduction can fail if the declared library or error model is wrong.
+We evaluate these risks separately below.
+
+\subsection{Knowing the surviving set does not ensure a valid diagnosis}
+
+We froze the paired numerical selectors and replaced their exact report
+constructor by a supervised reader trained on circuit transcripts
+(Appendix~\ref{app:reader}). The general network predicted the exact set on
+all 245,760 primary optical traces. Yet only $72.92\pct$ of its reports
+verified, including valid unresolved answers. The verified resolution rate
+fell from $70.42\pct$ to $43.35\pct$ ($95\pct$ interval $[40.76,46.72]$
+for the latter). It missed 66,517 warranted resolutions, including 66,354
+irreducible ambiguities. It made 30 unsupported positive claims, eight of
+them claiming a unique row. Counting only false declarations of success
+would hide the dominant error (Figure~\ref{fig:reader}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/reporting.pdf}
+\caption{\textbf{Failures of the general reader on optical evidence.}
+Left, counts and percentages within each warranted verdict. The columns
+denote identification, ambiguity and unresolved status. Right, empirical
+accuracy in nonempty bins of predicted verdict confidence. Larger markers
+denote more reports. The dashed line is perfect calibration. The two smallest
+scaled-confidence bins contain only 8 and 357 examples, respectively.
+A trial is one seed, apparatus, arm, budget and truth.}
+\label{fig:reader}
+\end{figure}
+
+A temperature chosen on circuit validation records worsened the optical
+Brier score from 0.4253 to 0.4415 and ten-bin calibration error from 0.2092
+to 0.2212. The calibrated model made 23,106 incorrect verdicts with at least
+$95\pct$ confidence. A confident error can also be an unwarranted refusal.
+On larger circuits even the set prediction deteriorated. Of 1,027
+unsupported claims of resolution, 1,022 had the correct verdict type
+and an incorrect set.
+
+\paragraph{A narrower model with a checkable domain.}
+A second reader uses four learned thresholds with explicit logical aggregation.
+The strict inequalities in Appendix~\ref{app:reader} certify each of the twelve
+sets of weights for all realizable noiseless inputs with at least two candidates
+and one to thirteen tests, interpreted over the rationals. Every floating-point
+report on the 2,217,984 evaluated trajectories verified. Those panels have at most
+ten tests. To test the boundary, concatenate two seven-test menus on the same
+sixteen airfoil configurations. A positive reading of zero-based test 12 leaves
+only candidate 6. At width fourteen the score for one contradiction is positive
+for every saved reader. All twelve propose all sixteen rows. The independent
+verifier rejects each report. The combinatorial structure of the reader and
+the explicitly checked width are both essential.
+
+\subsection{Changing which observations the agent wants to collect}
+\label{sec:credit-main}
+
+A correct verifier can make a less informative experiment more
+attractive to a weak reporter. For example, an actor that fails
+on every tie would earn zero by leaving a tied group unresolved,
+but $-1$ by isolating it and then submitting an invalid report.
+In a separate experiment we trained a 22-parameter actor to
+select measurements, name the survivors and submit a verdict. It
+receives a supplied count of contradictions for each candidate.
+The original signed score is the sole training signal in the control.
+
+Give the learner one additional terminal bit $A$, indicating whether
+the record alone suffices for certification by the ideal reader.
+It is computable from public predictions and the purchased readings.
+For the signed report score $R$, train with $R+\lambda(A-1)$.
+On a fixed uniform $N$-row menu, with any fixed deterministic reporter,
+$\lambda>2N-3$ makes every exact optimizer maximize the number of
+conclusive records first and report score second. This threshold
+is sharp (Theorem~\ref{thm:utility}). It provides no guarantee
+about approximate training. We used $\lambda=2N$ and separate
+gradient scales for measurement and report decisions. Evaluation
+always uses the original verifier.
+
+On 320 new diffraction systems, averaging twelve seeds and two
+reporter parameterizations, availability of conclusive records
+increased from $37.91\pct$ to $66.67\pct$ and verified diagnoses
+from $34.68\pct$ to $62.41\pct$. The differences were $28.75$
+and $27.74$ points, with respective crossed $97.5\pct$ intervals
+$[19.88,36.86]$ and $[16.37,38.37]$. The study was designed
+after seeing failures of the joint actor. Every seed gained
+evidence but one lost verified diagnoses (Figure~\ref{fig:credit}).
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/credit.pdf}
+\caption{\textbf{Collecting conclusive evidence and reporting it.}
+Priority minus signed training on fresh optical systems, averaged
+over the two verdict parameterizations. Bars show one optimization
+seed. The last two points show means with crossed $97.5\pct$
+intervals. At seed 239, more evidence accompanied fewer verified diagnoses.
+The comparison controls the training exposure within each seed.}
+\label{fig:credit}
+\end{figure}
+
+Giving measurement decisions credit for $A$ alone performed
+similarly. Priority minus evidence alone was $-0.008$ points in
+verification ($95\pct$ interval $[-0.042,0.015]$). Availability
+was comparable to greedy entropy ($66.58\pct$ for entropy)
+and trailed exact planning ($76.21\pct$). These controls support
+the value of explicit evidence feedback for this actor. They
+offer little support for a particular numerical weight
+(Appendix~\ref{app:otherreports}).
+
+\subsection{A valid proof can be wrong about the world}
+\label{sec:misspec}
+
+Suppose each measurement splits the surviving set under the
+declared model. Every sequence of answers then keeps at least
+one nominal explanation alive. After a deliberately flipped first
+bit the true row is permanently excluded, yet the agent has no
+contradiction to alert it. Requiring a certificate that tolerates
+one error can necessitate an apparently redundant measurement
+(Table~\ref{tab:error}).
+
+We also evaluated simulated faults on five externally authored
+Verilog designs. On libraries of sixteen functions the paired
+selector certified $57.92\pct$ on single-output tests and
+$63.19\pct$ on matched output parities. Keeping the same cases
+and measurements but allowing every modeled single stuck-signal
+function of the same design reduced the rates to $23.25\pct$
+and $13.41\pct$. In a separate challenge two detectors produced
+identical answers on seventeen declared functions while differing
+in protection against an omitted fault. The second detector also
+uses extra hardware. Appendix~\ref{sec:hardware} specifies the
+comparison and its limits.

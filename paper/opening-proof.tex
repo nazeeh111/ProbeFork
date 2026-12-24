@@ -1,0 +1,260 @@
+\section{Forcing the first purchase}
+\label{app:opening}
+
+This appendix proves the lower bound of Theorem~\ref{thm:opening}.
+Use loss in \emph{rows}, so every leaf containing at least two rows loses
+its full size. Put $r=k-1$ and $q=r+2$. There are $q$ regular bits
+$(x,y,z_0,\ldots,z_{r-1})$ and two flags $u,v$. Write $\pi$ for parity.
+In arm $\theta=0,1$ (A,B) start with all regular words of parity
+$\theta$ and flags $00$. At certain regular words, called sites, add
+common rows in both arms. Denote their flag patterns $10,01,11$ by
+$a,b,c$ respectively. Align parity rows by $y,z$ and common rows
+identically, so only $x$ changes.
+
+Omitting any regular bit matches labeled counts. For subsets containing all
+regular bits it suffices to pair sites across parities with identical sets
+of letters. The pair then merely exchanges which site receives the extra
+flag-zero row, and unoccupied sites have equal counts across parities.
+This proves the full profile condition whenever such a pairing is given.
+
+\subsection{The local obstruction}
+
+Place a core of common rows as follows, where $e_j$ is any unit vector.
+\[
+\begin{array}{c|cccc}
+ xy&00&10&01&11\\\hline
+ z=0 & - & a,b,c & a,c & c\\
+ z=e_j & - & c & c & -
+\end{array}
+\]
+With this single core the losses forced by $x,y$ are $(7,6)$ in A
+and $(6,7)$ in B. Either flag loses at least seven. Each $z_j$ loses
+at least six. We verify these local assertions before adding cores.
+
+\paragraph{Regular roots.}
+Consider a residual problem with $d\ge1$ regular bits and $d$ purchases.
+At zero place either $a,c$ or $a,b,c$. Place $c$ on all units (full)
+or all but one (punctured). With parity rows of residual parity $\delta$,
+the exact losses in order $\delta=0,1$ are
+\[
+\begin{array}{c|cc}
+ \text{At zero}&\text{Full}&\text{Punctured}\\\hline
+ a,c &(3,3)&(2,2)\\
+ a,b,c &(4,5)&(4,3).
+\end{array}
+\]
+For $d=1$ the table follows by testing each of the three bits. At larger $d$,
+testing a regular bit retains this form on zero, becoming full if we test
+the missing direction. On one there is at most one common row, which a
+flag separates, and the remaining parity rows need at most $d-2$ further
+bits. Thus querying present directions until $d=1$ attains the table.
+A missing direction cannot improve the zero branch.
+
+For the other lower bounds, a row with $p$ neighbors differing in $p$
+distinct single coordinates retains at least $p-t$ of them after $t$
+tests. Buying $u$ leaves the central $c$ with all present units and
+also $a$ on its positive branch. With $d-1$ purchases left this loses
+at least three rows if full and two if punctured. With $b$ present the
+negative branch exceeds its leaf capacity by one and loses at least
+two more. In this case $v$ is symmetric. Without $b$, buying $v$ puts
+$a$ with all parity rows for at least two losses, and in the full case
+its positive branch also loses at least two because $c$ has $d$ unit
+neighbors. This completes the induction.
+
+After $x$, the zero child has a punctured $a,c$ center and the one
+child a full $a,b,c$ center. After $y$, the zero child has a punctured
+$a,b,c$ center and the one child a full $a,c$ center. Both centers are
+at odd sites, giving $\delta=1-\theta$. Adding the entries gives the
+stated forced values. In either case one may read all $z$ bits next
+and optimize just the last purchase.
+
+\paragraph{Normal form after a negative flag.}
+For arbitrary common sites, complete paths to depth $q$ with distinct tests.
+After the first flag returns zero, one may restrict the rest of that path
+to regular bits. To see this, consider a node about to read the second
+flag. If $d$ regular bits remain, the remaining budget is $d-1\ge1$.
+The second flag separates parity from common rows. With only $d-2$ further
+purchases all parity rows fail. Instead, run the common branch's $d-2$
+regular tests on the entire cell, extending empty paths arbitrarily.
+At a leaf of these tests there are two parity rows and $w$ common rows.
+The old charge was $2+w-\ind\{w=1\}$. One additional regular test
+separates the parity pair and loses at most $w+\min(w,2)$ rows, no more.
+This preserves the first purchase. Each terminal cell after a negative
+first flag now lies on a regular cube edge with exactly one parity row.
+
+\paragraph{Other roots.}
+Let $P,Q$ be the $c$ rows at $xy=10,01$ respectively and $z=0$.
+The $c$ row at $11,0$ is a shared neighbor.
+For $u=0$ the parity rows plus $b$ exceed capacity, losing at least two.
+For $u=1$ each of $P,Q$ has $q$ single-coordinate neighbors, one on each
+$z$ bit, one on $v$ and the shared neighbor. With $q-1$ purchases, a
+test separating $P,Q$ misses the neighbor list of one of them. Their two
+distinct leaves then lose at least three and two. Without separation the
+joint leaf includes their shared neighbor. Omitting any of $v,z$ adds
+two more rows to it. If all were tested, the opposite outcome of the last
+purchase leaves its two corresponding neighbors together. Thus $u$
+loses at least seven in total.
+
+For $v=0$, the two $a$ rows are at distance two. By the normal form
+they collide with parity rows on different edges, losing at least four.
+For $v=1$, $P$ has $q$ neighbors including $b$ and $Q$ has $q-1$.
+Separating on $x$ costs at least three at $P$, since $x$ misses its
+list. Separating on $y$ costs at least two at each, since $y$ misses
+the list of $Q$. Otherwise their shared neighbor remains, giving at
+least three losses on this branch as well. Finally a $z_j$ root has
+the same core in one less dimension in its zero child. This proves its
+bound of six by induction, starting with no $z$ bits.
+
+A core centered at $w$ translates $z$ by $w$ and swaps $x,y$ if
+$\pi(w)=1$. An odd translation exchanges arm parities. The swap restores
+the same preferred root. Each translated core contains common $c$ rows
+at $xy=01,11$ and $z=w$, a tie split by $x$.
+
+\subsection{A construction penalizing every alternative}
+
+Suppose $r\ge6$. Put $h=\lceil\log_2(r+1)\rceil$, $C=2^{r-2-h}$
+and $E=2^{r-3}$. Divide $z$ into ordered blocks of lengths
+$\lfloor r/2\rfloor,\lceil r/2\rceil$ indexed by 0 and 1.
+To choose centers, fix the first bit in each block to one. Label the other
+$r-2$ positions by distinct nonzero $h$-bit vectors, including all units
+and the sum of the first two units. This is possible since
+$h+1\le r-2\le 2^h-1$. Place cores where the labels selected by ones
+sum to zero modulo two. Rank $h$ gives $C$ centers. Their minimum distance
+is at least three, so their radius-one neighborhoods are disjoint.
+Toggling the three positions corresponding to the indicated dependence
+pairs centers across parities. Translating and swapping pairs the sites
+of these cores with equal letter sets.
+
+\paragraph{Additional edges.}
+For $\beta=0,1$ use the following sites with $x=y=\beta$.
+Block $\beta$ is the marker and the other is the payload. Write $p,s$ for
+their lengths. Eligible markers have first bit zero and even parity.
+Index these $2^{p-2}$ words in arbitrary order starting at $i=0$.
+For marker $i$ take payload positions $j_0,j_1,\sigma$ equal to
+$2i,2i+1,2i+2$ modulo $s$, respectively. Fix the selector bit $\sigma$
+to $\ell\in\{0,1\}$. For each even pattern on the remaining $s-2$ bits
+other than $\sigma,j_\ell$, vary bit $j_\ell$ to give a designated edge.
+Place $a,b$ at both endpoints. This pairs equal-letter sites across
+parities. A marker excludes centers, and a noncentral core site has
+$x\ne y$. The two kinds of common sites are therefore disjoint.
+
+There are $2^{p-2}\cdot 2\cdot2^{s-3}=2^{r-4}$ edges per side, $E$
+in all. Each $z$ coordinate belongs to a payload on one side. Its
+direction is used at least
+\[
+ \left\lfloor\frac{2^{p-1}}{s}\right\rfloor 2^{s-3}
+ \ge 2^{p-h}2^{s-3}=C/2
+\]
+times, since $s\le 2^{h-1}$ and $p\ge h$ for $r\ge6$.
+
+The graph on the extra sites at distance one is a disjoint union of
+four-vertex paths. Sides differ in both $x,y$ and distinct eligible
+markers have distance at least two. For a fixed marker and fixed bits
+outside $j_0,j_1,\sigma$, each selector half has just one designated
+edge. Within a half the parity rule excludes other directions. There
+is just one cross edge along $\sigma$, since one half fixes $j_1$ and
+the other fixes $j_0$. The designated edges form the unique perfect
+matching on each path. Deleting a designated edge reduces its maximum
+matching size by one.
+
+\paragraph{Adding the losses.}
+Normalize after negative flags. Restrict the tree in turn to each core
+with \emph{all} parity rows, retaining its root. Despite reusing parity
+rows, the resulting losses can be added as lower bounds, along with
+charges for extra sites. Indeed a leaf with no flag fixes every regular
+bit and can contain common rows from only one source. A positive first
+flag has no parity survivors. At a leaf following a negative first flag,
+one parity row survives and the cell lies on a regular edge. A surviving
+core letter is then $a$ or $b$ at a center with unequal $x,y$. Distinct
+centers cannot share this edge. An extra site and such a core word differ
+both in an $x,y$ position and in $z$. Hence at most one source of common
+rows can charge any lost parity row, with all extra sites treated together.
+
+The two rows of an extra site follow one path until a flag is bought.
+With no flag they lose at least two. Otherwise one of them meets a
+parity row on the negative branch. A single site on that edge costs
+two losses, and two sites cost three. We need no further charge on the
+positive branch. Thus each of $2E$ sites costs two, less a one-row
+discount for each matched pair grouped on a negative edge. There are
+at most $E$ such discounts. Forcing $z_j$ cuts at least $C/2$ designated
+edges, each in a distinct component for this direction, destroying at
+least $C/2$ discounts.
+
+With $L=6C+3E$, the forced losses are therefore bounded below as follows.
+\[
+\begin{array}{c|cccc}
+ & x & y & z_j & u\text{ or }v\\\hline
+ A& L+C & L & L+C/2 & L+C\\
+ B& L & L+C & L+C/2 & L+C
+\end{array}
+\]
+
+\paragraph{Achievability.}
+Buy $x$ or $y$, and on answer $\beta$ read the entire marker block.
+For an ineligible marker read the remaining $z$ bits and optimize the
+last purchase. This realizes the local center scores. A neighbor has at
+most one remaining $c$ row, separated from the sole parity row by $u$.
+No extra sites occur here.
+
+For an eligible marker buy $u$, leaving $s$ purchases. A core row can
+only be a neighbor with unequal $x,y$. On zero, read the other bit of
+$x,y$, read $\sigma$, then read every other payload bit except $j_\ell$.
+Each designated edge gives a triple of its two $b$ rows and one parity
+row, with no other losses. On one, read the other bit of $x,y$.
+Equality leaves extra $a$ rows, identified by reading $\sigma$ and
+every payload bit except one parity-determined bit outside
+$\{\sigma,j_\ell\}$. Such a bit exists since $s\ge3$. Inequality leaves
+only $c$ neighbors. Their centers differ from this marker exactly at
+its first bit. The centers thus have identical marker and payloads at
+distance at least three. Reading any $s-1$ payload bits suffices.
+
+This attains the bounds at $x,y$. The total count and regret are
+\[
+ N=2^k+(2r+6)C+4E,\qquad R=\frac{C}{2N}
+   =\frac{1}{20\cdot 2^h+4r+12}\ \ge\ \frac{1}{44k}.
+\]
+A fair coin over $x,y$ also attains this regret in each arm, so the
+worst-arm minimax regret is the same. A fixed subset optimal on one
+arm would be optimal on both by matching and equal optimal scores.
+Any of its tests could then start both optimal trees, which is impossible.
+
+\subsection{The five small orders}
+
+Number the bits from least significant upward as
+$x,y,z_0,\ldots,z_{r-1},u,v$. At $k=2$ use common row integers
+$9,14,17,22,25,27,30,31$. At $k=3$ use $16,18,21,24,25,30,42,45,50,53$.
+For $k=4,5,6$ use cores at zero and $w$, with the following extra
+edges. An entry $(\beta,t,j)$ puts $a,b$ at $x=y=\beta$ and
+$z=t,t\oplus2^j$.
+\[
+\begin{array}{crl}
+ k&w&\text{Extra edges}\\\hline
+ 4& 7 & (0,2,2),(1,2,2)\\
+ 5&13 & (0,3,2),(0,2,3),(1,4,0),(1,8,1)\\
+ 6&31 & (0,1,2),(0,2,3),(0,9,4),(1,4,0),(1,8,1)
+\end{array}
+\]
+All include the same parity rows as before. Direct projection gives
+the same sorted positive counts for each subset containing all regular
+bits. To reproduce the finite computation, let $D(v)$ at a partial
+assignment $v$ with two stars be its number of compatible rows if at
+least two, zero otherwise. With three or more stars take the minimum,
+over starred bits $j$, of
+$D(v_{j\gets0})+D(v_{j\gets1})$. This exhausts the budget since
+$m-q=2$. Omitting the first minimization gives the forced losses
+below for A. For B swap the first two entries in each row. At $k=5$
+also replace the fourth entry (the loss after $z_1$) by 29.
+\[
+\begin{array}{crlc}
+ k& N&\text{Losses in A}&R\\\hline
+ 2& 12 &7,6,7,7,7&1/24\\
+ 3& 18 &4,3,4,4,6,10&1/36\\
+ 4& 48 &24,23,24,24,25,24,25&1/96\\
+ 5& 76 &26,24,25,30,25,25,26,26&1/76\\
+ 6&116 &29,27,28,28,28,28,28,29,29&1/116
+\end{array}
+\]
+Two solvers in \file{tools/openings/} agree through $k=12$. The second
+uses independently generated supports, checks all forced values through
+$k=14$ and replays the attaining trees through $k=17$. The asymptotic
+claim uses the construction and bounds above.

@@ -1,0 +1,69 @@
+\section{When does the final decision transfer?}
+\label{app:suffix}
+This retrospective audit uses the same trained weights and one
+float32 score per distinct input. The code and witnesses are in
+\file{tools/suffix}. With one purchase left, a split of $s$ survivors
+into sides with $w_i$ rows and $k_i$ complete response classes
+certifies $G=\sum_{i=0}^1 w_i\ind\{k_i=1\}$ rows. Only splitting tests
+compete.
+
+\paragraph{Exactly two supplied coordinates suffice.}
+Consider rules that may jointly read the same subset of the current
+34 coordinates on every legal action. Sort the two sides by mass
+and then class count. The features $x_0=w_0/n$ and $x_5=k_1/(1+k_1)$
+suffice. Give first priority to $k_1=1$, which isolates a majority
+or finishes the task. Among other actions prefer larger $k_1$,
+then larger $x_0$. With $K$ classes, only $k_1=K-1$ can then earn
+a positive count, equal to $w_0$.
+
+This fits one active hidden unit of either architecture for $n\le24$.
+Use a scalar grid $g$ interpolating $(0,0),(1/2,3/2),(5/8,5/8),(1,1)$.
+The frozen residual bank admits this readout by a nonzero $17$-row
+minor verified with integer elimination. Undo grid normalization
+in the affine layer. The preactivation $g(x_0)/3+276g(x_5)$ realizes
+the ordering, since distinct priorities in $g(x_5)$ differ by at
+least $1/(23\cdot24)$ and $g(x_0)/3=x_0\le1/2$. SiLU is increasing
+there.
+
+No single coordinate suffices. Consider residual words in decimal
+with bit zero first, appending $32,64,33,34,40,48$ to each library.
+Buy tests $5,6$ or $4,5,6$ and observe zeros. The remaining words
+and gains of tests $0$ through $3$ are
+\[
+\begin{array}{ccl}
+ (0,0,0,1,2,4,8,8,8,8)&(1,1,1,4)&\text{swap tests 3 and 0},\\
+ (0,0,6,6,10,10,13,13,13,13)&(4,0,0,0)&\text{swap tests 0 and 1}.
+\end{array}
+\]
+Each swap changes the unique optimum. Only coordinates
+$0,1,8,9,11,15,29$ change on the first table. They all stay fixed
+on the second. Every one-coordinate input thus hides at least one swap.
+
+\paragraph{What the checkpoints guarantee.}
+On 16 rows and seven tests, only 7 of 60 trained checkpoints strictly
+prefer an optimal action on every decisive distinct-word residual
+at budget three and 37 at budget four. A positive-gain test isolates
+a word. Orient it as the sole one in the highest active bit,
+complement other bits to zero there, and enumerate subsets of the
+opposite half-cube up to coordinate permutation. For repeated words,
+enumerate positive class masses and multisets of cuts oriented to
+keep one class on side zero. Every checkpoint fails on some residual
+with just three classes and at most six rows at either budget.
+
+\paragraph{What the errors cost.}
+Replacing only the final choice on 245,760 paired-selector optical
+outcomes added 1,761 certificates (0.717 points, descriptive crossed
+95\% interval 0.522 to 0.925) while losing 783 unique identifications
+in aggregate. Repeated words account for 1,716 additional certificates.
+Retaining the incumbent action whenever it can certify any row preserves
+every earlier success and adds 292. This constrained count is optimal
+because a split can certify at most one class when $K>2$.
+
+\paragraph{A matched control.}
+On two 16-row upgrades resolving the same old tie, every indexed batch
+profile agrees and every labeled law agrees through three tests.
+Every fixed depth-three tree therefore has the same leaf probabilities
+and singleton count. The paired selector at seed 239 still attains
+five identifications on one arm and four on the other, under any
+priority. This deliberately selected example shows sensitivity to
+distinctions beyond the budget.

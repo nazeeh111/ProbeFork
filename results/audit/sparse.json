@@ -1,0 +1,168 @@
+[
+  {
+    "b": 6,
+    "N": 89,
+    "protected": [
+      0,
+      15,
+      78
+    ],
+    "exchanged": [
+      15,
+      66
+    ],
+    "B_protected_tree": 85,
+    "both_exchanged_tree": 86,
+    "A": {
+      "states": 21425,
+      "best_total_then_kept": [
+        86,
+        2
+      ],
+      "best_kept_then_total": [
+        3,
+        49
+      ],
+      "best_total_then_exchanged": [
+        86,
+        2
+      ],
+      "total_if_forced_miss": [
+        85,
+        84
+      ]
+    },
+    "B": {
+      "states": 21425,
+      "best_total_then_kept": [
+        86,
+        2
+      ],
+      "best_kept_then_total": [
+        3,
+        85
+      ],
+      "best_total_then_exchanged": [
+        86,
+        2
+      ],
+      "total_if_forced_miss": [
+        84,
+        85
+      ]
+    }
+  },
+  {
+    "b": 7,
+    "N": 157,
+    "protected": [
+      0,
+      15,
+      144
+    ],
+    "exchanged": [
+      15,
+      130
+    ],
+    "B_protected_tree": 153,
+    "both_exchanged_tree": 154,
+    "A": {
+      "states": 69210,
+      "best_total_then_kept": [
+        154,
+        2
+      ],
+      "best_kept_then_total": [
+        3,
+        58
+      ],
+      "best_total_then_exchanged": [
+        154,
+        2
+      ],
+      "total_if_forced_miss": [
+        153,
+        152
+      ]
+    },
+    "B": {
+      "states": 69210,
+      "best_total_then_kept": [
+        154,
+        2
+      ],
+      "best_kept_then_total": [
+        3,
+        153
+      ],
+      "best_total_then_exchanged": [
+        154,
+        2
+      ],
+      "total_if_forced_miss": [
+        152,
+        153
+      ]
+    }
+  },
+  {
+    "b": 8,
+    "N": 289,
+    "protected": [
+      0,
+      15,
+      274
+    ],
+    "exchanged": [
+      15,
+      258
+    ],
+    "B_protected_tree": 285,
+    "both_exchanged_tree": 286
+  },
+  {
+    "b": 9,
+    "N": 549,
+    "protected": [
+      0,
+      15,
+      532
+    ],
+    "exchanged": [
+      15,
+      514
+    ],
+    "B_protected_tree": 545,
+    "both_exchanged_tree": 546
+  },
+  {
+    "b": 10,
+    "N": 1065,
+    "protected": [
+      0,
+      15,
+      1046
+    ],
+    "exchanged": [
+      15,
+      1026
+    ],
+    "B_protected_tree": 1061,
+    "both_exchanged_tree": 1062
+  },
+  {
+    "b": 11,
+    "N": 2093,
+    "protected": [
+      0,
+      15,
+      2072
+    ],
+    "exchanged": [
+      15,
+      2050
+    ],
+    "B_protected_tree": 2089,
+    "both_exchanged_tree": 2090
+  }
+]

@@ -1,0 +1,266 @@
+{
+  "airfoil-absolute": {
+    "entropy": {
+      "rows": 640,
+      "certified": 494,
+      "unique": 182,
+      "ambiguous": 312,
+      "cost": 1994
+    },
+    "classes": {
+      "rows": 640,
+      "certified": 468,
+      "unique": 216,
+      "ambiguous": 252,
+      "cost": 2082
+    },
+    "ec2": {
+      "rows": 640,
+      "certified": 497,
+      "unique": 190,
+      "ambiguous": 307,
+      "cost": 2000
+    },
+    "rollout": {
+      "rows": 640,
+      "certified": 542,
+      "unique": 218,
+      "ambiguous": 324,
+      "cost": 2028
+    },
+    "oracle": {
+      "rows": 640,
+      "certified": 549,
+      "unique": 225,
+      "ambiguous": 324,
+      "cost": 2006
+    },
+    "fixed": {
+      "rows": 640,
+      "certified": 375,
+      "unique": 133,
+      "ambiguous": 242,
+      "cost": 1906
+    }
+  },
+  "airfoil-difference": {
+    "entropy": {
+      "rows": 640,
+      "certified": 489,
+      "unique": 177,
+      "ambiguous": 312,
+      "cost": 1998
+    },
+    "classes": {
+      "rows": 640,
+      "certified": 471,
+      "unique": 209,
+      "ambiguous": 262,
+      "cost": 2068
+    },
+    "ec2": {
+      "rows": 640,
+      "certified": 496,
+      "unique": 180,
+      "ambiguous": 316,
+      "cost": 2003
+    },
+    "rollout": {
+      "rows": 640,
+      "certified": 523,
+      "unique": 197,
+      "ambiguous": 326,
+      "cost": 2011
+    },
+    "oracle": {
+      "rows": 640,
+      "certified": 539,
+      "unique": 213,
+      "ambiguous": 326,
+      "cost": 2001
+    },
+    "fixed": {
+      "rows": 640,
+      "certified": 380,
+      "unique": 132,
+      "ambiguous": 248,
+      "cost": 1931
+    }
+  },
+  "airfoil-paired": {
+    "entropy": {
+      "rows": 1280,
+      "certified": 812,
+      "unique": 478,
+      "ambiguous": 334,
+      "cost": 4239
+    },
+    "classes": {
+      "rows": 1280,
+      "certified": 802,
+      "unique": 527,
+      "ambiguous": 275,
+      "cost": 4311
+    },
+    "ec2": {
+      "rows": 1280,
+      "certified": 815,
+      "unique": 493,
+      "ambiguous": 322,
+      "cost": 4255
+    },
+    "rollout": {
+      "rows": 1280,
+      "certified": 949,
+      "unique": 580,
+      "ambiguous": 369,
+      "cost": 4277
+    },
+    "oracle": {
+      "rows": 1280,
+      "certified": 982,
+      "unique": 611,
+      "ambiguous": 371,
+      "cost": 4239
+    },
+    "fixed": {
+      "rows": 1280,
+      "certified": 656,
+      "unique": 376,
+      "ambiguous": 280,
+      "cost": 4067
+    }
+  },
+  "iras-absolute": {
+    "entropy": {
+      "rows": 4224,
+      "certified": 2862,
+      "unique": 1353,
+      "ambiguous": 1509,
+      "cost": 13725
+    },
+    "classes": {
+      "rows": 4224,
+      "certified": 2744,
+      "unique": 1576,
+      "ambiguous": 1168,
+      "cost": 14047
+    },
+    "ec2": {
+      "rows": 4224,
+      "certified": 2895,
+      "unique": 1392,
+      "ambiguous": 1503,
+      "cost": 13788
+    },
+    "rollout": {
+      "rows": 4224,
+      "certified": 3229,
+      "unique": 1605,
+      "ambiguous": 1624,
+      "cost": 13865
+    },
+    "oracle": {
+      "rows": 4224,
+      "certified": 3327,
+      "unique": 1702,
+      "ambiguous": 1625,
+      "cost": 13811
+    },
+    "fixed": {
+      "rows": 4224,
+      "certified": 2226,
+      "unique": 1076,
+      "ambiguous": 1150,
+      "cost": 13172
+    }
+  },
+  "iras-difference": {
+    "entropy": {
+      "rows": 4224,
+      "certified": 2570,
+      "unique": 1562,
+      "ambiguous": 1008,
+      "cost": 14102
+    },
+    "classes": {
+      "rows": 4224,
+      "certified": 2451,
+      "unique": 1708,
+      "ambiguous": 743,
+      "cost": 14272
+    },
+    "ec2": {
+      "rows": 4224,
+      "certified": 2577,
+      "unique": 1606,
+      "ambiguous": 971,
+      "cost": 14149
+    },
+    "rollout": {
+      "rows": 4224,
+      "certified": 2963,
+      "unique": 1900,
+      "ambiguous": 1063,
+      "cost": 14172
+    },
+    "oracle": {
+      "rows": 4224,
+      "certified": 3070,
+      "unique": 2001,
+      "ambiguous": 1069,
+      "cost": 13982
+    },
+    "fixed": {
+      "rows": 4224,
+      "certified": 2124,
+      "unique": 1368,
+      "ambiguous": 756,
+      "cost": 13639
+    }
+  },
+  "iras-paired": {
+    "entropy": {
+      "rows": 8448,
+      "certified": 4564,
+      "unique": 3495,
+      "ambiguous": 1069,
+      "cost": 28642
+    },
+    "classes": {
+      "rows": 8448,
+      "certified": 4408,
+      "unique": 3713,
+      "ambiguous": 695,
+      "cost": 28883
+    },
+    "ec2": {
+      "rows": 8448,
+      "certified": 4584,
+      "unique": 3545,
+      "ambiguous": 1039,
+      "cost": 28700
+    },
+    "rollout": {
+      "rows": 8448,
+      "certified": 5488,
+      "unique": 4357,
+      "ambiguous": 1131,
+      "cost": 28744
+    },
+    "oracle": {
+      "rows": 8448,
+      "certified": 5700,
+      "unique": 4569,
+      "ambiguous": 1131,
+      "cost": 28170
+    },
+    "fixed": {
+      "rows": 8448,
+      "certified": 3927,
+      "unique": 3177,
+      "ambiguous": 750,
+      "cost": 27725
+    }
+  }
+}

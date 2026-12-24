@@ -1,0 +1,45 @@
+{
+  "seed": 83,
+  "steps": 4096,
+  "serial": true,
+  "arms": {
+    "A": {
+      "optimal": 364,
+      "initial": {
+        "solved": 9,
+        "cases": 576,
+        "purchases": 2435
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084
+      },
+      "trained": {
+        "solved": 227,
+        "cases": 576,
+        "purchases": 5063
+      }
+    },
+    "B": {
+      "optimal": 360,
+      "initial": {
+        "solved": 13,
+        "cases": 576,
+        "purchases": 2865
+      },
+      "entropy": {
+        "solved": 300,
+        "cases": 576,
+        "purchases": 5084
+      },
+      "trained": {
+        "solved": 227,
+        "cases": 576,
+        "purchases": 5063
+      }
+    }
+  },
+  "episodes": 613,
+  "successes": 107
+}

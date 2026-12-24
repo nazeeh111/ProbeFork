@@ -1,0 +1,961 @@
+{
+  "cached": {
+    "cache_message": "raw-circuit-3-random.npz verified previous run",
+    "cached_trajectories": 3072,
+    "merged_with_swapped_labels": true,
+    "mutated_copy": true,
+    "stale_vs_fresh_trajectories": 3047,
+    "swapped_distinct_trajectories": 5044,
+    "swapped_panel_size": 5120
+  },
+  "fresh": {
+    "regrouped_trajectories": 19456,
+    "verified_trajectories": 327680
+  },
+  "grading": {
+    "readers": {
+      "counterfeit_rejected": true,
+      "graded": 4864,
+      "right_label_wrong_proof_present": false
+    },
+    "witness": {
+      "counterfeit_rejected": true,
+      "graded": 4864,
+      "right_label_wrong_proof_present": false
+    }
+  },
+  "language": {
+    "qwen": {
+      "frozen_example_checked": true,
+      "roots": 1280
+    },
+    "qwen-rich": {
+      "frozen_example_checked": true,
+      "roots": 1280
+    },
+    "smol": {
+      "frozen_example_checked": true,
+      "roots": 1280
+    },
+    "smol-rich": {
+      "frozen_example_checked": true,
+      "roots": 1280
+    }
+  },
+  "portfolio": {
+    "checks": {
+      "batch_choice_differences": 21,
+      "candidate_lower_bounds": 1960,
+      "different_features": 0,
+      "different_partition": 12,
+      "tested_base_choices": 2112,
+      "trajectories": 7680
+    },
+    "disagreements": [
+      {
+        "arm": "left",
+        "batched": 4,
+        "columns": [
+          57158,
+          450,
+          13750,
+          61439,
+          16365,
+          48096,
+          61499
+        ],
+        "first": 6,
+        "horizon": 3,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 450,
+        "panel": 2,
+        "remaining": 2,
+        "rows": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "system": "optics-00032",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.53148365020752,
+            "size": 1
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 2
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 3
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 5
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 9
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 16
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "right",
+        "batched": 4,
+        "columns": [
+          57158,
+          450,
+          13750,
+          61439,
+          16365,
+          38349,
+          61499
+        ],
+        "first": 6,
+        "horizon": 3,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 450,
+        "panel": 3,
+        "remaining": 2,
+        "rows": [
+          1,
+          6,
+          7,
+          8
+        ],
+        "system": "optics-00032",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.53148365020752,
+            "size": 1
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 2
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 3
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 5
+          },
+          {
+            "actions": [
+              4,
+              6
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 9
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 16
+          },
+          {
+            "actions": [
+              4
+            ],
+            "batch_choice_score": -11.531484603881836,
+            "single_choice_score": -11.531484603881836,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "left",
+        "batched": 3,
+        "columns": [
+          46340,
+          45312,
+          46532,
+          65533,
+          1664,
+          577,
+          64991
+        ],
+        "first": 6,
+        "horizon": 3,
+        "identical_features": true,
+        "identical_partition": false,
+        "live_mask": 18618,
+        "panel": 4,
+        "remaining": 1,
+        "rows": [
+          1,
+          3,
+          4,
+          5,
+          7,
+          11,
+          14
+        ],
+        "system": "optics-00064",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 28.625354766845703,
+            "single_choice_score": 28.625356674194336,
+            "size": 1
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 28.625354766845703,
+            "single_choice_score": 28.625354766845703,
+            "size": 2
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 28.625354766845703,
+            "single_choice_score": 28.625354766845703,
+            "size": 3
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 28.625354766845703,
+            "single_choice_score": 28.625354766845703,
+            "size": 5
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 28.625354766845703,
+            "single_choice_score": 28.625354766845703,
+            "size": 9
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 28.625356674194336,
+            "single_choice_score": 28.625356674194336,
+            "size": 16
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 28.625356674194336,
+            "single_choice_score": 28.625356674194336,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "right",
+        "batched": 0,
+        "columns": [
+          5120,
+          8768,
+          25668,
+          34012,
+          65407,
+          15504,
+          28160
+        ],
+        "first": 6,
+        "horizon": 3,
+        "identical_features": true,
+        "identical_partition": false,
+        "live_mask": 6288,
+        "panel": 15,
+        "remaining": 1,
+        "rows": [
+          4,
+          7,
+          11,
+          12
+        ],
+        "system": "optics-00224",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 26.302433013916016,
+            "single_choice_score": 26.30243492126465,
+            "size": 1
+          },
+          {
+            "actions": [
+              0
+            ],
+            "batch_choice_score": 26.302433013916016,
+            "single_choice_score": 26.302433013916016,
+            "size": 2
+          },
+          {
+            "actions": [
+              0,
+              6
+            ],
+            "batch_choice_score": 26.302433013916016,
+            "single_choice_score": 26.302433013916016,
+            "size": 3
+          },
+          {
+            "actions": [
+              0,
+              6
+            ],
+            "batch_choice_score": 26.302433013916016,
+            "single_choice_score": 26.302433013916016,
+            "size": 5
+          },
+          {
+            "actions": [
+              0,
+              6
+            ],
+            "batch_choice_score": 26.302433013916016,
+            "single_choice_score": 26.302433013916016,
+            "size": 9
+          },
+          {
+            "actions": [
+              0
+            ],
+            "batch_choice_score": 26.30243492126465,
+            "single_choice_score": 26.30243492126465,
+            "size": 16
+          },
+          {
+            "actions": [
+              0
+            ],
+            "batch_choice_score": 26.30243492126465,
+            "single_choice_score": 26.30243492126465,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "left",
+        "batched": 5,
+        "columns": [
+          61407,
+          32743,
+          17802,
+          61342,
+          6683,
+          37955,
+          64509
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 17794,
+        "panel": 0,
+        "remaining": 2,
+        "rows": [
+          1,
+          7,
+          8,
+          10,
+          14
+        ],
+        "system": "optics-00000",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.97158145904541,
+            "size": 1
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 2
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 3
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 5
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 9
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.97158145904541,
+            "single_choice_score": 12.97158145904541,
+            "size": 16
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.97158145904541,
+            "single_choice_score": 12.97158145904541,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "left",
+        "batched": 2,
+        "columns": [
+          61407,
+          32743,
+          17802,
+          61342,
+          6683,
+          37955,
+          64509
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 37955,
+        "panel": 0,
+        "remaining": 3,
+        "rows": [
+          0,
+          1,
+          6,
+          10,
+          12,
+          15
+        ],
+        "system": "optics-00000",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.644528865814209,
+            "size": 1
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 2
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 3
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 5
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 9
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.644528388977051,
+            "single_choice_score": 3.644528388977051,
+            "size": 16
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.644528388977051,
+            "single_choice_score": 3.644528388977051,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "right",
+        "batched": 5,
+        "columns": [
+          61407,
+          32743,
+          17802,
+          61342,
+          42092,
+          37955,
+          64509
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 17794,
+        "panel": 1,
+        "remaining": 2,
+        "rows": [
+          1,
+          7,
+          8,
+          10,
+          14
+        ],
+        "system": "optics-00000",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.97158145904541,
+            "size": 1
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 2
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 3
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 5
+          },
+          {
+            "actions": [
+              5,
+              6
+            ],
+            "batch_choice_score": 12.971580505371094,
+            "single_choice_score": 12.971580505371094,
+            "size": 9
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.97158145904541,
+            "single_choice_score": 12.97158145904541,
+            "size": 16
+          },
+          {
+            "actions": [
+              5
+            ],
+            "batch_choice_score": 12.97158145904541,
+            "single_choice_score": 12.97158145904541,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "right",
+        "batched": 2,
+        "columns": [
+          61407,
+          32743,
+          17802,
+          61342,
+          42092,
+          37955,
+          64509
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 37955,
+        "panel": 1,
+        "remaining": 3,
+        "rows": [
+          0,
+          1,
+          6,
+          10,
+          12,
+          15
+        ],
+        "system": "optics-00000",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.644528865814209,
+            "size": 1
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 2
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 3
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 5
+          },
+          {
+            "actions": [
+              2,
+              6
+            ],
+            "batch_choice_score": 3.64452862739563,
+            "single_choice_score": 3.64452862739563,
+            "size": 9
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.644528388977051,
+            "single_choice_score": 3.644528388977051,
+            "size": 16
+          },
+          {
+            "actions": [
+              2
+            ],
+            "batch_choice_score": 3.644528388977051,
+            "single_choice_score": 3.644528388977051,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "right",
+        "batched": 3,
+        "columns": [
+          57158,
+          450,
+          13750,
+          61439,
+          16365,
+          38349,
+          61499
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": true,
+        "live_mask": 7684,
+        "panel": 3,
+        "remaining": 1,
+        "rows": [
+          2,
+          9,
+          10,
+          11,
+          12
+        ],
+        "system": "optics-00032",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 23.883590698242188,
+            "single_choice_score": 23.88359260559082,
+            "size": 1
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 23.883590698242188,
+            "single_choice_score": 23.883590698242188,
+            "size": 2
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 23.883590698242188,
+            "single_choice_score": 23.883590698242188,
+            "size": 3
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 23.883590698242188,
+            "single_choice_score": 23.883590698242188,
+            "size": 5
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 23.883590698242188,
+            "single_choice_score": 23.883590698242188,
+            "size": 9
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 23.883588790893555,
+            "single_choice_score": 23.883588790893555,
+            "size": 16
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 23.883588790893555,
+            "single_choice_score": 23.883588790893555,
+            "size": 65
+          }
+        ]
+      },
+      {
+        "arm": "left",
+        "batched": 3,
+        "columns": [
+          46340,
+          45312,
+          46532,
+          65533,
+          1664,
+          577,
+          64991
+        ],
+        "first": 6,
+        "horizon": 4,
+        "identical_features": true,
+        "identical_partition": false,
+        "live_mask": 18490,
+        "panel": 4,
+        "remaining": 2,
+        "rows": [
+          1,
+          3,
+          4,
+          5,
+          11,
+          14
+        ],
+        "system": "optics-00064",
+        "trials": [
+          {
+            "actions": [
+              6
+            ],
+            "batch_choice_score": 0.9201919436454773,
+            "single_choice_score": 0.9201920628547668,
+            "size": 1
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 0.9201919436454773,
+            "single_choice_score": 0.9201919436454773,
+            "size": 2
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 0.9201919436454773,
+            "single_choice_score": 0.9201919436454773,
+            "size": 3
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 0.9201919436454773,
+            "single_choice_score": 0.9201919436454773,
+            "size": 5
+          },
+          {
+            "actions": [
+              3,
+              6
+            ],
+            "batch_choice_score": 0.9201919436454773,
+            "single_choice_score": 0.9201919436454773,
+            "size": 9
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 0.9201920628547668,
+            "single_choice_score": 0.9201920628547668,
+            "size": 16
+          },
+          {
+            "actions": [
+              3
+            ],
+            "batch_choice_score": 0.9201920628547668,
+            "single_choice_score": 0.9201920628547668,
+            "size": 65
+          }
+        ]
+      }
+    ]
+  },
+  "reproduction": {
+    "paired": {
+      "clipped": 1,
+      "max_norm": 1.070111870765686,
+      "updates": 2304
+    },
+    "standard": {
+      "clipped": 1,
+      "max_norm": 1.094637393951416,
+      "updates": 2304
+    }
+  }
+}

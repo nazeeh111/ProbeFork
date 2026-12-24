@@ -1,0 +1,81 @@
+{
+  "anonymous_word_lists": [
+    [
+      13,
+      29,
+      1,
+      17,
+      9,
+      25,
+      26,
+      24
+    ],
+    [
+      29,
+      13,
+      1,
+      17,
+      9,
+      25,
+      26,
+      24
+    ],
+    [
+      13,
+      29,
+      17,
+      1,
+      9,
+      25,
+      26,
+      24
+    ]
+  ],
+  "attainable_masks": 49,
+  "joint_policy_pairs": 2401,
+  "maximal_masks": [
+    31,
+    79,
+    215,
+    221
+  ],
+  "fixed_subsets": 32,
+  "joint_known": [
+    6,
+    6
+  ],
+  "joint_equal_prior_blind": "11/16",
+  "joint_randomized_blind_minimax": "11/16",
+  "joint_deterministic_blind_minimax": "5/8",
+  "zero_to_two_reading_distributions": 56,
+  "probe_2_agreements_out_of_eight": [
+    8,
+    4
+  ],
+  "probe_3_agreements_out_of_eight": [
+    4,
+    0
+  ],
+  "three_reading_randomized_minimax": [
+    "11/16",
+    "23/32",
+    "47/64",
+    "95/128",
+    "191/256",
+    "383/512",
+    "767/1024",
+    "1535/2048",
+    "3071/4096"
+  ],
+  "complete_pair_bayes": [
+    "11/16",
+    "23/32",
+    "47/64",
+    "95/128",
+    "191/256",
+    "383/512",
+    "767/1024",
+    "1535/2048",
+    "3071/4096"
+  ]
+}

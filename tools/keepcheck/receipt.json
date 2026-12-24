@@ -1,0 +1,380 @@
+{
+  "archives": [
+    {
+      "arm": "left",
+      "budget": 3,
+      "cohort": "optics",
+      "cross_checked_case_prices": 5120,
+      "exact_solve_count": 2893,
+      "matched_main_paths": 327680,
+      "menus": 320,
+      "menus_by_incumbent": 20480,
+      "minimum_total_cost": 15105,
+      "neural_choices": 1187580,
+      "nodes": [
+        320,
+        4175,
+        15298
+      ],
+      "prior_lookahead_paths": 721920,
+      "recorded_retention_purchases": 2935606,
+      "retained_paths": 983040,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 3,
+      "cohort": "optics",
+      "cross_checked_case_prices": 5120,
+      "exact_solve_count": 2892,
+      "matched_main_paths": 327680,
+      "menus": 320,
+      "menus_by_incumbent": 20480,
+      "minimum_total_cost": 15089,
+      "neural_choices": 1188000,
+      "nodes": [
+        320,
+        4175,
+        15305
+      ],
+      "prior_lookahead_paths": 721920,
+      "recorded_retention_purchases": 2935678,
+      "retained_paths": 983040,
+      "width": 7
+    },
+    {
+      "arm": "left",
+      "budget": 4,
+      "cohort": "optics",
+      "cross_checked_case_prices": 5120,
+      "exact_solve_count": 4878,
+      "matched_main_paths": 327680,
+      "menus": 320,
+      "menus_by_incumbent": 20480,
+      "minimum_total_cost": 18422,
+      "neural_choices": 2458920,
+      "nodes": [
+        320,
+        4175,
+        15298,
+        21189
+      ],
+      "prior_lookahead_paths": 721920,
+      "recorded_retention_purchases": 3620000,
+      "retained_paths": 983040,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 4,
+      "cohort": "optics",
+      "cross_checked_case_prices": 5120,
+      "exact_solve_count": 4894,
+      "matched_main_paths": 327680,
+      "menus": 320,
+      "menus_by_incumbent": 20480,
+      "minimum_total_cost": 18440,
+      "neural_choices": 2464740,
+      "nodes": [
+        320,
+        4175,
+        15305,
+        21279
+      ],
+      "prior_lookahead_paths": 721920,
+      "recorded_retention_purchases": 3621926,
+      "retained_paths": 983040,
+      "width": 7
+    },
+    {
+      "arm": "left",
+      "budget": 3,
+      "cohort": "stress-circuit",
+      "cross_checked_case_prices": 2048,
+      "exact_solve_count": 903,
+      "matched_main_paths": 131072,
+      "menus": 128,
+      "menus_by_incumbent": 8192,
+      "minimum_total_cost": 6046,
+      "neural_choices": 621600,
+      "nodes": [
+        128,
+        1791,
+        8441
+      ],
+      "prior_lookahead_paths": 288768,
+      "recorded_retention_purchases": 1179047,
+      "retained_paths": 393216,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 3,
+      "cohort": "stress-circuit",
+      "cross_checked_case_prices": 2048,
+      "exact_solve_count": 913,
+      "matched_main_paths": 131072,
+      "menus": 128,
+      "menus_by_incumbent": 8192,
+      "minimum_total_cost": 6111,
+      "neural_choices": 622440,
+      "nodes": [
+        128,
+        1791,
+        8455
+      ],
+      "prior_lookahead_paths": 288768,
+      "recorded_retention_purchases": 1178982,
+      "retained_paths": 393216,
+      "width": 7
+    },
+    {
+      "arm": "left",
+      "budget": 4,
+      "cohort": "stress-circuit",
+      "cross_checked_case_prices": 2048,
+      "exact_solve_count": 1994,
+      "matched_main_paths": 131072,
+      "menus": 128,
+      "menus_by_incumbent": 8192,
+      "minimum_total_cost": 7835,
+      "neural_choices": 1254180,
+      "nodes": [
+        128,
+        1791,
+        8441,
+        10543
+      ],
+      "prior_lookahead_paths": 288768,
+      "recorded_retention_purchases": 1520337,
+      "retained_paths": 393216,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 4,
+      "cohort": "stress-circuit",
+      "cross_checked_case_prices": 2048,
+      "exact_solve_count": 1993,
+      "matched_main_paths": 131072,
+      "menus": 128,
+      "menus_by_incumbent": 8192,
+      "minimum_total_cost": 7838,
+      "neural_choices": 1257000,
+      "nodes": [
+        128,
+        1791,
+        8455,
+        10576
+      ],
+      "prior_lookahead_paths": 288768,
+      "recorded_retention_purchases": 1519802,
+      "retained_paths": 393216,
+      "width": 7
+    },
+    {
+      "arm": "left",
+      "budget": 3,
+      "cohort": "stress-optics",
+      "cross_checked_case_prices": 1280,
+      "exact_solve_count": 584,
+      "matched_main_paths": 81920,
+      "menus": 80,
+      "menus_by_incumbent": 5120,
+      "minimum_total_cost": 3782,
+      "neural_choices": 371340,
+      "nodes": [
+        80,
+        1181,
+        4928
+      ],
+      "prior_lookahead_paths": 180480,
+      "recorded_retention_purchases": 734665,
+      "retained_paths": 245760,
+      "width": 8
+    },
+    {
+      "arm": "right",
+      "budget": 3,
+      "cohort": "stress-optics",
+      "cross_checked_case_prices": 1280,
+      "exact_solve_count": 583,
+      "matched_main_paths": 81920,
+      "menus": 80,
+      "menus_by_incumbent": 5120,
+      "minimum_total_cost": 3780,
+      "neural_choices": 371880,
+      "nodes": [
+        80,
+        1181,
+        4937
+      ],
+      "prior_lookahead_paths": 180480,
+      "recorded_retention_purchases": 734717,
+      "retained_paths": 245760,
+      "width": 8
+    },
+    {
+      "arm": "left",
+      "budget": 4,
+      "cohort": "stress-optics",
+      "cross_checked_case_prices": 1280,
+      "exact_solve_count": 1149,
+      "matched_main_paths": 81920,
+      "menus": 80,
+      "menus_by_incumbent": 5120,
+      "minimum_total_cost": 4872,
+      "neural_choices": 863580,
+      "nodes": [
+        80,
+        1181,
+        4928,
+        8204
+      ],
+      "prior_lookahead_paths": 180480,
+      "recorded_retention_purchases": 938384,
+      "retained_paths": 245760,
+      "width": 8
+    },
+    {
+      "arm": "right",
+      "budget": 4,
+      "cohort": "stress-optics",
+      "cross_checked_case_prices": 1280,
+      "exact_solve_count": 1160,
+      "matched_main_paths": 81920,
+      "menus": 80,
+      "menus_by_incumbent": 5120,
+      "minimum_total_cost": 4873,
+      "neural_choices": 863520,
+      "nodes": [
+        80,
+        1181,
+        4937,
+        8194
+      ],
+      "prior_lookahead_paths": 180480,
+      "recorded_retention_purchases": 937912,
+      "retained_paths": 245760,
+      "width": 8
+    },
+    {
+      "arm": "left",
+      "budget": 3,
+      "cohort": "repoptics",
+      "cross_checked_case_prices": 0,
+      "exact_solve_count": 1762,
+      "matched_main_paths": 0,
+      "menus": 192,
+      "menus_by_incumbent": 12288,
+      "minimum_total_cost": 9035,
+      "neural_choices": 716760,
+      "nodes": [
+        192,
+        2533,
+        9221
+      ],
+      "prior_lookahead_paths": 433152,
+      "recorded_retention_purchases": 1762525,
+      "retained_paths": 589824,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 3,
+      "cohort": "repoptics",
+      "cross_checked_case_prices": 0,
+      "exact_solve_count": 1760,
+      "matched_main_paths": 0,
+      "menus": 192,
+      "menus_by_incumbent": 12288,
+      "minimum_total_cost": 9038,
+      "neural_choices": 717060,
+      "nodes": [
+        192,
+        2533,
+        9226
+      ],
+      "prior_lookahead_paths": 433152,
+      "recorded_retention_purchases": 1762631,
+      "retained_paths": 589824,
+      "width": 7
+    },
+    {
+      "arm": "left",
+      "budget": 4,
+      "cohort": "repoptics",
+      "cross_checked_case_prices": 0,
+      "exact_solve_count": 2944,
+      "matched_main_paths": 0,
+      "menus": 192,
+      "menus_by_incumbent": 12288,
+      "minimum_total_cost": 11022,
+      "neural_choices": 1475580,
+      "nodes": [
+        192,
+        2533,
+        9221,
+        12647
+      ],
+      "prior_lookahead_paths": 433152,
+      "recorded_retention_purchases": 2164381,
+      "retained_paths": 589824,
+      "width": 7
+    },
+    {
+      "arm": "right",
+      "budget": 4,
+      "cohort": "repoptics",
+      "cross_checked_case_prices": 0,
+      "exact_solve_count": 2945,
+      "matched_main_paths": 0,
+      "menus": 192,
+      "menus_by_incumbent": 12288,
+      "minimum_total_cost": 11031,
+      "neural_choices": 1476540,
+      "nodes": [
+        192,
+        2533,
+        9226,
+        12658
+      ],
+      "prior_lookahead_paths": 433152,
+      "recorded_retention_purchases": 2164631,
+      "retained_paths": 589824,
+      "width": 7
+    }
+  ],
+  "complete_decision_map": "5fb9e0a5be0af0a772f8736c8364886716bd0676aa2ca3b16f206dfa990d7727",
+  "inputs": {
+    "path_inputs": "1c5ada7cd1663851e46566209c21b60f6aa45114f224f59c0b5ddb785aa77e33",
+    "prediction_inputs": "452c6c0b35289baf386735a49b930a4dcaece1e11e81be9ac7e77bcfcfc5f603",
+    "tables": {
+      "effects": "aa8646085cc6efecf686ee5160a49b67a68e311d2d568769fbeef038850ce51d",
+      "outcomes": "6f1574833b46e33e5efd589e11e0222f32c203eb776e1a4f3b0b797df7764e97",
+      "seedwise": "774e31e79c46d823e3f4ac2f711715004d51f2e6a55133af0bbbb5dd1b4bec51"
+    }
+  },
+  "tables": {
+    "draws_per_effect": 10000,
+    "largest_absolute_error": 1.3877787807814457e-17,
+    "maximum_permitted_error": 2e-14,
+    "verified_rows": {
+      "effects": 84,
+      "outcomes": 108,
+      "seedwise": 768
+    }
+  },
+  "totals": {
+    "cross_checked_case_prices": 33792,
+    "exact_solve_count": 34247,
+    "matched_main_paths": 2162688,
+    "menus": 2880,
+    "menus_by_incumbent": 184320,
+    "minimum_total_cost": 152319,
+    "neural_choices": 17910720,
+    "prior_lookahead_paths": 6497280,
+    "recorded_retention_purchases": 29711224,
+    "retained_paths": 8847360
+  }
+}

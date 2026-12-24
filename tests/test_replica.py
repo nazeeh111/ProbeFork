@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 spec = importlib.util.spec_from_file_location("replica", ROOT / "tools" / "replicate.py")
 replica = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(replica)
-PILOT = ROOT / "work" / "dev" / "pilot.jsonl.gz"
+PILOT = ROOT / "results" / "development" / "pilot.jsonl.gz"
 PILOT_SHA256 = "ff47712dfad15c3d52a68cc8ce1199323db2bbabca44585c10da1f42b0d8f7db"
 
 

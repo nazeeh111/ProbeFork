@@ -1,0 +1,28 @@
+{
+  "geometry": {
+    "representatives": 5278,
+    "orientation_checks": 84200,
+    "ordered_tables": 5764800,
+    "matched_flags": 166080,
+    "both_singleton_colors": 896
+  },
+  "negative_control": {
+    "replacement": 3843417,
+    "mismatches": [
+      {
+        "tests": [
+          0,
+          1,
+          3,
+          5
+        ],
+        "lost": [
+          12
+        ],
+        "gained": [
+          13
+        ]
+      }
+    ]
+  }
+}

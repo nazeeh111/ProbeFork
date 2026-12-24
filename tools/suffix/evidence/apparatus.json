@@ -1,0 +1,108 @@
+{
+  "handoff": {
+    "columns": [
+      61440,
+      53184,
+      68,
+      40462,
+      29104,
+      53172,
+      48760
+    ],
+    "classes": 12,
+    "adaptive": 9,
+    "fixed": 7,
+    "roots": [
+      9,
+      9,
+      4,
+      8,
+      8,
+      6,
+      7
+    ],
+    "branches": [
+      {
+        "mask": 63,
+        "rows": 6,
+        "gains": [
+          1,
+          0,
+          2,
+          0,
+          0
+        ]
+      },
+      {
+        "mask": 4032,
+        "rows": 6,
+        "gains": [
+          1,
+          3,
+          2,
+          1,
+          2
+        ]
+      },
+      {
+        "mask": 12288,
+        "rows": 2,
+        "gains": [
+          null,
+          2,
+          null,
+          null,
+          null
+        ]
+      },
+      {
+        "mask": 49152,
+        "rows": 2,
+        "gains": [
+          null,
+          2,
+          2,
+          null,
+          2
+        ]
+      }
+    ],
+    "circuit": {
+      "analytic": {
+        "unresolved": 7,
+        "ambiguous": 5,
+        "identified": 4
+      },
+      "paired_seed101": {
+        "unresolved": 9,
+        "identified": 5,
+        "ambiguous": 2
+      }
+    },
+    "optics": {
+      "analytic": {
+        "unresolved": 7,
+        "ambiguous": 5,
+        "identified": 4
+      },
+      "paired_seed101": {
+        "unresolved": 9,
+        "identified": 5,
+        "ambiguous": 2
+      }
+    }
+  },
+  "padding": {
+    "columns": [
+      43690,
+      40140,
+      32528,
+      23200,
+      27840,
+      36608,
+      13920,
+      58304
+    ],
+    "classes": 16
+  }
+}

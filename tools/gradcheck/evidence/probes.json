@@ -1,0 +1,30 @@
+{
+  "neural": {
+    "checked": {
+      "states": 49,
+      "choices": 147,
+      "features": 44,
+      "paths": 412,
+      "input_comparisons": 4928
+    },
+    "rejected": {
+      "row_labels": "unaligned menu",
+      "feature": "transformed feature mismatch",
+      "missing_leaf": "history coverage",
+      "wrong_action": "transformed feature mismatch"
+    }
+  },
+  "variance": {
+    "checked": [
+      "smol-101-3",
+      "smol_init-101-3"
+    ],
+    "rejected": {
+      "pilot": "replay mismatch pilot",
+      "traces": "replay mismatch traces",
+      "relabel": "replay mismatch traces",
+      "swapped_controls": "replay tolerance",
+      "odd_product": "asymmetric reciprocal overlap"
+    }
+  }
+}

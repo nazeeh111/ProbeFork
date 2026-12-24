@@ -1,0 +1,22 @@
+{
+  "challenge3": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "stress",
+    "n": 16,
+    "m": 7,
+    "budget": 3,
+    "count": 128,
+    "start": 55100000
+  },
+  "challenge4": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "stress",
+    "n": 16,
+    "m": 7,
+    "budget": 4,
+    "count": 128,
+    "start": 55200000
+  }
+}

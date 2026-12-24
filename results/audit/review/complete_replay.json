@@ -1,0 +1,99 @@
+{
+  "all_seeds": [
+    101,
+    113,
+    127,
+    139,
+    151,
+    163,
+    179,
+    191,
+    211,
+    223,
+    239,
+    251
+  ],
+  "contrasts": {
+    "smol_init": {
+      "advantage_pp": 26.700032552083336,
+      "interval_975_pp": [
+        22.097132364908855,
+        31.304621378580734
+      ],
+      "positive_seeds": 12,
+      "seed_pp": [
+        24.580078125,
+        18.4521484375,
+        23.30078125,
+        27.382812499999996,
+        29.4873046875,
+        29.067382812499996,
+        34.697265625,
+        29.282226562500004,
+        19.755859375,
+        30.380859375000004,
+        40.4296875,
+        13.583984375
+      ]
+    },
+    "smol_standard": {
+      "advantage_pp": 0.758056640625,
+      "interval_975_pp": [
+        -0.36824544270833337,
+        2.1443735758463545
+      ],
+      "positive_seeds": 8,
+      "seed_pp": [
+        0.927734375,
+        -0.1953125,
+        4.8876953125,
+        0.9228515624999999,
+        0.1708984375,
+        4.443359375,
+        0.6494140625,
+        0.556640625,
+        -1.5576171875,
+        -1.2744140625,
+        -0.439453125,
+        0.0048828125
+      ]
+    }
+  },
+  "counts": {
+    "compared_part_trajectories": 491520,
+    "history_consistency_pairs": 21585988,
+    "replayed": 737280
+  },
+  "hashes": {
+    "optics-3-left.npz": "72912160100b0f10cd6ad1c5138ec3085880dd4d202d98bf477ac090164ad822",
+    "optics-3-right.npz": "dfc89c28aecfa5df885050311894f01e0fe756a9456c62f60255cebc91572b23",
+    "optics-4-left.npz": "bf14471a870bda324f70c53ceb768369e7756b100269155cd7c0e9fc1fa0f438",
+    "optics-4-right.npz": "fb76cfc81999b84786cd09a8be55fe29feb061aa16530b141bcba91aa516d649"
+  },
+  "policies": {
+    "smol": {
+      "ambiguous": 74177,
+      "certified": 173070,
+      "measurements": 817982,
+      "rate": 0.7042236328125,
+      "singleton": 98893,
+      "total": 245760
+    },
+    "smol_init": {
+      "ambiguous": 41863,
+      "certified": 107452,
+      "measurements": 798638,
+      "rate": 0.43722330729166664,
+      "singleton": 65589,
+      "total": 245760
+    },
+    "smol_standard": {
+      "ambiguous": 72694,
+      "certified": 171207,
+      "measurements": 818835,
+      "rate": 0.69664306640625,
+      "singleton": 98513,
+      "total": 245760
+    }
+  }
+}

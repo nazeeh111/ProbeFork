@@ -1,0 +1,15 @@
+changed unordered orbits scored_trades
+8 260 4 4
+12 3712 7 7
+16 21600 39 39
+rows matched gap benefit disjoint gap_disjoint benefit_disjoint unique_disjoint max_gap max_benefit_gap max_penalty max_joint_penalty
+10 12480 0 0 0 0 0 0 0 0 0 0
+11 0 0 0 0 0 0 0 0 0 0 0
+12 1474080 0 0 0 0 0 0 0 0 0 0
+13 0 0 0 0 0 0 0 0 0 0 0
+14 52679040 0 0 0 0 0 0 0 0 0 0
+15 0 0 0 0 0 0 0 0 0 0 0
+16 985130960 122880 0 0 0 0 0 1 0 0 0
+17 0 0 0 0 0 0 0 0 0 0 0
+18 12193157760 167966720 5592320 15152640 0 0 13251840 1 1 1 0
+evaluated 53885374

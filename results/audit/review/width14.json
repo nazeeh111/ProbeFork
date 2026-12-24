@@ -1,0 +1,88 @@
+{
+  "columns": [
+    408,
+    38208,
+    39389,
+    32511,
+    31403,
+    39388,
+    27307,
+    24578,
+    40412,
+    58466,
+    40924,
+    63074,
+    64,
+    37340
+  ],
+  "diagnostic": true,
+  "measured_probe": 12,
+  "outputs": {
+    "101": {
+      "member_count": 16,
+      "minimum_u": 0.09521591663360596,
+      "verdict": "unresolved"
+    },
+    "113": {
+      "member_count": 16,
+      "minimum_u": 0.18585491180419922,
+      "verdict": "unresolved"
+    },
+    "127": {
+      "member_count": 16,
+      "minimum_u": 0.1760873794555664,
+      "verdict": "unresolved"
+    },
+    "139": {
+      "member_count": 16,
+      "minimum_u": 0.06282699108123779,
+      "verdict": "unresolved"
+    },
+    "151": {
+      "member_count": 16,
+      "minimum_u": 0.07822751998901367,
+      "verdict": "unresolved"
+    },
+    "163": {
+      "member_count": 16,
+      "minimum_u": 0.16497552394866943,
+      "verdict": "unresolved"
+    },
+    "179": {
+      "member_count": 16,
+      "minimum_u": 0.07352399826049805,
+      "verdict": "unresolved"
+    },
+    "191": {
+      "member_count": 16,
+      "minimum_u": 0.06544411182403564,
+      "verdict": "unresolved"
+    },
+    "211": {
+      "member_count": 16,
+      "minimum_u": 0.022265195846557617,
+      "verdict": "unresolved"
+    },
+    "223": {
+      "member_count": 16,
+      "minimum_u": 0.17373454570770264,
+      "verdict": "unresolved"
+    },
+    "239": {
+      "member_count": 16,
+      "minimum_u": 0.15238630771636963,
+      "verdict": "unresolved"
+    },
+    "251": {
+      "member_count": 16,
+      "minimum_u": 0.17997050285339355,
+      "verdict": "unresolved"
+    }
+  },
+  "reading": 1,
+  "source_menus": [
+    "airfoil-absolute-01-0",
+    "airfoil-absolute-01-1"
+  ],
+  "true_singleton": 6
+}

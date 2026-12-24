@@ -1,0 +1,10 @@
+{
+  "even_rows": 38,
+  "even_scores": [
+    3,
+    4
+  ],
+  "four_bit_odd_supports": 32768,
+  "summaries": 2048,
+  "three_bit_multisets": 15792
+}

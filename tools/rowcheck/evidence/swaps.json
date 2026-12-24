@@ -1,0 +1,756 @@
+{
+  "examples": {
+    "status": {
+      "n": 5,
+      "width": 3,
+      "budget": 2,
+      "subsets": 8,
+      "fixed": 3,
+      "values": [
+        0,
+        1,
+        3,
+        5
+      ],
+      "forced": [
+        3,
+        1,
+        3
+      ],
+      "A": {
+        "columns": [
+          28,
+          16,
+          26
+        ],
+        "attainable": 9,
+        "optimal_sets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            0,
+            2,
+            4
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 2,
+            "minimum_tests": 2
+          },
+          {
+            "row": 1,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 2
+          }
+        ]
+      },
+      "B": {
+        "columns": [
+          28,
+          16,
+          25
+        ],
+        "attainable": 9,
+        "optimal_sets": [
+          [
+            0,
+            1,
+            2
+          ],
+          [
+            0,
+            1,
+            4
+          ],
+          [
+            1,
+            2,
+            4
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 2
+          },
+          {
+            "row": 1,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 2,
+            "minimum_tests": 2
+          }
+        ]
+      }
+    },
+    "inclusion": {
+      "n": 9,
+      "width": 5,
+      "budget": 3,
+      "subsets": 32,
+      "fixed": 5,
+      "values": [
+        0,
+        1,
+        3,
+        6,
+        9,
+        9
+      ],
+      "forced": [
+        5,
+        5,
+        4,
+        3,
+        6
+      ],
+      "A": {
+        "columns": [
+          332,
+          432,
+          192,
+          256,
+          42
+        ],
+        "attainable": 90,
+        "optimal_sets": [
+          [
+            1,
+            3,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 2,
+            "minimum_tests": 3
+          }
+        ]
+      },
+      "B": {
+        "columns": [
+          332,
+          432,
+          192,
+          256,
+          41
+        ],
+        "attainable": 90,
+        "optimal_sets": [
+          [
+            0,
+            3,
+            5,
+            6,
+            7,
+            8
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 2,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      }
+    },
+    "ten": {
+      "n": 10,
+      "width": 5,
+      "budget": 3,
+      "subsets": 32,
+      "fixed": 4,
+      "values": [
+        0,
+        0,
+        2,
+        7,
+        10,
+        10
+      ],
+      "forced": [
+        5,
+        6,
+        4,
+        6,
+        7
+      ],
+      "A": {
+        "columns": [
+          400,
+          896,
+          540,
+          992,
+          330
+        ],
+        "attainable": 190,
+        "optimal_sets": [
+          [
+            1,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            1,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 1,
+            "minimum_tests": 3
+          }
+        ]
+      },
+      "B": {
+        "columns": [
+          400,
+          896,
+          540,
+          992,
+          329
+        ],
+        "attainable": 190,
+        "optimal_sets": [
+          [
+            0,
+            3,
+            4,
+            6,
+            7,
+            8,
+            9
+          ],
+          [
+            0,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "mandatory",
+            "solve_loss": 0,
+            "miss_loss": 1,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      }
+    },
+    "optional": {
+      "n": 11,
+      "width": 5,
+      "budget": 3,
+      "subsets": 32,
+      "fixed": 4,
+      "values": [
+        0,
+        0,
+        2,
+        7,
+        11,
+        11
+      ],
+      "forced": [
+        6,
+        7,
+        5,
+        4,
+        7
+      ],
+      "A": {
+        "columns": [
+          1996,
+          368,
+          1408,
+          1536,
+          170
+        ],
+        "attainable": 190,
+        "optimal_sets": [
+          [
+            1,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      },
+      "B": {
+        "columns": [
+          1996,
+          368,
+          1408,
+          1536,
+          169
+        ],
+        "attainable": 190,
+        "optimal_sets": [
+          [
+            0,
+            3,
+            5,
+            7,
+            8,
+            9,
+            10
+          ],
+          [
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      }
+    },
+    "fifteen": {
+      "n": 15,
+      "width": 5,
+      "budget": 3,
+      "subsets": 32,
+      "fixed": 3,
+      "values": [
+        0,
+        0,
+        2,
+        5,
+        15,
+        15
+      ],
+      "forced": [
+        5,
+        5,
+        4,
+        4,
+        5
+      ],
+      "A": {
+        "columns": [
+          25392,
+          31520,
+          31804,
+          32704,
+          22154
+        ],
+        "attainable": 256,
+        "optimal_sets": [
+          [
+            4,
+            5,
+            6,
+            8,
+            9
+          ],
+          [
+            4,
+            5,
+            8,
+            9,
+            10
+          ],
+          [
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          [
+            4,
+            8,
+            9,
+            11,
+            12
+          ],
+          [
+            4,
+            5,
+            10,
+            11,
+            12
+          ],
+          [
+            4,
+            5,
+            9,
+            12,
+            14
+          ],
+          [
+            0,
+            6,
+            9,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            9,
+            12,
+            14
+          ],
+          [
+            4,
+            8,
+            9,
+            12,
+            14
+          ],
+          [
+            6,
+            8,
+            9,
+            12,
+            14
+          ],
+          [
+            4,
+            9,
+            11,
+            12,
+            14
+          ],
+          [
+            6,
+            9,
+            11,
+            12,
+            14
+          ],
+          [
+            8,
+            9,
+            11,
+            12,
+            14
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      },
+      "B": {
+        "columns": [
+          25392,
+          31520,
+          31804,
+          32704,
+          22153
+        ],
+        "attainable": 256,
+        "optimal_sets": [
+          [
+            4,
+            5,
+            6,
+            8,
+            9
+          ],
+          [
+            4,
+            5,
+            8,
+            9,
+            10
+          ],
+          [
+            4,
+            5,
+            6,
+            11,
+            12
+          ],
+          [
+            4,
+            8,
+            9,
+            11,
+            12
+          ],
+          [
+            4,
+            5,
+            10,
+            11,
+            12
+          ],
+          [
+            4,
+            5,
+            9,
+            12,
+            14
+          ],
+          [
+            1,
+            6,
+            9,
+            12,
+            14
+          ],
+          [
+            5,
+            6,
+            9,
+            12,
+            14
+          ],
+          [
+            4,
+            8,
+            9,
+            12,
+            14
+          ],
+          [
+            6,
+            8,
+            9,
+            12,
+            14
+          ],
+          [
+            4,
+            9,
+            11,
+            12,
+            14
+          ],
+          [
+            6,
+            9,
+            11,
+            12,
+            14
+          ],
+          [
+            8,
+            9,
+            11,
+            12,
+            14
+          ]
+        ],
+        "targets": [
+          {
+            "row": 0,
+            "status": "costly",
+            "solve_loss": 1,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          },
+          {
+            "row": 1,
+            "status": "optional",
+            "solve_loss": 0,
+            "miss_loss": 0,
+            "minimum_tests": 3
+          }
+        ]
+      }
+    }
+  },
+  "by_width": {
+    "1": {
+      "supports": 1,
+      "admitted": 1,
+      "horizons": 2
+    },
+    "2": {
+      "supports": 4,
+      "admitted": 2,
+      "horizons": 5
+    },
+    "3": {
+      "supports": 64,
+      "admitted": 14,
+      "horizons": 54,
+      "different_miss_prices": 4,
+      "mandatory_optional": 4
+    },
+    "4": {
+      "supports": 16384,
+      "admitted": 1438,
+      "horizons": 7180,
+      "different_miss_prices": 498,
+      "mandatory_optional": 498
+    }
+  },
+  "by_size": {
+    "7": {
+      "ordinary_menus": 128,
+      "admitted": 48,
+      "horizons": 264,
+      "different_miss_prices": 6,
+      "mandatory_optional": 6
+    },
+    "8": {
+      "ordinary_menus": 32768,
+      "admitted": 2784,
+      "horizons": 19840,
+      "different_miss_prices": 508,
+      "mandatory_optional": 492
+    }
+  },
+  "five_tests": {
+    "7": {
+      "admitted": 30,
+      "horizons": 60
+    },
+    "8": {
+      "admitted": 208,
+      "horizons": 416,
+      "different_miss_prices": 39,
+      "mandatory_optional": 37
+    },
+    "9": {
+      "admitted": 1043,
+      "horizons": 2086,
+      "different_miss_prices": 822,
+      "mandatory_optional": 759,
+      "different_solve_prices": 2,
+      "costly_mandatory": 2
+    },
+    "10": {
+      "admitted": 3600,
+      "horizons": 7200,
+      "different_miss_prices": 2009,
+      "mandatory_optional": 1590,
+      "different_solve_prices": 180,
+      "costly_mandatory": 180
+    }
+  }
+}

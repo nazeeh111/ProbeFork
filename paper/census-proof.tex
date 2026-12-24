@@ -1,0 +1,216 @@
+\section{Information and decisions on the five-test population}
+\label{app:census}
+
+\paragraph{Reproducing the count.}
+Use the construction in Appendix~\ref{app:rows} with four ordinary
+coordinates. Group changed old words by which arm has the last bit
+zero. Enumerate both disjoint sets with equal size and equal counts
+of ones on each coordinate. Equivalently assign values in $\{-1,0,1\}$
+to the eleven old words of weight at least two. The four zero
+first moments and zero total fix the remaining five entries. Retain
+nonzero solutions in range. There are 6,849 trades up to sign, falling
+in 71 orbits under signed permutations of the old tests. For each
+representative enumerate the two common layers on the remaining sites,
+including at least one common doubleton. Check all projected histograms,
+and the strict opening inequality in~\eqref{eq:shared} by the
+two-step recurrence of Appendix~\ref{app:finite}. Account for both
+orders, the old orbit size and the two choices of layer order when
+different. Identical layers cannot yield disjoint optima.
+
+This gives 3,338 weighted records. The ordered counts at the five sizes
+are $5{,}760$, $25{,}344$, $161{,}280$, $105{,}216$ and $58{,}752$.
+Each of the two arms has its tests given the same uniformly random
+priority order. The order is reused at all stages including simulated
+purchases. We evaluate the full orbit average via these 120 permutations,
+since the numerical features are invariant to polarity and row order.
+No learner is told which test changed.
+
+\paragraph{The observation.}
+At a prospective test, form the two survivor sets under its possible
+outcomes. The complete words in this study are distinct. For either
+nonempty side $S$ with $w=|S|$, form the following list, which determines
+its features.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item Record $w$ and the original row count. All $w$ class masses within
+$S$ are one.
+\item Among remaining tests record the maximum and sum of smaller-side
+sizes, the number of splitting tests, and the number of distinct
+bipartitions up to complementation.
+\item Record the numbers of pairs at Hamming distances one and two and
+the sum of each word's nearest-neighbor distance. For each row record the
+smallest size of a side containing it in a single split. Retain the number
+of ones among these minima and their maximum. Use zero distance and
+split summaries for singletons.
+\end{enumerate}
+The width and remaining budget are known. The restricted version omits
+the distinct-bipartition count and item 3. The branch descriptions are
+sorted and interleaved. On the census, exact integer keys and the
+corresponding stored float32 inputs induce identical groupings. We use
+one logit per distinct feature vector, scoring the 1,846 vectors in
+a fixed order. This convention avoids resolving ties by the position
+of a duplicated feature vector in a batch. A separate implementation
+reconstructed the logits and all 59,282,880 combinations of record,
+arm, base and priority, each with direct and rollout decisions.
+
+\paragraph{Optimal decision given the feature array.}
+Let $r$ index records of multiplicity $w_r$ and size $N_r$, $a$ denote the
+arm and $P=356{,}352$. Write $z_{raj}$ for the feature of test $j$.
+Let $K_{ra}$ be the multiset of the features, with multiplicity
+$m_K(z)$ for type $z$ in $K$. Uniformly permuting the columns gives
+no information within a multiset and makes copies exchangeable.
+With forced values $Q_{ra}(j)$, accumulate
+\[
+ U_K(z)=\sum_{r,a:K_{ra}=K}
+ \frac{w_r}{2PN_r m_K(z)}
+ \sum_{j:z_{raj}=z} Q_{ra}(j).
+\]
+The optimum is $\sum_K \max_{z\in K} U_K(z)$.
+This groups indistinguishable inputs as in representation-based
+accuracy bounds \citep{zopf2022expressiveness} and averages
+action values across hidden alternatives \citep[cf.][]{karkus2017qmdp}.
+The optimal continuation sees the public predictions and the first
+measurement, with the true row still hidden. The full and restricted
+arrays give 245 and 153 multisets respectively. The full array in the
+\emph{same column order} is identical on 9,984 ordered pairs, while
+the restricted array agrees on all 356,352.
+
+\paragraph{When every test is scored separately.}
+A scalar scorer induces a weak order of feature types. To compute its
+optimal score, select a nonempty highest tied block $T$. For each
+multiset $K$ it hits, charge the loss
+\[
+ \frac{\sum_{z\in T\cap\mathrm{supp}(K)}
+        m_K(z)\,[\max_{x\in K}U_K(x)-U_K(z)]}
+      {\sum_{z\in T\cap\mathrm{supp}(K)} m_K(z)}.
+\]
+Discard the hit multisets and add the optimum loss on the others.
+Minimizing over $T$ is exact by induction. Integer block ranks realize
+any such order. A type optimal wherever present can safely go first.
+One can also draw arcs $z\to z'$ whenever some common multiset strictly
+prefers $z$. Order strongly connected components topologically and
+preserve the relative ranking inside each. Within a given multiset every
+type in its earliest component is weakly better than all later ones, so
+this cannot hurt. The components can then be solved separately.
+
+With full features, successive promotion of universally optimal remaining
+types leaves only two multisets. They are represented by the 14-row support
+masks $108162472$ and $108193162$, with respective partners $95579752$ and
+$95610442$. Bit $i$ denotes membership of the five-bit integer $i$, test
+zero reading its low bit. The forced counts in the two displayed supports
+are $(4,4,4,4,5)$ and $(5,4,4,4,4)$. Their features agree across menus at
+test 0 and at test 4. These two types are all they share, and each multiset
+has five different types. Each stands for 3,072 arm occurrences requiring
+the same winning type. Ranking one of the two shared types above the other
+must lose a row in one group. A tie splits the loss, and the other tests
+cannot improve it. Either strict order ahead of the other tests attains
+the bound, giving an additional loss $3072/(2\cdot14\cdot356352)=1/3248$.
+
+For reproducibility, the whole-array and pointwise scores respectively
+are $587329/2338560$ and $586609/2338560$ with full features,
+$437371/2004480$ and $435613/2004480$ with restricted features. The
+pair-specific common opening and the unrestricted opening give
+$24397/111360$ and $168611/668160$. These sums and the weak-order
+optimization are checked in \file{tools/check_census.py}.
+
+\paragraph{The terminal guarantee.}
+Fix $m=5$, $B=3$ and any support of $N\in\{12,14,16,18,20\}$ distinct
+words. After two distinct purchases the two observed coordinates are
+constant. Permute them to the end and complement them to zero. The
+survivors now project injectively into the three-cube. With one test
+left the exact score of a split is its number of singleton sides.
+For two or three survivors all splits agree. With six or more each
+side can hold at most four, precluding a singleton. Of the 255 nonempty
+subsets of the cube, exactly 48 of size four and 24 of size five have
+unequal scores among splitting tests. This count follows by iterating
+all nonzero eight-bit masks $S$, intersecting each with the three
+coordinate masks $170,204,240$ and their complements, and comparing
+singleton counts on the nontrivial splits.
+
+All 50 distinct required full or restricted feature vectors across the
+five values of $N$ have archived scores. For every trained policy take the
+largest score among count-maximizing actions minus the largest among
+inferior ones. The minimum over policies and unequal cases is the strictly
+positive dyadic number $1312145/1048576$. The only initializations passing
+every comparison are seeds 127, 191 and 223. This proves the claim under
+the fixed input and score convention for all
+$\sum_N\binom{32}{N}=1{,}995{,}537{,}270$ possible supports at these sizes.
+This number is a consequence of the reduction. We did not run that many
+episodes. The proof concerns counts, without minimization of cost.
+
+\subsection{A collision in all 34 features persists at every order}
+\label{app:feature}
+
+This obstruction is retrospective. Extend the feature formulas above
+mathematically to arbitrary finite tables. The software for the trained
+scorer has a smaller input range.
+
+\begin{proposition}\label{prop:feature}
+For every $k\ge2$, there are matched tables of width $k+3$ at budget
+$k+1$ on which observing the entire numerical feature array at each
+realized history still incurs mean regret at least $1/24$. The same
+rule is used in both equally likely arms. It may also observe the
+summaries of Theorem~\ref{thm:cert} and the actual test and answer
+history, but no arm identifier, row identities, raw predictions or
+features on unobserved histories. Even revealing the table immediately
+after the first paid seed action leaves exactly this minimum regret.
+\end{proposition}
+
+\begin{proof}
+Use supports $6756122,5969702$ in the bit convention above. The column
+masks after aligning by the first four tests are
+$(598,1176,2272,3840,205)$ and $(598,1176,2272,3840,181)$.
+This is a matched pair of order two. Its forced counts are
+$(5,6,5,4,5)$ and $(5,5,6,4,5)$. Thus sharing a root costs $1/24$.
+As sets of words, the supports differ by interchanging coordinates
+1 and 2. This already gives equal features for every other proposed test.
+
+Apply Lemma~\ref{lem:lift} to the last bit $e$. Until the first paid
+seed action, only a proper subset of shares has been observed.
+If $t\ge1$ shares remain, each seed row has $c=2^{t-1}$ copies with
+a fixed parity prescribed by $e$ and a common offset. Observed shares
+are constant. The interchange still acts on the two supports. It suffices
+to compare prospective tests 1 and 2 \emph{within} the first support.
+
+For either test the zero slice has eight words, the one slice four.
+On the zero slice the three other ordinary bits have one-counts
+$3,3,4$ in some order and $e$ has three ones. On the one slice the
+counts are $1,1,1$ and two. All four cuts in each slice are distinct
+up to complementation. For $t=1$ these facts are unchanged except
+possibly the polarity of $e$. For $t\ge2$ the three ordinary counts
+scale by $c$ and the $t$ share cuts are all balanced. They are new
+distinct cuts because each varies within a seed row and $e$ is
+nonconstant on both slices.
+
+For each seed word in its slice take the smallest side containing
+it over the three ordinary cuts. In sorted order these sizes are
+$(3,3,3,3,3,4,4,4)$ on zero and $(1,1,1,3)$ on one. Including $e$
+gives seven threes and a four, or $(1,1,1,2)$, respectively.
+With $t\ge2$ use the ordinary minima multiplied by $c$, capped at
+half the lifted slice size, each repeated $c$ times.
+
+Finally count unordered pairs by their distance on ordinary coordinates
+and whether $e$ differs. Directly from the twelve words, for either
+prospective test the counts are
+\[
+\begin{array}{c|rrrrrrr}
+ &(0,1)&(1,0)&(1,1)&(2,0)&(2,1)&(3,0)&(3,1)\\\hline
+ \text{Zero}&1&6&6&5&6&2&2\\
+ \text{One}&0&1&2&1&2&0&0 .
+\end{array}
+\]
+A pair of type $(r,d)$ contributes $c\binom{t}{u}$ pairs at distance
+$r+u$ for $u\equiv d\bmod 2$. Copies of the same word add identical
+counts on both sides. Every nearest distance is one on the zero slice,
+while the one slice has two ones and two twos. These distances persist
+for each copy. A distinct seed pair cannot get closer, its minimum
+distance is attained from every copy, and two different copies of one
+word are at least distance two apart. This proves equality of every
+branch feature including the distance summaries.
+
+Consequently the coupling in Theorem~\ref{thm:cert} still applies until
+the first paid seed action. The shared-action value bounds success, and
+with subsequent disclosure one attains it by buying the $k-2$ auxiliary
+bits first and then committing to test 1. The formulas and independent
+instrument replays are checked by \file{tools/check_feature_tie.py}.
+\end{proof}

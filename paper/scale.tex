@@ -1,0 +1,84 @@
+\subsection{Transferring to a larger menu after 29 prescribed purchases}
+\label{app:scale}
+
+Can the seven-test circuit policies choose measurements on
+a much larger library? We gave every controller the same
+reduction from Appendix~\ref{app:six-regimes}. Each of the
+$85{,}724{,}536{,}788$ masks in the distance-one example has
+the same probability. Each of the two instruments has
+probability one half. The instrument setting is known.
+Spend 29 measurements on a common prefix of tags and expose
+just the conditional experiment with the known parity removed.
+The policy has six purchases to choose among nine tests on
+between 48 and 242 names. Recompute the input normalization
+using this table. All responses are distinct and every method
+uses the same exact reader. The original name never enters
+a policy call. This is a conditional transfer test. Learning
+the reduction itself would be a different task.
+
+After inspecting the theoretical optima and earlier studies,
+we fixed the two arms, boundary rules, models, tie rule,
+outcomes and two comparisons in
+\file{experiments/scale/PROTOCOL.md} before learned scoring.
+Reuse all twelve original seeds without training. Evaluate
+each distinct 34-vector with the original float32 models,
+round logits to multiples of $10^{-5}$ with ties to even, then
+choose uniformly among maximizing informative tests. Every
+decision draws afresh. A rollout maximizes success under
+the base continuation, then replans after each observation.
+Use uniform ties in the base and the improvement. Only the
+exact policy can quit early on an unresolved branch.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{What a controller does with the last six purchases.}
+Final and First are percentages on the distance-one boundary.
+First replaces the policy after its first free choice by
+an optimal continuation. Tests includes the prefix. Ties is
+the expected number of later purchases with several maximizing
+actions, counting all choices for the uniform policy. Union
+gives the final percentage with the smaller boundary.}
+\label{tab:scale}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+Rule & Final & First & Tests & Ties & Union\\
+\midrule
+\readrows{generated/scale}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Compute expectations by adding conditional success counts,
+averaging over every tie and summing with the binomial weights
+of the prefixes. To see why the arithmetic can be exact, at
+$h$ purchases left at most $h+3$ tests can be informative.
+A common denominator through depth six is therefore
+$\prod_{h=1}^6\operatorname{lcm}(1,\ldots,h+3)$.
+The implementation uses integer counts within each menu and
+arbitrary precision for the final weighted sum. The two
+boundary rules, six regimes and two arms give 24 graphs.
+The reimplementation in \file{tools/scalecheck} matched all
+2,137,536 logits and the action masks at all 164,364 states
+across 293 policies, including terminal states.
+
+On the distance-one boundary the direct paired selector
+gained $3.00$ points over initialization $[2.15,3.98]$,
+positive on all twelve seeds. Relative to conventional RL it
+gained $0.13$ points $[-0.56,0.86]$, positive on seven seeds.
+Both intervals use 50,000 common paired seed draws and
+$97.5\pct$ percentile intervals. They condition on a single
+designed population and the original training pool. The
+number of masks does not increase the number of independent
+replicates. On the second boundary the paired mean was
+slightly lower than the conventional mean.
+
+The opening after the prefix is a poor summary of performance
+(Table~\ref{tab:scale}). Row entropy admits an optimal
+continuation from its first choice but finishes below uniform
+random selection. The paired selector improves on initialization
+despite a lower score for this choice. Its rollout beats
+entropy rollout here, while the simpler restricted scorer
+beats the direct paired selector. Without the prefix the exact
+count can be attained in 32.152 and 31.700 tests on average
+on the two populations, respectively. The reduction preserves
+the ceiling on success but raises its cost.

@@ -1,0 +1,11 @@
+records verified 4
+records verified 10
+records verified 20
+records verified 30
+records verified 40
+records verified 50
+records verified 60
+records verified 70
+records | nonempty suffixes | pairs | subsets | hinges
+70 65808 66 14240 1314
+Alternative tag placements 5

@@ -1,0 +1,22 @@
+{
+  "fresh": {
+    "domain": "optics",
+    "mode": "train",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 320,
+    "start": 61000000
+  },
+  "homometric": {
+    "domain": "optics",
+    "mode": "structure",
+    "kind": "paired",
+    "n": 16,
+    "m": 6,
+    "budget": 3,
+    "count": 128,
+    "start": 62000000
+  }
+}

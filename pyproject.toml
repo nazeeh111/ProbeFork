@@ -1,0 +1,45 @@
+[build-system]
+requires = ["hatchling>=1.27,<2"]
+build-backend = "hatchling.build"
+
+[project]
+name = "probefork"
+version = "0.1.0"
+description = "Adaptive experimental design with verifiable diagnoses and ambiguity certificates"
+readme = "probefork/USAGE.md"
+license = "Apache-2.0 AND CC-BY-4.0"
+license-files = ["LICENSE", "NOTICE"]
+requires-python = ">=3.11"
+authors = [{name = "Nazeeh Abdul-Hadi"}]
+keywords = ["experimental-design", "reinforcement-learning", "fault-diagnosis", "identifiability"]
+classifiers = [
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+gym = ["gymnasium>=1.0,<2", "numpy>=1.26"]
+sb3 = ["gymnasium>=1.0,<2", "stable-baselines3>=2.5,<3", "sb3-contrib>=2.5,<3"]
+train = ["numpy>=2.0,<3", "torch>=2.6,<3", "safetensors>=0.5"]
+paper = ["numpy>=2.0,<3", "matplotlib>=3.8", "scipy>=1.13"]
+test = ["pytest>=8,<10", "ruff>=0.10"]
+
+[project.scripts]
+probefork = "probefork.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["probefork"]
+
+[tool.hatch.build.targets.sdist]
+include = ["/probefork", "/LICENSE", "/NOTICE", "/pyproject.toml"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
+cache_dir = "work/pytest"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100

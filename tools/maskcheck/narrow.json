@@ -1,0 +1,202 @@
+{
+  "census": {
+    "1": {
+      "asymmetric": 0,
+      "both_gains": 0,
+      "counts_gain": 0,
+      "mask_gain": 0,
+      "pairs": 8,
+      "tight_with_count_gain": 0
+    },
+    "2": {
+      "asymmetric": 0,
+      "both_gains": 0,
+      "counts_gain": 0,
+      "mask_gain": 0,
+      "pairs": 48,
+      "tight_with_count_gain": 0
+    },
+    "3": {
+      "asymmetric": 56,
+      "both_gains": 0,
+      "counts_gain": 0,
+      "mask_gain": 0,
+      "pairs": 224,
+      "tight_with_count_gain": 0
+    },
+    "4": {
+      "asymmetric": 316,
+      "both_gains": 0,
+      "counts_gain": 0,
+      "mask_gain": 36,
+      "pairs": 890,
+      "tight_with_count_gain": 0
+    },
+    "5": {
+      "asymmetric": 1160,
+      "both_gains": 0,
+      "counts_gain": 0,
+      "mask_gain": 288,
+      "pairs": 3080,
+      "tight_with_count_gain": 0
+    },
+    "6": {
+      "asymmetric": 4076,
+      "both_gains": 48,
+      "counts_gain": 72,
+      "mask_gain": 1056,
+      "pairs": 9512,
+      "tight_with_count_gain": 24
+    },
+    "7": {
+      "asymmetric": 13592,
+      "both_gains": 144,
+      "counts_gain": 840,
+      "mask_gain": 4080,
+      "pairs": 26632,
+      "tight_with_count_gain": 72
+    },
+    "8": {
+      "asymmetric": 38772,
+      "both_gains": 528,
+      "counts_gain": 3000,
+      "mask_gain": 12168,
+      "pairs": 68587,
+      "tight_with_count_gain": 336
+    }
+  },
+  "residuals": {
+    "AA": {
+      "A": [
+        8,
+        4
+      ],
+      "B": [
+        8,
+        4
+      ],
+      "counts": [
+        16,
+        8
+      ],
+      "mask": [
+        12,
+        4
+      ],
+      "raw": [
+        12,
+        4
+      ]
+    },
+    "AB": {
+      "A": [
+        8,
+        6
+      ],
+      "B": [
+        8,
+        6
+      ],
+      "counts": [
+        16,
+        12
+      ],
+      "mask": [
+        14,
+        10
+      ],
+      "raw": [
+        12,
+        6
+      ]
+    },
+    "AC": {
+      "A": [
+        10,
+        4
+      ],
+      "B": [
+        10,
+        4
+      ],
+      "counts": [
+        16,
+        8
+      ],
+      "mask": [
+        16,
+        8
+      ],
+      "raw": [
+        16,
+        6
+      ]
+    },
+    "BB": {
+      "A": [
+        8,
+        8
+      ],
+      "B": [
+        8,
+        8
+      ],
+      "counts": [
+        16,
+        16
+      ],
+      "mask": [
+        16,
+        16
+      ],
+      "raw": [
+        8,
+        8
+      ]
+    },
+    "BC": {
+      "A": [
+        6,
+        6
+      ],
+      "B": [
+        6,
+        6
+      ],
+      "counts": [
+        12,
+        12
+      ],
+      "mask": [
+        12,
+        12
+      ],
+      "raw": [
+        12,
+        12
+      ]
+    },
+    "CC": {
+      "A": [
+        4,
+        4
+      ],
+      "B": [
+        4,
+        4
+      ],
+      "counts": [
+        8,
+        8
+      ],
+      "mask": [
+        8,
+        8
+      ],
+      "raw": [
+        8,
+        8
+      ]
+    }
+  }
+}

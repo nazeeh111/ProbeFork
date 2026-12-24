@@ -1,0 +1,572 @@
+{
+  "artifacts": {
+    "evaluation.json": "289bedaadba5f5bfe6728e8e4a3bf278ee4adbe9e08b170491d8098c1efb4a5f",
+    "population.tsv": "70cbd7ad77b80924a95cc5dfca8415ed1e6872525bf98628b93e211a0a45b4c0",
+    "seven/logits.npz": "2084cbdc0a54d8d1fffa87c92e073d22ddff0ee0aac15fc3553dd4ac13597a5f",
+    "seven/rows38.npz": "3ca8f295c5cf898eb1a14ba9fa48f60bb59424b4253fd834a2765f3a27c39e91",
+    "six/logits.npz": "13f55aa437325414fe20d58ac23c3fd36e83a2e3f66adc3df145fc227e561689",
+    "six/rows26.npz": "c68a7cd00f084e925be5ac2bdf609fd75e8232188672407e1201135b2b06176b",
+    "six/rows28.npz": "fb810ba63dcdb673406b6ae2f763bd3f7b80c613ae67f2f2cf7eac26852b3c5c",
+    "six/rows30.npz": "eeba657c1fbe5b8335c94f54219103b364d36cec519d613ba6e93c1f9b332090",
+    "six/rows32.npz": "c4f709b364350541a22f252d7449365e76039333fe63176d52eb9c3cd6798f7c",
+    "six/rows34.npz": "6ec7159a6433726f954d06d26120fd0cdca43ed4474b11e7187cbcf550634970",
+    "tables/contrasts.csv": "14f79a4bea77ed5245fe4dee6353c0fdbbf2d27e29b3bee60e81698242ca551c",
+    "tables/information.csv": "d4fad6bb34db19138e9038e9d8a0c681439ab824d43db736c25d3d46d633b05f",
+    "tables/per_seed.csv": "39df4e96b59379c2f5e0a51892d2a349f6933fbcaeba9434b4771dd438b63f28",
+    "tables/policies.csv": "36309a1fbe0b55ce8318c882b0b80fde8f68a5ab6911850b9c001d4c45f9e758"
+  },
+  "banks": {
+    "seven": {
+      "sha256": "4aa9d7b03db3a0ceb335315c31ad2f7910f72632fb649c7d414d1f0735f65ea0",
+      "vectors": 760
+    },
+    "six": {
+      "sha256": "1053d12c7d2a1579aca51e5082a08de5e696c76107cf17991c9c7f4da54e410e",
+      "vectors": 7488
+    }
+  },
+  "bootstrap": {
+    "draws_per_study": 20000,
+    "draws_sha256": [
+      "e79198e0dd8b564be633a4add7452329ae6e784ea5980ec9d94d9dcd0e83ec51",
+      "25abe1d9afb2e0df774fc6cf7bdcbffbf560b6e09ad6ecd12998a4f58bf7204a"
+    ],
+    "level": 0.95,
+    "optimization_seeds": [
+      [
+        101,
+        113,
+        127,
+        139,
+        151,
+        163,
+        179,
+        191,
+        211,
+        223,
+        239,
+        251
+      ],
+      [
+        1009,
+        1013,
+        1019,
+        1021,
+        1031,
+        1033,
+        1039,
+        1049,
+        1051,
+        1061,
+        1063,
+        1069
+      ]
+    ],
+    "rng_seed": 398729
+  },
+  "checker": {
+    "__init__.py": "eb6e59eda06fa235aa013f96e7a979386b956dc8126a2a380ee5acb369a6c027",
+    "__main__.py": "1901a5334b2dd0950d8281aa8968902d645930a605f085555161b8bd9fba7ef5",
+    "estimates.py": "b4380026b9a731517a72a62567c8a6f35bcdc93131e76d77710d83093397280d",
+    "features.py": "7adddbde495633d6237b788dbea1b827834316fdff0dba9157a05d1cb02f082b",
+    "inputs.py": "a50d3be49019425963afd02f36b68509feb61c79976b3f411c0ab50886841fe8",
+    "models.py": "1236621935feb97aaa50a83257a9068a70cf3f700c06b5cd9c2fcda42163444c",
+    "parity.py": "bd3bdcec5141a71b1699c95a75abd7218b3fbfd49b0d50a9deb5c0405bb18f84",
+    "replay.py": "3c7dc7593d2d072f86e49acee30140d623bbbd8fe5ec7b1339dcd48fc2735253",
+    "tables.py": "5762f0362825a588fb44f59506bebd05d3feeda11c19709e0ce782c4e0203943"
+  },
+  "controls": {
+    "26": {
+      "fixed": "1/13",
+      "full": "81/572",
+      "full_groups": 19,
+      "full_same": 107520,
+      "full_unordered": 107520,
+      "oracle": "2/13",
+      "oracle_tests": "3",
+      "orbits": 15,
+      "ordered_pairs": 168960,
+      "random": "95/858",
+      "restricted": "7/52",
+      "restricted_groups": 15,
+      "restricted_same": 168960,
+      "restricted_unordered": 168960,
+      "shared": "7/52"
+    },
+    "28": {
+      "fixed": "21/304",
+      "full": "59/608",
+      "full_groups": 69,
+      "full_same": 391680,
+      "full_unordered": 430080,
+      "oracle": "29/266",
+      "oracle_tests": "352/133",
+      "orbits": 59,
+      "ordered_pairs": 583680,
+      "random": "47/608",
+      "restricted": "97/1064",
+      "restricted_groups": 57,
+      "restricted_same": 583680,
+      "restricted_unordered": 583680,
+      "shared": "97/1064"
+    },
+    "30": {
+      "fixed": "7/111",
+      "full": "129/1480",
+      "full_groups": 63,
+      "full_same": 437760,
+      "full_unordered": 445440,
+      "oracle": "1/10",
+      "oracle_tests": "193/74",
+      "orbits": 55,
+      "ordered_pairs": 568320,
+      "random": "307/4440",
+      "restricted": "1/12",
+      "restricted_groups": 55,
+      "restricted_same": 568320,
+      "restricted_unordered": 568320,
+      "shared": "1/12"
+    },
+    "32": {
+      "fixed": "21/368",
+      "full": "119/1472",
+      "full_groups": 20,
+      "full_same": 145920,
+      "full_unordered": 145920,
+      "oracle": "3/32",
+      "oracle_tests": "1905/736",
+      "orbits": 18,
+      "ordered_pairs": 176640,
+      "random": "47/736",
+      "restricted": "5/64",
+      "restricted_groups": 18,
+      "restricted_same": 176640,
+      "restricted_unordered": 176640,
+      "shared": "5/64"
+    },
+    "34": {
+      "fixed": "5/102",
+      "full": "5/68",
+      "full_groups": 3,
+      "full_same": 23040,
+      "full_unordered": 23040,
+      "oracle": "3/34",
+      "oracle_tests": "44/17",
+      "orbits": 3,
+      "ordered_pairs": 23040,
+      "random": "19/306",
+      "restricted": "5/68",
+      "restricted_groups": 3,
+      "restricted_same": 23040,
+      "restricted_unordered": 23040,
+      "shared": "5/68"
+    },
+    "38": {
+      "fixed": "1/38",
+      "full": "7/76",
+      "full_groups": 2,
+      "full_same": 0,
+      "full_unordered": 0,
+      "oracle": "7/76",
+      "oracle_tests": "52/19",
+      "orbits": 1,
+      "ordered_pairs": 1,
+      "random": "8/133",
+      "restricted": "3/38",
+      "restricted_groups": 1,
+      "restricted_same": 1,
+      "restricted_unordered": 1,
+      "shared": "3/38"
+    },
+    "six": {
+      "fixed": "138631/2100384",
+      "full": "448373/4667520",
+      "full_groups": 174,
+      "full_same": 1105920,
+      "full_unordered": 1152000,
+      "oracle": "483593/4455360",
+      "oracle_tests": "2008487/753984",
+      "orbits": 150,
+      "ordered_pairs": 1520640,
+      "random": "145451/1909440",
+      "restricted": "5368483/58810752",
+      "restricted_groups": 148,
+      "restricted_same": 1520640,
+      "restricted_unordered": 1520640,
+      "shared": "5368483/58810752"
+    }
+  },
+  "cpu": {
+    "checkpoints": 180,
+    "initializations": 36,
+    "logits": 1781568,
+    "safetensors": "0.8.0",
+    "torch": "2.15.0",
+    "weight_list_sha256": "3b6ac24187afc66e97d0e3785177b01c04568428eeadbd6e31dfcf61876bd312"
+  },
+  "design": {
+    "experiments/kernels.cpp": "27c8772e58947fbca1cfee57f9bcd076c9b138d73e429662e50e3f79bea7f455",
+    "experiments/namedsix/PROTOCOL.md": "f64172ff9c0565f3c652c52749ee1b5e880904f583cca2a7c51d0b268cd676a5",
+    "experiments/run.json": "d10c6418d2e2eb440c166708dfe0b81461fd27fbe5e32b8b9520bb9918cd9e99",
+    "experiments/strict/PROTOCOL.md": "b04edbdb789b95d05c4fca538d3f00e02c28abd4028a8e3f217b2ac4dd318e8e",
+    "tools/sixcheck/seven.json": "416a1939bba025d4e54551849a06994a05bab6c1c3d125c09281282885cf7088"
+  },
+  "machine": "arm64",
+  "native": {
+    "26": {
+      "histories": 1618,
+      "legal": 4632,
+      "vectors": 9708
+    },
+    "28": {
+      "histories": 1740,
+      "legal": 5198,
+      "vectors": 10440
+    },
+    "30": {
+      "histories": 1514,
+      "legal": 4032,
+      "vectors": 9084
+    },
+    "32": {
+      "histories": 1468,
+      "legal": 3802,
+      "vectors": 8808
+    },
+    "34": {
+      "histories": 1502,
+      "legal": 4004,
+      "vectors": 9012
+    },
+    "38": {
+      "histories": 1848,
+      "legal": 5958,
+      "vectors": 12936
+    }
+  },
+  "numpy": "2.5.5",
+  "python": "3.12.13",
+  "scope": "policy replay and tables",
+  "tables": {
+    "contrasts": 427,
+    "information": 7,
+    "per_seed": 3052,
+    "policies": 280
+  },
+  "tasks": {
+    "26": {
+      "active_histories": 2110,
+      "arms": 30,
+      "fixed_batches_per_pair": 64,
+      "full_equal_only_after_sorting": [],
+      "histories": 5950,
+      "legal_state_actions": 8184,
+      "orders": 720,
+      "policy_arm_orders": 4708800,
+      "policy_states_with_ties": 149846,
+      "row_executions": 244857600
+    },
+    "28": {
+      "active_histories": 8478,
+      "arms": 118,
+      "fixed_batches_per_pair": 64,
+      "full_equal_only_after_sorting": [
+        {
+          "feature_ids": [
+            [
+              6952,
+              5427,
+              6951,
+              275,
+              2368,
+              6880
+            ],
+            [
+              6951,
+              5427,
+              6952,
+              275,
+              2368,
+              6880
+            ]
+          ],
+          "opening_counts": [
+            [
+              3,
+              2,
+              2,
+              0,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              3,
+              0,
+              2,
+              2
+            ]
+          ],
+          "record_within_size": 14,
+          "weight": 7680
+        },
+        {
+          "feature_ids": [
+            [
+              5423,
+              6912,
+              6911,
+              5442,
+              2396,
+              6877
+            ],
+            [
+              5423,
+              6911,
+              6912,
+              5442,
+              2396,
+              6877
+            ]
+          ],
+          "opening_counts": [
+            [
+              2,
+              3,
+              2,
+              1,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              3,
+              1,
+              2,
+              2
+            ]
+          ],
+          "record_within_size": 18,
+          "weight": 7680
+        },
+        {
+          "feature_ids": [
+            [
+              5425,
+              2423,
+              6933,
+              6932,
+              3143,
+              6942
+            ],
+            [
+              5425,
+              2423,
+              6932,
+              6933,
+              3143,
+              6942
+            ]
+          ],
+          "opening_counts": [
+            [
+              2,
+              2,
+              3,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              3,
+              2,
+              2
+            ]
+          ],
+          "record_within_size": 21,
+          "weight": 7680
+        },
+        {
+          "feature_ids": [
+            [
+              6912,
+              5449,
+              5462,
+              6911,
+              2406,
+              232
+            ],
+            [
+              6911,
+              5449,
+              5462,
+              6912,
+              2406,
+              232
+            ]
+          ],
+          "opening_counts": [
+            [
+              3,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              2,
+              3,
+              2,
+              2
+            ]
+          ],
+          "record_within_size": 26,
+          "weight": 7680
+        },
+        {
+          "feature_ids": [
+            [
+              5463,
+              3099,
+              6912,
+              3099,
+              6911,
+              231
+            ],
+            [
+              5463,
+              3099,
+              6911,
+              3099,
+              6912,
+              231
+            ]
+          ],
+          "opening_counts": [
+            [
+              1,
+              2,
+              3,
+              2,
+              2,
+              2
+            ],
+            [
+              1,
+              2,
+              2,
+              2,
+              3,
+              2
+            ]
+          ],
+          "record_within_size": 35,
+          "weight": 7680
+        }
+      ],
+      "histories": 24554,
+      "legal_state_actions": 33348,
+      "orders": 720,
+      "policy_arm_orders": 18521280,
+      "policy_states_with_ties": 610882,
+      "row_executions": 1037191680
+    },
+    "30": {
+      "active_histories": 7958,
+      "arms": 110,
+      "fixed_batches_per_pair": 64,
+      "full_equal_only_after_sorting": [
+        {
+          "feature_ids": [
+            [
+              6964,
+              7269,
+              6963,
+              6351,
+              4553,
+              7258
+            ],
+            [
+              6963,
+              7269,
+              6964,
+              6351,
+              4553,
+              7258
+            ]
+          ],
+          "opening_counts": [
+            [
+              3,
+              2,
+              2,
+              2,
+              2,
+              2
+            ],
+            [
+              2,
+              2,
+              3,
+              2,
+              2,
+              2
+            ]
+          ],
+          "record_within_size": 24,
+          "weight": 7680
+        }
+      ],
+      "histories": 23536,
+      "legal_state_actions": 31450,
+      "orders": 720,
+      "policy_arm_orders": 17265600,
+      "policy_states_with_ties": 557882,
+      "row_executions": 1035936000
+    },
+    "32": {
+      "active_histories": 2612,
+      "arms": 36,
+      "fixed_batches_per_pair": 64,
+      "full_equal_only_after_sorting": [],
+      "histories": 7806,
+      "legal_state_actions": 10356,
+      "orders": 720,
+      "policy_arm_orders": 5650560,
+      "policy_states_with_ties": 194638,
+      "row_executions": 361635840
+    },
+    "34": {
+      "active_histories": 436,
+      "arms": 6,
+      "fixed_batches_per_pair": 64,
+      "full_equal_only_after_sorting": [],
+      "histories": 1312,
+      "legal_state_actions": 1734,
+      "orders": 720,
+      "policy_arm_orders": 941760,
+      "policy_states_with_ties": 36678,
+      "row_executions": 64039680
+    },
+    "38": {
+      "active_histories": 190,
+      "arms": 2,
+      "fixed_batches_per_pair": 128,
+      "full_equal_only_after_sorting": [],
+      "histories": 652,
+      "legal_state_actions": 882,
+      "orders": 5040,
+      "policy_arm_orders": 2197440,
+      "policy_states_with_ties": 8651,
+      "row_executions": 167005440
+    }
+  }
+}

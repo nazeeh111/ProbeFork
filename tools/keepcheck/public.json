@@ -1,0 +1,104 @@
+[
+  {
+    "arm": "A",
+    "budget": 7,
+    "n": 128,
+    "original": [
+      0,
+      51,
+      78,
+      125
+    ],
+    "priorities": {
+      "keep": {
+        "kept": 4,
+        "proof_states": 35683,
+        "sha256": "65295c8ff2f1afd157e140f92b8399ff5594db7c1ba50131ffe01d1fe461c221",
+        "solved": 88
+      },
+      "total": {
+        "kept": 2,
+        "proof_states": 35683,
+        "sha256": "2459e8487bfe14ad32d757d7ff65c215a6e89587117e5a193a0087fa33c7cb90",
+        "solved": 120
+      }
+    },
+    "protected_rollout": 44
+  },
+  {
+    "arm": "B",
+    "budget": 7,
+    "n": 128,
+    "original": [
+      0,
+      51,
+      78,
+      125
+    ],
+    "priorities": {
+      "keep": {
+        "kept": 4,
+        "proof_states": 35683,
+        "sha256": "cdf6d022c6913f6f3a8696bd178eac643e8ef62b442172b3fb1b2823f8a5c69e",
+        "solved": 120
+      },
+      "total": {
+        "kept": 4,
+        "proof_states": 35683,
+        "sha256": "33b7ee53f78bcf5c68d9631fe912638772bca135f91ae37fa7e0231b39e9ef5d",
+        "solved": 120
+      }
+    },
+    "protected_rollout": 50
+  },
+  {
+    "arm": "A",
+    "budget": 7,
+    "n": 89,
+    "original": [
+      0,
+      15,
+      78
+    ],
+    "priorities": {
+      "keep": {
+        "kept": 3,
+        "proof_states": 21425,
+        "sha256": "77f7f84f601d8bc4a19e8102f5f50bf20d0d979cd5c7ad698fac691dec2df25d",
+        "solved": 49
+      },
+      "total": {
+        "kept": 2,
+        "proof_states": 21425,
+        "sha256": "cd1cee180a68e84d2b6febbb21dd9674d4dd11b8ff0fa207c6c17d094dca6063",
+        "solved": 86
+      }
+    },
+    "protected_rollout": 33
+  },
+  {
+    "arm": "B",
+    "budget": 7,
+    "n": 89,
+    "original": [
+      0,
+      15,
+      78
+    ],
+    "priorities": {
+      "keep": {
+        "kept": 3,
+        "proof_states": 21425,
+        "sha256": "e552b9e1ac8b472918ac5319f54a2ef2fca2bc98d10e0d5d3818dec3002beee7",
+        "solved": 85
+      },
+      "total": {
+        "kept": 2,
+        "proof_states": 21425,
+        "sha256": "0508e2de7aca809a241a4095c02917a3a2a60134142e6fd81d1d5cadbc1852a3",
+        "solved": 86
+      }
+    },
+    "protected_rollout": 29
+  }
+]

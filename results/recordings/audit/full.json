@@ -1,0 +1,1719 @@
+{
+  "cohorts": {
+    "airfoil-absolute": {
+      "3-random": {
+        "cost": 942,
+        "fixed": 151,
+        "policies": {
+          "classes": {
+            "cost": 956,
+            "rows": 320,
+            "solved": 150
+          },
+          "ec2": {
+            "cost": 930,
+            "rows": 320,
+            "solved": 180
+          },
+          "entropy": {
+            "cost": 927,
+            "rows": 320,
+            "solved": 180
+          },
+          "fixed": {
+            "cost": 860,
+            "rows": 320,
+            "solved": 151
+          },
+          "grid": {
+            "cost": 11382,
+            "rows": 3840,
+            "solved": 2475
+          },
+          "init": {
+            "cost": 10990,
+            "rows": 3840,
+            "solved": 1646
+          },
+          "oracle": {
+            "cost": 942,
+            "rows": 320,
+            "solved": 229
+          },
+          "paired": {
+            "cost": 11348,
+            "rows": 3840,
+            "solved": 2273
+          },
+          "random": {
+            "cost": 7384,
+            "rows": 2560,
+            "solved": 990
+          },
+          "random_bank": {
+            "cost": 11429,
+            "rows": 3840,
+            "solved": 2414
+          },
+          "rollout": {
+            "cost": 952,
+            "rows": 320,
+            "solved": 222
+          },
+          "smol": {
+            "cost": 11436,
+            "rows": 3840,
+            "solved": 2470
+          },
+          "smol_frozen": {
+            "cost": 11460,
+            "rows": 3840,
+            "solved": 2401
+          },
+          "smol_init": {
+            "cost": 11030,
+            "rows": 3840,
+            "solved": 1462
+          },
+          "smol_ordinary": {
+            "cost": 11414,
+            "rows": 3840,
+            "solved": 2478
+          },
+          "smol_shuffled": {
+            "cost": 11433,
+            "rows": 3840,
+            "solved": 2437
+          },
+          "smol_standard": {
+            "cost": 11469,
+            "rows": 3840,
+            "solved": 2428
+          },
+          "smol_summary": {
+            "cost": 11434,
+            "rows": 3840,
+            "solved": 2454
+          },
+          "standard": {
+            "cost": 11298,
+            "rows": 3840,
+            "solved": 2181
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 149,
+        "solved": 229
+      },
+      "4-random": {
+        "cost": 1064,
+        "fixed": 224,
+        "policies": {
+          "classes": {
+            "cost": 1126,
+            "rows": 320,
+            "solved": 318
+          },
+          "ec2": {
+            "cost": 1070,
+            "rows": 320,
+            "solved": 317
+          },
+          "entropy": {
+            "cost": 1067,
+            "rows": 320,
+            "solved": 314
+          },
+          "fixed": {
+            "cost": 1046,
+            "rows": 320,
+            "solved": 224
+          },
+          "grid": {
+            "cost": 13380,
+            "rows": 3840,
+            "solved": 3730
+          },
+          "init": {
+            "cost": 13176,
+            "rows": 3840,
+            "solved": 2860
+          },
+          "oracle": {
+            "cost": 1064,
+            "rows": 320,
+            "solved": 320
+          },
+          "paired": {
+            "cost": 12915,
+            "rows": 3840,
+            "solved": 3793
+          },
+          "random": {
+            "cost": 8954,
+            "rows": 2560,
+            "solved": 1872
+          },
+          "random_bank": {
+            "cost": 13541,
+            "rows": 3840,
+            "solved": 3674
+          },
+          "rollout": {
+            "cost": 1076,
+            "rows": 320,
+            "solved": 320
+          },
+          "smol": {
+            "cost": 13426,
+            "rows": 3840,
+            "solved": 3635
+          },
+          "smol_frozen": {
+            "cost": 13457,
+            "rows": 3840,
+            "solved": 3718
+          },
+          "smol_init": {
+            "cost": 13398,
+            "rows": 3840,
+            "solved": 2743
+          },
+          "smol_ordinary": {
+            "cost": 13264,
+            "rows": 3840,
+            "solved": 3699
+          },
+          "smol_shuffled": {
+            "cost": 13427,
+            "rows": 3840,
+            "solved": 3668
+          },
+          "smol_standard": {
+            "cost": 13568,
+            "rows": 3840,
+            "solved": 3636
+          },
+          "smol_summary": {
+            "cost": 13426,
+            "rows": 3840,
+            "solved": 3670
+          },
+          "standard": {
+            "cost": 12957,
+            "rows": 3840,
+            "solved": 3663
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 149,
+        "solved": 320
+      }
+    },
+    "airfoil-difference": {
+      "3-random": {
+        "cost": 937,
+        "fixed": 154,
+        "policies": {
+          "classes": {
+            "cost": 958,
+            "rows": 320,
+            "solved": 168
+          },
+          "ec2": {
+            "cost": 939,
+            "rows": 320,
+            "solved": 195
+          },
+          "entropy": {
+            "cost": 934,
+            "rows": 320,
+            "solved": 190
+          },
+          "fixed": {
+            "cost": 878,
+            "rows": 320,
+            "solved": 154
+          },
+          "grid": {
+            "cost": 11415,
+            "rows": 3840,
+            "solved": 2461
+          },
+          "init": {
+            "cost": 10979,
+            "rows": 3840,
+            "solved": 1633
+          },
+          "oracle": {
+            "cost": 937,
+            "rows": 320,
+            "solved": 227
+          },
+          "paired": {
+            "cost": 11343,
+            "rows": 3840,
+            "solved": 2410
+          },
+          "random": {
+            "cost": 7366,
+            "rows": 2560,
+            "solved": 1007
+          },
+          "random_bank": {
+            "cost": 11395,
+            "rows": 3840,
+            "solved": 2382
+          },
+          "rollout": {
+            "cost": 943,
+            "rows": 320,
+            "solved": 215
+          },
+          "smol": {
+            "cost": 11381,
+            "rows": 3840,
+            "solved": 2449
+          },
+          "smol_frozen": {
+            "cost": 11421,
+            "rows": 3840,
+            "solved": 2464
+          },
+          "smol_init": {
+            "cost": 10940,
+            "rows": 3840,
+            "solved": 1411
+          },
+          "smol_ordinary": {
+            "cost": 11393,
+            "rows": 3840,
+            "solved": 2440
+          },
+          "smol_shuffled": {
+            "cost": 11392,
+            "rows": 3840,
+            "solved": 2432
+          },
+          "smol_standard": {
+            "cost": 11386,
+            "rows": 3840,
+            "solved": 2449
+          },
+          "smol_summary": {
+            "cost": 11387,
+            "rows": 3840,
+            "solved": 2427
+          },
+          "standard": {
+            "cost": 11302,
+            "rows": 3840,
+            "solved": 2273
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 144,
+        "solved": 227
+      },
+      "4-random": {
+        "cost": 1064,
+        "fixed": 226,
+        "policies": {
+          "classes": {
+            "cost": 1110,
+            "rows": 320,
+            "solved": 303
+          },
+          "ec2": {
+            "cost": 1064,
+            "rows": 320,
+            "solved": 301
+          },
+          "entropy": {
+            "cost": 1064,
+            "rows": 320,
+            "solved": 299
+          },
+          "fixed": {
+            "cost": 1053,
+            "rows": 320,
+            "solved": 226
+          },
+          "grid": {
+            "cost": 13456,
+            "rows": 3840,
+            "solved": 3588
+          },
+          "init": {
+            "cost": 13189,
+            "rows": 3840,
+            "solved": 2807
+          },
+          "oracle": {
+            "cost": 1064,
+            "rows": 320,
+            "solved": 312
+          },
+          "paired": {
+            "cost": 12776,
+            "rows": 3840,
+            "solved": 3670
+          },
+          "random": {
+            "cost": 8919,
+            "rows": 2560,
+            "solved": 1837
+          },
+          "random_bank": {
+            "cost": 13572,
+            "rows": 3840,
+            "solved": 3502
+          },
+          "rollout": {
+            "cost": 1068,
+            "rows": 320,
+            "solved": 308
+          },
+          "smol": {
+            "cost": 13489,
+            "rows": 3840,
+            "solved": 3509
+          },
+          "smol_frozen": {
+            "cost": 13546,
+            "rows": 3840,
+            "solved": 3554
+          },
+          "smol_init": {
+            "cost": 13337,
+            "rows": 3840,
+            "solved": 2499
+          },
+          "smol_ordinary": {
+            "cost": 13419,
+            "rows": 3840,
+            "solved": 3557
+          },
+          "smol_shuffled": {
+            "cost": 13422,
+            "rows": 3840,
+            "solved": 3517
+          },
+          "smol_standard": {
+            "cost": 13590,
+            "rows": 3840,
+            "solved": 3489
+          },
+          "smol_summary": {
+            "cost": 13480,
+            "rows": 3840,
+            "solved": 3526
+          },
+          "standard": {
+            "cost": 12867,
+            "rows": 3840,
+            "solved": 3526
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 144,
+        "solved": 312
+      }
+    },
+    "airfoil-paired": {
+      "3-left": {
+        "cost": 945,
+        "fixed": 119,
+        "policies": {
+          "classes": {
+            "cost": 960,
+            "rows": 320,
+            "solved": 84
+          },
+          "ec2": {
+            "cost": 949,
+            "rows": 320,
+            "solved": 89
+          },
+          "entropy": {
+            "cost": 949,
+            "rows": 320,
+            "solved": 96
+          },
+          "fixed": {
+            "cost": 915,
+            "rows": 320,
+            "solved": 119
+          },
+          "grid": {
+            "cost": 11454,
+            "rows": 3840,
+            "solved": 1829
+          },
+          "init": {
+            "cost": 11231,
+            "rows": 3840,
+            "solved": 1146
+          },
+          "oracle": {
+            "cost": 945,
+            "rows": 320,
+            "solved": 171
+          },
+          "paired": {
+            "cost": 11428,
+            "rows": 3840,
+            "solved": 1190
+          },
+          "random": {
+            "cost": 7483,
+            "rows": 2560,
+            "solved": 718
+          },
+          "random_bank": {
+            "cost": 11466,
+            "rows": 3840,
+            "solved": 1785
+          },
+          "rollout": {
+            "cost": 960,
+            "rows": 320,
+            "solved": 155
+          },
+          "smol": {
+            "cost": 11471,
+            "rows": 3840,
+            "solved": 1830
+          },
+          "smol_frozen": {
+            "cost": 11457,
+            "rows": 3840,
+            "solved": 1840
+          },
+          "smol_init": {
+            "cost": 11210,
+            "rows": 3840,
+            "solved": 1076
+          },
+          "smol_ordinary": {
+            "cost": 11474,
+            "rows": 3840,
+            "solved": 1819
+          },
+          "smol_shuffled": {
+            "cost": 11439,
+            "rows": 3840,
+            "solved": 1752
+          },
+          "smol_standard": {
+            "cost": 11435,
+            "rows": 3840,
+            "solved": 1792
+          },
+          "smol_summary": {
+            "cost": 11460,
+            "rows": 3840,
+            "solved": 1835
+          },
+          "standard": {
+            "cost": 11408,
+            "rows": 3840,
+            "solved": 1196
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 209,
+        "solved": 171
+      },
+      "3-right": {
+        "cost": 945,
+        "fixed": 122,
+        "policies": {
+          "classes": {
+            "cost": 960,
+            "rows": 320,
+            "solved": 85
+          },
+          "ec2": {
+            "cost": 949,
+            "rows": 320,
+            "solved": 92
+          },
+          "entropy": {
+            "cost": 949,
+            "rows": 320,
+            "solved": 101
+          },
+          "fixed": {
+            "cost": 916,
+            "rows": 320,
+            "solved": 122
+          },
+          "grid": {
+            "cost": 11461,
+            "rows": 3840,
+            "solved": 1813
+          },
+          "init": {
+            "cost": 11226,
+            "rows": 3840,
+            "solved": 1120
+          },
+          "oracle": {
+            "cost": 945,
+            "rows": 320,
+            "solved": 175
+          },
+          "paired": {
+            "cost": 11431,
+            "rows": 3840,
+            "solved": 1226
+          },
+          "random": {
+            "cost": 7483,
+            "rows": 2560,
+            "solved": 720
+          },
+          "random_bank": {
+            "cost": 11468,
+            "rows": 3840,
+            "solved": 1775
+          },
+          "rollout": {
+            "cost": 960,
+            "rows": 320,
+            "solved": 160
+          },
+          "smol": {
+            "cost": 11472,
+            "rows": 3840,
+            "solved": 1822
+          },
+          "smol_frozen": {
+            "cost": 11462,
+            "rows": 3840,
+            "solved": 1840
+          },
+          "smol_init": {
+            "cost": 11211,
+            "rows": 3840,
+            "solved": 1111
+          },
+          "smol_ordinary": {
+            "cost": 11467,
+            "rows": 3840,
+            "solved": 1814
+          },
+          "smol_shuffled": {
+            "cost": 11439,
+            "rows": 3840,
+            "solved": 1764
+          },
+          "smol_standard": {
+            "cost": 11437,
+            "rows": 3840,
+            "solved": 1816
+          },
+          "smol_summary": {
+            "cost": 11460,
+            "rows": 3840,
+            "solved": 1838
+          },
+          "standard": {
+            "cost": 11408,
+            "rows": 3840,
+            "solved": 1199
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 209,
+        "solved": 175
+      },
+      "4-left": {
+        "cost": 1176,
+        "fixed": 206,
+        "policies": {
+          "classes": {
+            "cost": 1196,
+            "rows": 320,
+            "solved": 316
+          },
+          "ec2": {
+            "cost": 1180,
+            "rows": 320,
+            "solved": 318
+          },
+          "entropy": {
+            "cost": 1173,
+            "rows": 320,
+            "solved": 310
+          },
+          "fixed": {
+            "cost": 1121,
+            "rows": 320,
+            "solved": 206
+          },
+          "grid": {
+            "cost": 14325,
+            "rows": 3840,
+            "solved": 3699
+          },
+          "init": {
+            "cost": 13926,
+            "rows": 3840,
+            "solved": 2552
+          },
+          "oracle": {
+            "cost": 1176,
+            "rows": 320,
+            "solved": 318
+          },
+          "paired": {
+            "cost": 14080,
+            "rows": 3840,
+            "solved": 3732
+          },
+          "random": {
+            "cost": 9325,
+            "rows": 2560,
+            "solved": 1586
+          },
+          "random_bank": {
+            "cost": 14381,
+            "rows": 3840,
+            "solved": 3654
+          },
+          "rollout": {
+            "cost": 1178,
+            "rows": 320,
+            "solved": 316
+          },
+          "smol": {
+            "cost": 14335,
+            "rows": 3840,
+            "solved": 3616
+          },
+          "smol_frozen": {
+            "cost": 14371,
+            "rows": 3840,
+            "solved": 3656
+          },
+          "smol_init": {
+            "cost": 13966,
+            "rows": 3840,
+            "solved": 2271
+          },
+          "smol_ordinary": {
+            "cost": 14343,
+            "rows": 3840,
+            "solved": 3670
+          },
+          "smol_shuffled": {
+            "cost": 14344,
+            "rows": 3840,
+            "solved": 3605
+          },
+          "smol_standard": {
+            "cost": 14418,
+            "rows": 3840,
+            "solved": 3625
+          },
+          "smol_summary": {
+            "cost": 14301,
+            "rows": 3840,
+            "solved": 3649
+          },
+          "standard": {
+            "cost": 14051,
+            "rows": 3840,
+            "solved": 3561
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 209,
+        "solved": 318
+      },
+      "4-right": {
+        "cost": 1173,
+        "fixed": 209,
+        "policies": {
+          "classes": {
+            "cost": 1195,
+            "rows": 320,
+            "solved": 317
+          },
+          "ec2": {
+            "cost": 1177,
+            "rows": 320,
+            "solved": 316
+          },
+          "entropy": {
+            "cost": 1168,
+            "rows": 320,
+            "solved": 305
+          },
+          "fixed": {
+            "cost": 1115,
+            "rows": 320,
+            "solved": 209
+          },
+          "grid": {
+            "cost": 14294,
+            "rows": 3840,
+            "solved": 3694
+          },
+          "init": {
+            "cost": 13940,
+            "rows": 3840,
+            "solved": 2542
+          },
+          "oracle": {
+            "cost": 1173,
+            "rows": 320,
+            "solved": 318
+          },
+          "paired": {
+            "cost": 14044,
+            "rows": 3840,
+            "solved": 3713
+          },
+          "random": {
+            "cost": 9323,
+            "rows": 2560,
+            "solved": 1593
+          },
+          "random_bank": {
+            "cost": 14345,
+            "rows": 3840,
+            "solved": 3632
+          },
+          "rollout": {
+            "cost": 1179,
+            "rows": 320,
+            "solved": 318
+          },
+          "smol": {
+            "cost": 14279,
+            "rows": 3840,
+            "solved": 3599
+          },
+          "smol_frozen": {
+            "cost": 14379,
+            "rows": 3840,
+            "solved": 3653
+          },
+          "smol_init": {
+            "cost": 13987,
+            "rows": 3840,
+            "solved": 2330
+          },
+          "smol_ordinary": {
+            "cost": 14304,
+            "rows": 3840,
+            "solved": 3670
+          },
+          "smol_shuffled": {
+            "cost": 14317,
+            "rows": 3840,
+            "solved": 3594
+          },
+          "smol_standard": {
+            "cost": 14420,
+            "rows": 3840,
+            "solved": 3638
+          },
+          "smol_summary": {
+            "cost": 14259,
+            "rows": 3840,
+            "solved": 3615
+          },
+          "standard": {
+            "cost": 14049,
+            "rows": 3840,
+            "solved": 3557
+          }
+        },
+        "rows": 320,
+        "singleton_rows": 209,
+        "solved": 318
+      }
+    },
+    "iras-absolute": {
+      "3-random": {
+        "cost": 6286,
+        "fixed": 848,
+        "policies": {
+          "classes": {
+            "cost": 6335,
+            "rows": 2112,
+            "solved": 735
+          },
+          "ec2": {
+            "cost": 6285,
+            "rows": 2112,
+            "solved": 894
+          },
+          "entropy": {
+            "cost": 6250,
+            "rows": 2112,
+            "solved": 887
+          },
+          "fixed": {
+            "cost": 5962,
+            "rows": 2112,
+            "solved": 848
+          },
+          "grid": {
+            "cost": 75664,
+            "rows": 25344,
+            "solved": 13597
+          },
+          "init": {
+            "cost": 73755,
+            "rows": 25344,
+            "solved": 8660
+          },
+          "oracle": {
+            "cost": 6286,
+            "rows": 2112,
+            "solved": 1262
+          },
+          "paired": {
+            "cost": 75854,
+            "rows": 25344,
+            "solved": 10955
+          },
+          "random": {
+            "cost": 49248,
+            "rows": 16896,
+            "solved": 5366
+          },
+          "random_bank": {
+            "cost": 75647,
+            "rows": 25344,
+            "solved": 13291
+          },
+          "rollout": {
+            "cost": 6321,
+            "rows": 2112,
+            "solved": 1178
+          },
+          "smol": {
+            "cost": 75613,
+            "rows": 25344,
+            "solved": 13586
+          },
+          "smol_frozen": {
+            "cost": 75635,
+            "rows": 25344,
+            "solved": 13527
+          },
+          "smol_init": {
+            "cost": 73508,
+            "rows": 25344,
+            "solved": 7971
+          },
+          "smol_ordinary": {
+            "cost": 75699,
+            "rows": 25344,
+            "solved": 13562
+          },
+          "smol_shuffled": {
+            "cost": 75521,
+            "rows": 25344,
+            "solved": 13251
+          },
+          "smol_standard": {
+            "cost": 75506,
+            "rows": 25344,
+            "solved": 13422
+          },
+          "smol_summary": {
+            "cost": 75581,
+            "rows": 25344,
+            "solved": 13608
+          },
+          "standard": {
+            "cost": 75525,
+            "rows": 25344,
+            "solved": 10597
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1201,
+        "solved": 1262
+      },
+      "4-random": {
+        "cost": 7525,
+        "fixed": 1378,
+        "policies": {
+          "classes": {
+            "cost": 7712,
+            "rows": 2112,
+            "solved": 2009
+          },
+          "ec2": {
+            "cost": 7503,
+            "rows": 2112,
+            "solved": 2001
+          },
+          "entropy": {
+            "cost": 7475,
+            "rows": 2112,
+            "solved": 1975
+          },
+          "fixed": {
+            "cost": 7210,
+            "rows": 2112,
+            "solved": 1378
+          },
+          "grid": {
+            "cost": 92285,
+            "rows": 25344,
+            "solved": 23817
+          },
+          "init": {
+            "cost": 90443,
+            "rows": 25344,
+            "solved": 17398
+          },
+          "oracle": {
+            "cost": 7525,
+            "rows": 2112,
+            "solved": 2065
+          },
+          "paired": {
+            "cost": 90247,
+            "rows": 25344,
+            "solved": 24108
+          },
+          "random": {
+            "cost": 60778,
+            "rows": 16896,
+            "solved": 11125
+          },
+          "random_bank": {
+            "cost": 92860,
+            "rows": 25344,
+            "solved": 23581
+          },
+          "rollout": {
+            "cost": 7544,
+            "rows": 2112,
+            "solved": 2051
+          },
+          "smol": {
+            "cost": 92651,
+            "rows": 25344,
+            "solved": 23154
+          },
+          "smol_frozen": {
+            "cost": 92842,
+            "rows": 25344,
+            "solved": 23364
+          },
+          "smol_init": {
+            "cost": 90872,
+            "rows": 25344,
+            "solved": 16184
+          },
+          "smol_ordinary": {
+            "cost": 92327,
+            "rows": 25344,
+            "solved": 23567
+          },
+          "smol_shuffled": {
+            "cost": 92375,
+            "rows": 25344,
+            "solved": 23166
+          },
+          "smol_standard": {
+            "cost": 93003,
+            "rows": 25344,
+            "solved": 23153
+          },
+          "smol_summary": {
+            "cost": 92416,
+            "rows": 25344,
+            "solved": 23250
+          },
+          "standard": {
+            "cost": 90263,
+            "rows": 25344,
+            "solved": 23220
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1201,
+        "solved": 2065
+      }
+    },
+    "iras-difference": {
+      "3-random": {
+        "cost": 6151,
+        "fixed": 739,
+        "policies": {
+          "classes": {
+            "cost": 6335,
+            "rows": 2112,
+            "solved": 510
+          },
+          "ec2": {
+            "cost": 6323,
+            "rows": 2112,
+            "solved": 609
+          },
+          "entropy": {
+            "cost": 6316,
+            "rows": 2112,
+            "solved": 642
+          },
+          "fixed": {
+            "cost": 6138,
+            "rows": 2112,
+            "solved": 739
+          },
+          "grid": {
+            "cost": 75774,
+            "rows": 25344,
+            "solved": 11315
+          },
+          "init": {
+            "cost": 74487,
+            "rows": 25344,
+            "solved": 7175
+          },
+          "oracle": {
+            "cost": 6151,
+            "rows": 2112,
+            "solved": 1055
+          },
+          "paired": {
+            "cost": 75943,
+            "rows": 25344,
+            "solved": 7399
+          },
+          "random": {
+            "cost": 49622,
+            "rows": 16896,
+            "solved": 4527
+          },
+          "random_bank": {
+            "cost": 75693,
+            "rows": 25344,
+            "solved": 10921
+          },
+          "rollout": {
+            "cost": 6332,
+            "rows": 2112,
+            "solved": 967
+          },
+          "smol": {
+            "cost": 75783,
+            "rows": 25344,
+            "solved": 11354
+          },
+          "smol_frozen": {
+            "cost": 75775,
+            "rows": 25344,
+            "solved": 11368
+          },
+          "smol_init": {
+            "cost": 74220,
+            "rows": 25344,
+            "solved": 6900
+          },
+          "smol_ordinary": {
+            "cost": 75771,
+            "rows": 25344,
+            "solved": 11275
+          },
+          "smol_shuffled": {
+            "cost": 75700,
+            "rows": 25344,
+            "solved": 10870
+          },
+          "smol_standard": {
+            "cost": 75652,
+            "rows": 25344,
+            "solved": 11085
+          },
+          "smol_summary": {
+            "cost": 75750,
+            "rows": 25344,
+            "solved": 11305
+          },
+          "standard": {
+            "cost": 75696,
+            "rows": 25344,
+            "solved": 7279
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1481,
+        "solved": 1055
+      },
+      "4-random": {
+        "cost": 7831,
+        "fixed": 1385,
+        "policies": {
+          "classes": {
+            "cost": 7937,
+            "rows": 2112,
+            "solved": 1941
+          },
+          "ec2": {
+            "cost": 7826,
+            "rows": 2112,
+            "solved": 1968
+          },
+          "entropy": {
+            "cost": 7786,
+            "rows": 2112,
+            "solved": 1928
+          },
+          "fixed": {
+            "cost": 7501,
+            "rows": 2112,
+            "solved": 1385
+          },
+          "grid": {
+            "cost": 94967,
+            "rows": 25344,
+            "solved": 23427
+          },
+          "init": {
+            "cost": 92673,
+            "rows": 25344,
+            "solved": 16180
+          },
+          "oracle": {
+            "cost": 7831,
+            "rows": 2112,
+            "solved": 2015
+          },
+          "paired": {
+            "cost": 93890,
+            "rows": 25344,
+            "solved": 23578
+          },
+          "random": {
+            "cost": 61991,
+            "rows": 16896,
+            "solved": 10108
+          },
+          "random_bank": {
+            "cost": 95337,
+            "rows": 25344,
+            "solved": 23187
+          },
+          "rollout": {
+            "cost": 7840,
+            "rows": 2112,
+            "solved": 1996
+          },
+          "smol": {
+            "cost": 95271,
+            "rows": 25344,
+            "solved": 23055
+          },
+          "smol_frozen": {
+            "cost": 95318,
+            "rows": 25344,
+            "solved": 23185
+          },
+          "smol_init": {
+            "cost": 92744,
+            "rows": 25344,
+            "solved": 14734
+          },
+          "smol_ordinary": {
+            "cost": 95032,
+            "rows": 25344,
+            "solved": 23299
+          },
+          "smol_shuffled": {
+            "cost": 95121,
+            "rows": 25344,
+            "solved": 22935
+          },
+          "smol_standard": {
+            "cost": 95412,
+            "rows": 25344,
+            "solved": 23010
+          },
+          "smol_summary": {
+            "cost": 95052,
+            "rows": 25344,
+            "solved": 23018
+          },
+          "standard": {
+            "cost": 93765,
+            "rows": 25344,
+            "solved": 22601
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1481,
+        "solved": 2015
+      }
+    },
+    "iras-paired": {
+      "3-left": {
+        "cost": 6046,
+        "fixed": 653,
+        "policies": {
+          "classes": {
+            "cost": 6336,
+            "rows": 2112,
+            "solved": 333
+          },
+          "ec2": {
+            "cost": 6326,
+            "rows": 2112,
+            "solved": 409
+          },
+          "entropy": {
+            "cost": 6317,
+            "rows": 2112,
+            "solved": 420
+          },
+          "fixed": {
+            "cost": 6212,
+            "rows": 2112,
+            "solved": 653
+          },
+          "grid": {
+            "cost": 75828,
+            "rows": 25344,
+            "solved": 9900
+          },
+          "init": {
+            "cost": 74766,
+            "rows": 25344,
+            "solved": 5962
+          },
+          "oracle": {
+            "cost": 6046,
+            "rows": 2112,
+            "solved": 922
+          },
+          "paired": {
+            "cost": 75983,
+            "rows": 25344,
+            "solved": 5023
+          },
+          "random": {
+            "cost": 49814,
+            "rows": 16896,
+            "solved": 3960
+          },
+          "random_bank": {
+            "cost": 75789,
+            "rows": 25344,
+            "solved": 9707
+          },
+          "rollout": {
+            "cost": 6330,
+            "rows": 2112,
+            "solved": 836
+          },
+          "smol": {
+            "cost": 75867,
+            "rows": 25344,
+            "solved": 10051
+          },
+          "smol_frozen": {
+            "cost": 75810,
+            "rows": 25344,
+            "solved": 9961
+          },
+          "smol_init": {
+            "cost": 74456,
+            "rows": 25344,
+            "solved": 6040
+          },
+          "smol_ordinary": {
+            "cost": 75861,
+            "rows": 25344,
+            "solved": 9911
+          },
+          "smol_shuffled": {
+            "cost": 75790,
+            "rows": 25344,
+            "solved": 9520
+          },
+          "smol_standard": {
+            "cost": 75749,
+            "rows": 25344,
+            "solved": 9754
+          },
+          "smol_summary": {
+            "cost": 75848,
+            "rows": 25344,
+            "solved": 9918
+          },
+          "standard": {
+            "cost": 75765,
+            "rows": 25344,
+            "solved": 5088
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1734,
+        "solved": 922
+      },
+      "3-right": {
+        "cost": 6040,
+        "fixed": 649,
+        "policies": {
+          "classes": {
+            "cost": 6336,
+            "rows": 2112,
+            "solved": 352
+          },
+          "ec2": {
+            "cost": 6326,
+            "rows": 2112,
+            "solved": 419
+          },
+          "entropy": {
+            "cost": 6317,
+            "rows": 2112,
+            "solved": 430
+          },
+          "fixed": {
+            "cost": 6217,
+            "rows": 2112,
+            "solved": 649
+          },
+          "grid": {
+            "cost": 75850,
+            "rows": 25344,
+            "solved": 9894
+          },
+          "init": {
+            "cost": 74793,
+            "rows": 25344,
+            "solved": 5983
+          },
+          "oracle": {
+            "cost": 6040,
+            "rows": 2112,
+            "solved": 923
+          },
+          "paired": {
+            "cost": 75992,
+            "rows": 25344,
+            "solved": 5109
+          },
+          "random": {
+            "cost": 49814,
+            "rows": 16896,
+            "solved": 3957
+          },
+          "random_bank": {
+            "cost": 75795,
+            "rows": 25344,
+            "solved": 9670
+          },
+          "rollout": {
+            "cost": 6330,
+            "rows": 2112,
+            "solved": 836
+          },
+          "smol": {
+            "cost": 75870,
+            "rows": 25344,
+            "solved": 10005
+          },
+          "smol_frozen": {
+            "cost": 75812,
+            "rows": 25344,
+            "solved": 9908
+          },
+          "smol_init": {
+            "cost": 74428,
+            "rows": 25344,
+            "solved": 5983
+          },
+          "smol_ordinary": {
+            "cost": 75858,
+            "rows": 25344,
+            "solved": 9893
+          },
+          "smol_shuffled": {
+            "cost": 75792,
+            "rows": 25344,
+            "solved": 9464
+          },
+          "smol_standard": {
+            "cost": 75743,
+            "rows": 25344,
+            "solved": 9673
+          },
+          "smol_summary": {
+            "cost": 75851,
+            "rows": 25344,
+            "solved": 9870
+          },
+          "standard": {
+            "cost": 75790,
+            "rows": 25344,
+            "solved": 5142
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1734,
+        "solved": 923
+      },
+      "4-left": {
+        "cost": 8049,
+        "fixed": 1314,
+        "policies": {
+          "classes": {
+            "cost": 8115,
+            "rows": 2112,
+            "solved": 1865
+          },
+          "ec2": {
+            "cost": 8029,
+            "rows": 2112,
+            "solved": 1881
+          },
+          "entropy": {
+            "cost": 8009,
+            "rows": 2112,
+            "solved": 1860
+          },
+          "fixed": {
+            "cost": 7644,
+            "rows": 2112,
+            "solved": 1314
+          },
+          "grid": {
+            "cost": 96862,
+            "rows": 25344,
+            "solved": 22527
+          },
+          "init": {
+            "cost": 94145,
+            "rows": 25344,
+            "solved": 15353
+          },
+          "oracle": {
+            "cost": 8049,
+            "rows": 2112,
+            "solved": 1931
+          },
+          "paired": {
+            "cost": 96308,
+            "rows": 25344,
+            "solved": 22449
+          },
+          "random": {
+            "cost": 62750,
+            "rows": 16896,
+            "solved": 9514
+          },
+          "random_bank": {
+            "cost": 96960,
+            "rows": 25344,
+            "solved": 22162
+          },
+          "rollout": {
+            "cost": 8050,
+            "rows": 2112,
+            "solved": 1913
+          },
+          "smol": {
+            "cost": 96913,
+            "rows": 25344,
+            "solved": 22237
+          },
+          "smol_frozen": {
+            "cost": 97047,
+            "rows": 25344,
+            "solved": 22401
+          },
+          "smol_init": {
+            "cost": 93874,
+            "rows": 25344,
+            "solved": 13902
+          },
+          "smol_ordinary": {
+            "cost": 96808,
+            "rows": 25344,
+            "solved": 22346
+          },
+          "smol_shuffled": {
+            "cost": 96766,
+            "rows": 25344,
+            "solved": 22076
+          },
+          "smol_standard": {
+            "cost": 96973,
+            "rows": 25344,
+            "solved": 22245
+          },
+          "smol_summary": {
+            "cost": 96889,
+            "rows": 25344,
+            "solved": 22256
+          },
+          "standard": {
+            "cost": 96020,
+            "rows": 25344,
+            "solved": 21464
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1734,
+        "solved": 1931
+      },
+      "4-right": {
+        "cost": 8035,
+        "fixed": 1311,
+        "policies": {
+          "classes": {
+            "cost": 8096,
+            "rows": 2112,
+            "solved": 1858
+          },
+          "ec2": {
+            "cost": 8019,
+            "rows": 2112,
+            "solved": 1875
+          },
+          "entropy": {
+            "cost": 7999,
+            "rows": 2112,
+            "solved": 1854
+          },
+          "fixed": {
+            "cost": 7652,
+            "rows": 2112,
+            "solved": 1311
+          },
+          "grid": {
+            "cost": 96864,
+            "rows": 25344,
+            "solved": 22523
+          },
+          "init": {
+            "cost": 94168,
+            "rows": 25344,
+            "solved": 15378
+          },
+          "oracle": {
+            "cost": 8035,
+            "rows": 2112,
+            "solved": 1924
+          },
+          "paired": {
+            "cost": 96227,
+            "rows": 25344,
+            "solved": 22435
+          },
+          "random": {
+            "cost": 62753,
+            "rows": 16896,
+            "solved": 9510
+          },
+          "random_bank": {
+            "cost": 96925,
+            "rows": 25344,
+            "solved": 22150
+          },
+          "rollout": {
+            "cost": 8034,
+            "rows": 2112,
+            "solved": 1903
+          },
+          "smol": {
+            "cost": 96952,
+            "rows": 25344,
+            "solved": 22242
+          },
+          "smol_frozen": {
+            "cost": 97064,
+            "rows": 25344,
+            "solved": 22430
+          },
+          "smol_init": {
+            "cost": 93816,
+            "rows": 25344,
+            "solved": 13776
+          },
+          "smol_ordinary": {
+            "cost": 96824,
+            "rows": 25344,
+            "solved": 22347
+          },
+          "smol_shuffled": {
+            "cost": 96783,
+            "rows": 25344,
+            "solved": 22119
+          },
+          "smol_standard": {
+            "cost": 97006,
+            "rows": 25344,
+            "solved": 22216
+          },
+          "smol_summary": {
+            "cost": 96868,
+            "rows": 25344,
+            "solved": 22250
+          },
+          "standard": {
+            "cost": 96001,
+            "rows": 25344,
+            "solved": 21484
+          }
+        },
+        "rows": 2112,
+        "singleton_rows": 1734,
+        "solved": 1924
+      }
+    }
+  },
+  "counts": {
+    "arms": 608,
+    "evaluated_bits": 68096,
+    "forced": 8512,
+    "menus": 456,
+    "plans": 1216,
+    "prior_invariants": 22225,
+    "recording_invariants": 910,
+    "rows": 19456,
+    "thresholds": 3496,
+    "trajectories": 3074048
+  },
+  "mean_rows_checked": {
+    "groups": 2166,
+    "policies": 342,
+    "seedwise": 2844
+  },
+  "omitted_indices": {
+    "airfoil": [],
+    "iras": [
+      450,
+      413,
+      112
+    ]
+  },
+  "paths_checked": true,
+  "plans_sha256": "77caac4060f66726faf4403667f687835782b1a77a5dbc5b3644c2a400190e71",
+  "source_groups": {
+    "airfoil": 5,
+    "iras": 33
+  },
+  "source_rows": {
+    "airfoil": 1503,
+    "iras": 531
+  },
+  "source_sha256": {
+    "airfoil.dat": "10ee06e6cfb27dae6b44213d421d217012fb1f9b697592e73a4e4016b52d425f",
+    "iras.csv": "76683f33f450be3f092ffcf14cb312e9bfb80ba38efccc7dfe9a300c16a704ae"
+  }
+}

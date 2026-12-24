@@ -1,0 +1,33 @@
+{
+  "healthy_bits": 589824,
+  "injected_bits": 102051,
+  "injected_words": 11339,
+  "module": "add8u_0FP",
+  "named_faults": 86,
+  "nominal_classes": 66,
+  "nominal_inputs": 65536,
+  "panel_bits": 20992,
+  "source_sha256": "f20308daab8d78bd52cb912514f2274d3338749ce6bea2bb890fbae3a2f8c573",
+  "stream_sha256": "76a4739e9cf646b4c0b91f9c17cec276c7c28ccf2eeb918246abdf2535bd56e1",
+  "testbench_sha256": "1c456b397b6814881b50c971812dd367bc3da944f37a3d798c981eb781d83249",
+  "witnesses": [
+    263,
+    259,
+    257,
+    0,
+    319,
+    287,
+    1028,
+    514,
+    383,
+    2056,
+    4112,
+    1,
+    8224,
+    16448,
+    128,
+    32896,
+    511,
+    16
+  ]
+}

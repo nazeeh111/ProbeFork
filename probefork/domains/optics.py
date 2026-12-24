@@ -12,9 +12,7 @@ from random import Random
 # Nonzero spatial frequencies modulo four, one per conjugate pair. Both signs
 # of the imaginary reference are available, so the reflected pixels add no cuts.
 _PIXELS = tuple(
-    (u, v)
-    for u, v in product(range(4), repeat=2)
-    if (0, 0) < (u, v) <= (-u % 4, -v % 4)
+    (u, v) for u, v in product(range(4), repeat=2) if (0, 0) < (u, v) <= (-u % 4, -v % 4)
 )
 _GRID = tuple(product(range(-2, 3), repeat=2))
 _Mask = tuple[tuple[int, int, int], ...]
@@ -29,6 +27,21 @@ def _field(sites, u: int, v: int) -> tuple[int, int]:
 
 def intensity(apparatus: dict, hypothesis: dict, probe: dict) -> int:
     """Return normalized intensity at one pixel, before thresholding."""
+    if apparatus.get("geometry") == "grating":
+        # A complete grating cancels all phases except multiples of pi/2.
+        # Explicitly sum every site and check that precondition at the pixel.
+        p = apparatus["period"]
+        if type(p) is not int or p < 4 or p & (p - 1):
+            raise ValueError("expected a power-of-two pitch period")
+        counts = [0] * p
+        for x, y, w in hypothesis["sites"]:
+            counts[(probe["u"] * x + probe["v"] * y) % p] += w
+        if any(counts[i] != counts[i + p // 2] for i in range(p // 2) if i % (p // 4)):
+            raise ValueError("non-quadrature field at this grating detector")
+        real = counts[0] - counts[p // 2]
+        imag = counts[3 * p // 4] - counts[p // 4]
+        a, b = probe["ref"]
+        return (real + a) ** 2 + (imag + b) ** 2
     if apparatus["period"] != 4:
         raise ValueError("The calibrated detector requires a four-pitch period")
     real, imag = _field(hypothesis["sites"], probe["u"], probe["v"])
@@ -43,11 +56,12 @@ def measure(apparatus: dict, hypothesis: dict, probe: dict) -> int:
 
 def describe(apparatus: dict, hypothesis: dict) -> str:
     """Render the mounted mask as rows from high to low y."""
+    if apparatus.get("geometry") == "grating":
+        return f"{len(hypothesis['sites'])} openings on {apparatus['stripes']} stripes"
     r = apparatus["radius"]
     cells = {(x, y): "#" if w == 1 else "-" for x, y, w in hypothesis["sites"]}
     return "/".join(
-        "".join(cells.get((x, y), ".") for x in range(-r, r + 1))
-        for y in range(r, -r - 1, -1)
+        "".join(cells.get((x, y), ".") for x in range(-r, r + 1)) for y in range(r, -r - 1, -1)
     )
 
 
@@ -55,8 +69,7 @@ def describe_probe(apparatus: dict, probe: dict) -> str:
     a, b = probe["ref"]
     ref = f"{b:+d}i" if b else f"{a}"
     return (
-        f"k=({probe['u']},{probe['v']})/{apparatus['period']} "
-        f"reference {ref}  I > {probe['cut']}.5"
+        f"k=({probe['u']},{probe['v']})/{apparatus['period']} reference {ref}  I > {probe['cut']}.5"
     )
 
 
@@ -74,8 +87,7 @@ def _direct_sum(rng: Random) -> tuple[_Mask, _Mask] | None:
     # when every site has one representation. Require physically distinct shapes.
     a, b = rng.sample(_GRID, 3), rng.sample(_GRID, 4)
     plus, minus = (
-        tuple(sorted((x + s * i, y + s * j, 1) for x, y in a for i, j in b))
-        for s in (1, -1)
+        tuple(sorted((x + s * i, y + s * j, 1) for x, y in a for i, j in b)) for s in (1, -1)
     )
     if len(set(plus)) != 12 or len(set(minus)) != 12:
         return None
@@ -110,9 +122,7 @@ def _masks(rng: Random, n: int, mode: str) -> list[dict] | None:
         if signature in seen:
             continue
         # Each planted pair must be separable by some imaginary reference.
-        if pairs and all(
-            b == _field(twin, u, v)[1] for (_, b), (u, v) in zip(fields, _PIXELS)
-        ):
+        if pairs and all(b == _field(twin, u, v)[1] for (_, b), (u, v) in zip(fields, _PIXELS)):
             continue
         seen.add(signature)
         masks.append(mask)

@@ -41,12 +41,12 @@ The analysis averages over truths, arms and budgets within each optical system b
 
 ## Reproduce or audit
 
-Use the repository root, the frozen `reptrain.jsonl.gz` and `repoptics.jsonl.gz` under `work/repdata/`, and the shared `results/models/smol-bank.npz`. Point `--data` and `--out` at the input and run directories if the archive is elsewhere. The run records exact package versions and input SHA-256 digests in `inputs.json`. Build the native kernel once if needed.
+Use the repository root, the frozen `reptrain.jsonl.gz` and `repoptics.jsonl.gz` under `results/datasets/`, and the shared `results/models/smol-bank.npz`. Point `--data` and `--out` at the input and run directories if the archive is elsewhere. The run records exact package versions and input SHA-256 digests in `inputs.json`. Build the native kernel once if needed.
 
 ```sh
 python -m experiments.native
-python -m tools.retrain --data work/repdata --out work/retrain/run
-python -m tools.retrain --data work/repdata --out work/retrain/run --verify
+python -m tools.retrain --data results/datasets --out work/retrain/run
+python -m tools.retrain --data results/datasets --out results/replication --verify
 python -m pytest -q tests/test_retrain.py
 ```
 

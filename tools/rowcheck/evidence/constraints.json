@@ -1,0 +1,13 @@
+{
+  "lifted_tables": 8,
+  "physical_bits": 10866,
+  "seed_rows": 292,
+  "rejected": 2282,
+  "opening_device_bits": 1794,
+  "opening_rows": 52,
+  "small_tables": 120,
+  "small_rows": 1920,
+  "history_rows": 1440,
+  "prescribed_device_bits": 1242,
+  "prescribed_rows": 36
+}

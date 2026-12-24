@@ -1,0 +1,78 @@
+\subsection{An almost maximal separation when one bit may be wrong}
+\label{app:coverage}
+
+In this appendix take distinct complete words. Require that every row consistent with \emph{at most one} wrong
+reading yield the same clean signature. For distinct rows this means the
+observed word on the purchased positions has exactly one row within Hamming
+distance one. Tests remain single-use. Define \emph{clean coverage} as the
+maximum fraction of clean rows on which a policy can issue such a proof.
+Even a proof evaluated on a clean record must allow for a possible error.
+This is relevant to instruments that can occasionally malfunction, including
+experiments in which no actual fault has occurred.
+
+\begin{theorem}[One-error coverage]\label{thm:error}
+Let $q=k+1\ge4$. At width $m=q+1$ and budget $q$, take pairs as
+in~\eqref{eq:match}, with one changed test that strictly refines the old
+partition in both arms. For the greatest absolute difference $G_q$ between
+their optimal clean coverages,
+\[
+ G_q\le\frac{q-1}{q+3},\qquad \lim_{q\to\infty}q(1-G_q)=4.
+\]
+Independently of the row and policy coins, draw either no error with probability
+$1-\epsilon$, or a single flip uniformly placed among the $q+1$ tests with
+probability $\epsilon$. The greatest difference in optimal expected one-error certification is
+exactly $(1-\epsilon q/(q+1))G_q$. The soundness requirement permits zero or
+one error even when evaluating at the endpoints of this probability range.
+\end{theorem}
+
+This is one test \emph{below} the threshold for any noiseless certification
+gap. Both arms also agree on all noiseless convex optima. At width $q$ or less
+the one-error optima agree. Indeed, at width $q$ the only possible unequal
+full supports are the two complementary parity halves, since the signed
+difference must alternate along every edge. A bit complement relates them.
+For smaller menus the labeled counts already specify the support.
+
+\paragraph{A construction with no valid success in B.}
+Write a complete row as $(x,f)$ with $q$ regular bits and one flag.
+Let $P_0,P_1$ be the even and odd words of length $q$, each of size
+$R=2^{q-1}$. Choose equal-sized $E\subset P_0$ and $O\subset P_1$ of
+size $t$, including zero in $E$ and the last unit vector in $O$.
+For arms $\theta=0,1$ use respectively
+\[
+ (P_\theta\times\{0\})\ \cup\ ((E\cup O)\times\{1\}).
+\]
+Align rows by all but $x_q$, the changed test. It separates an old tie
+at flag one. Omitting any regular coordinate gives identical labeled counts.
+Reading $x$ alone gives $t$ doubletons and $R$ singletons in either arm.
+The full words are distinct. This proves \eqref{eq:match}.
+
+Suppose every odd word has a neighbor in $E$. No $q$-test record containing
+the flag can certify. With flag zero the projection of the active parity face
+contains all regular prefixes. With flag one there is still a flag-zero
+explanation, and completing the prefix to odd parity supplies a neighbor in
+$E$ at projected distance at most one. Reading $x$ alone, a record of the
+opposite parity has $q$ possible active rows. A record of the active parity
+has one such row and all common rows within distance one. Thus B has no
+success on \emph{any} record. In A precisely the even words outside
+$E\cup\Gamma(O)$ work, where $\Gamma$ denotes the open cube neighborhood.
+The fixed purchase of $x$ realizes all these successes. No adaptive choice
+can improve on it, since a shorter proof could be extended to $q$ tests.
+
+For example take $q=4$, $E=\{0000,1111\}$ and $O=\{0001,1101\}$.
+A has two clean successes out of twelve. B has none.
+Below we give a self-contained scalable variant, the
+asymptotically sharp construction and the upper bound. This difference is
+already visible in a fixed \emph{error-aware} design. The matched profiles
+throughout this paper describe noiseless batches.
+
+\paragraph{Even the mean number of competitors agrees.}
+For any fixed subset $J$, the sum of squared cell sizes counts ordered
+pairs of rows agreeing on $J$. Inclusion--exclusion over $J$ therefore
+recovers the number of ordered pairs with each exact set of disagreement
+positions. Thus every fixed subset has the same \emph{mean} number of rows
+within any specified Hamming radius of a clean reading in A and B.
+In the four-bit example this mean at radius one on $x$ is three in both
+arms. The multiplicities of compatible-set sizes $1,2,3,6$ are
+$(2,2,6,2)$ and $(0,6,4,2)$ respectively. Proof requires a singleton,
+which the mean conceals. Appendix~\ref{app:small-error} also gives
+the exact first two maxima.

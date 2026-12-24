@@ -1,0 +1,195 @@
+\section{Finite minima when the successful cases match}
+\label{app:named}
+
+With exactly six tests and three purchases, the first possible
+discrepancy depends on the question. We require one replaced column,
+distinct full words, the matches in~\eqref{eq:match} for $k=2$ and
+identical $D_T(i)$ for every named row.
+
+\begin{proposition}[Six-test enumeration]\label{prop:population}
+The minimum numbers of rows for a difference in the count with a
+prescribed first purchase, a difference in the optimum, and disjoint
+sets of optimal first purchases are respectively 18, 22 and 26.
+Over all population sizes the largest differences in prescribed
+count and optimal count are two and one. The largest average
+common-opening loss~\eqref{eq:shared} is $1/52$. A ratio of two
+between positive optimal counts first occurs at 30 rows.
+\end{proposition}
+
+\paragraph{Reproducible exhaustive check.}
+This is a computer-assisted finite statement. Here is the reduction
+and the full retained count by size. Both colors of old singletons must
+occur by the argument of Theorem~\ref{thm:named}, which also applies
+to prescribed tests. Complement ordinary bits to place an unchanged
+singleton at zero and, if necessary, complement both new columns to
+make its reading one. Let $f(x)$ be $2e_A-1$ on changed singletons
+and zero elsewhere, and $g(x)$ its counterpart on unchanged singletons.
+Thus $g(0)=1$. Opposite singleton colors have distance at least three.
+
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item Assign $f$ on the ten words of weight three in $\{-1,0,1\}$.
+Lower weights vanish. For each $j$, the zero sum on $x_j=0$ fixes
+the unique weight-four entry there. The overall zero sum fixes the
+last entry. Reject values outside the alphabet. Removing the zero
+solution and reducing by permutations and exchange of A and B gives
+37 possibilities. A separate check over $3^{16}$ assignments by
+matching partial sums finds the same orbits.
+\item Assign $g$ on sites at distance at least three from the support of
+$f$, setting other entries to zero. In a cell $C$ of an ordinary
+projection the difference in the sums of squares after adding $e$ is
+$2f(C)g(C)$, where $f(C),g(C)$ are sums. Doubletons cancel. Profile
+matching requires $\sum_C f(C)g(C)=0$ for each projection. At least
+three fixed ordinary bits already separate the two singleton colors,
+so checking through two suffices for this filter. It leaves 21 pairs,
+with six, eight or ten singleton rows.
+\item Choose doubleton positions among all vacant words. Join two
+occupied words when their coordinate interval has no other occupied
+word. Edges incident to a singleton force equal colors. Enforce these
+requirements and reject conflicts. This is sufficient, since the
+closest opposite pair of any mixed cell is joined by such an edge and
+must consist of two doubletons. Every admissible coloring gives the
+same response supports. Compare the multiset of cell sizes on every
+remaining affected projection exactly.
+\item Compute both forced vectors by enumerating the first two choices
+with independent continuations in each child. With one purchase left,
+a cell of size at most two is fully certifiable. In any larger cell one
+success is possible exactly when a test isolates a row.
+\end{enumerate}
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+Rows & Matched & Different forced scores & Unequal values & Disjoint openings\\
+\midrule
+14 & 130 & 0 & 0 & 0\\
+16 & 668 & 0 & 0 & 0\\
+18 & 4,194 & 70 & 0 & 0\\
+20 & 15,454 & 868 & 0 & 0\\
+22 & 49,612 & 3,520 & 72 & 0\\
+24 & 132,742 & 9,964 & 468 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+Unlisted smaller sizes have no such records. These counts describe
+normalized assignments with feasible alignment, possibly equivalent
+under residual symmetries. They give no prevalence estimate. The two
+placement procedures in \file{tools/rowcheck} agree through 22 rows.
+One enumerates all placements and tests intervals, the other branches
+first on necessary neighbors of opposite singletons at distance three.
+The latter continues through 25 rows. The singleton counts rule out
+odd populations in the nontrivial search.
+
+\paragraph{Every population size.}
+For each of the 21 signed pairs, a third program
+(\file{tools/sixlast}) visits every subset of vacant sites for
+doubletons. There are $9\cdot2^{26}+9\cdot2^{24}+3\cdot2^{22}
+=767{,}557{,}632$ choices. In a projection onto two ordinary
+bits and $e$, at most eight cells have sizes between zero and
+eight. Encoding a histogram as a sum of powers of 16 indexed by
+cell size gives an exact comparison without carries. The color
+constraints in step 3 are Boolean tests on the placement.
+After any one ordinary reading, only sixteen sites remain.
+Tabulate the best two-step continuation by their chosen
+doubletons. Retain also each last-step value conditional on
+$e$. The latter values price an $e$ opening by optimizing the
+next ordinary choice separately on each side.
+
+Of 9,080,183 matching records, 220,456 give different forced
+vectors, 32,696 different optimal counts and 1,608 disjoint
+optimal openings. The largest normalized effects are $1/11$ on
+a prescribed opening, $1/22$ on optimal certification and $1/52$
+for the common-opening loss. Compare the positive optimal counts
+by their ratio, assigning zero excess to ties including two zeros.
+All nonzero counts are at most eight, so scaling ratio minus one
+by 840 gives an integer. A ratio of two occurs on 15,244 records.
+The archived extrema by size and signed pair have 472 distinct
+witnesses. A separate recursion checks each attaining tree value
+and compares all fixed batches directly. The exhaustive upper
+bounds rely on enumeration. Lean checks the ratio-two construction
+and the width and budget bounds separately.
+
+\paragraph{Witnesses.}
+Encode each test as an integer with bit $i$ on row $i$. The final two
+entries below are alternatives for the sixth test.
+\[
+\begin{array}{rl}
+18:&156646,\ 230392,\ 260992,\ 261376,\ 261632,\quad 86869,\ 176309,\\
+26:&46349514,\ 49492172,\ 50577408,\ 66846960,\ 67108608,\quad
+44739238,\ 43685209.
+\end{array}
+\]
+At 18 rows both optima are four. Forcing test five costs one in B
+and zero in A. At 26 rows the forced vectors are $(3,4,2,3,2,3)$
+and $(4,3,2,3,2,3)$. The best fixed count is two.
+The common-opening loss is $1/52$ even if the rule is given the
+entire family of identifying test sets for every row at the outset.
+In contrast, the 22-row value-gap example admits a common optimal
+tree. Ask 5, then on zero ask 2 and if its answer is one ask 3.
+On one at the root ask 1 and then 0 or 4 for answers zero or one.
+The resulting sets are $\{2,5,12,18\}$ and $\{3,13,18\}$.
+
+
+For the 26-row example common trees attaining both tradeoffs
+have tests $(0,3,5,1,2,2,1)$ and $(1,5,3,0,2,0,2)$ in breadth-first
+order, zero branches first. Their counts are $(3,4)$ and $(4,3)$.
+With $d$ auxiliary shares, giving the named families at the
+outset still leaves the same initial information in both arms.
+Under the history-dependent restriction in the proof of
+Theorem~\ref{thm:cert}, the lift
+bound for common policies gives at most $7\cdot2^d$ combined.
+Read the $d$ extra bits first and use either displayed tree.
+Each attains its counts times $2^d$, so a uniform mixture has
+worst-arm regret $1/52$, matching the average lower bound.
+At positive $d$ the restriction concerns the information
+throughout play, since the auxiliary tests themselves can be
+common optimal first actions. The named advice is given only
+at the root. Releasing the names of surviving copies at later
+steps would pose a different decision problem.
+
+\begin{proposition}[A change in both value and optimal start]\label{prop:joint-opening}
+Under the same hypotheses with $k=2$ and three purchases, the minimum
+width permitting unequal optimal counts and disjoint optimal openings
+in the same pair is seven.
+\end{proposition}
+
+\begin{proof}
+Theorem~\ref{thm:named} excludes smaller widths than six. For six we
+used a second implementation (\file{tools/sixcheck}) that constructs
+the patterns by pairing subsets with equal coordinate sums. It covers
+the same 767,557,632 placements. A single projection rejects whole
+groups, leaving 152,081,244 individual visits. Of those, 68,837,896
+pass the histogram tests and 9,080,183 admit the required naming.
+The search checks the doubletons and records the \emph{joint} frequencies
+of the optimal counts, prescribed difference and common-opening loss.
+The counts of all matches and the separate extrema agree with the first
+implementation. Of the 32,696 unequal-value records none has disjoint
+openings. Of the 1,608 with disjoint openings all have equal value.
+The archived spectrum has 122 bins, each with a representative
+replayed on named rows.
+
+For sufficiency, the six ordinary columns of Figure~\ref{fig:starts}
+and the two alternatives for column 6 have masks
+\[
+\begin{array}{rrr}
+168435331992,&273906925566,&154721139936,\\
+274745671424,&240520249344,&274875809792,\\
+\multicolumn{3}{c}{e_A=97263135316,\quad e_B=178833218220.}
+\end{array}
+\]
+The checker \file{tools/sixcheck/seven.py} compares all 128 fixed
+batches, finding the same names and profiles, and compares labeled
+counts through pairs. It tries all $7\cdot6^2\cdot5^4=157{,}500$
+full trees, extending shorter paths as needed. The two prescribed
+vectors are $(2,2,2,2,3,2,2)$ and $(2,2,2,2,3,2,4)$. There are ten
+optimal trees in A, all certifying $\{0,14,36\}$, and one in B,
+certifying $\{0,14,29,36\}$. Each best fixed triple certifies just one.
+We make no minimality claim about 38 rows.
+\end{proof}
+
+Sharing only the first test has average regret $1/76$. Requiring
+the same tree on both arms gives a different problem. Its undominated
+count pairs are $(3,1)$ and $(2,4)$. All pairs $(a,b)$ obey
+$3a+b\le10$, so the larger of $3-a$ and $4-b$ is at least $3/4$
+even under randomization. Mixing the two trees in proportions
+$1/4$ and $3/4$ attains worst-arm regret $3/152$.

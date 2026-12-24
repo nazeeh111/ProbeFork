@@ -1,0 +1,5 @@
+seed,mode,set_certified,all_sizes,through_22,counterexample,size_or_disagreements,unique_margin,tie_margin,open_margin,inclusion_margin
+107,count,1,0,0,same,2,0.17294435627678145,-0.7218310627259374,0.2931122095368937,0.1314757502885302
+107,pattern,0,0,0,set,1,0.0,0.0,0.0,0.0
+107,row,0,0,0,set,1,0.0,0.0,0.0,0.0
+107,frozen,1,0,0,same,2,0.17294435627678145,-0.7218310627259374,0.2931122095368937,0.1314757502885302

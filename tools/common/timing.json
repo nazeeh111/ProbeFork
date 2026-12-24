@@ -1,0 +1,18 @@
+{
+  "stress-circuit": {
+    "full": 0.20151200000000002,
+    "guaranteed": 0.22109100000000015,
+    "search_capacity": 0.5521670000000003,
+    "check_capacity": 0.20219700000000196,
+    "search_packing": 0.546926000000002,
+    "check_packing": 0.4309129999999961
+  },
+  "stress-optics": {
+    "full": 0.21060100000000226,
+    "guaranteed": 0.24325399999999853,
+    "search_capacity": 0.21436899999999426,
+    "check_capacity": 0.07705799999999563,
+    "search_packing": 0.21694300000000677,
+    "check_packing": 0.16872699999999252
+  }
+}

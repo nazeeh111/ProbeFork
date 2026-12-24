@@ -1,0 +1,234 @@
+\subsubsection{Mixing two populations without spending extra width}
+\label{app:mixture}
+
+\begin{lemma}[Interpolation at fixed excess width]\label{lem:mixture}
+Consider two pairs of the kind in
+Theorem~\ref{thm:deadline-tight}, with the full profile match,
+common width $m_0$ and order $k_0$. In each pair delete the
+distinguished test $e$ when describing sites. Suppose the sets
+of changed singleton sites $P$ agree and have identical assigned
+A and B readings in the two pairs. For each seed pair form
+the vector
+\[
+               (N,V_A,V_B)/2^{k_0}
+\]
+at budget $k_0+1$. Every convex combination of the two vectors
+is a limit of the same vectors at growing orders $k$, with
+budget $k+1$, all the same matching requirements, and
+width exactly $k+(m_0-k_0)$. With $t=k-k_0$ additional
+positions the approximation error in each coordinate is
+$O((N_0+N_1)/(2^{k_0}\sqrt{t}))$, writing $N_0,N_1$
+for the two seed populations.
+\end{lemma}
+
+\begin{proof}
+Use $t=k-k_0$ new binary tests $z$ and mask $e$ with their
+parity. For each $z$ of weight below an integer $b_t$, include
+one copy of the first seed. Above $b_t$ use the second.
+Choose $b_t$ as a binomial quantile for the desired mixing
+weight. At equality use the following third population. It
+suffices to treat weights strictly between zero and one, since
+the endpoints follow from the parity lift.
+
+Keep $P$ with its original readings. At every ordinary site
+of distance one from $P$ put a changed doubleton. At each
+unchanged singleton site of either seed put an unchanged
+doubleton. These instructions are consistent since every
+opposite singleton has distance at least three from $P$ by
+Appendix~\ref{app:named-proof}. List each site only once and
+apply the same parity masking on this boundary.
+
+Only $P$ contributes discrepancies. If any $z$ bit is omitted
+they cancel by parity. If all are bought, the old labeled matches
+apply on each seed slice. At the boundary the discrepancy in
+each ordinary cell equals the one in either seed before
+masking. The old profiles are preserved on seed slices.
+Within a boundary slice the two counts in each ordinary
+cell interchange because every singleton is changed.
+
+For named diagnoses use the mixed-cell criterion. The boundary
+population satisfies it on its own. Between a member of $P$ and
+any unchanged boundary site a shortest path first leaving $P$
+visits a changed doubleton. Within the same type of slice the
+seed or boundary witnesses suffice, even at different $z$.
+Across types, a member of $P$ is present also at the other
+endpoint's $z$, where the preceding argument applies. The only
+remaining case is a changed doubleton and an unchanged singleton.
+The subcube spanned by the two $z$ settings contains a boundary
+setting since a shortest path passes through weight $b_t$.
+At that setting the singleton site has an unchanged doubleton.
+This gives the two required witnesses.
+
+For the quantitative assertion we can make the boundary smaller.
+Keep $P$ and the unchanged doubletons on the union $Y$ of
+unchanged singleton sites. Use as changed doubletons just the
+union of the two seeds' changed doubleton sites with $Y$
+removed. For $p\in P,y\in Y$ the seed containing $y$ as a
+singleton supplies a changed doubleton strictly between them.
+If its site is in $Y$, repeat with that site and $p$. Distance
+to $p$ decreases strictly. We eventually obtain a changed
+doubleton outside $Y$ in the original interval. This proves
+the same mixed-cell property with at most $2(N_0+N_1)$
+boundary rows.
+
+The fraction of vectors $z$ within any fixed distance in weight
+from $b_t$ is $O(1/\sqrt t)$ by the central binomial estimate.
+Each slice has bounded size with the seeds fixed. The population
+limit follows, and reading $z$ first gives the corresponding
+lower bound on each optimal count.
+
+For the converse, discard successes with
+$\big||z|-b_t\big|\le3$, costing $o(2^t)$ rows. A remaining
+success must read at least $t$ of the $t+1$ shares consisting
+of $z$ and the masked bit. Otherwise flip two unread $z$ bits,
+or one if the masked bit is unread. The seed stays fixed and
+the observations cannot change. For each path take the
+ordered tape of its first $t$ share answers, padding any
+shorter path deterministically with unused shares.
+No retained success requires padding. Its weight differs
+from $|z|$ by at most one, so the tape determines the seed type.
+Fix a tape and simulate its policy on that seed, answering the
+first $t$ requested shares from the tape. If the last share
+is requested, buy the seed's $e$ and compute its answer by
+parity. Truncate before exceeding $k_0+1$ paid seed
+measurements. This cannot affect a retained success, since
+at least $t$ of its original purchases are now free.
+
+Each counted success must still certify the seed row. If one
+share was not read, any competing seed name on the ordinary
+answers can be extended by choosing that missing share to
+satisfy the parity relation. This changes at most one bit of
+$z$ and hence preserves the seed. If all shares were read,
+a competing seed name also agrees on $e$ and can use the
+same $z$. Both possibilities contradict the original success.
+For a fixed tape and seed row the resulting $z$ is unique by
+parity. Thus each tape contributes at most the corresponding
+seed optimum. Counting tapes by weight gives the upper bounds
+and proves the lemma. With the smaller boundary the discarded
+rows cost at most $O((N_0+N_1)2^t/\sqrt t)$, and the quantile
+rounding and the boundary slice obey the same bound.
+\end{proof}
+
+\subsubsection{A finite reduction and a large executable example}
+\label{app:six-regimes}
+
+Counting within the orbits of a partially exchangeable law
+is a standard inference technique \citep{niepert2014}.
+Symmetry can also reduce the work of planning in partially
+observable environments \citep{kim2008}. We need a statement
+about the order in which tests can be bought under a hard cap.
+
+\begin{proposition}[A common prefix]\label{prop:common-prefix}
+Suppose the multiset of binary response words is invariant
+under permutations of $t$ tag positions and the menu has
+$m_0$ other tests. At budget $m_0+t-d$, where $0\le d\le t$,
+an optimal policy for the number of identified names may
+start by buying any prescribed $t-d$ tags in order. The same
+holds for certification of full-word equivalence classes.
+\end{proposition}
+
+\begin{proof}
+Pad every leaf to exactly $m_0+t-d$ distinct tests. Further
+information preserves certificates, so this maintains an
+optimum. Each path uses at least $t-d$ tags. Replace the
+first tag requested on a path by the first tag in a fixed
+order, the next by the second, and so on. This is a valid tree
+because the replacement uses only the path so far. At each
+leaf the old and new constraints are related by a permutation
+of tag positions, possibly a different permutation at each
+leaf. The multiset of complete words in the leaf is carried to
+the new one by this permutation. Now read the first $t-d$
+tags in advance and supply their answers when requested.
+Every path uses them, so this preserves the budget and count.
+It need not preserve a minimum expected cost.
+\end{proof}
+
+For Lemma~\ref{lem:mixture} put $d=m_0-k_0-1\ge0$. After the
+prefix with $q$ ones, remove the known parity of these ones
+from $e$. At threshold $b$ this leaves the same construction
+with $d$ tags, threshold $b-q$ and budget $m_0$. Denote the
+resulting vector $(N,V_A,V_B)$ by $F_d(b-q)$. At most $d+3$
+such vectors occur, including two pure cases. For $t\ge d$
+we have the exact identity
+\[
+              F_t(b)=\sum_{q=0}^{t-d}\binom{t-d}{q} F_d(b-q).
+\]
+The binomial coefficient counts ordered prefixes. Each prefix
+permits an independently optimal continuation. The sum is
+over counts, since different prefix outcomes can have very
+different population sizes.
+
+Use the 30-row pair from Appendix~\ref{app:first-deadline}
+below threshold. Above threshold retain only its four changed
+singletons and put a changed doubleton at ordinary site zero.
+In this six-row pair $e$ is reversed everywhere, so all fixed
+matches follow from the common discrepancy on the four sites
+and the interchange of the readings. Here $m_0=6$, $k_0=2$,
+$d=3$. The two boundary choices in Lemma~\ref{lem:mixture}
+give the following finite calculations.
+\begin{center}
+\begin{tabular}{rcc}
+\toprule
+Relative threshold & Distance-one guards & Union of seed guards\\
+ & $(N,V_A,V_B)$ & $(N,V_A,V_B)$\\
+\midrule
+$\le -1$ & $(48,48,48)$ & $(48,48,48)$\\
+0 & $(74,50,50)$ & $(64,50,50)$\\
+1 & $(150,40,40)$ & $(120,45,44)$\\
+2 & $(222,25,25)$ & $(192,29,25)$\\
+3 & $(242,20,18)$ & $(232,18,11)$\\
+$\ge4$ & $(240,16,8)$ & $(240,16,8)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+These are reproducible by the Bellman recursion over all
+informative splits on the nine remaining tests. For the union
+rule the differences are $0,0,1,4,7,8$, exactly the number
+of three-bit strings below each threshold. Hence for this
+seed pair and rule,
+\[
+                  V_A-V_B=\sum_{0\le w<b}\binom tw .
+\]
+The calculation for $t<3$ is direct. The distance-one rule
+shows why the choice of boundary matters. At $t=32,b=16$ it
+gives $85{,}724{,}536{,}788$ names and optima
+$17{,}664{,}611{,}434$ and $16{,}544{,}781{,}356$ at
+35 purchases. Reading \emph{all} 32 tags first reduces the
+two counts to $14{,}775{,}547{,}624$ and
+$12{,}928{,}604{,}171$. The three remaining tag positions
+matter for control.
+
+The verifier in \file{tools/mixture} also solves the large
+case without forcing a prefix, retaining the numbers of unseen
+tags and observed ones. A second implementation builds the
+small tables directly. Removing the intervening boundary in
+the two-tag example with threshold one breaks agreement about
+the names certified by ten fixed batches. The labeled and
+profile matches still hold.
+
+\paragraph{Concealing the threshold instrument.}
+Consider the information regimes of Appendix~\ref{app:masks}.
+The pooled optimal counts here satisfy $R=M=C$.
+A labeled discrepancy requires the entire set $Q$ consisting
+of positions 3 and 4, all $t$ tags and $e$. This follows by
+pairing the four changed singleton sites in each tag slice
+and cancelling the omitted bits. Since $|Q|=k+1$, at most
+one remaining test can have different forecasts at depth $k$.
+If any common-forecast test is productive, it is optimal
+in both settings. Otherwise completing $Q$, when possible,
+is optimal for both, with stopping equivalent in count if
+neither permits a success. Thus counts cannot increase the
+success probability. They can still save a purchase.
+
+For $t\ge3$ the known-setting advantage over raw control,
+in pooled successes, is $2\binom{t-3}{b-3}$ for the
+distance-one rule and zero for the union rule. Indeed,
+preloading $t-3$ tags leaves six possible thresholds as
+above. Direct joint recursion gives pooled raw counts
+$96,100,80,50,36,24$ for distance one and
+$96,100,89,54,29,24$ for union. Only the fifth distance-one
+case gains from knowing the setting, rising from 36 to 38.
+At $t=32,b=16$ this adds $135{,}727{,}830$ certificates
+across the two arms. At equal success the forecast reduces
+unrestricted raw expenditure by $6{,}888{,}715{,}736$
+purchases in total. See \file{tools/mixturecheck}.\par

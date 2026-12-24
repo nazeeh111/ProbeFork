@@ -1,0 +1,202 @@
+{
+  "reports-optics": {
+    "calibration_changes": {
+      "fitted": {
+        "brier": -1.23488431702512e-08,
+        "confidence": 5.030247551829348e-09,
+        "ece10": 5.5945285071246076e-09,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -2.5864184349799757e-08,
+        "wrong_high": 0.0
+      },
+      "raw": {
+        "brier": -1.1864324911403656e-08,
+        "confidence": 5.010940773431116e-09,
+        "ece10": 5.7102777506479185e-09,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -1.8097225495949942e-08,
+        "wrong_high": 0.0
+      }
+    },
+    "hashes": {
+      "optics-3-left.npz": "28eae35393aae48271218a2efe67e8872c015759f2c7274c929ffd1962f0b826",
+      "optics-3-right.npz": "61cff7e67a6ebc1b54a720d313b9b0810e6d3b3ec14a7981c9de05466e0db150",
+      "optics-4-left.npz": "ce8b7e8c852ab7e28ed950ff68593e7d08e9fac79b028c777015fb6c5365cbb4",
+      "optics-4-right.npz": "2cf20124d6ac710701857b2d2d4a44ffae2916ba100eae044a9cbb6a10478f52"
+    },
+    "rate_changes": {
+      "accepted": 0.0,
+      "exact_selector": 0.0,
+      "exact_set": 0.0,
+      "false_id": 0.0,
+      "overclaim": 0.0,
+      "premature": 0.0,
+      "underclaim": 0.0,
+      "verified_resolution": 0.0
+    },
+    "rows": 245760
+  },
+  "witness-reports-optics": {
+    "calibration_changes": {
+      "fitted": {
+        "brier": 1.985099237555634e-22,
+        "confidence": 7.771561172376096e-16,
+        "ece10": -6.604038056317635e-16,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -6.470107721326848e-16,
+        "wrong_high": 0.0
+      },
+      "raw": {
+        "brier": -2.0668925772293623e-11,
+        "confidence": 1.411359695779879e-09,
+        "ece10": -1.411361271776157e-09,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -1.4178038847123542e-09,
+        "wrong_high": 0.0
+      }
+    },
+    "hashes": {
+      "optics-3-left.npz": "b59348fc314db573a9d13ee9b0efd807c9b7924673cb10642692d19557c0e155",
+      "optics-3-right.npz": "7caee8289c610d11e7b512b8375d5992b40d2ee6d2caa377737146602624961d",
+      "optics-4-left.npz": "e71a36e2f809bd29dcb250aa2933d199c6b5f142065bb6f327666a90f780ef73",
+      "optics-4-right.npz": "c9ff00c974d0d990b0cee497ea3435138d4eadc277531df2330230444c136715"
+    },
+    "rate_changes": {
+      "accepted": 0.0,
+      "exact_selector": 0.0,
+      "exact_set": 0.0,
+      "false_id": 0.0,
+      "overclaim": 0.0,
+      "premature": 0.0,
+      "underclaim": 0.0,
+      "verified_resolution": 0.0
+    },
+    "rows": 245760
+  },
+  "witness-reports-wide": {
+    "calibration_changes": {
+      "fitted": {
+        "brier": -7.377349761661154e-14,
+        "confidence": 9.26697607539495e-11,
+        "ece10": -9.266965097847954e-11,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -9.269410083522379e-11,
+        "wrong_high": 0.0
+      },
+      "raw": {
+        "brier": -7.27252417315194e-09,
+        "confidence": 1.484933442874592e-08,
+        "ece10": -1.4849344601164383e-08,
+        "error_given_high": 0.0,
+        "high_confidence": 0.0,
+        "nll": -1.7727488074714692e-08,
+        "wrong_high": 0.0
+      }
+    },
+    "hashes": {
+      "wide-3-left.npz": "0a8c6a255b10ed5cc1b616fafc0f7286d2fe442c1a75df7a5179531180bc614f",
+      "wide-3-right.npz": "9ed8ec9df0421bfabfed40ebbddbaf7c6500e4ac2a15c9ed91b7fdeb0c49b761",
+      "wide-4-left.npz": "3ed20381c61f89ec325119944050e283dcfac5acf7c2fec4329839dd10e94e69",
+      "wide-4-right.npz": "e293956565b139563555295760b3898f0669b75ef4cbb444c2b5bff9acd86e88"
+    },
+    "rate_changes": {
+      "accepted": 0.0,
+      "exact_selector": 0.0,
+      "exact_set": 0.0,
+      "false_id": 0.0,
+      "overclaim": 0.0,
+      "premature": 0.0,
+      "underclaim": 0.0,
+      "verified_resolution": 0.0
+    },
+    "rows": 101376
+  },
+  "witness_inventory": {
+    "files": 76,
+    "hashes": {
+      "adder-3-base.npz": "cdefc86f07dec8004ce9dadbec2282d38d56db649d7ea55a91ffa128e00d1b34",
+      "adder-3-control.npz": "42e23b213f8893dac55304c5c897195dea246671d569ef8cf6542a5870304b6f",
+      "adder-3-left.npz": "5cc70f92f348cad26de882cede00f475498994d33a0f622733168c4f3909f249",
+      "adder-3-right.npz": "7554daf728d55f796e706c683f64fbea29f0e3785c2fe36c29747c99d2dab723",
+      "adder-4-base.npz": "85ee2035ac04afaefdb13f89930f808f0018bc540d75f3c45a5a72f26dd117d2",
+      "adder-4-control.npz": "50158b0105d1918f3668ce843357cf9eea80acb9a4ffc64724bb6abf5032d345",
+      "adder-4-left.npz": "5ac99e2ed8d00f5a45f3e7dcf475a9a76aacf963dc379a90f4282c041f9c1986",
+      "adder-4-right.npz": "da30ea94723efa7785c65e86f3bd4035d0f61fca9b827974078bd1581ab53bf0",
+      "circuit-3-base.npz": "78a10cc888ac1fce159c49bf5d13bec2460de28414b0381ae17b1b40c319b0ad",
+      "circuit-3-control.npz": "02192a3025801df88c048cc6640e1bcbfa9e367cd1be5c4175c0b85cf869e3a7",
+      "circuit-3-left.npz": "c85e7f82c7acebb1f752a4dc3850b934a73bab9f1f8e73e550563973a3217aae",
+      "circuit-3-right.npz": "f5bbe7608e57c402159675dd317a9d75a591c1a7a8dc982880c3954e2e51c451",
+      "circuit-4-base.npz": "a9ca1b8d85ab2f19b5496a3145d6cf7d56e3f9b0fd7716aeebf9b0a6879a4cb6",
+      "circuit-4-control.npz": "dfc5914a3e2697fbe858140dc8f5e5b3eb11055fa134b690863b81e99c2c0571",
+      "circuit-4-left.npz": "368fb35bd1c53d8118455f918ae6c70df0228a7927923d8d0ed125564ee528ba",
+      "circuit-4-right.npz": "eceba4754d194ba7bbbfe0bbb537209301c0e504060da9d392cc9c93f67a0c22",
+      "homometry-3-base.npz": "f8ff39e4ea492987122a36e712f479c4375b06426096d27d2de78074335d4cef",
+      "homometry-3-control.npz": "8df70a86798c074eb54a4c43163ca0f9da214cb188ff4a8106919ddbe95afbce",
+      "homometry-3-left.npz": "6dd45c0fbb222f82ef53e7fa50ced5d2b3f0d738fc8b759fa62c2f3deaf56c24",
+      "homometry-3-right.npz": "df48ab440236b95037aabee8b4e6ee0d2c19423c8decd980e6781fd615ba839c",
+      "homometry-4-base.npz": "ffb82247d9f3b241befa74cf7e219275449f8cebb274874f2de1cd6f89a69c33",
+      "homometry-4-control.npz": "e050d8dbb8660892a2a92461b308dc57d9a66064c2dab5c30a1dda1667b1ac97",
+      "homometry-4-left.npz": "a9994c808b37a37d14de326f2dfb2288a769670c5dffcadf84c837ebd43e608e",
+      "homometry-4-right.npz": "7195233581b46ce0bc21f6f0b5962ff058cd09636c96a3d26c7b2187367ec3d3",
+      "optics-3-base.npz": "3347ec4962baa9620367d51ca03e54d66ee2aadcdd1a29f4b580098f7499f51f",
+      "optics-3-control.npz": "be7276679d568fb67afb937b036b4615470f3333d298b1cdd775ec8eb3d91e80",
+      "optics-3-left.npz": "b59348fc314db573a9d13ee9b0efd807c9b7924673cb10642692d19557c0e155",
+      "optics-3-right.npz": "7caee8289c610d11e7b512b8375d5992b40d2ee6d2caa377737146602624961d",
+      "optics-4-base.npz": "eb181df564bcbb6c9444feb9ccf0ec62342da0a6728d8ca163314a25c3e93df9",
+      "optics-4-control.npz": "3b53c084f345c50b8bf5405c4343da162281fb0a6f8a287c03a447faa6d9f65f",
+      "optics-4-left.npz": "e71a36e2f809bd29dcb250aa2933d199c6b5f142065bb6f327666a90f780ef73",
+      "optics-4-right.npz": "c9ff00c974d0d990b0cee497ea3435138d4eadc277531df2330230444c136715",
+      "phase-3-base.npz": "83265bcf83b9812c591579ce7e89cbe5ac8980bffc616331ec6e5f7c96c83306",
+      "phase-3-control.npz": "f6ec63b89c0621b50acbf2fd15ca65035abb6208665b0fb1872484b42f9c8fc0",
+      "phase-3-left.npz": "7fc2336f21600c3e7111ed51c7aefa2926207cab3fbb395505b6f7e393196756",
+      "phase-3-right.npz": "9a4d5ef5824d7c478b06cd476eb498a33b067d392c36efa7124029483f547690",
+      "phase-4-base.npz": "cfe56bd51bf264c6280c448ac85ce9554b7b42df38d1eed324e35a217ef59ca0",
+      "phase-4-control.npz": "2c6bbd3495a9b132036b5c3bb8572e60964b0bef5e50e38f94380545c6128422",
+      "phase-4-left.npz": "56c987d320b7f7b1a2ceec24fa0a526c05283ce44c5844fcb89e776bfd3a79aa",
+      "phase-4-right.npz": "7279a7e811b5385292b17127d789e2f5236fe00a209f85ea0fccad7a01314f66",
+      "raw-circuit-3-random.npz": "74f6af7da9045bd4a3bb3b399e2c1d77e0ecad30b3fe634a1c03d46b93a1552f",
+      "raw-circuit-4-random.npz": "61468277664a0667644b9d69c69043e4bd34a209c744ed1ad647ae6923d5e422",
+      "raw-optics-3-random.npz": "80230363c383ad9d636fa339ce2969341c356f6da95b2ac7823e77af42c80e17",
+      "raw-optics-4-random.npz": "96ae942cac9c7017998130268425f82111417a849b3edd62c527488c73ecee23",
+      "rewire-3-base.npz": "537cc55949a397ef11ba914e4dae3f6db2bcc86d8cfc37cb175d65f56b6f2f1b",
+      "rewire-3-control.npz": "7b791b0df446d9cb4498261ee741229a67f1658a720c4952921b5e4172c4fe37",
+      "rewire-3-left.npz": "99d3c479dc9ae3a1d4b2ffe1dc33a45f001e674fdcbce1c4e53f180963189d3b",
+      "rewire-3-right.npz": "bee9ec4ed765fe03a3f7e5a931f4949f6f73dd2128f51ccad26a12576e68725d",
+      "rewire-4-base.npz": "ed26965b429d636ed9215d233b5493dbe8a74a6ccaa4e40be9aa866bb2d9d82f",
+      "rewire-4-control.npz": "2ef0dce66ccd2849a4a368560dbe9d8b37350253c7deeb8b5c97644ab4c4bcec",
+      "rewire-4-left.npz": "5491bcf34d0f011eb83565eba4e832a9ef28c43b80c2be137bb42f1a67c21ca0",
+      "rewire-4-right.npz": "01dc1badcfc084e8a5cd5c6d0360930f4578af9ef5e76666a7533d36ef70745a",
+      "stress-circuit-3-base.npz": "b57bfe303e9bb376ec786406aeb4530ebf365a1150c85f6ac3160a9e0ed75ec0",
+      "stress-circuit-3-control.npz": "cff9a65858eca3df6add27811543373f09b8ec09daabb40ee48e1e6fab36b1d5",
+      "stress-circuit-3-left.npz": "6aaae0fdb196a0504c2740b73a670a2c94a8aae1788780e6dca01fcd6b20689a",
+      "stress-circuit-3-right.npz": "87405dd5c7fea32e05a46a383f70dc0064e65cd3a26d350d0610811e418856b5",
+      "stress-circuit-4-base.npz": "cd59e7e43b2eb8df7f1df88e920f24c3bfb20a8aae367352e6a64313f89d264e",
+      "stress-circuit-4-control.npz": "d15258ad5ea3e0ac8c1f987f6675f44d0dcf11ebb248bf97c3a8536e69978526",
+      "stress-circuit-4-left.npz": "32b357e6b03f20c617daf52a69488192d7a2c6459b6bdd861910223b8b547e57",
+      "stress-circuit-4-right.npz": "c1c569015e6ddc85b2257f5265e8c9e1e36af0fdb99e1901690f70627b2f14b6",
+      "stress-optics-3-base.npz": "0d303bf1d377608aff4e6768a3b0d92ca033dbf94f89f72f2d0ee4205016e589",
+      "stress-optics-3-control.npz": "5cc343d1eb6dd61092489c0e3ea3da25638312d5d4056446e0969c727be8df28",
+      "stress-optics-3-left.npz": "3c090582175f77155f504fe16c10f8029389033a3791293ecb3de89eca8ce549",
+      "stress-optics-3-right.npz": "981e1dd8cfff658bbfc0e031bb26e5796773c63cb0c423f16bb26e2c4a4399ae",
+      "stress-optics-4-base.npz": "d6249807ff69aac1a7278fbe6c97b2850dd7788b77bab1a0e4d61b586dd000bb",
+      "stress-optics-4-control.npz": "5771b1bf4cf7ab36fc27ffad2d3603790ff7226c0d1f6c3ebb7761355fd8f2e0",
+      "stress-optics-4-left.npz": "24b61da479f35d0e8f740f8ed011c96023193cb988c38ad8b362f6e71f54df46",
+      "stress-optics-4-right.npz": "a8ddd8ae9c51efb492b1d3500ad23f873a8f5085e4c622e82ec2b1ca46836fa5",
+      "wide-3-base.npz": "bcc20b5b308dc9f73dee782160d011fab26bc568699360c06a156e3cd1041a71",
+      "wide-3-control.npz": "55f53c7d84bb21995cecdc94e06a4fadbae1fcbdbe6d5e60dd7dee72426bd09d",
+      "wide-3-left.npz": "0a8c6a255b10ed5cc1b616fafc0f7286d2fe442c1a75df7a5179531180bc614f",
+      "wide-3-right.npz": "9ed8ec9df0421bfabfed40ebbddbaf7c6500e4ac2a15c9ed91b7fdeb0c49b761",
+      "wide-4-base.npz": "bb079f030fa1ffca0fa697707761c8645f087fb87b4aca6651a591b5518820d5",
+      "wide-4-control.npz": "e4420d44e7d94eab9840c3967e25c1e030d0b370e440ef23f5b5c458354d516e",
+      "wide-4-left.npz": "3ed20381c61f89ec325119944050e283dcfac5acf7c2fec4329839dd10e94e69",
+      "wide-4-right.npz": "e293956565b139563555295760b3898f0669b75ef4cbb444c2b5bff9acd86e88"
+    },
+    "reported_panels": 69,
+    "rows": 2217984
+  }
+}

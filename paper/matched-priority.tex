@@ -1,0 +1,174 @@
+\subsection{A matched change to the critical weight}
+\label{app:matched-priority}
+
+There is a smaller witness at the learning horizons. In fact two
+instruments can agree on the best fixed utility for every nonnegative
+weight, the maximum adaptive evidence count and the maximum adaptive signed
+score, yet require different weights to prioritize evidence.
+
+Keep the reader that fails on all and only conclusive ties. Let $p$
+count certified singletons, so $r=2p-c$. Drop the common $-N\lambda$ term
+when comparing utilities and use $r+\lambda c$.
+Fix $b\ge3$, $M=2^b$. Use $b$ ordinary bits $y_0,\ldots,y_{b-1}$,
+$b-1$ bits $x=(e,x_1,\ldots,x_{b-2})$ and a tag. Include two copies
+of every $x$ at tag one and $y=0$. Include each $y$ once at tag zero,
+with $x_i=y_i\oplus y_{b-1}$ and
+\[
+ e_B=y_0\oplus x_1\oplus\cdots\oplus x_{b-2},\qquad
+ e_A=e_B\oplus y_{b-1}.
+\]
+Only a singleton's $e$ can change. Either detector refines the same
+base partition. Labeled laws agree through $b-1$ purchases even
+within strata of class size. In a subset containing $e$, at least
+one of the disjoint groups $\{y_0\},\{x_i,y_i\}$ is untouched.
+Flipping that $y$ bit exchanges the values of $e$ on the singleton
+rows without changing any other selected answer. Larger profiles need
+not match.
+
+All $x$ and the tag give $(c,r)=(M,-M)$ in either arm. All $y$ give
+$(M-1,M-1)$. Any singleton success needs $b$ independent measurements
+on the singleton cube, precluding the tag. A doubleton success needs
+all $x$. In A the two singletons above each $x$ have complementary
+$y$ words, so the tag is also necessary. In B the two have equal
+$y_0$ and are complementary on the other bits. Using $y_0$ instead
+of the tag can isolate some doubletons but no singleton. Thus every
+fixed batch with a doubleton success is dominated or matched by
+one of the two endpoints for $\lambda\ge0$, as is any batch with
+no doubleton success by the leaf bound.
+
+Consider any prefix of $x$ purchases, with $t$ purchases remaining.
+There are $2^t$ rows of each kind. In A a tag next can resolve only
+doubletons. A $y$ test leaves some leaf containing an unresolved
+doubleton, permitting at most $2^t-1$ successes. Partitioning by the
+first purchase outside $x$, the optimal count is $M$ and every
+count maximizer gives $r=-M$. The critical weight is $2M-1$.
+
+In B only a switch to $y_0$ changes this bound. For $t=1$, $x$ is
+already known and $y_0$ can only resolve a doubleton. For $t>1$,
+$y_0$ splits the singletons evenly since it is their parity of all
+$x$ bits. The branch with answer one therefore contributes at most
+$2^{t-1}$ singleton successes. On zero, $h=t-1$ unknown $x$ bits
+remain. Above every residual $x$ address are two tied rows. Above
+half of them are also two singletons. Continuing with $x$ alone
+resolves $2^h$ tied rows. After any further $x$ prefix the same
+description holds while a bit remains. A switch away from $x$ there
+precludes any doubleton success and uses at least one leaf for
+unresolved rows. Thus the zero branch contributes at most $2^h$,
+with only tied rows at equality. It follows that $c\le M$ and
+$p\le M/2$ at equality. Ask $y_0$ first, then finish $y$ on one and
+measure all $x$ on zero. This attains $(c,r)=(M,0)$. All lower counts give $r\le c\le M-1$ and
+the endpoint $(M-1,M-1)$ attains both bounds. The critical
+weight is $M-1$.
+For $b=3$, one can add $x_1\oplus\mathrm{tag}$ as a seventh test.
+It may replace $x_1$ with an altered polarity inside each stratum.
+Buying both uses the tag and precludes singleton success. The same
+bounds apply. The checks in \file{tools/creditcheck/paired.py} include
+the two fixed schedules and the adaptive switch on these instruments
+using the frozen reporter at seed 101.
+
+The A argument works also at $b=2$ with empty parity sum, yielding
+the budget bound at $N=2M$ for every $b\ge2$. The singleton at
+$y=0$ is never certifiable, since buying the tag leaves fewer than
+$b$ measurements and omitting it leaves the copies at $x=0$.
+Duplicating that singleton cannot change the successful cases.
+Hence $N\ge2M$ suffices for all these budgets.
+
+
+\paragraph{Minimum population for the budget bound.}
+For the reader failing on all and only ties the least population
+at which $2M-1$ can be necessary is eight when $b=2$ and $2M-1$
+when $b\ge3$. The per-row bound requires at least $2M-1$.
+On seven rows with $b=2$, equality would require count difference
+one and signed difference one on every row. The lower tree must
+therefore certify all three singletons, leaving the four other
+rows unresolved. The best signed tree among count maximizers must
+resolve just those four. The lower tree's four leaves have to be
+three singletons and an unresolved leaf containing two full pairs.
+Keep the branch of its first test resolving two singletons. In the
+other branch change the last test to separate the pairs. At least
+one pair is resolved too, contradicting the count maximizer's
+signed optimum.
+
+For budgets three and four, use two blocks of $b$ bits $(y,x)$.
+At $y=1,\ldots,M-1$ use one row apiece with the indicated $x$
+in order. At $y=0$ use two copies per address in $D$.
+\[
+\begin{array}{c|l|l}
+ b & x\ \text{at nonzero }y & D\\ \hline
+ 3 & 0,1,2,2,1,0,0 & 3,4,5,6\\
+ 4 & 14,14,2,13,1,0,12,12,0,1,13,2,12,12,0 & 3,4,5,6,8,9,10,15
+\end{array}
+\]
+At each partial observation, maximize $(c,p)$ lexicographically,
+summing both outcomes per test. A closed cell of size $d$ earns
+$(d,\mathbf 1_{d=1})$. An empty or unresolved stop earns $(0,0)$.
+Each forced first bit of $y$ gives $(M-1,M-1)$ and each of $x$
+gives $(M,0)$, checked on 223 and 1,658 partial states respectively
+in \file{tools/creditcheck/minimum.py}. Thus both meet the
+threshold at $2M-1$ rows. The general constructions cover larger
+populations and budgets.
+
+\paragraph{Matching every indexed batch.}
+Even matching the multiset of full-class sizes in every cell, up to
+cell permutation separately for each indexed batch, need not determine
+the critical weight. For $b\ge3$, set $s=2^{b-3}$. The following pair
+has $16s$ rows, $b+2$ tests and matching labeled laws through $b-1$
+within class-size strata. The optimal adaptive values of $c,p,r$ are
+$8s,5s,5s$ in both. The optimal utilities before subtracting
+$\lambda N$, divided by $s$, are
+\[
+  \max\{5+5\lambda,\;3+7\lambda,\;u+8\lambda\},\qquad
+  u_A=0,\quad u_B=-4,\quad \lambda\ge0.
+\]
+Thus the respective critical weights are three and seven. Above both,
+actual certification at a utility optimum is $4s$ versus $2s$.
+
+At $b=3$ read the five bits of the following integers as tests on A.
+\[
+ 0,5,6,3,\;8,10,21,17,\;13,13,9,9,14,14,12,12.
+\]
+On B flip bit zero on the first four rows. Either detector separates
+the old tie containing words 12 and 13. The changing rows exchange
+the two parities of the low triple, so any projection missing one
+of those bits agrees with labels. When all three are included,
+pair their values as $(0,2),(5,1),(6,4),(3,7)$. Within each pair
+the common part has identical multisets of high bits and class sizes.
+Thus attaching the extra singleton to opposite members preserves
+every required profile.
+
+For a finite check, give each unresolved stop $(c,p)=(0,0)$ and
+a closed cell of size $d$ the pair $(d,\mathbf 1_{d=1})$. At each
+unused test take all pairwise sums from its two children. This checks
+$1+5(1+4(1+3)^2)^2=21{,}126$ ordered tree encodings including stops
+and arbitrary choices on impossible branches. Both arms attain $(5,5)$
+and $(7,5)$, no tree exceeds $p=5$ or $c=8$, and the largest $p$
+at $c=8$ is four on A and two on B
+(\file{tools/creditcheck/profiled.py}). The two lower lines dominate
+every $c\le7$ by $p\le\min(c,5)$.
+
+For larger $b$ use the parity lift of Lemma~\ref{lem:lift} with
+$b-3$ new bits. Full classes keep their sizes. A projection
+missing a share replicates each seed class uniformly over the
+observed shares. All shares together give the original test and
+all new bits, preserving matching. Each conclusive path needs
+at least $b-3$ shares. The same simulation by a tape therefore maps
+every conclusive lifted path to a conclusive seed path with the same
+class size. Extra conclusions in the simulation can only increase
+$r+\lambda c$ at $\lambda\ge1$, and cannot decrease $p$. The reverse
+direction reads the new bits first. For $\lambda<1$, the attainable
+point $(5s,5s)$ also meets the upper bound $(1+\lambda)p\le
+(1+\lambda)5s$.
+The training dimensions admit a second seed with every fixed
+profile matched. Take the seven bits of
+\[
+ 0,5,6,3,\;104,105,118,114,\;32,32,33,33,67,67,71,71.
+\]
+Again flip bit zero on the first four rows only. The low triples
+now pair as $(0,1),(6,2),(3,7),(5,4)$ under the same matching
+argument. Both versions split the old ties involving 104
+and 105, and 32 and 33. On the 329{,}624 ordered
+tree encodings including stops, both attain $(6,6)$ and $(8,6)$
+and no tree exceeds $p=6$ or $c=9$. At $c=9$ the best $p$ is one
+and three, respectively. This gives the envelope
+$\max\{6+6\lambda,4+8\lambda,u+9\lambda\}$ with $u_A=-7,u_B=-3$
+and critical weights eleven and seven.\par

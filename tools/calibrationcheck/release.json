@@ -1,0 +1,13 @@
+{
+  "channel_rows": 168,
+  "files": {
+    "channels.json": "4b65a000202533bd6a5e01819ce5efd70fbb01c636ee2803b1df116e53340136",
+    "trees.csv": "04eafcb8ba6700c67c72ef1c0ce77e6ce8411ee474e61a62bd4b1ee94b0e54a5",
+    "values.csv": "0e861e6cb823c264e4b6ac8bca46f09a930d95b519590cd483a6d449df1d6976"
+  },
+  "forecast_checks": 112,
+  "public_values": 2160,
+  "raw_histories": 588,
+  "trees": 18,
+  "value_rows": 1008
+}

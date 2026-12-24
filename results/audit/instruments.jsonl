@@ -1,0 +1,7 @@
+{"example": "information", "order": 2, "cell_size": 2, "candidates": 16, "tests": 5, "comparisons": 304, "verilog": true}
+{"example": "information", "order": 3, "cell_size": 2, "candidates": 32, "tests": 6, "comparisons": 736, "verilog": true}
+{"example": "information", "order": 4, "cell_size": 2, "candidates": 64, "tests": 7, "comparisons": 1728, "verilog": true}
+{"example": "information", "order": 5, "cell_size": 2, "candidates": 128, "tests": 8, "comparisons": 3968, "verilog": true}
+{"example": "information", "order": 3, "cell_size": 5, "candidates": 80, "tests": 8, "comparisons": 2480, "verilog": true}
+{"example": "regret", "order": 3, "cell_size": 2, "candidates": 28, "tests": 6, "comparisons": 644, "verilog": true}
+{"example": "gap", "order": 3, "cell_size": 2, "candidates": 32, "tests": 6, "comparisons": 736, "verilog": true}

@@ -1,0 +1,1600 @@
+{
+  "deployment": {
+    "arm_policy_orders": 59282880,
+    "base_rules": 74,
+    "checked_logits": 132912,
+    "layers": [
+      {
+        "arm_policy_orders": 923520,
+        "graph_nodes": 9104,
+        "informative_actions": 13336,
+        "pairs": 52,
+        "rows": 12
+      },
+      {
+        "arm_policy_orders": 5328000,
+        "graph_nodes": 62360,
+        "informative_actions": 91984,
+        "pairs": 300,
+        "rows": 14
+      },
+      {
+        "arm_policy_orders": 27705600,
+        "graph_nodes": 346618,
+        "informative_actions": 476128,
+        "pairs": 1560,
+        "rows": 16
+      },
+      {
+        "arm_policy_orders": 16872000,
+        "graph_nodes": 226562,
+        "informative_actions": 304068,
+        "pairs": 950,
+        "rows": 18
+      },
+      {
+        "arm_policy_orders": 8453760,
+        "graph_nodes": 120124,
+        "informative_actions": 155940,
+        "pairs": 476,
+        "rows": 20
+      }
+    ],
+    "priorities": 120,
+    "row_policy_orders": 1001735040,
+    "unique_features": 1846
+  },
+  "enumeration": {
+    "labeled_pairs_checked": 33380,
+    "ordered_pairs": 356352,
+    "profiles_checked": 106816,
+    "weighted_records": 3338
+  },
+  "inputs": {
+    "census": {
+      "logits.npz": "aad2355dae01f6381af5f9fc4fa42c3ca93c6075118b0d4313b2e6c45b63c21f",
+      "population.tsv": "aad4eb61034ba26156869ba0520f78f246bddb21be2ce30c5b95859725290962",
+      "rows12.npz": "7b9f52d0509bd5a5882a028a1e7aea513fda62fd77eed90ad5aafab3347a44e2",
+      "rows14.npz": "9e2d23120af539098a98838acfa8aafdd4f6efdf9f48d7007d51ee1453aab954",
+      "rows16.npz": "78b254b67e7ec19b5ca3af782fa6a3f9bc6f4f9234a70467acee38b85b876f6a",
+      "rows18.npz": "786f965230138ce684501915d0fb781e01835d978d3ecec1a5096e1cbeee2feb",
+      "rows20.npz": "4af0c93f839cede4f7455a925dac24c63a3baeaf375cac3018de281e70ffade0"
+    },
+    "checker": {
+      "__init__.py": "a05d790bdbb3d3a75b876db0fb1496947983234452318700bfbe3af70ccc3d32",
+      "__main__.py": "fdfceb5d297f629dd83bec9911544223ac6e61b93cecd60804a3e18d2543f99d",
+      "deploy.py": "04543385464a34b550746b642027541cf9b6e136c75c4ab1edb0956e31df2c6b",
+      "tables.py": "b42acb731197e0726518c772f4ce971f5c522ddf0a8f229e7e0529ebd8ed5ae3"
+    },
+    "deployment": {
+      "logits.npz": "1df39817540ed5d0e3fbed2526a712b625be0561524f9f2658101287b8a4d697",
+      "rows12.npz": "5f9ebe53ed85c70ce69a79810e46466b6f68d36d0242ec9f2778ea875b6db2cc",
+      "rows14.npz": "3c363c4aed96424f85d60775f737fec4d1d17ec55ba764c5a663f024d00e7bd7",
+      "rows16.npz": "439fc39541a8ef74ca31a041b73cda01a66bd8d187725cabaa59f00228cd7cbe",
+      "rows18.npz": "a6c2e9d8322663e82bc1ddf702a5e5aa1b3827a71214f57d007cfbf33352585c",
+      "rows20.npz": "37e964d6385b3c9e40540edfa6a43f438178852c70262fd3574a39ba47ba7759"
+    },
+    "producers": {
+      "census.cpp": "545f2adbee5af7f8279d6a3aaaf6296c180bced2d316adf37ebbd9591108db69",
+      "census.py": "e6e78dfea29d866dd0b2f25a5efee232cab5fd36645da6571e4f9dc919b39f00",
+      "kernels.cpp": "27c8772e58947fbca1cfee57f9bcd076c9b138d73e429662e50e3f79bea7f455",
+      "smol.py": "d89f6fcea76a32529a148b804874a3d7d9597f25c6406e132098bbe310ce90e0",
+      "strict/analyze.py": "ed4b535bc84b35d61e51806d3a66056ebc423959ff6f4c349aa6ae31415d40c2",
+      "strict/data.py": "4bd066df1216d70cb34ed6602cddfc9519361c23c04374caddf42b78acd599ec",
+      "strict/evaluate.py": "ae4856307196f45a5db4bc2338e69721caa6228f57d15c666134fc4467e716eb",
+      "strict/train.py": "b81be2f193fc42672b94e5400ca4dd999a72f44545924a5ee95ebb75cc180724",
+      "train.py": "30b1ccf616f66e61f95e724bff1bde312b6db59156048628f3dc6dc0efefc784"
+    },
+    "tables": {
+      "contrasts.csv": "9ab853f5261df1127f5fb3df3081545f10fd984b6b6b54bade2b3e569329fe45",
+      "information.csv": "92093056b6ef9d29ddfebcedabc3f1d6176982beb6524890e8a8a234808b0cfe",
+      "per_seed.csv": "6325caee67ff5b82b54e18d8c09b553ab2215224cf127a9d54af886f64b3a6e8",
+      "policies.csv": "9a45456e64cad952b5909493a7cf0d4bddab5c0357df9a689ff006ce2637a64f",
+      "population.json": "9c03e3cbf050ed925069586dca89011c72646d36f9d720d6b565c533aeb3c5ee",
+      "training.csv": "f164a8de5da0dc0b0dbf7c574b963224cd056c33e433690e48d2b90399d7f6ba"
+    }
+  },
+  "optimization": {
+    "build": {
+      "bank": "469d218512d107b035edf6ffacb9fc3701c54556eb5f1001ea52068c2025c71b",
+      "numpy": "2.5.5",
+      "population": "0e0ed010bc6c1854fcc9f7a6c229750fe7f2c40619ca2587564a70fd44e6a762",
+      "programs": {
+        "check_census.py": "5945c06bb3a66d1ce89785d7f13fdd13e5c98a8b32c8fc955c790ecc817702b3",
+        "check_contexts.py": "27d9e3f38d0bb14c879906cd8e3a4d8ab76022202a162e2c3068b9eae070f68b",
+        "population.py": "702bdcdcd1a027887d18827f3c825adb5f6aabbca64b3734e1c17da87cce8a4f",
+        "records.py": "1e6b0591818fd239c6e8faf3a5d306772cfa7f16f96706e0a5a5b14a33628cb7",
+        "refit.py": "7487e858cc44c37e78cd74c5b0e57f6efb04d40e71b4750916107b28eed13af2"
+      },
+      "protocol": "b04edbdb789b95d05c4fca538d3f00e02c28abd4028a8e3f217b2ac4dd318e8e",
+      "torch": "2.15.0"
+    },
+    "complete": true,
+    "runs": [
+      {
+        "episodes": 36864,
+        "exposure": "bd95da25a28a30dfc455f1c2058d4ad5fbbcbb73b3624ff5fff0e9e04716fc5f",
+        "gradient": "8591e89ee617c4ab317607a193afc22251554183f5a9af9ef988007dbdd62a7f",
+        "inputs": {
+          "1009.npz": "90c88316835021d686c88f3653e35537a156eb751e49ee08d73110d12a77c9d5",
+          "together-1009.jsonl": "123c2eb6870d5a74e1f5aa811a89eb7d91d1386ed2b483c8eb698b40f7c48d72",
+          "together-1009.npz": "67438d887251b60ff774e66634dce50ca9cbc4198e8aa7421fe90c672c24dbc8",
+          "together-1009.safetensors": "0414fc33af9e381282312077c8dcb5540f307ab3651aad2ce0018bb86710b958"
+        },
+        "measurements": 110346,
+        "mode": "together",
+        "seed": 1009,
+        "steps": 384,
+        "successes": 8497,
+        "trace": "35c7688259b7aa3598ee4e654a218d1364f981a546c6c30cf6a5cd1349519d7c"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "e7d88b7f58ae388decf9521c65fb4791614af4450c3e3e74374ba7c5de36a09f",
+        "gradient": "c045c912c604e759374f9d276edd954d93627dda566844d316a3b8ad3329ce76",
+        "inputs": {
+          "1009.npz": "90c88316835021d686c88f3653e35537a156eb751e49ee08d73110d12a77c9d5",
+          "apart-1009.jsonl": "5949c33627579d1c52d58066dbb48adc1fc964b1a9590c681066aa0bf5c8030f",
+          "apart-1009.npz": "bf080b2f8e81caf3f98bc080575e250dfb3aa6d1196ab51738c2bde7e9f744d8",
+          "apart-1009.safetensors": "9bb6050a9226e5a2fb4016989a9ffc2ff8970b11d374b5583881486c242e6220"
+        },
+        "measurements": 110434,
+        "mode": "apart",
+        "seed": 1009,
+        "steps": 384,
+        "successes": 7616,
+        "trace": "8203e3971043aff9fd09932a936301d02381f0dd6c043b6389de73966170204d"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "bd95da25a28a30dfc455f1c2058d4ad5fbbcbb73b3624ff5fff0e9e04716fc5f",
+        "gradient": "f07b089731dd0dfc3e1ac06232c79786edc375b73b4366652b79e89582c2ca2b",
+        "inputs": {
+          "1009.npz": "90c88316835021d686c88f3653e35537a156eb751e49ee08d73110d12a77c9d5",
+          "paired-1009.jsonl": "407b31ec5d873e330d6c02b2a1772fe9db34485a105a0865c2beec48e5ac0d8d",
+          "paired-1009.npz": "7486cc5292c7492d832365bc5487236f85c3bbcf0de8232e3950cd98c376fc5d",
+          "paired-1009.safetensors": "b1d6e826f6db30979b956332367a7a36a78e686cbabab6a6434acf04896c6691"
+        },
+        "measurements": 110409,
+        "mode": "paired",
+        "seed": 1009,
+        "steps": 384,
+        "successes": 8584,
+        "trace": "4563814f3fd3efac5cddf13599f9bfb39eef89daca357597d27903cdd60524c6"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "bd95da25a28a30dfc455f1c2058d4ad5fbbcbb73b3624ff5fff0e9e04716fc5f",
+        "gradient": "19499854119086f9677197ecb5b3ceadaebc881a58574d16fc8c36e8a987e0ce",
+        "inputs": {
+          "1009.npz": "90c88316835021d686c88f3653e35537a156eb751e49ee08d73110d12a77c9d5",
+          "restricted-1009.jsonl": "9059b576a8f6f3f1204140cafdffc8f4a018271b5300de7a762155402f3de020",
+          "restricted-1009.npz": "0e4abb5ead9d3fb976f0aeb1fe44859661ba8bdeabf9bfebbf05ddcbcb2ddb65",
+          "restricted-1009.safetensors": "55c1e009aa7b3db5d343c81098e1e54ff66199f390e508d25ba98d94b971eac9"
+        },
+        "measurements": 110193,
+        "mode": "restricted",
+        "seed": 1009,
+        "steps": 384,
+        "successes": 7271,
+        "trace": "8e1d2b5bf157aa465cc89c205bb198a969062a473d5a2581f73cf79348be9444"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "c85ca0c0469168a1befa10e1f5910ffa23b25c63d6b3a43e91226cfb1fbb0a2c",
+        "gradient": "b2b12299f893b43fa39200ef41d42106d57cb28d413e130e148e057719b5b07c",
+        "inputs": {
+          "1009.npz": "90c88316835021d686c88f3653e35537a156eb751e49ee08d73110d12a77c9d5",
+          "replaced-1009.jsonl": "61c96b8202c5f9bcdf89dc5049810631cd626e5400004c438ece7df5a15e21b3",
+          "replaced-1009.npz": "05ccd99d7ff622dda968fc840cd0df52138ccf6e54ad6638adf6a001fd22a1bc",
+          "replaced-1009.safetensors": "4ff0db9a3a033bfa56dd864b80e38dee3f118c69dfccf121b59b82384c0b71b3"
+        },
+        "measurements": 110312,
+        "mode": "replaced",
+        "seed": 1009,
+        "steps": 384,
+        "successes": 7798,
+        "trace": "694cb21ddb071c872f09291eac463e041bee5f254be9a9d060c478d762daa7ac"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3af2ed394f457b4721c946b08cf78046eb48fc7a6f972865570c3f0703eca7ee",
+        "gradient": "8a72bd5b7fe0ce1fc9f6a6f4686850069dbeff9cd6a03dc54a06fabb7f37ee21",
+        "inputs": {
+          "1013.npz": "469b67b422559e352dbb9dc20c42f46d1eb33964bf83461a5bc9d37ea6b57212",
+          "together-1013.jsonl": "b1b388af274c7007f03f14dba1b6f77301aaa0172cdcd990e4a8553ecff45a8f",
+          "together-1013.npz": "55e8ff2b8b820257d337cfb8d7ca9ca7e17944087b99dda80f19151b2c746af8",
+          "together-1013.safetensors": "a405aab4ecff817dbb5b8f25344ef7686bcb295b4c033dd6a3fb6342b0e2e58c"
+        },
+        "measurements": 110468,
+        "mode": "together",
+        "seed": 1013,
+        "steps": 384,
+        "successes": 8552,
+        "trace": "3a55b4247cbd6498fd08f25c0327c3b6da4a181b2b705cb1bc37cd748663b2ad"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "d3925776706061b4bc1287fe449aa5eb76a6e0fa8d404db619c4310e482c251d",
+        "gradient": "202d11591b54d67fa881ed3c1b19817a84a2d76adf91a396e357122f4cbab06e",
+        "inputs": {
+          "1013.npz": "469b67b422559e352dbb9dc20c42f46d1eb33964bf83461a5bc9d37ea6b57212",
+          "apart-1013.jsonl": "fe53b7dca1c6dffd862324bb1c56ae629c268aaa42d65b81aac4bf923b0fcd22",
+          "apart-1013.npz": "ca9b992e82e534904945bdd83f99058f34f4bf06ba0ab193607614a454411bbd",
+          "apart-1013.safetensors": "7138b5a8da8528ada71b6ab7c89ba3f05bf8088edb8f47ec7f29cfe207402b98"
+        },
+        "measurements": 110017,
+        "mode": "apart",
+        "seed": 1013,
+        "steps": 384,
+        "successes": 7796,
+        "trace": "97f9279601b44aa6b88c3e10265f7c6f2e5038d1ae111748160bc1d14cd7c02f"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3af2ed394f457b4721c946b08cf78046eb48fc7a6f972865570c3f0703eca7ee",
+        "gradient": "a3fafe52a713f7aad7d5d73084b27844ce2111a300a53d4bf7013bef808a5c7d",
+        "inputs": {
+          "1013.npz": "469b67b422559e352dbb9dc20c42f46d1eb33964bf83461a5bc9d37ea6b57212",
+          "paired-1013.jsonl": "3599225ec3458eb2ad0ae97b40081c8f7ffa38c3d13402fd9d9239052b7e1386",
+          "paired-1013.npz": "955b193fbf92e2aa500be064a6399f6036d3cfc740aee97de9fac178a62a46cf",
+          "paired-1013.safetensors": "a8ae189f530e4d309398a07f415c705ea8819464f3fe9f284e48249a04ef6eab"
+        },
+        "measurements": 110454,
+        "mode": "paired",
+        "seed": 1013,
+        "steps": 384,
+        "successes": 8545,
+        "trace": "a0947d8b19324091fd75c33e93663c1bd26e4379404a8a910bbb02e74ae0ce23"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3af2ed394f457b4721c946b08cf78046eb48fc7a6f972865570c3f0703eca7ee",
+        "gradient": "b1904922e39cc3442141b8e2f343dda8166f76eb86ad4a02dba5c6d2c811f0c2",
+        "inputs": {
+          "1013.npz": "469b67b422559e352dbb9dc20c42f46d1eb33964bf83461a5bc9d37ea6b57212",
+          "restricted-1013.jsonl": "06dfd4d552d1e565b63c5b89bb89640106fda0dc12fcc458efca910c0ab30321",
+          "restricted-1013.npz": "e809c350b81311de5d1b8f04826c6e05e767b4334f64141574bfbba9471a1470",
+          "restricted-1013.safetensors": "e1b92f0515bced0f2af268ce379b98ffcaba837cb6459b5611dfa97eaa6e5354"
+        },
+        "measurements": 110417,
+        "mode": "restricted",
+        "seed": 1013,
+        "steps": 384,
+        "successes": 8074,
+        "trace": "fc716986274303fbc294599f266746df096ce4aa81e74a883abc807dd03e6866"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "73676b3a66335a20d1f9e2e09f644b04dc2d8f2de993404c48352ddda3bfea1b",
+        "gradient": "ccf0683e93796afb42ac3e36585079b2eccf2d49d4dfb7b61581aa694f44d217",
+        "inputs": {
+          "1013.npz": "469b67b422559e352dbb9dc20c42f46d1eb33964bf83461a5bc9d37ea6b57212",
+          "replaced-1013.jsonl": "5b0cb304ccc2959e4889ed0003bd3177d883e07e05deeaecdf0d4b1e41c3e375",
+          "replaced-1013.npz": "24362b470010776a502c57cbed4db442ffb13412a2eadbc2823143739e11b30d",
+          "replaced-1013.safetensors": "78c0f8bfda2763101d500baa71fb4884408b78034c97bee88f843c9bc056a785"
+        },
+        "measurements": 110406,
+        "mode": "replaced",
+        "seed": 1013,
+        "steps": 384,
+        "successes": 8284,
+        "trace": "a80d510633d1caad5a98ddec5859a93be7233801aee3720c566032c97b9edb29"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3c1caee4665bfd195a018ac768b74fc209bcd6a7c1b90420d75f90c400bc7ff8",
+        "gradient": "6745b133cf80414516a5d34f2570b53544e6e7e4d2ddc3a8ecf81c4e36773f32",
+        "inputs": {
+          "1019.npz": "da74ff47804cb07b401d1c1d548a76cd303feee63d9e10c4d314a9236d43f8ad",
+          "together-1019.jsonl": "01be881b27189a5b339079a123fee7314b2dc444bdc19e70045a4b062c03e759",
+          "together-1019.npz": "01a48d1c8093c94457a44cf6d959d71ccfb11e1bb2a8f15add2f2329fa73c20a",
+          "together-1019.safetensors": "8dcdf21282bd97e7056a329549a28e364cf0c95ed622d11d79a33c87892a46f3"
+        },
+        "measurements": 110357,
+        "mode": "together",
+        "seed": 1019,
+        "steps": 384,
+        "successes": 8808,
+        "trace": "64f918801b9a1ba3785160286719e2fa933deccb1d5c3466da26f0d3a945d80a"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "596ee5352825f8a85c428120382d012d757c748ec4af43e060b9aa463cd9c5a7",
+        "gradient": "2cf23458e59780cceef7a542a969215b151d654c37855f1aafc0d152fd0cc625",
+        "inputs": {
+          "1019.npz": "da74ff47804cb07b401d1c1d548a76cd303feee63d9e10c4d314a9236d43f8ad",
+          "apart-1019.jsonl": "0527402097ecb60109354d54e3804c8efb3c3152e01a5cac5424fcb1ad5222c3",
+          "apart-1019.npz": "9c97024dea7160b5cf4b1d932d6b9a6a3a47b3dc6334b49beb0957e04fed8c5e",
+          "apart-1019.safetensors": "14c298fc13997c711763a907baa1e194fe640ae08df29f14e645f46a2f339b75"
+        },
+        "measurements": 110175,
+        "mode": "apart",
+        "seed": 1019,
+        "steps": 384,
+        "successes": 7996,
+        "trace": "5e2a6fe21dfe535191fa5ab50afaafbc2bedf3702d0327754adda953ad99df70"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3c1caee4665bfd195a018ac768b74fc209bcd6a7c1b90420d75f90c400bc7ff8",
+        "gradient": "5e7d8b82f4ba1c28a7e62d0ef4babbe7d2d9363a9cb1725e80df249b539763b0",
+        "inputs": {
+          "1019.npz": "da74ff47804cb07b401d1c1d548a76cd303feee63d9e10c4d314a9236d43f8ad",
+          "paired-1019.jsonl": "74419b13ea3c86f5fbd8dd1fb0af1d8b1d3c0fec98ae20560ad8da10076b127b",
+          "paired-1019.npz": "58f73dfad5d717700ef9edc73062ea1954b17c8b510005f169e5b67700a28f3c",
+          "paired-1019.safetensors": "f45118ea372a85b7aa93461252082e95f8e86f7e9d022e412ec1b83d919ae504"
+        },
+        "measurements": 110347,
+        "mode": "paired",
+        "seed": 1019,
+        "steps": 384,
+        "successes": 8697,
+        "trace": "a65ea0c6cf32b536f686ac9920a152e1049b5d0d7fd8f3373dae8d89db61e0dd"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3c1caee4665bfd195a018ac768b74fc209bcd6a7c1b90420d75f90c400bc7ff8",
+        "gradient": "71f84cafd0edc5598062910ca92aeb1d8ff83993f7110b2c37b032c9b2f781eb",
+        "inputs": {
+          "1019.npz": "da74ff47804cb07b401d1c1d548a76cd303feee63d9e10c4d314a9236d43f8ad",
+          "restricted-1019.jsonl": "9b41e24d4d1aa2fbc9b98e5c4f7bd7ac2808b5bbcffa9b00c755e2197dad4067",
+          "restricted-1019.npz": "fd5d81673fa1c8460a99a41981828f33adccd9adffbd2211e8d7d7c07c8cfd8f",
+          "restricted-1019.safetensors": "5afa9b35a9c64db892c722ebb0bf13a331d78a49ec94aa1ef3c8d5bc442f0919"
+        },
+        "measurements": 110421,
+        "mode": "restricted",
+        "seed": 1019,
+        "steps": 384,
+        "successes": 8164,
+        "trace": "8b03c35c0ca5eed0b751bd172e3c9e1099b07ecc067e5e4c70e65e8e97c05a7f"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "0bcc4de2696a2232e195d821f09cb4fd2d54610d1a69e254a10b3c43c03e6598",
+        "gradient": "c528cb4138cfe7a4edd57430ea35d71fd0c09a43066622bab7747fcae111929d",
+        "inputs": {
+          "1019.npz": "da74ff47804cb07b401d1c1d548a76cd303feee63d9e10c4d314a9236d43f8ad",
+          "replaced-1019.jsonl": "258057231759fa9a6226c4a8ef0c70de834b3bf16a07bc583e9bd93e6c29041f",
+          "replaced-1019.npz": "174b2cc5900951149e0de5540c01db2b5e3b3ef097c2cbfe27f1b8fdce14cb7f",
+          "replaced-1019.safetensors": "8e1525cca3ff62f262ffa4a5d7cc387f9201f88d75efef64f365d89b8d8f7a54"
+        },
+        "measurements": 110296,
+        "mode": "replaced",
+        "seed": 1019,
+        "steps": 384,
+        "successes": 8030,
+        "trace": "f11844d5b0b8a2559fe5085cddabc345f8a284034ce0835547a60a85aa97febc"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "9efae89b3b3408633f24257406fac8afb1ed6198917118ace3371e86f55b9c0e",
+        "gradient": "022786b2a1aa7a183c43e91c5033f47d7bce661c00713d141fa1b3568e1e3c0d",
+        "inputs": {
+          "1021.npz": "4ec441eb5351ea08f6a62713199834c2e142fc6bf395e307bf74e076e76e0155",
+          "together-1021.jsonl": "2e7d63a48bf088fd66adb48e340af8fc0149351c0b2291b552518c9df329bd86",
+          "together-1021.npz": "fb614c911ae282bc75a70f0898065b7d63123e691910c9f48f69a8147afee7ef",
+          "together-1021.safetensors": "2ca62926a7a2ac84de261b6dec100cc42276a20b5d412c6df2aebffd44201d72"
+        },
+        "measurements": 110483,
+        "mode": "together",
+        "seed": 1021,
+        "steps": 384,
+        "successes": 8755,
+        "trace": "0e5c06d2743a5f3e26ccb8383e7c35e198b3eb3b877c584834bc63d1b0f2e6ab"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "f22bfacb1bf69b52b23c3559df7535bc7861f50d0badbab4083ba0204149ba48",
+        "gradient": "ac376d4040dcba1fc93353ef8d1f012a45ce85817f3adc89b27d8950ccff5f1d",
+        "inputs": {
+          "1021.npz": "4ec441eb5351ea08f6a62713199834c2e142fc6bf395e307bf74e076e76e0155",
+          "apart-1021.jsonl": "987073dd0969dc0cf33901c524f103093f2848701ed0717bd83e9dcf5b1b3851",
+          "apart-1021.npz": "72c2526413815716e6359b7800d29dcec4669d5c00752e657af816e62f5b8cee",
+          "apart-1021.safetensors": "d36b7a7d547b7dd96cf44860b79cd006e6d73d6ae011ae1e82013d484212ab8f"
+        },
+        "measurements": 110423,
+        "mode": "apart",
+        "seed": 1021,
+        "steps": 384,
+        "successes": 8617,
+        "trace": "74ad26e9742d49bec47bad6cdfea5ab5c026dbfbaa55f2b0e7bf9b8ee6b28d23"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "9efae89b3b3408633f24257406fac8afb1ed6198917118ace3371e86f55b9c0e",
+        "gradient": "889144aece8447b37b17f80025c43b117bb5c3bc1c9c5251f0b3389e580155cb",
+        "inputs": {
+          "1021.npz": "4ec441eb5351ea08f6a62713199834c2e142fc6bf395e307bf74e076e76e0155",
+          "paired-1021.jsonl": "45a8a71d35c29d76ab5f42f9a6c18c28b70af71c35ef11956583a01761cd4cf3",
+          "paired-1021.npz": "6baf68a3ac590b7913674dbe16bcedcb2419a3533620b03cfcd8bd661e96ab90",
+          "paired-1021.safetensors": "b31a9d3b862d41d4bf9c413da61b7b59013af4db473a97e041bf889f86dd7019"
+        },
+        "measurements": 110287,
+        "mode": "paired",
+        "seed": 1021,
+        "steps": 384,
+        "successes": 7852,
+        "trace": "8d65f9137cb218c40a3267aaa02b409827178881f83928f90c40824ebf6e2c19"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "9efae89b3b3408633f24257406fac8afb1ed6198917118ace3371e86f55b9c0e",
+        "gradient": "93d42dfa2ed62f64f7ee1820813f5a95d3af628cb3699574a548ce3a21c9d600",
+        "inputs": {
+          "1021.npz": "4ec441eb5351ea08f6a62713199834c2e142fc6bf395e307bf74e076e76e0155",
+          "restricted-1021.jsonl": "8671e585891004b218e5dd3abb600992e9dbe0cd84c7ab1b352f267abdbd1753",
+          "restricted-1021.npz": "ad260ad65fad5484cc7e973940d3566504da3f6991321863f45f3b9c4ffd200c",
+          "restricted-1021.safetensors": "285e1166cdf8dec824b1d1e0cabbc44c358d2a1769bf7b80e6ec3b6fee2bb84f"
+        },
+        "measurements": 110468,
+        "mode": "restricted",
+        "seed": 1021,
+        "steps": 384,
+        "successes": 8073,
+        "trace": "d44a59faee3da99ff2e2ec43500efb321e35d3da9202625a9384d51c7cc66758"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "d270f7905d65621925911158a7da7b0b4ae288e7c9c14a3f2fec5e2dee62a9b9",
+        "gradient": "0decd261a568045b1bcda4b8214f243d3cb123d745f15d6e857d01f090ab1bfd",
+        "inputs": {
+          "1021.npz": "4ec441eb5351ea08f6a62713199834c2e142fc6bf395e307bf74e076e76e0155",
+          "replaced-1021.jsonl": "37adb6c4c66a20b5a2a88a3a317367a42f09a0e17adee2c8dc24dd8d23785e58",
+          "replaced-1021.npz": "7adc71e2fa96602399f66c41a756d6a48b1fddeb173edaa729b1243b08a26787",
+          "replaced-1021.safetensors": "08469b8fbc215099bdbd597a58f6d966762089784634cdaf2024f816f6b0c77c"
+        },
+        "measurements": 110407,
+        "mode": "replaced",
+        "seed": 1021,
+        "steps": 384,
+        "successes": 8284,
+        "trace": "111004ff20ea10884264648ee5fad5bc0f3c599a085f19808a2adada39fc158a"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "28cf21b9d04138470570d8f2b72f4b797896a334a9fe6e8fbcf8417dbe6106e3",
+        "gradient": "7c409c7957ed331a2035dec91003703d822d39d38449e4f7e413d3d418b327bf",
+        "inputs": {
+          "1031.npz": "c1d436e0ebe875067531041453797e634d32a15c5f063a03f6ed65cf25c1e57f",
+          "together-1031.jsonl": "d9b752b245d919bafb08a2510ca4a210fb8bc3ca864d95747e7f3f625e447a9e",
+          "together-1031.npz": "9c7d38e58fb8761f1f186f8c0edf6ac0000f5ab86c0b773e9cbea2e622e4f1fa",
+          "together-1031.safetensors": "d25459f7be550141f00ba37945529fbe208581547216e6c1661a6cd413c71ed7"
+        },
+        "measurements": 110382,
+        "mode": "together",
+        "seed": 1031,
+        "steps": 384,
+        "successes": 7655,
+        "trace": "9f94fc1ad9c1b94148da418643fc74b712cb3a5d1ef121b098335cee35ca1303"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "d5d76357de907e9ccefafbb0f4c521530b4c61b00d1baaa71bbb03e509985df4",
+        "gradient": "1a7d65532555ea1ace7790006aed9643492bfd69defa596006c40ab3a0b7f4b6",
+        "inputs": {
+          "1031.npz": "c1d436e0ebe875067531041453797e634d32a15c5f063a03f6ed65cf25c1e57f",
+          "apart-1031.jsonl": "68d94fb7634983842b07206b4a75f3c9f0c902e9749629187e4f4a09b23af5fa",
+          "apart-1031.npz": "2f19ca24813f3574fad7dda372d592aeee582d3f101e635b0579bd9a690f6d5f",
+          "apart-1031.safetensors": "d7b3a186f4433c20b57304c638a18602961967322fc522b78eb15bba226057e0"
+        },
+        "measurements": 110207,
+        "mode": "apart",
+        "seed": 1031,
+        "steps": 384,
+        "successes": 7725,
+        "trace": "43fb0dd5f3ce646a87fc18f7d1dc7e8546dffb70c5e6839bef225fe128c28347"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "28cf21b9d04138470570d8f2b72f4b797896a334a9fe6e8fbcf8417dbe6106e3",
+        "gradient": "a394005ea8bdd353938e8d9420189bdde218ad55b9f6c3fc035aa65a1336c0f9",
+        "inputs": {
+          "1031.npz": "c1d436e0ebe875067531041453797e634d32a15c5f063a03f6ed65cf25c1e57f",
+          "paired-1031.jsonl": "610949120fb2defbc178b857f15063ee3eeaf7b8e715ce06661e13eb2f24c083",
+          "paired-1031.npz": "606071d9d1b3b49a52118c52f16354cb7fbdc74853b9a541ef0e9ae3ebbd263b",
+          "paired-1031.safetensors": "747137c3a805f7ebd1a8e24538e1f516c94f57bbacb188b67271978380e201ec"
+        },
+        "measurements": 110414,
+        "mode": "paired",
+        "seed": 1031,
+        "steps": 384,
+        "successes": 8764,
+        "trace": "9a3f0a1bf20398d1e573962c2853e752b6457f844b79620f54de356fdd74622e"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "28cf21b9d04138470570d8f2b72f4b797896a334a9fe6e8fbcf8417dbe6106e3",
+        "gradient": "0b25ef730d8379599021e7cb5dd7fac0baa8c21314f110a70a04f519913b40cd",
+        "inputs": {
+          "1031.npz": "c1d436e0ebe875067531041453797e634d32a15c5f063a03f6ed65cf25c1e57f",
+          "restricted-1031.jsonl": "5458e29c82512fc369badc49010cbf04b7dcfdd6e54d6f475a4c50f7bdd20c86",
+          "restricted-1031.npz": "d5c27b88eedc01f2fd9c0f5d488dc83058e65a16492487654c78337686de61e4",
+          "restricted-1031.safetensors": "23b2c9fc1ec552f3c3b0f5692892452ffdbb7fef6a81d3df88d6406ce9a9cec7"
+        },
+        "measurements": 110493,
+        "mode": "restricted",
+        "seed": 1031,
+        "steps": 384,
+        "successes": 7938,
+        "trace": "2fd83db715dc4d14cb3e253cc7230b1177419f297ed73ef486e848ed4bcbb0c5"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "dbe6ebfa916ad7779aec41389d1bcd8d4633e5a965efa093fbc03b72ac99ff91",
+        "gradient": "8a711c63e23c1653cf592d50be4e8b6ab311c08c49f2ebfd8222902679e594e9",
+        "inputs": {
+          "1031.npz": "c1d436e0ebe875067531041453797e634d32a15c5f063a03f6ed65cf25c1e57f",
+          "replaced-1031.jsonl": "943a2a6c0a0e3c96eb75ea82a0df8c4c49b087f0da13ab197411f5ba46046f7e",
+          "replaced-1031.npz": "62b026de31315123850ec5891e86be019e2e08449fbee8a1917c6802575b3c23",
+          "replaced-1031.safetensors": "f52acadd6102a727a1f50706c833b57a3f06fc377fb704597760ed8594eb59bc"
+        },
+        "measurements": 110489,
+        "mode": "replaced",
+        "seed": 1031,
+        "steps": 384,
+        "successes": 8264,
+        "trace": "cdea42ba4f7f5e07932508261fda288bd42f76a4e328cea763be7a3f35b9f386"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "81c219d5d2d56c67eafda9b5518dd0a35455981e2e8c98b01332dbce9396d09c",
+        "gradient": "652a31d8658bac3c991017ff1f9df1de2fb1676985f1ff941f5f83813963e2b0",
+        "inputs": {
+          "1033.npz": "ae7211ae2ce34874566c41fe9d2a68c8c68a0a538b7093f962fb59329da73786",
+          "together-1033.jsonl": "5ed5dc00655b44202b958b50be80a6c1b35aba8d4b44256877cc1e0ad290fb23",
+          "together-1033.npz": "641989e94c82ea68972c90233964200f25b8380fbd55a7557659e8795c04ac55",
+          "together-1033.safetensors": "27a94f2cbfa7132cb0cd2af5e2bb400e4f73de14c0d1f896e6e6f7b89af76498"
+        },
+        "measurements": 110491,
+        "mode": "together",
+        "seed": 1033,
+        "steps": 384,
+        "successes": 8343,
+        "trace": "7d7745d222e4a7354c319c9b84ec2feaae3c48db70177a1e2ceab74e4d0b3ae1"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "52925937468fb6aebdc11e8a5838bf2c4ed86cf01f67849c52651ef8134e17c1",
+        "gradient": "8a4d2c46063eebb564b0ade5bca0dfa4dd795494a0bc9b9a345b45c8701ae3e1",
+        "inputs": {
+          "1033.npz": "ae7211ae2ce34874566c41fe9d2a68c8c68a0a538b7093f962fb59329da73786",
+          "apart-1033.jsonl": "e983b50db86c852d1f4d46e5387de545b09948877f44e6946aa5e9bc85a396f4",
+          "apart-1033.npz": "76265fea26fe4ab1522ba7745171ef34516a21cfb3206dbb0cb4421ee571a463",
+          "apart-1033.safetensors": "fde99dcd0316f3cd3d4872da90d151336dade64d27a42e5f29cd10e5c36c9c95"
+        },
+        "measurements": 110461,
+        "mode": "apart",
+        "seed": 1033,
+        "steps": 384,
+        "successes": 8850,
+        "trace": "da2250112b15102402a376202750536253c9d729146faa8e8e4f7238dd41d7e8"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "81c219d5d2d56c67eafda9b5518dd0a35455981e2e8c98b01332dbce9396d09c",
+        "gradient": "9fa67cb8951ef155b09e6f106e063312947ef81a952ac742b281bcdcf893c34f",
+        "inputs": {
+          "1033.npz": "ae7211ae2ce34874566c41fe9d2a68c8c68a0a538b7093f962fb59329da73786",
+          "paired-1033.jsonl": "f0d2959debe66d332015e9b0e0b9d28ee29e33b7ea773bf304e7ca82d3bf6dbe",
+          "paired-1033.npz": "d29b950b173be333879d7dc557327f0cde609b28e18b9af45c5196f7d8d7036e",
+          "paired-1033.safetensors": "33c3e3653b23ccf7f2aa364c5af8058af502945fde1a436b86e4da64758f0e2d"
+        },
+        "measurements": 110413,
+        "mode": "paired",
+        "seed": 1033,
+        "steps": 384,
+        "successes": 8739,
+        "trace": "dd541170ebfb01b50ecba1d549e93a0c233fa629de23eb86459ff7c9913b9481"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "81c219d5d2d56c67eafda9b5518dd0a35455981e2e8c98b01332dbce9396d09c",
+        "gradient": "810a0452d6a644f444871970d2ebb55902062e4dcb32f37021387c048e293e4c",
+        "inputs": {
+          "1033.npz": "ae7211ae2ce34874566c41fe9d2a68c8c68a0a538b7093f962fb59329da73786",
+          "restricted-1033.jsonl": "e0f9b29742a141a9548ca667efb212bc8c203ce206fd910576887ec0e2709f92",
+          "restricted-1033.npz": "b281ad515f69f7d71ee8f7dce1bb4b8e7c94d4b85471881d43b75b9f68dddf36",
+          "restricted-1033.safetensors": "eeb74598283fb47e2490247f5b6042ac5419b330346924b96e4978aa79606d81"
+        },
+        "measurements": 110533,
+        "mode": "restricted",
+        "seed": 1033,
+        "steps": 384,
+        "successes": 7599,
+        "trace": "dc3c607666d7d65c3369eef77e9fb9e8afb9bf6ea054c3f47e530a70b571dcde"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "d6a62159a46c650fd10b9a7c170f104956ac6a06dd89e21746984aeb8c8484c9",
+        "gradient": "729ed274b2485b02a30e0810fbdda85aa7d947e189cc7b0cd60869d5765c5c3c",
+        "inputs": {
+          "1033.npz": "ae7211ae2ce34874566c41fe9d2a68c8c68a0a538b7093f962fb59329da73786",
+          "replaced-1033.jsonl": "d29e32bf17ae3db99ba32615837aaabf8b97de8c044498a5e972182705c75136",
+          "replaced-1033.npz": "2fe4c229bda6df1d77b82130957dda8735271ee5aa9886708cd4c816e4b26fb2",
+          "replaced-1033.safetensors": "ff8f0a3a0507b6a4e7b10ad9181a20141344c8cc1f902625892bec9ccbfe17d0"
+        },
+        "measurements": 110539,
+        "mode": "replaced",
+        "seed": 1033,
+        "steps": 384,
+        "successes": 8371,
+        "trace": "136dcb87efa93fc1c558845fdd4b17feae404418bc940e00e4be657d7eb1615f"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "a15edf825f1b80bc6695add9a4478053c6c48a75abb2255ca6e3c35f8f7f625d",
+        "gradient": "f12357d02c127b44ef5e9f2d58820b4d4c40c433bdc0bc267a26ed30de6da06b",
+        "inputs": {
+          "1039.npz": "e5ff59005886f43ef954f42ee088ecc608120aa53bea65bb10faba4ef2324c7a",
+          "together-1039.jsonl": "257441b9800a8895c78f4d13a6ddd9d28eba3dfb1a1116e68a7c2c1f8a6df691",
+          "together-1039.npz": "491b4bd8a0a58600e0aa276ac994247c95743e3a3ca3cb3feef7992d05d89d0b",
+          "together-1039.safetensors": "63a1c7f6e90d53236151390df33263eafd777f5158328f5ec470452ad8adad78"
+        },
+        "measurements": 110376,
+        "mode": "together",
+        "seed": 1039,
+        "steps": 384,
+        "successes": 7940,
+        "trace": "5b0649adeb57ec5e51eb15c73139321c105299bb21f51f89e2b5ab14e28f4c1e"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "0386003c5c5d1213685caba9f62b9526b118e2b8aed3eb8aa9f625f0a047e464",
+        "gradient": "4d2837fe1216e1032758392d5d9a69f7f765a2702057ea737be91209fe1b1cb3",
+        "inputs": {
+          "1039.npz": "e5ff59005886f43ef954f42ee088ecc608120aa53bea65bb10faba4ef2324c7a",
+          "apart-1039.jsonl": "2b5b8d07d740bdbefe52fd797771a9ef3e20ae08f391aebbc63e53e952de6593",
+          "apart-1039.npz": "a19868c9fae1a6822de35fe5e0d3b3e1c1b8a773b4f26d7c66039c312ce49775",
+          "apart-1039.safetensors": "4543dbcc3e0962f9453d32d0663db366cd71c62537f00ea47a73514125514363"
+        },
+        "measurements": 110293,
+        "mode": "apart",
+        "seed": 1039,
+        "steps": 384,
+        "successes": 8155,
+        "trace": "6f859192eaad50c2d2c7a4f30322897ad38730d9a6741b2e20a443e43fa4742d"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "a15edf825f1b80bc6695add9a4478053c6c48a75abb2255ca6e3c35f8f7f625d",
+        "gradient": "444273774e343f26a782c5b96e3345589f6b5983797b05e8dd6f4b777c40cb1d",
+        "inputs": {
+          "1039.npz": "e5ff59005886f43ef954f42ee088ecc608120aa53bea65bb10faba4ef2324c7a",
+          "paired-1039.jsonl": "79178daf1168de4073d908f9d9e25db0977d8ab41cfa8ee8230445502044d155",
+          "paired-1039.npz": "5ac4050ad87a084376ad01dc416c3d9b21e363de139e625b0679cf91257df5a7",
+          "paired-1039.safetensors": "2d59094d32457885863221406ee49626f951910ea416fd87632ed577f3b12ff1"
+        },
+        "measurements": 110432,
+        "mode": "paired",
+        "seed": 1039,
+        "steps": 384,
+        "successes": 8788,
+        "trace": "e405514e7d77efa97f424e450c76dbdd543874b33b2f86729ab79fc4106156b4"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "a15edf825f1b80bc6695add9a4478053c6c48a75abb2255ca6e3c35f8f7f625d",
+        "gradient": "7986babbb35167090aca373d749cca8148711bb3d80c876e3682f50ab93afed2",
+        "inputs": {
+          "1039.npz": "e5ff59005886f43ef954f42ee088ecc608120aa53bea65bb10faba4ef2324c7a",
+          "restricted-1039.jsonl": "362c58089a4997048cca48f94e53522cd07286f0cdd0975f739c2ce2c61e13f2",
+          "restricted-1039.npz": "ea44c482513c90e2097ae528afca3b4a05127901ad7d9f48d8b8bd27cb96e1be",
+          "restricted-1039.safetensors": "18f876a0557792addd1607a371ed3fb25deaa871c33d9443f0edaa18f3443323"
+        },
+        "measurements": 110347,
+        "mode": "restricted",
+        "seed": 1039,
+        "steps": 384,
+        "successes": 7933,
+        "trace": "762d1a74bbc17726908bb93594421bae66abc70e3b151b1eede9c4bce1eeb276"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "de51f816c7b8ed766c9191615fef23f61d0b7a7f76b5601eba39097ae09c8444",
+        "gradient": "ff49c3237a21f8aa00f8ea0488d93fda936e5a3e3ab6f6e0b63b1412f762ac36",
+        "inputs": {
+          "1039.npz": "e5ff59005886f43ef954f42ee088ecc608120aa53bea65bb10faba4ef2324c7a",
+          "replaced-1039.jsonl": "24d49359eb4127580fb24b53fd8634388e50a05b5751d312091260657ec82752",
+          "replaced-1039.npz": "b22f840cc45c5e431b512736576122589ff785aa2e8206a165daf6008d752612",
+          "replaced-1039.safetensors": "84b55d5e7e36edc657ef762b83f66c048a7596b50f58b0957e05b4097f1264c4"
+        },
+        "measurements": 110349,
+        "mode": "replaced",
+        "seed": 1039,
+        "steps": 384,
+        "successes": 8047,
+        "trace": "133dc6dc07dd81613a0a84e679655846dafe38c9e502382caf16af5909d0f345"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "55ce7f13174c0b6386440778ebfd46ae8ddd48fd9abd933bd1523d48eeac3ba7",
+        "gradient": "55456880a59ef7304a997e64a8a61717eee245c5d39ef71660defd738cdb9974",
+        "inputs": {
+          "1049.npz": "38beff24a486d0643950af098cd8e74c91711bbaa166c2dfc4129c822c306da4",
+          "together-1049.jsonl": "ff0c683a8479724d183129a21781a7a20126b828006c419c02e7c9369175c2a6",
+          "together-1049.npz": "707cbdbb576d7b711f2972dbe5b4a1d05eff8228fb7d2850060d85fa490de8cd",
+          "together-1049.safetensors": "2a175399f35895eabfa69172d1e63e2a649a1247acf9f6d0837714c3927c504b"
+        },
+        "measurements": 110082,
+        "mode": "together",
+        "seed": 1049,
+        "steps": 384,
+        "successes": 7801,
+        "trace": "a1b2d2749939d7597fe28a55075a566af42a61e759281da90a2766dd6c1df191"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "57770f12cb772034361979775e3b5c9ddd0c89d6969a46df7e689c6a10d1496a",
+        "gradient": "5009c95a78c5e6bc7a668cfa9b451d819e1e5ed6c767bf4e1360b47ea4ba8105",
+        "inputs": {
+          "1049.npz": "38beff24a486d0643950af098cd8e74c91711bbaa166c2dfc4129c822c306da4",
+          "apart-1049.jsonl": "5727ff25edf2a15ab1b4a0d6045155a98ed65aebdf68a764f5d0d9b47566268d",
+          "apart-1049.npz": "1b4bc1db5d280e5a116ae8d0aae3fd671a4d1fda975cff58beae37614d4e7379",
+          "apart-1049.safetensors": "c98adc11caaf33ed272eb22b745ba95215002f1a460a219de2ed69f0867cea24"
+        },
+        "measurements": 110444,
+        "mode": "apart",
+        "seed": 1049,
+        "steps": 384,
+        "successes": 8696,
+        "trace": "57c4d4c07d4657150bfec7c227d18e58079e81b46b61f2007df843f74e49b0c5"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "55ce7f13174c0b6386440778ebfd46ae8ddd48fd9abd933bd1523d48eeac3ba7",
+        "gradient": "182e8966935e2bac34782253f860bef358b99f745fbbc95c902ff5c97770ece0",
+        "inputs": {
+          "1049.npz": "38beff24a486d0643950af098cd8e74c91711bbaa166c2dfc4129c822c306da4",
+          "paired-1049.jsonl": "b097431449cf31706776219f73bedfbed186dd7cb0e560fce5d8c1c25895903f",
+          "paired-1049.npz": "30251703735765a8db883ca8da0790132a50cf4b19836016871dca30d377f33f",
+          "paired-1049.safetensors": "00e7c459603d7029dd9715205c75ee6b415252ed5ad40e10ff4e51c9cb84b80d"
+        },
+        "measurements": 110512,
+        "mode": "paired",
+        "seed": 1049,
+        "steps": 384,
+        "successes": 8124,
+        "trace": "1a2593980e1e2bbaec2934bb452a6718bc8e5d95da4e1c3b2966f575c0138875"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "55ce7f13174c0b6386440778ebfd46ae8ddd48fd9abd933bd1523d48eeac3ba7",
+        "gradient": "ca59c29b9fdccb3f7beb50b0a9a493b22fb1eb714d821e0680a5b85d6d78fdb0",
+        "inputs": {
+          "1049.npz": "38beff24a486d0643950af098cd8e74c91711bbaa166c2dfc4129c822c306da4",
+          "restricted-1049.jsonl": "7906321c38060bb8e5ae926019cd1ec358239ebd8c704dfe9fd7c4605bc0ce51",
+          "restricted-1049.npz": "640df4b83faa32a9fe59a6b5c9f4fb6f85325895c6cf01f3b5e27d8e1ddb2367",
+          "restricted-1049.safetensors": "a2ee2b87e1b8fe463d477e8a3d3543560d272d7481c52daa404673593ef6364f"
+        },
+        "measurements": 109931,
+        "mode": "restricted",
+        "seed": 1049,
+        "steps": 384,
+        "successes": 7521,
+        "trace": "a19d63bfc6c19f1b8bfe1f4033a406638d385242f55d50a205c851417e57192e"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3cdf4c8ab9af7936a1a058ebeee13077fe660e5e678bfecd88056c345d0c19c8",
+        "gradient": "a2b9d8353e5e0675cdfbeb4454e0243e0ffa8c1b702712536c50ba4f9be40214",
+        "inputs": {
+          "1049.npz": "38beff24a486d0643950af098cd8e74c91711bbaa166c2dfc4129c822c306da4",
+          "replaced-1049.jsonl": "48ca5703f7139d872efc3e54382641fff87865257588db7b6d7970911ec34e35",
+          "replaced-1049.npz": "ac7ff091eba02c5ee394b88ff79a63be7f1ba397d8f1ba9a3dba51f7e39b6801",
+          "replaced-1049.safetensors": "31079bea641e8e074564e19adfa2375b5effc8aa0c1f239a5faab4dbc303ba0f"
+        },
+        "measurements": 110445,
+        "mode": "replaced",
+        "seed": 1049,
+        "steps": 384,
+        "successes": 8036,
+        "trace": "6d631d121f741c3fc292302b14512270dc73f9c942715703e67b2a2d3e87bbc5"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "52ce3cc6b31686c09f0bfabb442df046e274d1bd7231f912a0d9445ed2aeea71",
+        "gradient": "59883c701b6b4d4b83f9b853de42555935c128bae5e06af59b077df8467240cf",
+        "inputs": {
+          "1051.npz": "6688f1bc7275db7ed36d30c09c6c0de9b17afbc3bb27cf659c5c9067cab1a3b1",
+          "together-1051.jsonl": "d0e3999eb7d96e83932aefb3450197e244d4e602186dd0447df9d89d2a7a5c99",
+          "together-1051.npz": "987f293f236c3522f79743fdd9dc9e1fce0c0630eee59f588f9172d6dc807394",
+          "together-1051.safetensors": "8c0a35f87ba564a8529fd0531a27aaac0e13611a0f8e7e4aae0349262870890a"
+        },
+        "measurements": 110508,
+        "mode": "together",
+        "seed": 1051,
+        "steps": 384,
+        "successes": 9130,
+        "trace": "af345d63d2eab5ab0aa8cba550025b653e4cceaa7409ff2539a8709c86626e3d"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "6d15fe48a7a42ece76c6a0d2a2e3c0bce4e422a6ef202892aa86c93da0409e92",
+        "gradient": "7e478204279dab24a91fa5f6bacc7e61165f88571fe0af63b5d15529d7e1077b",
+        "inputs": {
+          "1051.npz": "6688f1bc7275db7ed36d30c09c6c0de9b17afbc3bb27cf659c5c9067cab1a3b1",
+          "apart-1051.jsonl": "a90e29b5bf0e0b9fe9730dbb00522d3428a60e0b4775c5a45fdbbdac113478cb",
+          "apart-1051.npz": "039503feb358b13c21905ad469d4ef3cd9b047ccecfd69571aa67491b67d00b2",
+          "apart-1051.safetensors": "794599f14904f40c3d5039434449805153c7f9ff34f9e937b070b9f7570f81ed"
+        },
+        "measurements": 110502,
+        "mode": "apart",
+        "seed": 1051,
+        "steps": 384,
+        "successes": 9116,
+        "trace": "9ce26d516a9e8c1fb6828428b8135f313ad33d75431a16a572fdd02f7ed3b4a2"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "52ce3cc6b31686c09f0bfabb442df046e274d1bd7231f912a0d9445ed2aeea71",
+        "gradient": "59bdf4965a18384584ee6b1b04646de0b622ad85d066b4f1165107e9b25ba8ff",
+        "inputs": {
+          "1051.npz": "6688f1bc7275db7ed36d30c09c6c0de9b17afbc3bb27cf659c5c9067cab1a3b1",
+          "paired-1051.jsonl": "d1e5188d97d5f27602b582fcb48b3158539d0279d8e45b825d571b7c9c087515",
+          "paired-1051.npz": "c6a93557d11be8ebc09f7425b527b75086a865621f01e7f04d78b80f1d4821d3",
+          "paired-1051.safetensors": "758fbb23226ede23db2fb0f5d41f0ab36903c560986d6dd029a0707146d885b4"
+        },
+        "measurements": 110364,
+        "mode": "paired",
+        "seed": 1051,
+        "steps": 384,
+        "successes": 9028,
+        "trace": "cba4ad96bc12ffdfacbafdc526a7f60e866276fcf3c7ac4992e8a46eb86ebeac"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "52ce3cc6b31686c09f0bfabb442df046e274d1bd7231f912a0d9445ed2aeea71",
+        "gradient": "0a93fe1963edb6a1454898158fd263d653c99898d3894042caa5c741c16935d6",
+        "inputs": {
+          "1051.npz": "6688f1bc7275db7ed36d30c09c6c0de9b17afbc3bb27cf659c5c9067cab1a3b1",
+          "restricted-1051.jsonl": "de3c19d8aae6d87a9d09a5a0257039f036e987069b56295e49e0a4196a0a1761",
+          "restricted-1051.npz": "d0a26a94062dcf85c8d2474225bfed13d03e329f715c4bc58e3803a1ed6193d8",
+          "restricted-1051.safetensors": "ae992371e8ab4a47709bdd402ca58338c3259a857a84eec5f219209a7e63639a"
+        },
+        "measurements": 110406,
+        "mode": "restricted",
+        "seed": 1051,
+        "steps": 384,
+        "successes": 8505,
+        "trace": "d516d2c80e0c068d34967ff53f7d3bfd0cda61e26b58aef9e82c00ede5f3e97e"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "093974a54b7f6d404a978cb1cbe3ed7e4c69b74fc3b5be79be3836c1ded41a23",
+        "gradient": "a177e789c3fca7772d43a420fcf1f18c92fa9b75b8048e3efa249f8a2f1bb6e8",
+        "inputs": {
+          "1051.npz": "6688f1bc7275db7ed36d30c09c6c0de9b17afbc3bb27cf659c5c9067cab1a3b1",
+          "replaced-1051.jsonl": "da31ff04d88b50f245c4c54822f33197855a21ef4fe2c0606d2fb90fb45ae6aa",
+          "replaced-1051.npz": "f851f3536265bed551adee26276a44ec0dc06894ec476805943345e7f918cc80",
+          "replaced-1051.safetensors": "8cf17b1eb9ad52cebcd9d6f53a452be22beaf785c829272c2c7883ef9005284b"
+        },
+        "measurements": 110533,
+        "mode": "replaced",
+        "seed": 1051,
+        "steps": 384,
+        "successes": 8621,
+        "trace": "b2baf1c47b38494b5ffb1a0ccf6e820778ae5450ccf13cf5d233ef53d76418b2"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "b303493e4b785273b79796f97195b86d6cd4d633c5a6eef14feafd332946aec8",
+        "gradient": "96bc2ba3f7179d76a504e0a1b2fa31913d55afe55f4c9600b33499b4180be696",
+        "inputs": {
+          "1061.npz": "7b58c009b1cb7a9db6b2130002859239bfb42888a98cb97c672c8c0c3eacae7b",
+          "together-1061.jsonl": "332822373e8d3c4a4ed4936c5ab8d67d6c35bf0961afacad5e6b1a92de89d006",
+          "together-1061.npz": "0c7b3f34d646722688bd223d26ae70ab1af77ac5c31615f0ca7a96c211d7337b",
+          "together-1061.safetensors": "afa9dc8870e7f65ca8d41a8c15dd76f2ccccd7f0831ab25f6d2736a4f991db3e"
+        },
+        "measurements": 110346,
+        "mode": "together",
+        "seed": 1061,
+        "steps": 384,
+        "successes": 8920,
+        "trace": "a3f39ce3f9066d8a9d4c6a2a8505749b9eb4d7120c0dde52847488fa9656c38d"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "33fa94373e734428434efc4c25e5d8266f837a66b825dafed65a10a8f655b669",
+        "gradient": "ada1b2c8c91c59d178ddd0fac9e147305b6b510f3f9bd54203427c9c7f724d49",
+        "inputs": {
+          "1061.npz": "7b58c009b1cb7a9db6b2130002859239bfb42888a98cb97c672c8c0c3eacae7b",
+          "apart-1061.jsonl": "6e50c7848401ee383124585674e9081342174c55e8643f1fd5451256b7764eb0",
+          "apart-1061.npz": "31807345758432f20501780caaa7e11e12fd8da3473c8a81d04a7f975881874a",
+          "apart-1061.safetensors": "18d5b1dae3a515bfb314a92208761a91a677e17129c43f7a5521f6cb95e24d5c"
+        },
+        "measurements": 110455,
+        "mode": "apart",
+        "seed": 1061,
+        "steps": 384,
+        "successes": 9423,
+        "trace": "f031a6179852d8b5337716cebfb36af97648fe69981c0ba9495634c2527305dd"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "b303493e4b785273b79796f97195b86d6cd4d633c5a6eef14feafd332946aec8",
+        "gradient": "e5eda8f808076e20010a4edc640cfb7ec2628e969a3e22f5324d8be68b9cafca",
+        "inputs": {
+          "1061.npz": "7b58c009b1cb7a9db6b2130002859239bfb42888a98cb97c672c8c0c3eacae7b",
+          "paired-1061.jsonl": "2c66c5f6f9c48cb6c6cba8412e0172ff1c32df0e1e1d36610be111c9be5cdae1",
+          "paired-1061.npz": "28bf16b1e096f3a309478f34a2bcf8f753940c2b729711a2bcf9eb79ef3ec63e",
+          "paired-1061.safetensors": "af88f70f864ab72ffb85d5c497e5a703e433794ca2080e8d60fd8c8dd0013a53"
+        },
+        "measurements": 110458,
+        "mode": "paired",
+        "seed": 1061,
+        "steps": 384,
+        "successes": 9076,
+        "trace": "303c7f86131e96514726105b61750e4e646d0737dfcdf7e578470916e238ab97"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "b303493e4b785273b79796f97195b86d6cd4d633c5a6eef14feafd332946aec8",
+        "gradient": "b5a5c07559d10e040119f8f8d0ee15c3d57251caa8458e6883a0a1a7d716f8fa",
+        "inputs": {
+          "1061.npz": "7b58c009b1cb7a9db6b2130002859239bfb42888a98cb97c672c8c0c3eacae7b",
+          "restricted-1061.jsonl": "e2c22e792ac5eeb6ffdda6027fdc8c5a7c759a3b64e750b85e448eae58a06baa",
+          "restricted-1061.npz": "efdf024795063eda11ffa46a6e129cefcea971ff6573ab1ab6e6a3ebc8c5534a",
+          "restricted-1061.safetensors": "f9bf47964ad2165c3658e85d1d4a62ca40040f29b13b79de072f4a3e7ff08c88"
+        },
+        "measurements": 110534,
+        "mode": "restricted",
+        "seed": 1061,
+        "steps": 384,
+        "successes": 8366,
+        "trace": "e5a65d1a02068eb357aec8c07bb16fcaa24a914f73b06a22eff2b9b5eaf05dd2"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "3f2555676909f40026000043bae40121da2909f1b4f7e9f0e4bb2008f454672e",
+        "gradient": "c34336497aa945048c214666cca6e913fe4b9504a9dede8274f43a0a6370845a",
+        "inputs": {
+          "1061.npz": "7b58c009b1cb7a9db6b2130002859239bfb42888a98cb97c672c8c0c3eacae7b",
+          "replaced-1061.jsonl": "245179c9b77b60838371950f011053f7fe3dc026551cc423cd7b81fca943023e",
+          "replaced-1061.npz": "0ae60ce7fa1e9b992fc354328efcb27849c588d400b547b9e47e0a203a9e7f00",
+          "replaced-1061.safetensors": "4738b73fa8e158d22c1ef35ded6641f6e7fee11fe7d7fc9a137ef8a3bdb15184"
+        },
+        "measurements": 110522,
+        "mode": "replaced",
+        "seed": 1061,
+        "steps": 384,
+        "successes": 8103,
+        "trace": "735479b093392167c434d60d91b3997e44c4524e3014c546dcb5ea69f4e6963b"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "1bfdbda25bfc0b41bab83f8e0550f238d6a5918d96492e2d5259d4dcd7474d2b",
+        "gradient": "ae7dd86c60ac0c961cb4f9c62c97049fbc26ea0c5bd24a81ad400b9ef3b63caa",
+        "inputs": {
+          "1063.npz": "54228bc1b40db7cc02c9d500df6aa142b4ffd9bf6cf1b3e4a8aa43854b7aa78b",
+          "together-1063.jsonl": "bc1b02fa4356b3eb1e02add84f9324fb67bb6fd4cd6d47354d99442ae337c1b5",
+          "together-1063.npz": "2c350ce198f899d1cce484ae2a5fb4d09fa52fba80fb822a68854a451751faee",
+          "together-1063.safetensors": "8344e5c7e749ad132567383ef8734a84fedc3ce67c9d9bfb8e1e5fd29e4fbcf3"
+        },
+        "measurements": 110284,
+        "mode": "together",
+        "seed": 1063,
+        "steps": 384,
+        "successes": 8712,
+        "trace": "36fc6c20c010ceef0c88ce4626b94384ff8e65c365a40cc30dc59341dcea394e"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "6a01106335eaee0b505e0c365f44ccd8292a701b608bab15fc861e4b50c596cf",
+        "gradient": "76284d9b90bab63407fb37671484e41f6c17859fc384ce8759ef183c5acf4ffc",
+        "inputs": {
+          "1063.npz": "54228bc1b40db7cc02c9d500df6aa142b4ffd9bf6cf1b3e4a8aa43854b7aa78b",
+          "apart-1063.jsonl": "7f7e1f5281f5d4f92c4b974b7a752ac6f4e9061cbd71b5d7e3e32b6ef1424b58",
+          "apart-1063.npz": "332858edf681c4f0ab10fc6aea9cb0ef4a84971c8ddd8cec32025fe861cab937",
+          "apart-1063.safetensors": "e1f3114631e9378c955b59fa2ba09941ff83985926bc047ad191ff38c1029f5b"
+        },
+        "measurements": 110430,
+        "mode": "apart",
+        "seed": 1063,
+        "steps": 384,
+        "successes": 8910,
+        "trace": "f0534b63493cc78a76d0a8b9817ff8764e0d88cc58abc306ec85d6707f4ae419"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "1bfdbda25bfc0b41bab83f8e0550f238d6a5918d96492e2d5259d4dcd7474d2b",
+        "gradient": "1a4f0611b69d7162decb387004397bba086482241b5f7dda8d0c24cf2ce54668",
+        "inputs": {
+          "1063.npz": "54228bc1b40db7cc02c9d500df6aa142b4ffd9bf6cf1b3e4a8aa43854b7aa78b",
+          "paired-1063.jsonl": "303eb5818b4b9c56446d7c63c9aca3f04917e3844c9df3dc6de95585c2516f58",
+          "paired-1063.npz": "a8e78c033ac1c6e3b07c43054c5bddd1d07dd584112c896f47faad9ae01d4ba4",
+          "paired-1063.safetensors": "fc7eec3934fd0a6045c4f21d2ea817b6b5bb8b7aaf2725357b6e5ccdd1b6f202"
+        },
+        "measurements": 110518,
+        "mode": "paired",
+        "seed": 1063,
+        "steps": 384,
+        "successes": 8652,
+        "trace": "cf0f504c144af315423483e2dc13ddf0771e8e4b80b43fddf6f886a7961ce1b6"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "1bfdbda25bfc0b41bab83f8e0550f238d6a5918d96492e2d5259d4dcd7474d2b",
+        "gradient": "dd50b393f631308067d12cd217f63c3bce5ceb7bf2990e3a87ff1a4fe4ac63e2",
+        "inputs": {
+          "1063.npz": "54228bc1b40db7cc02c9d500df6aa142b4ffd9bf6cf1b3e4a8aa43854b7aa78b",
+          "restricted-1063.jsonl": "21893dda5161d07a9fc33a902efea68628f9524f4eb987501c7938cad102ac38",
+          "restricted-1063.npz": "4bdb45f3f31f5632d8f1b36ee5fdf9362bafbb5547cb8553db6514c728822ba8",
+          "restricted-1063.safetensors": "e56e3076395c3d8a9b4c8f9ab360cc9b221f51baba44256e2221d5656aa1dea0"
+        },
+        "measurements": 110521,
+        "mode": "restricted",
+        "seed": 1063,
+        "steps": 384,
+        "successes": 8334,
+        "trace": "a4bd59bfee4bcadfd184f85c6177a051036a8ec5b567949cc28bc3aca3071033"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "db8be3fc80cf80dc171c59be7771cbc4c64f7aa2dd77b203fb01505293698ff9",
+        "gradient": "a156da68e529fe6a25e327735903775cf45888e5239e5f8cbfa6e5eb7d168c65",
+        "inputs": {
+          "1063.npz": "54228bc1b40db7cc02c9d500df6aa142b4ffd9bf6cf1b3e4a8aa43854b7aa78b",
+          "replaced-1063.jsonl": "cdad781f41d18d366ffc207204bec62995713b4c0dbc4a5f6c94deff387e4bca",
+          "replaced-1063.npz": "87cce661852297d858be42af6effdca76f7012f01ef29f9ba358cd55e3402384",
+          "replaced-1063.safetensors": "239c77beafd3eac264a0571821e851ecce5d33d9b16ea7643fc704bd78636ba4"
+        },
+        "measurements": 110457,
+        "mode": "replaced",
+        "seed": 1063,
+        "steps": 384,
+        "successes": 8320,
+        "trace": "199144bb9434e14bfefa9792bfe7836b683ad718e3fbbdb0fe7df0d0114df23c"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "c0d50406c02524151f4707eb7b034fe02195917837541abcb12d10c948bd3db2",
+        "gradient": "5d81dedad87450757ad98282e4f5d6975aa4f98013db4d156668c456d2513136",
+        "inputs": {
+          "1069.npz": "3e0c3bc61b1457c0419505a7ded3d06d42f6b74010c774487967b979ead16512",
+          "together-1069.jsonl": "497c77ce941c1f31f64dfe174e7f3cd83cdcf4de8181009575882f01f13ca1c8",
+          "together-1069.npz": "fab25f2d0536a019f93ab0a2e893f9235c66036cab9824cd11e62fc12d1e0e02",
+          "together-1069.safetensors": "c3d63ef68c450c435951f5a36d11213b0181e818f7e52b94021aaeb2c99f8879"
+        },
+        "measurements": 110512,
+        "mode": "together",
+        "seed": 1069,
+        "steps": 384,
+        "successes": 8622,
+        "trace": "fd716cdee6f3ae9b82dbe8640139f56a293c68efcbe769150b27b2950cf2e62a"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "5160a4f47a31f4503f27e8363b91fcb77b835361153b4eee9eaadf6e21f58807",
+        "gradient": "1b53878a7dd9dea93dabee2c2e257149c43691be5a528e8762fc84bc4fb5b57c",
+        "inputs": {
+          "1069.npz": "3e0c3bc61b1457c0419505a7ded3d06d42f6b74010c774487967b979ead16512",
+          "apart-1069.jsonl": "789db418e428314062ec72f1ee3eeb996207c43bbf978cc9771eccbbf6c7bd02",
+          "apart-1069.npz": "5d133870a2ec5c27768100be76fde3c76071a3cf011c2d5230c6cee1a07c7d4b",
+          "apart-1069.safetensors": "612b90274542a371984c42e0ded9d0452a4c84036c252b7977be2d78069add71"
+        },
+        "measurements": 110452,
+        "mode": "apart",
+        "seed": 1069,
+        "steps": 384,
+        "successes": 8709,
+        "trace": "8c8d9b0dbed92748f0c8a542dcbc15491c506b7d861e6aace90dc8d99e2231d9"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "c0d50406c02524151f4707eb7b034fe02195917837541abcb12d10c948bd3db2",
+        "gradient": "6fbc08e35968640d1325e5e66c509417908e0fa2a5e7e2f95f65ec877a13365a",
+        "inputs": {
+          "1069.npz": "3e0c3bc61b1457c0419505a7ded3d06d42f6b74010c774487967b979ead16512",
+          "paired-1069.jsonl": "d75e03f986b7eb2de6888ae16fd5421fa29d12ac884af41def2c5fbc6830fa49",
+          "paired-1069.npz": "0f3ea6dff316cfabde579fba9133a0ebdecb4d69820a2cef0f850b9d3eca1e10",
+          "paired-1069.safetensors": "5c0d8779e67ceca355b58e48a34d49263a53ac28195cbc135dcf373f17c4c01a"
+        },
+        "measurements": 110526,
+        "mode": "paired",
+        "seed": 1069,
+        "steps": 384,
+        "successes": 9001,
+        "trace": "9fcb7f0402309f1a43d19302413b371157236791daae6890a18a30996f3bbdef"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "c0d50406c02524151f4707eb7b034fe02195917837541abcb12d10c948bd3db2",
+        "gradient": "f5713ed3ee9ad5b92cb13d2eace53a94533c1224cd0e0f8f6992c068d73ec74c",
+        "inputs": {
+          "1069.npz": "3e0c3bc61b1457c0419505a7ded3d06d42f6b74010c774487967b979ead16512",
+          "restricted-1069.jsonl": "b68c58fc647563dbfceab6f80035b0e74bd6652a4e9eb80f49ea16d18389c33a",
+          "restricted-1069.npz": "4317f4d97dc31fef9a72ee87b7546009c0871d5aa41108dd7372c28f6c06275f",
+          "restricted-1069.safetensors": "ffa89e3b2e4ef3700af5f76e033b848dc61d24fd6c64f1952ee8089f50da70c1"
+        },
+        "measurements": 109759,
+        "mode": "restricted",
+        "seed": 1069,
+        "steps": 384,
+        "successes": 7660,
+        "trace": "f4990773a6b7f6ae336370ec2fc95eb351a99d9f298416b256a016193b6e5ae5"
+      },
+      {
+        "episodes": 36864,
+        "exposure": "c230c69da4f9fd59c04cabc80898e4ae047bfec07239d1adf612712989bbcaaa",
+        "gradient": "9331d27973f83a7af77ee5978bdcd890612b27126b6d07f14386846bd0ec758f",
+        "inputs": {
+          "1069.npz": "3e0c3bc61b1457c0419505a7ded3d06d42f6b74010c774487967b979ead16512",
+          "replaced-1069.jsonl": "693d831d1b1f0313971f7ad96e6dc8a1326bc9e826ab3e57cedf218fda179176",
+          "replaced-1069.npz": "929be5410427e25acff4aac510ef00586b55c732c6aaadee6b0371c8a333951c",
+          "replaced-1069.safetensors": "c1ef7b0f901314da37a527177a053c16c9082e00e4fbe4015fba78d1b050a075"
+        },
+        "measurements": 110445,
+        "mode": "replaced",
+        "seed": 1069,
+        "steps": 384,
+        "successes": 8159,
+        "trace": "60276243bb76351ae556b438d6372185c787bbd7e2f0de208b25336be2b03d02"
+      }
+    ],
+    "totals": {
+      "episodes": 2211840,
+      "measurements": 6623285,
+      "steps": 23040,
+      "successes": 500949
+    }
+  },
+  "population": {
+    "census": "aad4eb61034ba26156869ba0520f78f246bddb21be2ce30c5b95859725290962",
+    "population": "0e0ed010bc6c1854fcc9f7a6c229750fe7f2c40619ca2587564a70fd44e6a762",
+    "protocol": "b04edbdb789b95d05c4fca538d3f00e02c28abd4028a8e3f217b2ac4dd318e8e",
+    "representatives": {
+      "replaced_16": {
+        "all_profiles": 5,
+        "any_original": 80,
+        "both_original": 4,
+        "disjoint": 231,
+        "labeled_pairs": 17,
+        "matched": 4,
+        "matched_and_disjoint": 4,
+        "named": 0,
+        "total": 1560
+      },
+      "strict_16": {
+        "all_profiles": 1560,
+        "disjoint": 1560,
+        "labeled_pairs": 1560,
+        "matched": 1560,
+        "matched_and_disjoint": 1560,
+        "named": 0,
+        "total": 1560
+      },
+      "strict_all": {
+        "all_profiles": 3338,
+        "disjoint": 3338,
+        "labeled_pairs": 3338,
+        "matched": 3338,
+        "matched_and_disjoint": 3338,
+        "named": 0,
+        "total": 3338
+      }
+    },
+    "weighted": {
+      "replaced_16": {
+        "all_profiles": 480,
+        "any_original": 8224,
+        "both_original": 416,
+        "disjoint": 22096,
+        "labeled_pairs": 1536,
+        "matched": 416,
+        "matched_and_disjoint": 416,
+        "named": 0,
+        "total": 161280
+      },
+      "strict_16": {
+        "all_profiles": 161280,
+        "disjoint": 161280,
+        "labeled_pairs": 161280,
+        "matched": 161280,
+        "matched_and_disjoint": 161280,
+        "named": 0,
+        "total": 161280
+      },
+      "strict_all": {
+        "all_profiles": 356352,
+        "disjoint": 356352,
+        "labeled_pairs": 356352,
+        "matched": 356352,
+        "matched_and_disjoint": 356352,
+        "named": 0,
+        "total": 356352
+      }
+    }
+  },
+  "tables": {
+    "heldout_bounds": {
+      "full": 0.22085051868516437,
+      "full_fraction": "70681/320040",
+      "full_groups": 139,
+      "full_same": 4608,
+      "oracle": 0.22193788276465443,
+      "oracle_fraction": "10147/45720",
+      "ordered_pairs": 195072,
+      "random": 0.17572053493313336,
+      "random_fraction": "70297/400050",
+      "restricted": 0.1927639253426655,
+      "restricted_fraction": "52879/274320",
+      "restricted_groups": 90,
+      "restricted_same": 195072,
+      "rows": "heldout",
+      "shared": 0.1932742782152231,
+      "shared_fraction": "5891/30480"
+    },
+    "heldout_policies": [
+      {
+        "both": 0.0,
+        "margin": -0.02028194392367621,
+        "opening": 0.1729923342915469,
+        "policy": "entropy",
+        "realized": -0.15295947381577302,
+        "rows": "heldout",
+        "runs": 1,
+        "success": 0.040314804399450066,
+        "switch": 0.0
+      },
+      {
+        "both": 0.045275590551181105,
+        "margin": -0.024356825188518103,
+        "opening": 0.168917453026705,
+        "policy": "step_entropy",
+        "realized": -0.06448532475107278,
+        "rows": "heldout",
+        "runs": 1,
+        "success": 0.1287889534641503,
+        "switch": 0.3085958005249344
+      },
+      {
+        "both": 0.0,
+        "margin": -0.02028194392367621,
+        "opening": 0.1729923342915469,
+        "policy": "last",
+        "realized": -0.04825951443569554,
+        "rows": "heldout",
+        "runs": 1,
+        "success": 0.14501476377952757,
+        "switch": 0.0
+      },
+      {
+        "both": 0.21404199475065616,
+        "margin": -0.006230445152689247,
+        "opening": 0.18704383306253386,
+        "policy": "step_last",
+        "realized": -0.006230445152689247,
+        "rows": "heldout",
+        "runs": 1,
+        "success": 0.18704383306253386,
+        "switch": 0.3775590551181102
+      },
+      {
+        "both": 0.11794619422572178,
+        "margin": -0.018742839436737074,
+        "opening": 0.174531438778486,
+        "policy": "initial",
+        "realized": -0.09983361454818147,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.09344066366704162,
+        "switch": 0.31118766404199477
+      },
+      {
+        "both": 0.08100393700787402,
+        "margin": -0.017133973704675804,
+        "opening": 0.1761403045105473,
+        "policy": "step_initial",
+        "realized": -0.02982566632295963,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.16344861189226348,
+        "switch": 0.3008748906386702
+      },
+      {
+        "both": 0.135498687664042,
+        "margin": -0.01750054680664917,
+        "opening": 0.17577373140857394,
+        "policy": "together",
+        "realized": -0.03630887284922718,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.15696540536599593,
+        "switch": 0.36729002624671914
+      },
+      {
+        "both": 0.48587051618547683,
+        "margin": 0.006235453207237984,
+        "opening": 0.1995097314224611,
+        "policy": "step_together",
+        "realized": 0.006235453207237984,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.1995097314224611,
+        "switch": 0.592661854768154
+      },
+      {
+        "both": 0.11351706036745407,
+        "margin": -0.019153985960088323,
+        "opening": 0.17412029225513478,
+        "policy": "apart",
+        "realized": -0.0321893357080365,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.1610849425071866,
+        "switch": 0.31758530183727035
+      },
+      {
+        "both": 0.5516185476815398,
+        "margin": 0.01013783867294366,
+        "opening": 0.20341211688816677,
+        "policy": "step_apart",
+        "realized": 0.01013783867294366,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.20341211688816677,
+        "switch": 0.641097987751531
+      },
+      {
+        "both": 0.14796587926509186,
+        "margin": -0.01633324480273299,
+        "opening": 0.1769410334124901,
+        "policy": "paired",
+        "realized": -0.027898596008832228,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.16537568220639087,
+        "switch": 0.43684383202099736
+      },
+      {
+        "both": 0.6070647419072616,
+        "margin": 0.012537148134260994,
+        "opening": 0.2058114263494841,
+        "policy": "step_paired",
+        "realized": 0.012537148134260994,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.2058114263494841,
+        "switch": 0.6935804899387576
+      },
+      {
+        "both": 0.0,
+        "margin": -0.018167195246427528,
+        "opening": 0.17510708296879557,
+        "policy": "restricted",
+        "realized": -0.04655934935216431,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.14671492886305879,
+        "switch": 0.0
+      },
+      {
+        "both": 0.2949912510936133,
+        "margin": -0.001167145773444986,
+        "opening": 0.1921071324417781,
+        "policy": "step_restricted",
+        "realized": -0.001167145773444986,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.1921071324417781,
+        "switch": 0.396084864391951
+      },
+      {
+        "both": 0.10711942257217848,
+        "margin": -0.01943598196058826,
+        "opening": 0.17383829625463484,
+        "policy": "replaced",
+        "realized": -0.03281647085780944,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.16045780735741366,
+        "switch": 0.31315616797900264
+      },
+      {
+        "both": 0.6222003499562555,
+        "margin": 0.012597171013345555,
+        "opening": 0.20587144922856865,
+        "policy": "step_replaced",
+        "realized": 0.012597171013345555,
+        "rows": "heldout",
+        "runs": 12,
+        "success": 0.20587144922856865,
+        "switch": 0.7015310586176728
+      }
+    ],
+    "mean_measurements": {
+      "12": {
+        "apart": "6377/2160",
+        "entropy": "3",
+        "initial": "1069/360",
+        "last": "3",
+        "paired": "799/270",
+        "replaced": "6373/2160",
+        "restricted": "797/270",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "809/270",
+        "step_last": "3",
+        "step_paired": "1619/540",
+        "step_replaced": "3233/1080",
+        "step_restricted": "809/270",
+        "step_together": "1619/540",
+        "together": "6377/2160"
+      },
+      "14": {
+        "apart": "16607/5544",
+        "entropy": "3",
+        "initial": "33175/11088",
+        "last": "3",
+        "paired": "33235/11088",
+        "replaced": "16607/5544",
+        "restricted": "691/231",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "3",
+        "step_last": "3",
+        "step_paired": "3",
+        "step_replaced": "3",
+        "step_restricted": "3",
+        "step_together": "3",
+        "together": "8293/2772"
+      },
+      "16": {
+        "apart": "40261/13440",
+        "entropy": "3",
+        "initial": "80527/26880",
+        "last": "3",
+        "paired": "120937/40320",
+        "replaced": "60407/20160",
+        "restricted": "26819/8960",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "120949/40320",
+        "step_last": "3",
+        "step_paired": "3",
+        "step_replaced": "3",
+        "step_restricted": "3",
+        "step_together": "3",
+        "together": "120817/40320"
+      },
+      "18": {
+        "apart": "88745/29592",
+        "entropy": "3",
+        "initial": "2465/822",
+        "last": "3",
+        "paired": "177511/59184",
+        "replaced": "88765/29592",
+        "restricted": "44335/14796",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "88775/29592",
+        "step_last": "3",
+        "step_paired": "3",
+        "step_replaced": "3",
+        "step_restricted": "3",
+        "step_together": "3",
+        "together": "3287/1096"
+      },
+      "20": {
+        "apart": "3",
+        "entropy": "3",
+        "initial": "3",
+        "last": "3",
+        "paired": "3",
+        "replaced": "3",
+        "restricted": "3",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "3",
+        "step_last": "3",
+        "step_paired": "3",
+        "step_replaced": "3",
+        "step_restricted": "3",
+        "step_together": "3",
+        "together": "3"
+      },
+      "heldout": {
+        "apart": "4604645/1536192",
+        "entropy": "3",
+        "initial": "42635/14224",
+        "last": "3",
+        "paired": "71963/24003",
+        "replaced": "4605121/1536192",
+        "restricted": "143803/48006",
+        "step_apart": "3",
+        "step_entropy": "3",
+        "step_initial": "164585/54864",
+        "step_last": "3",
+        "step_paired": "54863/18288",
+        "step_replaced": "109721/36576",
+        "step_restricted": "27431/9144",
+        "step_together": "54863/18288",
+        "together": "1534667/512064"
+      }
+    },
+    "paired_seed_draws": 20000,
+    "planned": [
+      {
+        "a": "together",
+        "b": "replaced",
+        "by_seed": "0.025235908011498553 -0.021775403074615673 0.0024809398825146878 -0.00449006374203223 -0.0304508811398575 0.0016201099862517276 0.0033886389201349953 -0.011861017372828409 0.007611548556430453 0.01307336582927135 -0.017696225471816013 -0.009045744281964752",
+        "difference": -0.0034924019914177396,
+        "equal": 0,
+        "hi": 0.006888368554625116,
+        "level": 0.9833333333333333,
+        "lo": -0.013821244349664625,
+        "metric": "success",
+        "positive": 6,
+        "primary": 1,
+        "rows": "heldout"
+      },
+      {
+        "a": "together",
+        "b": "apart",
+        "by_seed": "0.009950318710161221 -0.006697600299962497 -0.002605924259467568 -0.008486439195100615 -0.021595738032745893 0.006407011623547065 0.013565491813523317 -0.013453005874265733 0.0032652168478940202 -0.00056399200099988 -0.014910636170478692 -0.01430914885639295",
+        "difference": -0.0041195371411906845,
+        "equal": 0,
+        "hi": 0.003251442528017331,
+        "level": 0.9833333333333333,
+        "lo": -0.011305510639295089,
+        "metric": "success",
+        "positive": 4,
+        "primary": 1,
+        "rows": "heldout"
+      },
+      {
+        "a": "paired",
+        "b": "together",
+        "by_seed": "0.004418197725284345 0.02204411948506435 0.007728721409823752 0.002843394575678032 0.035668978877640284 0.00039213848268965235 0.0031777277840270013 0.004800962379702539 -0.004768153980752421 0.0007342832145981748 -0.0030949256342957254 0.02697787776527935",
+        "difference": 0.008410276840394951,
+        "equal": 0,
+        "hi": 0.017588222479134552,
+        "level": 0.9833333333333333,
+        "lo": 0.0009695001232484828,
+        "metric": "success",
+        "positive": 10,
+        "primary": 1,
+        "rows": "heldout"
+      }
+    ],
+    "rows": {
+      "contrasts": 264,
+      "information": 6,
+      "per_seed": 888,
+      "policies": 96
+    }
+  },
+  "training": {
+    "apart": {
+      "episodes": 442368,
+      "measured": 1324293,
+      "padded": 1327104,
+      "solved": 101609
+    },
+    "paired": {
+      "episodes": 442368,
+      "measured": 1325134,
+      "padded": 1327104,
+      "solved": 103850
+    },
+    "replaced": {
+      "episodes": 442368,
+      "measured": 1325200,
+      "padded": 1327104,
+      "solved": 98317
+    },
+    "restricted": {
+      "episodes": 442368,
+      "measured": 1324023,
+      "padded": 1327104,
+      "solved": 95438
+    },
+    "together": {
+      "episodes": 442368,
+      "measured": 1324635,
+      "padded": 1327104,
+      "solved": 101735
+    }
+  }
+}

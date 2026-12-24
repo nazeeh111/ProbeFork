@@ -1,0 +1,4 @@
+{
+  "aperture": {"domain":"optics","mode":"train","kind":"paired","n":16,"m":6,"budget":3,"count":320,"start":71000000},
+  "signed": {"domain":"optics","mode":"mechanism","kind":"paired","n":16,"m":6,"budget":3,"count":128,"start":72000000}
+}

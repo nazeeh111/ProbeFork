@@ -1,0 +1,271 @@
+\section{Calibrating an unknown instrument before diagnosis}
+\label{app:calibrate}
+
+Which preliminary experiments let an agent learn to choose the right
+opening? Use the family of Appendix~\ref{app:highstarts} at $k\ge3$.
+The agent knows both models, but one unknown arm is fixed throughout.
+A referee independently draws a fresh uniform name for each of $r$
+calibration specimens and then a diagnostic target. Each calibration
+specimen permits up to $b$ readings, after which it is discarded.
+Only the chosen indices and bits are observed. There are no labels,
+resolution signals or cross-specimen budget transfers. The final
+target has its own budget $k+1$. An exact reader with access to the
+instrument grades the resulting transcript. The agent selects measurements.
+It need not name the arm or construct a report.
+
+We distinguish committing to every batch before calibration,
+choosing a fixed batch for each specimen using all past specimens,
+and adapting even within each specimen. Related questions arise in
+active hypothesis testing \citep{naghshvar2013gains,nitinawarat2013controlled}.
+Finite feedback gains between uses of a classical channel have
+precedent \citep[Example 3]{harrow2010feedback}. Holding the
+admissible experiments fixed, feedback can leave the optimal
+binary error exponent unchanged \citep{hayashi2009channel,nitinawarat2013controlled}.
+Our problem has two levels. Adapting within a specimen enlarges
+the set of single-specimen experiments. We give the dominant
+experiment, its exact value for diagnosis and the two distinct
+effects of these kinds of feedback.
+
+\subsection{Translating arm uncertainty into diagnostic loss}
+
+\begin{proposition}\label{prop:arm-risk}
+Let $Z$ be any preliminary information independent of the final name
+conditional on the arm. For any prior on the arm, the drop in optimal
+final certification from withholding the arm given $Z$ equals
+\[
+ \frac{1}{N}\,\E \min\{\Pr(A\mid Z),\Pr(B\mid Z)\}.
+\]
+This remains true if the agent receives the exact counts for each
+next reading at the actual target history, or even learns the arm
+immediately after its first purchase.
+\end{proposition}
+
+\begin{proof}
+The two arms have disjoint optimal openings. Even with perfect
+continuations, every first test loses at least one row on at least
+one arm. The initial count forecasts agree. Conditioning on $Z$
+and averaging over any random choice of first test gives the lower
+bound. Stopping without a test cannot improve it.
+
+Two complete strategies using only indices and readings attain
+$(V_A,V_B-1)$ and $(V_A-1,V_B)$ respectively. Here $V$ is the optimal
+count. For the two small seeds, maximize the sum of both arms'
+counts under a single tree. At a terminal history add the two
+singleton indicators. At each preceding history maximize the sum
+of the two child values over common test choices. Force the opening
+to be $e$ for the first tree and test 3 for the second. On the
+54-row seed also force the next test after $e$ to be 4 on zero
+and 3 on one. The respective count pairs are $(6,4),(5,5)$ at
+$k=3$ and $(8,6),(7,7)$ at $k=4$. The finite check is in
+\file{tools/calibrate} and \file{tools/implicitcheck}.
+
+For $k\ge5$ use the two strategies on the 54-row seed, branching
+on the marker after the routing test as in
+Appendix~\ref{app:highstarts}. Neither used an omitted payload
+coordinate before routing, including tests 1 and 5 when blocks are
+short. Thus every retained pair adds both rows to both counts.
+Only the zero slice continues the seed strategy. Even if a branch
+could certify additional cases, the informed optima and the first-test
+lower bound already bound the sum by $V_A+V_B-1$. This proves the
+claimed counts. Choose the tree corresponding to the more probable
+arm given $Z$.
+\end{proof}
+
+With no side information, equal randomization between the trees
+minimizes the maximum regret across arms at $1/(2N)$. With equal
+priors the formula for a general experiment is
+$(1-\|P_A^Z-P_B^Z\|_{\rm TV})/(2N)$. The conditional independence
+assumption matters. Reusing the target as a calibration specimen
+changes the problem.
+
+\subsection{A most informative raw calibration}
+
+Set $K=2^k$. Write $Y$ for the $k+1$ high bits (tests 3 through
+$k+3$, including $e$), and $f$ for the three low bits. The only
+difference in complete-word counts lies on $f=111$. For each $Y=y$
+there is one extra word on A if $y$ has even parity and on B otherwise.
+The doubletons whose names switch sides contribute no difference.
+All other words are either present once on both arms or absent on both.
+
+Any transcript omitting even one high bit has equal mass under both
+arms. Thus $b\le k$ gives no information, even with arbitrarily many
+independent specimens. The answer changes if the referee supplies
+the counts for each next outcome at the current history, including
+after the last purchase. Through $k-1$ purchases every such forecast
+agrees. Read any $k$ high bits. For every answer the two forecasts
+for the remaining high bit differ by one row per outcome. One specimen
+then suffices for perfect calibration. This interface grants no
+forecasts on hypothetical histories.
+
+For $b=k+1+j$, $0\le j\le3$, read $Y$ first. Among the $j$-subsets
+$J$ of flags, minimize
+\[
+ m_J(y)=\#\{f\ne111:(y,f)\text{ is common and }f_i=1\text{ for all }i\in J\}.
+\]
+Write $m(y)$ for the minimum. Read these flags, retaining $y$ if
+all read one. Pool all other outcomes into a single symbol.
+
+\begin{proposition}\label{prop:calibration-channel}
+This procedure dominates every adaptive experiment of at most $b$
+raw readings per specimen in the sense of \citet{blackwell1953equivalent}.
+Independent repetitions suffice even if later experimental designs
+can depend on earlier transcripts.
+\end{proposition}
+
+\begin{proof}
+In units of rows, the retained symbol has weights $(m(y)+1,m(y))$
+for even $y$ and the reverse for odd $y$. The pooled symbol has
+equal mass. Fix any competing tree. A leaf with unequal mass must
+fix all of $Y$ and have ones at every queried flag. There can be
+at most one such leaf for each $y$, since it must contain the
+hypothetical word $(y,111)$. It has the same signed difference
+as our retained symbol, and at least as much common mass since it
+examines at most $j$ flags. Send that symbol to the leaf. The
+remaining deficits at all leaves are now equal across arms and
+nonnegative. Pool the unused symbols and redistribute them in
+proportion to those deficits, omitting this step for zero residual
+mass. The simulation does not use the arm. It extends to randomized
+trees by first sampling their private randomness, and to successive
+specimens by choosing the simulation given previous results.
+\end{proof}
+
+For a batch chosen before seeing this specimen we may restrict
+attention to all of $Y$ and a fixed $J$. A batch missing a high
+bit gives no information. With fixed $J$ the same channel formula
+holds with $m_J$ in place of $m$. No information is lost by pooling
+failures since each such word has equal mass across arms. For a prior
+with unnormalized weights $u,v$, start the error recursion at
+$C_0(u,v)=\min(u,v)$ and use
+\[
+ C_t(u,v)=\min_M\sum_{(a,b')\in M} C_{t-1}(ua,vb').
+\]
+Here $M$ ranges over allowed channels, listing their output count
+pairs with multiplicity. Normalize by $(u+v)N^r$ at the end. With
+precommitted batches, minimize over sequences outside the sums.
+The order of these channels does not matter.
+
+\subsection{When does adapting within a specimen pay?}
+
+\begin{theorem}\label{thm:calibration-gap}
+With a balanced prior, a positive number $r$ of specimens and a common
+per-specimen budget, adapting within specimens strictly improves on
+feedback between batches precisely when $r\ge2$ and $b\in\{k+2,k+3\}$.
+At fixed $r\ge2$ in these cases the arm-error reduction is
+$\Theta(1/N)$ and the final certification gain is $\Theta(1/N^2)$.
+For two specimens and $k\ge7$ the exact error reductions, multiplied
+by $N^2$, are
+\begin{center}\small
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Additional freedom & $b=k+2$ & $b=k+3$\\
+\midrule
+Choose the second batch after the first & $6$ & $0$\\
+Also adapt within each specimen & $6K-29$ & $4K-28$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+
+\begin{proof}
+One raw observation of $Y$ has total variation $K/N$, the same as
+the full instrument. Thus for one specimen and $b\ge k+1$ the error
+is $(1-K/N)/2$ with either strategy. At $j=0$ or $3$ the dominant
+strategy itself is a batch. With full readings the error after $r$
+specimens is $(1-K/N)^r/2$.
+
+For the two interior budgets the common masses for retained
+signals have identical histograms for either sign. Indeed changing
+$e$ interchanges signs and keeps the available common flags, except
+possibly at $f=000$, excluded by any positive $j$. Let $n_t$ count
+signals \emph{per sign} with common mass at least $t$. For two
+precommitted channels with vectors $n,n'$ the arm error times
+$N^2$ is
+\begin{equation}\label{eq:calib-tail}
+ \tfrac12(N-K)^2+\sum_{t\ge1} n_t n'_t .
+\end{equation}
+All pairs contribute the product of their common masses to the
+overlap. Opposite signs add $\min(m,m')$, since
+$\min((m+1)m',m(m'+1))=mm'+\min(m,m')$.
+Sum by levels, count both sign orders and divide by two. With
+feedback, for each first symbol of mass $m$ one can choose the
+second vector minimizing $\sum_{t=1}^m n'_t$. With full adaptation
+use the pointwise minimum masses at both stages.
+
+For $k\ge7$ and $j=1$ the four tail vectors are
+\begin{center}\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Choice & $n_1$ & $n_2$ & $n_3$\\
+\midrule
+Flag 0 & $K-1$ & $K-7$ & $K-8-H$\\
+Flag 1 & $K-2$ & $K-3$ & $K-6$\\
+Flag 2 & $K-1$ & $K-5$ & $K-8$\\
+After observing $Y$ & $K-3$ & $K-8$ & $K-8-H$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $H=7T$ with $T$ the number of retained pairs.
+The seed's common flag lists after removing 000 are, in order
+of $x$, $\{2,3,4,6\},\{3,6\},\{4\},\{1,2,5\},\{5\},
+\{1,2,4,6\},\{2,3\},\{2,3,4,6\}$.
+
+Outside the seed there are three common words for any single flag,
+except for $H$ deletions at distinct $(x,z)$ with $f=1$. Each
+reduces only the flag-0 count from three to two. For $j=2$ none
+of these deletions affects a tail. There is only $n_1$, equal to
+$K-6$ for the best fixed pair and $K-8$ for the adaptive pair.
+
+For $j=1$ flag 0 minimizes the dot product against each fixed vector.
+Indeed flag 2 is dominated by 0. For flag 1 minus flag 0 the difference
+vector is $(-1,4,H+2)$, giving at least $-K+4(K-7)>0$.
+The best second flag with feedback is 1 for $m=1$ and 0 for $m\ge2$.
+Hence the effective second vector, given by differences of the
+minimum prefix sums, is $(K-2,K-6,K-8-H)$. The same dot-product
+argument selects flag 0 first. Subtracting the respective products
+in~\eqref{eq:calib-tail} gives the displayed reductions.
+
+For $k=3,4,5,6$ count flags by the same rule using the deletions of
+Appendix~\ref{app:highstarts}. The two within-specimen improvements
+times $N^2$ are respectively $(19,4),(97,51),(145,144),(346,432)$.
+The between-batch improvements are $(3,0),(6,0),(12,0),(9,0)$.
+The code in \file{tools/calibrate} records all output weights.
+For example, with 54 possible masks and five preliminary readings
+per specimen, the errors for the three strategies in increasing
+order of flexibility are $1105/2916$, $1102/2916$ and $1083/2916$.
+The last improvement adds only $19/54^3$ to the probability of a
+certified diagnosis on the target.
+
+For $r>2$ follow an optimal batch policy through specimen $r-2$.
+If every one of these batches observed at least one zero flag,
+the posterior remains balanced. This event has positive probability
+since we can assume batches include all of $Y$ and at least one
+flag. In particular it contains the event that every specimen had
+$f=000$. Its probability stays bounded away from zero for fixed
+$r$ as $k$ grows, since all but a vanishing fraction of the
+ordinary high sites have both rows at $f=000$. Adapting within
+the final two trials on this event proves strictness and the
+lower rate. For an upper bound at $k\ge7$, a fixed choice of flag
+0 for $j=1$ or any fixed pair for $j=2$ attains $m(y)$ off the
+seed. Couple the adaptive rule to make that choice whenever
+possible. Its records agree with this batch rule unless a seed
+specimen is drawn, an event of probability at most $54r/N$.
+The final rate follows by Proposition~\ref{prop:arm-risk}.
+\end{proof}
+
+\input{channel-rates}
+
+\paragraph{Implementation.}
+The large instrument stores only the seed and exceptional sites.
+To count a partial assignment, include both readings of $e$ on
+ordinary doubletons unless it is specified, remove exceptions
+and restore isolated seed sites. On the $f=111$ slice any free
+ordinary high bit splits parity evenly. With all fixed, check parity
+directly. This counts a whole cylinder and permits exact uniform
+sampling by conditional rank. A report records fixed bits, their
+values, survivor count and concrete witnesses. The verifier repeats
+the count against the trusted history. At $k=18$ the two shared
+trees cover 3,930,820 rows per arm using 4,603 and 2,499 visited
+nodes respectively. The first certifies $(188,186)$ and the second
+$(187,187)$. Density is low even though adaptive gain over a
+fixed batch is large. These values concern the specified forward
+model. Laboratory calibration errors are outside the result.

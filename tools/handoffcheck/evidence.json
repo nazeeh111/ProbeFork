@@ -1,0 +1,104 @@
+{
+  "accounting": {
+    "3": {
+      "EED-EEX": 0.05560302734375,
+      "ELD-EED": 0.0,
+      "ELD-ELX": 0.0188140869140625,
+      "ELL-LLL": -0.019765218098958332,
+      "ELX-EEX": 0.0367889404296875,
+      "ELX-ELL": 0.015436808268229166,
+      "ELX-LLL": -0.004328409830729167,
+      "ELX-LLX": -0.014368693033854166,
+      "LLX-LLL": 0.010040283203125
+    },
+    "4": {
+      "EED-EEX": 0.0062255859375,
+      "ELD-EED": 0.0029500325520833335,
+      "ELD-ELX": 0.0004984537760416666,
+      "ELL-LLL": 0.029744466145833332,
+      "ELX-EEX": 0.008677164713541666,
+      "ELX-ELL": 0.0022481282552083335,
+      "ELX-LLL": 0.031992594401041664,
+      "ELX-LLX": 0.026997884114583332,
+      "LLX-LLL": 0.004994710286458333
+    },
+    "avg": {
+      "EED-EEX": 0.030914306640625,
+      "ELD-EED": 0.0014750162760416667,
+      "ELD-ELX": 0.009656270345052084,
+      "ELL-LLL": 0.0049896240234375,
+      "ELX-EEX": 0.022733052571614582,
+      "ELX-ELL": 0.00884246826171875,
+      "ELX-LLL": 0.01383209228515625,
+      "ELX-LLX": 0.006314595540364583,
+      "LLX-LLL": 0.007517496744791667
+    }
+  },
+  "episodes": 11534336,
+  "evaluation_sha256": "0e5ce4f812c1b5795b6e26c7895f91ab7aff5212d71a61e8527ebd526937634c",
+  "histories": 412917,
+  "logits": 16745040,
+  "models": 48,
+  "panels": 12,
+  "policies": 176,
+  "primary": [
+    {
+      "budget": 4,
+      "cohort": "aperture",
+      "control": "EED",
+      "difference": 0.0029500325520833335,
+      "high": 0.009360461764865451,
+      "level": 0.9833333333333333,
+      "low": -0.004984537760416667,
+      "method": "ELD",
+      "negative": 3,
+      "planned": 1,
+      "positive": 9,
+      "replicates": 12,
+      "seed_max": 0.01171875,
+      "seed_min": -0.02154541015625,
+      "ties": 0
+    },
+    {
+      "budget": "avg",
+      "cohort": "aperture",
+      "control": "EEX",
+      "difference": 0.022733052571614582,
+      "high": 0.02766505347357856,
+      "level": 0.9833333333333333,
+      "low": 0.01774510277642144,
+      "method": "ELX",
+      "negative": 0,
+      "planned": 1,
+      "positive": 12,
+      "replicates": 12,
+      "seed_max": 0.028045654296875,
+      "seed_min": 0.01287841796875,
+      "ties": 0
+    },
+    {
+      "budget": "avg",
+      "cohort": "aperture",
+      "control": "LLL",
+      "difference": 0.01383209228515625,
+      "high": 0.020892694261338975,
+      "level": 0.9833333333333333,
+      "low": 0.007199605305989583,
+      "method": "ELX",
+      "negative": 0,
+      "planned": 1,
+      "positive": 12,
+      "replicates": 12,
+      "seed_max": 0.027496337890625,
+      "seed_min": 0.002838134765625,
+      "ties": 0
+    }
+  ],
+  "rows": {
+    "contrasts": 135,
+    "differences": 1521,
+    "policies": 198,
+    "seedwise": 1584
+  },
+  "vectors": 348855
+}

@@ -1,0 +1,153 @@
+\section{Even the identities of the fixed successes can match}
+\label{sec:named}
+
+A fault engineer might care which faults a batch diagnoses. Can we predict
+the value of adaptation given \emph{all} such answers? In this section the
+complete rows are distinct. For each named row $i$ let
+\[
+ D_T(i)=\{J\subseteq[m]: n_J(T_{i,J})=1\}.
+\]
+These are sets of test indices. We do not give the corresponding readings.
+In particular, $D_T(i)$ contains every set of examples that singles out
+$i$ if labeled according to $i$, a notion related to teaching sets
+and individual certificate complexity \citep{goldmanteaching,grossman2020}.
+Label each object by its complete word. Then the inclusion-minimal
+members of $D_T(i)$ are exactly its local reducts in the terminology
+of \citet{wroblewski1998}.
+Giving these families fixes the success of every fixed batch under
+\emph{any} weighting of the cases.
+
+\begin{theorem}[Identical fixed successes]\label{thm:named}
+Let $k\ge2$. Consider two binary tables on the same named rows, differing
+in one column, with identical labeled counts through order $k$.
+Require $D_A(i)=D_B(i)$ for every $i$. An adaptive certification difference
+requires at least $k+4$ tests and at least $k+1$ purchases. Both thresholds
+can be attained together, even matching the profile of every batch.
+The best fixed success rate is $3/22$ in both arms and the adaptive rates
+are $4/22$ and $3/22$.
+\end{theorem}
+
+The difference comes from how identifying subsets fit together in
+one tree. At $k=2$ a 22-row example has five unchanged tests and
+one replacement. All 64 batches certify the same names in both
+versions. In particular, tests $2,3,5$ certify exactly rows
+$12,13,18$. With three adaptive purchases, A has a unique
+optimal \emph{set} of four diagnoses. B has sixteen optimal sets
+of three. The two menus therefore disagree about both the number
+and the combinations of cases they can resolve (Figure~\ref{fig:named}).
+Appendix~\ref{app:named-proof} gives the table, a criterion for checking
+the named match, and the proof for every $k$.
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/cases.pdf}
+\caption{\textbf{The same cases can be reached, in different combinations.}
+A large dot means the case is certified. Every fixed triple has the same column
+of dots for both instruments. The middle and right groups display all
+distinct optimal sets with adaptive testing. The 13 omitted rows are
+unreachable with three purchases.}
+\label{fig:named}
+\end{figure}
+
+\paragraph{When must both the value and the opening change?}
+At order two with one test replaced, six tests suffice for either discrepancy separately.
+But under both matches in~\eqref{eq:match} and identical $D_T(i)$,
+all six-test pairs with different optimal counts at three purchases
+admit a common optimal opening. All pairs with disjoint optimal openings
+have equal counts. Seven tests are necessary and sufficient for the two
+effects together (Figure~\ref{fig:starts} and
+Proposition~\ref{prop:joint-opening}). This finite threshold uses
+exhaustive enumeration.
+
+\begin{theorem}[Incompatible optimal starts]\label{thm:starts}
+Impose all the matches of Theorem~\ref{thm:named}, including all
+profiles. At budget $k+1$ the minimum number of tests allowing
+\emph{both} a change in the optimum and disjoint sets of optimal
+first tests is $\max(7,k+4)$ for every $k\ge2$.
+\end{theorem}
+
+The order-two exception above costs one extra test. For $k\ge3$
+we can attain the width bound with a fixed optimum of only two
+cases. A parity lift alone would leave an optimal first test in
+common. Instead, we add pairs whose diagnoses require omitting
+particular triples of tests. The opening must leave those triples
+available to omit later. At width $k+4$ the ratio of adaptive to
+fixed counts can even approach $\binom{k+4}{3}$ in relative terms
+in both arms. This upper bound counts all affordable batches of
+exact size $k+1$. Every adaptive success belongs to at least one.
+In this family the two arms differ by just one diagnosis and
+both success probabilities vanish. See Proposition~\ref{prop:highstarts}
+and Corollary~\ref{cor:highstarts} for the proof.
+
+\paragraph{What if the agent must learn which instrument it has?}
+Draw several unlabeled specimens before diagnosing a fresh target
+on the same unknown instrument. In the higher-order construction
+the best possible loss of final certification from hiding the
+instrument equals the minimum probability of guessing its identity
+incorrectly divided by $N$. No number of independent specimens
+can help with at most $k$ raw readings on each. Yet if the
+simulator also supplies exact next-answer counts, just $k$ readings
+on one specimen reveal the instrument. With raw readings and equal
+priors, adapting tests within a specimen strictly improves over
+choosing each batch using past specimens precisely at budgets
+$k+2$ and $k+3$ with at least two preliminary specimens. The gains
+can be small. Appendix~\ref{app:calibrate} gives the exact comparison.
+
+\paragraph{When is the forecast itself an experiment?}
+Consider just one target with the setting hidden. The reader
+knows the setting but gives no intermediate signals. On a
+different family the two settings have equal individual
+optima. Their raw histories and even their next-answer counts
+agree until the last purchase. Disclosing the counts at that
+point can raise optimal certification from near one half to
+near one, even after excluding all permutations and polarity
+flips as explanations of the difference between the tables.
+A single yes-or-no answer suffices. Appendix~\ref{app:feedback}
+gives the construction and quantifies the value of a noisy
+answer. The hidden-setting task differs from choosing between
+two known instruments.
+
+Even showing which unasked tests could have both outcomes
+can account for the entire gain. Let $x$ be the probability
+gain from this informative mask, and $y$ the further gain from
+displaying actual counts. With distinct full responses,
+$x+4y\le1/2$ at budget $k+1$, and the entire triangle is
+approachable under the strong matches at width $k+4$
+(Theorem~\ref{thm:masks}). Every unused action stays legal.
+The distinction is relevant to benchmarks in which a policy
+sees a mask computed from hidden information.
+
+\subsection{What does it cost to include a case?}
+\label{sec:prices}
+Write $V(S,h)$ for the maximum certified count. Price a constraint by
+subtracting the best count under that constraint from $V$, with price
+$+\infty$ for infeasibility. For each row compute both prices, to certify
+it and to miss it. A row is \emph{impossible} if it cannot be certified,
+\emph{costly} if it can be certified only at positive cost, \emph{optional}
+if both prices vanish, and \emph{mandatory} if every optimum certifies it.
+This compares all count maximizers, irrespective of expenditure ties,
+in the spirit of predictive multiplicity \citep{marx2020}. These marginal
+prices cannot generally be added.
+
+Even an exchange of two responses within an old class can change
+the price of a diagnosis while preserving the full response law.
+Among nine cases with five tests, one configuration can certify
+six cases or five if row 0 must be included. The other certifies
+row 0 in every optimal set of six. This control, excluded from
+the sampled training families, is minimal in rows, tests and
+purchases (Appendix~\ref{app:swap}).
+
+\paragraph{The price of protecting several cases.}
+An exchange can have a larger effect on a list.
+For every $b\ge6$ there are two menus on $N=2^b+4b+1$ rows
+with budget $b+1$ that exchange just two entries of one column. They agree on
+all labeled word frequencies, every $D_T(i)$ and every individual
+inclusion price. Yet protecting the same three feasible diagnoses
+changes the optimal count by at least $N-10b-5$.
+At $N=89$ both optima are 86. Protecting cases 0, 15 and 78
+leaves 49 successes in A and 85 in B.
+With four changed entries we can even make every list shorter
+than $K$ free to protect in both menus, for $K$ of order
+$N/\log N$, while some common feasible list costs almost the
+entire population in one and nothing in the other
+(Theorem~\ref{thm:joint-names} and Appendix~\ref{app:joint-names}).
+These are costs of requiring a list. The unrestricted optima agree.

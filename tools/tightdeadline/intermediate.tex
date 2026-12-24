@@ -1,0 +1,340 @@
+\subsubsection{Approaching the count limit}
+\label{app:deadline-large}
+
+\begin{proposition}\label{prop:deadline-large}
+For every fixed $1/2\le\theta\le2/3$, under all the matches of
+Theorem~\ref{thm:deadline-tight}, there is a sequence with
+\[
+  N/K\to10\theta-2,\qquad V_A/K\to2-\theta,\qquad
+  V_B/K\to2-2\theta,\qquad g/K\to\theta.
+\]
+In particular, the supremum of $g/K$ is $2/3$.
+\end{proposition}
+
+\paragraph{Address types.}
+Use $s,n,d,q,k,K,u$, the two addresses $a,b$, the payload $p$
+with final bit $v$, and the bit $h$ as above. Write
+\[
+        \nu=2-3\theta,\qquad \mu=2\theta-1,\qquad
+        \theta+\nu+\mu=1,\qquad \nu+2\mu=\theta .
+\]
+Use the same $j$. Divide the possible final residues $U_5$
+into three consecutive ranges with limiting proportions
+$\theta,\nu,\mu$ by rounding down the two cut points.
+Call the middle class $\mathcal J$. In the first and last
+classes retain addresses in matched edges $\{x,x'\}$, as
+before requiring both endpoints to have the same class and
+$j$. Denote the retained sets by $\mathcal L,\mathcal W$,
+respectively. All regular addresses are retained in their
+respective classes. Lemma~\ref{lem:deadline-hidden} applies
+to the class and $j$ with product law of these three masses
+and a uniform index, since its proof bounds the error for
+the entire residue vector before applying the label map.
+Rounding and the discarded addresses cost $o(1)$ in expected
+total variation. The labels and type are unchanged by up to
+three flips at a regular address.
+
+On $\mathcal L$ and $\mathcal W$ we use opposite choices
+of the address copy that helps B. A policy gains at most
+the larger of the two corresponding contributions before
+it has read most of the address. After that point we compare
+each transcript to another family of rows at nearly the
+same address.
+
+\paragraph{Sites.}
+Use $q-1$ auxiliary bits and $d+2$ groups of three markers.
+Put P on all $x,p$ as before. Use the D table on $\mathcal L$.
+On $\mathcal W$ use that same table with the two address
+columns exchanged, computing $c,f$ from the generating $x,p$
+before making the exchange. Put no D sites elsewhere.
+Every marker and auxiliary bit on P and D is zero.
+
+For $x\in\mathcal J\cup\mathcal W$, each label $i$ and each
+$v$, make unchanged $\mathrm R_i$ rows with $e=i$, $h=0$
+and own address $x$. Use every auxiliary word $y$ of length
+$q-2$ on $\mathcal J$, padding the last auxiliary test by
+zero. Use every word of length $q-1$ on $\mathcal W$.
+In both types fill the other address and the first $q-1$
+payload bits from the following variant of $Z(y)$.
+
+Put $r=1+\lceil\log_2(d+q-1)\rceil$. Take $r+1$ consecutive
+disjoint majority blocks in $y$, each with the largest odd
+length at most $|y|/(r+1)$, where $|y|$ here denotes length.
+Ignore leftover bits in computing the majorities. For output
+$t$, $0\le t<d+q-1$, use the coefficient vector
+\[
+       (1,\ \operatorname{digits}_{r-1}(t),\ 1\oplus\pi(t))
+\]
+on these majorities over $\mathbb F_2$, using the least
+significant digit first and writing $\pi(t)$ for binary parity.
+Any three vectors are independent as before. Moreover their
+span has even weight, so contains no unit vector. Thus under
+uniform $y$ any three output bits are jointly independent
+of any one majority. They are also jointly independent of
+any one input bit of $y$. Indeed, given the majority of its
+block, the other block majorities are independent of that bit
+and the output triple has the same uniform law for either
+value of the conditioned majority. An unused input bit is
+independent as well. The image size is at most $2^{r+1}$.
+As before, the probability of any majority margin one is
+$o(1)$, so except for this probability all single input
+flips preserve the majorities.
+
+On $\mathcal J$ make marker triple $j(x)$ equal to $111$.
+On $\mathcal W$ use triple $d$ or $d+1$ according to the first
+majority of $y$. All other triples are zero. In particular,
+a fixed marker from either of the last two groups on $\mathcal W$
+is fair and independent of any three output bits of $Z$.
+
+\paragraph{Matches and counts.}
+Within each $\mathrm R_i$ the own address determines the type
+and the other data $y,v$ are observed, so all complete words
+are distinct. Use the same two additions as above. Complete
+D in pairs under toggling $v$ on all payload prefixes present
+on R. Add the $100,110$ marker doubletons for each distinct
+$(a,b,p,\text{active group})$ on R, changed and unchanged
+respectively, with $h$, auxiliary bits and all other marker
+groups zero. The active group is determined by $x$ on
+$\mathcal J$ and by one extra majority bit on $\mathcal W$.
+Thus these additions still cost $O(2^d(d+q))=o(K)$ rows.
+The ordinary intervals from P or D to R contain both marker
+doubletons, and those from a marker site to an opposite color
+contain the required opposite doubleton as before. This gives
+all named matches. Only P changes labeled counts, with
+cancellation by any missing address or payload position.
+On batches determining all P positions, toggle $v$ on
+prefixes present on R and swap $e$ counts on other prefixes
+as before. Neither the choice of marker triple nor the other
+address on R depends on $v$, so the profile proof is unchanged.
+
+In units of $K$, the limiting masses of P, D and R are
+$1,3(\theta+\mu),\nu+2\mu$ respectively. Their sum is
+$10\theta-2$. To obtain the two lower bounds read $e=i$
+and the own address $x$. On $\mathcal L$ read all $p$,
+giving one success per $f=1$ payload in A. On $\mathcal J$,
+a marker in group $j(x)$ distinguishes P from R, then read
+the first $q-1$ payload bits on P or $y,v$ on R. On
+$\mathcal W$ read $y,v$ directly, which solves all R rows
+with $y\ne0$. Thus both menus recover the limiting R mass
+$\theta$ and the P mass $\nu$ on $\mathcal J$, up to
+$o(K)$ rows. A also recovers limiting mass $\theta$ on
+$\mathcal L$. These give the claimed lower bounds.
+
+\paragraph{Assignment of successes.}
+Fix a nonrepeating deterministic tree in either menu.
+Call the address copy that distinguishes the two $f=1$ rows
+at $e=i$ the preferred copy for $i$. In B this is the other
+address on $\mathcal L$ and the own address on $\mathcal W$.
+In A these choices are reversed. These rules follow by
+exchanging the columns or reversing the P labels in the
+four-row line of the local table.
+
+Use the earlier local restrictions on both types of matched
+edges, discarding edges at irregular endpoints at cost $o(K)$.
+In particular a success requires $f=1$, all payload bits and
+all inactive address indices. The same proof applies because
+the two endpoints in each of the nearby flipped edges have
+the same type and $j$. Apart from paths using $\{h,e\}$
+as their local pair, assign each success to $(i,x,p)$, where
+$x$ is the preferred address. For paths reading $e$, take
+$i$ to be its value. For a path omitting $e$, take the $i$
+whose preferred copy is the first tested at $j$. This
+assignment is injective as above. In fact the only potential
+collision is a P row omitting $e$ and a doubleton member
+reading $e$. All tests on the latter path except $e$ would
+agree on both rows. A success with only one local test must
+be a P row, and the assigned $i$ must be its true $e$ reading.
+It then satisfies $x_j=1-i$ in B and $x_j=i$ in A, independently
+of the edge type.
+
+\paragraph{Early and late charges.}
+For each $i$ run the diagonal simulation with $a=b=x$, the
+given $p$, $e=i$, $h=0$ and all markers and auxiliary bits
+zero. Use independent uniform $x,p$ for probabilities.
+Charge any other-address test for $i$ and any of the first
+$q-1$ payload tests. Count markers, auxiliary tests and
+second copies of indices as extra purchases. Stop upon the
+third charge, before a second extra purchase or when the
+policy stops. Allow this simulation to run past the exposure
+cap $T=\lfloor(1-\delta)d\rfloor$.
+Let $E_{i\ell}$ denote reaching the third charge with
+$\ell=0,1$ extra purchases, now counting \emph{all} extra
+purchases for this subscript. Write $E_{i\ell}^-$ for the
+early part, reaching it before or on the reading of the
+$T$-th distinct address index, and $E_{i\ell}^+$ for the
+late part.
+
+Each assigned success agrees with the diagonal simulation
+through the third charge. A P row agrees on all queried
+ordinary bits, and on $e$ if queried. A doubleton member
+uses $e$ and the preferred copy at $j$, so neither $h$ nor
+the other copy at $j$ is read. In either case all payload
+bits are read and there is at most one extra purchase.
+
+Set aside $O(\delta K)+o(K)$ successes in three steps.
+First handle the pair $\{h,e\}$ as above, using simulations
+with both choices of $h,i$. Second, set aside positions
+whose first reading of $j$ is after $T$ distinct indices.
+For either step the chance to miss $j$ in $T$ exposed
+indices is at most $\delta+o(1)$ by
+Lemma~\ref{lem:deadline-hidden}. Third, set aside positions
+where $j$ is among the charged address indices through the
+earlier of the cap and the third charge. There are at most
+three such indices, so the probability is at most $3/d+o(1)$.
+All these bounds use unrestricted uniform $x,p$, arbitrary
+padding to the cap when necessary and only a constant number
+of simulations. Thus on a remaining position the first
+copy of $j$ is exposed by the cap. On a late position it is
+the own copy, since the other copy would already have
+incurred a charge by the cap.
+
+\paragraph{Early successes.}
+Continue a diagonal simulation up to $T$ distinct indices,
+ignoring stops for charges or extra purchases, and pad if
+needed. This extended transcript records which copy was
+first at each exposed index and determines $E_{i\ell}^-$.
+If $\ell=1$, a doubled index by the event must be inactive,
+since otherwise $j$ was among the first three charged indices.
+So in this case a single local test must suffice and $x_j$
+must take the specified value for the menu and $i$.
+
+First omit the condition $f=1$. Given the extended transcript
+and $p$, each recorded index has probability at most
+$\max(\theta,\mu)/d=\theta/d$ under the product law to be
+$j$ with the type that makes its first copy preferred for
+$i$. The events for different indices are disjoint. When
+$\ell=1$ restrict the sum to recorded indices of the required
+bit value. Their number is at most the total number of that
+bit in $x$, whose expected absolute deviation from $d/2$
+is $O(\sqrt d)$. Averaging the resulting bound and the
+total variation error, the probability of the early event
+together with these necessary conditions is at most
+\[
+                2^{-\ell}\theta\Pr(E_{i\ell}^-)+o(1).
+\]
+This calculation uses an absolute error even for rare events.
+
+Imposing $f=1$ halves this bound up to $o(1)$. Flip the
+first unexposed address index in a fixed ordering. This
+involution preserves the extended transcript and $p$.
+Outside irregular addresses and their partners it also
+preserves the type and $j$. Since $j$ was required to be
+exposed, the flip changes $f$ and preserves every other
+condition just counted. Hence the early successes assigned
+to $i,\ell$ number at most
+\begin{equation}\label{eq:deadline-early}
+              K2^{-\ell}(\theta/2)\Pr(E_{i\ell}^-)+o(K).
+\end{equation}
+
+\paragraph{Late successes.}
+The preferred copy on a remaining late position must be
+the own copy. This forces $\mathcal W$ in B and $\mathcal L$
+in A. Given $x$ and the transcript through the third charge,
+$f$ is still fair by an unread payload bit. For each $i,\ell$
+the late count is therefore at most
+\begin{equation}\label{eq:deadline-late}
+ \tfrac12 K\Pr\{x\in\mathcal W,\ E_{i\ell}^+\}\quad\text{in B},
+ \qquad
+ \tfrac12 K\Pr\{x\in\mathcal L,\ E_{i\ell}^+\}\quad\text{in A}.
+\end{equation}
+
+\paragraph{Matched transcripts and R misses.}
+For each type $\mathcal J,\mathcal W$ simulate the $\mathrm R_i$
+construction with independent uniform $x_R,y,v$, temporarily
+allowing every own address $x_R$. Use the appropriate word
+length for $y$. Keep exactly the transcripts agreeing with
+a counted diagonal event through the third charge. For
+$\mathcal J$ we need only the early events and artificially
+answer all marker tests with zero.
+
+For every fixed counted transcript, this R experiment gives
+at least $2^{-\ell}$ times its diagonal probability. The own
+address queries specify independent fair bits. The at most
+three charges specify independent fair output bits of $Z$.
+A doubled index requires agreement of two independent bits.
+If the one extra purchase is an auxiliary test, its response
+is either zero by padding or a fair bit independent of the
+charges. A marker on $\mathcal W$ is likewise either constant
+zero or fair and independent of these outputs. Thus any one
+extra purchase costs at most a factor of two. For a given
+transcript the next test is determined by the previous answers,
+so these calculations on fixed readings apply to adaptive
+queries.
+
+We need the same comparison restricted to the required type.
+For each fixed counted transcript couple the conditional
+diagonal $x$ and R address $x_R$ as follows. Own queries
+fix equal bits. Positions unread in both copies remain
+independent fair bits in each experiment and can be taken
+identical. This holds also for a marker test, since in
+$\mathcal W$ the active group depends on $y$ alone and
+in the $\mathcal J$ simulation the answer is artificial.
+Only the at most three positions read solely on the other
+address can differ. If $x$ has all block margins greater
+than 16, $x_R$ has the same type and is regular. The total
+probability cost of the exception is $o(1)$, since for
+each transcript the lower comparison uses only $2^{-\ell}$
+times its diagonal weight and we sum over disjoint transcripts.
+Also discard irregular $y$, of unconditional R probability
+$o(1)$.
+
+For $\mathcal J$, the joint probability of a counted early
+event and a test of marker group $j(x_R)$ is at most
+$1/d+o(1)$. Indeed the artificial simulation with side
+information $y,v$ exposes at most $T$ own indices through
+the early event. The set containing the requested marker
+group on this event, empty if there is no such request
+or no event, has size at most one. Apply
+Lemma~\ref{lem:deadline-hidden} to this set, averaging the
+error over all transcripts. Thus outside probability $o(1)$
+the compared R paths are actual policy paths also in this
+type.
+
+For a regular R input, every own bit, every unpadded auxiliary
+bit and $v$ are necessary, since a single flip preserves type,
+markers and all other answers. This requires $k-1$ tests on
+$\mathcal J$ and $k$ on $\mathcal W$, disjoint from the three
+charges. Thus each matched transcript gives a miss.
+There are $K/2$ possible inputs per label before restriction to
+$\mathcal J$, and $K$ before restriction to $\mathcal W$.
+The early events have the product-law probabilities for
+each type up to $o(1)$, by the exposure lemma on the diagonal
+simulation. Hence for each $i,\ell$ early R misses number
+at least
+\[
+       K2^{-\ell}(\nu/2+\mu)\Pr(E_{i\ell}^-)-o(K).
+\]
+Since $\nu/2+\mu=\theta/2$, this covers
+\eqref{eq:deadline-early} up to $o(K)$. Late misses on
+$\mathcal W$ number at least
+\[
+             K2^{-\ell}\Pr\{x\in\mathcal W,\ E_{i\ell}^+\}-o(K).
+\]
+As $2^{-\ell}\ge1/2$, they cover the B term in
+\eqref{eq:deadline-late}. The A term summed over $i,\ell$
+is at most $\theta K+o(K)$, since for each $i$ the events
+are disjoint.
+
+\begin{proof}[Conclusion of the proof of Proposition~\ref{prop:deadline-large}]
+Count all R rows and all P rows on $\mathcal J$ as available
+successes. Subtract the R misses just proved and add the
+successes on the matched edges of $\mathcal L,\mathcal W$.
+The unassigned errors are $O(\delta K)+o(K)$ uniformly over
+policies, including the negligible additional doubletons.
+Taking the upper limit for fixed $\delta$ and then letting
+$\delta$ decrease to zero gives the normalized upper bounds
+$\theta+\nu$ for B and $2\theta+\nu$ for A. These match the
+lower bounds. The count supremum follows at $\theta=2/3$
+by Proposition~\ref{prop:first-deadline}.
+\end{proof}
+
+\paragraph{A finite control.}
+The script in \file{tools/tightdeadline/large.py} checks the
+local choices under both address orientations and the linear
+forms against each majority separately. A reduced construction
+with prescribed labels and a two-bit auxiliary word has 320
+rows after corrections. At six purchases, the prescribed
+strategy certifies 32 on A and 24 on B, yet exact optimization
+gives 56 on each, with identical scores after each forced opening.
+A difference in one policy's performance on matched inputs
+does not establish a separation in optimal values.

@@ -1,0 +1,111 @@
+{
+  "states": 2645,
+  "logits": 15619,
+  "features": 531046,
+  "feature_error": 2.8950827513085642e-08,
+  "logit_error": 1.232511173610007e-05,
+  "choice_disagreements": [],
+  "by_example": [
+    {
+      "example": "fork",
+      "arm": 0,
+      "states": 488
+    },
+    {
+      "example": "fork",
+      "arm": 1,
+      "states": 488
+    },
+    {
+      "example": "crossing",
+      "arm": 0,
+      "states": 303
+    },
+    {
+      "example": "crossing",
+      "arm": 1,
+      "states": 306
+    },
+    {
+      "example": "information",
+      "arm": 0,
+      "states": 60
+    },
+    {
+      "example": "information",
+      "arm": 1,
+      "states": 60
+    },
+    {
+      "example": "regret",
+      "arm": 0,
+      "states": 61
+    },
+    {
+      "example": "regret",
+      "arm": 1,
+      "states": 61
+    },
+    {
+      "example": "feature-tie",
+      "arm": 0,
+      "states": 52
+    },
+    {
+      "example": "feature-tie",
+      "arm": 1,
+      "states": 52
+    },
+    {
+      "example": "same-rows",
+      "arm": 0,
+      "states": 79
+    },
+    {
+      "example": "same-rows",
+      "arm": 1,
+      "states": 79
+    },
+    {
+      "example": "switch",
+      "arm": 0,
+      "states": 60
+    },
+    {
+      "example": "switch",
+      "arm": 1,
+      "states": 60
+    },
+    {
+      "example": "checker",
+      "arm": 0,
+      "states": 60
+    },
+    {
+      "example": "checker",
+      "arm": 1,
+      "states": 60
+    },
+    {
+      "example": "mux",
+      "arm": 0,
+      "states": 78
+    },
+    {
+      "example": "mux",
+      "arm": 1,
+      "states": 78
+    },
+    {
+      "example": "parity",
+      "arm": 0,
+      "states": 79
+    },
+    {
+      "example": "parity",
+      "arm": 1,
+      "states": 81
+    }
+  ],
+  "checkpoint": "a17644dd056359c4022307a54655b53fe25a50b7d0e4163b104f767da77ada7e"
+}

@@ -1,0 +1,82 @@
+\subsection{When the same nominal bit hides a different physical test}
+\label{sec:hardware}
+
+We transferred the frozen policies to simulations of five externally
+authored Verilog designs, a priority encoder \citep{verilogaxis} and
+an exact and approximate implementation each of addition and
+multiplication \citep{evoapprox8b,mrazek2018}. The unmodified
+implementation defines healthy behavior, including any designed
+approximation. We considered each of 523 named signals stuck low or
+high. Equality across all 65,536 inputs and all primary outputs defines
+a complete function class. The five designs have 938 such classes in
+total, including health. Distinct wires can be aliases.
+We checked the translations against source-level simulations and
+equivalence tests (Appendix~\ref{app:hardware}).
+
+For each design draw one healthy and fifteen distinct detectable
+functions per library. Score three and four purchases on seven-test
+menus with an exact reader. Each design contributes 64 ordinary
+single-output menus and 32 matched pairs using parities of outputs.
+These regimes differ in sampling and physical readout.
+Table~\ref{tab:hardware} averages within each design before giving
+the five designs equal weight.
+
+\begin{table}[ht]
+\centering\small
+\caption{Percent certified on simulated open hardware. Below the rule,
+retain the 16 scored truths but require certificates to account for
+every modeled full-function class of that design. An expanded reader
+may include new members of an indistinguishable class.}
+\label{tab:hardware}
+\begin{tabular}{@{}lrr@{}}
+\toprule
+Method & Single output & Matched parity\\
+\midrule
+Initialization & 40.64 & 41.18 \\
+Conventional RL & 56.44 & 62.75 \\
+Paired RL & 57.92 & 63.19 \\
+Best fixed batch & 48.56 & 50.36 \\
+Entropy rollout & 63.00 & 67.34 \\
+Paired selector rollout & 63.29 & 68.36 \\
+Optimal adaptive & 63.62 & 69.35 \\
+\midrule
+Paired RL, old positive report still complete & 9.64 & 8.67 \\
+Paired RL, same purchases, expanded reader & 23.25 & 13.41 \\
+Old optimal policy, expanded reader & 24.78 & 14.18 \\
+Replanned optimum, expanded reader & 41.21 & 28.91 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The advantage of paired over conventional training was again
+inconclusive, $+1.49$ points $[-0.09,3.26]$ and $+0.44$ points
+$[-0.34,1.33]$. These descriptive 95\% intervals resample only the
+twelve paired training seeds. Broadening the required proof while
+holding the hardware, truths and purchases fixed had a much larger
+effect. New rivals that agree on the purchases but differ on an
+unbought test invalidate resolution. New rivals agreeing on all
+seven tests can preserve resolution yet invalidate the old list.
+
+\paragraph{A test of a missing model.}
+Include as a seventeenth possibility the other healthy implementation
+of the same arithmetic operation. In 509 of 512 arithmetic menus we
+found an eighth test of a single output that separates this rival from
+all sixteen declared rows. A different detector compares two output
+bits with a particular pattern. After polarity adjustment it gives
+\emph{the same bit on all seventeen rows}. The seven ordinary
+measurements are unchanged. The extra detector uses more hardware
+and, in 379 of the 509 menus, a different input stimulus.
+
+Couple any sequence of declared truths and all policy coins. An agent
+with only the nominal table and observations sees the same record
+and receives the same score on both instruments, even across episodes.
+No amount of this experience identifies the safer detector.
+On 67 of the 509 menus, even \emph{all eight} bits from the first
+instrument leave the rival indistinguishable from at least one omitted
+fault. The comparator separates it from all named faults of the
+declared design. For example, at adder input $(0,0)$ a particular
+stuck signal gives output 2 and the healthy rival gives 3. Bit one
+alone agrees, but the conjunction of bits zero and one distinguishes
+them. The original seven answers coincide. This is a guarantee for
+one designated rival under a specific finite extension of the fault
+library.

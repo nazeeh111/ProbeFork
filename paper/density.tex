@@ -1,0 +1,178 @@
+\subsubsection{Exact population sizes}
+\label{app:density}
+
+\begin{corollary}\label{cor:density}
+Put $K=2^k$ and let $N_k/K\to\rho$ for positive integers
+$N_k$ and a finite $\rho\ge1$. Allow width at most $k+r(k)$,
+where $r(k)\to\infty$. Under the assumptions of
+Theorem~\ref{thm:deadline-tight}, including every profile match,
+let $G_k$ be the largest difference in optimal counts at population
+$N_k$. Define
+\[
+\begin{split}
+ L(\rho)&=\min\{(\rho-1)/4,\,(2\rho+3)/18,\,2/3\},\\
+ U(\rho)&=\min\{(\rho-1)/4,\,(\rho+1)/8,\,2/3\}.
+\end{split}
+\]
+Writing $I_k=\ind\{N_k\text{ is even}\}$, we have
+\[
+ I_k L(\rho)-o(1) \ \le\ G_k/K\ \le\ I_k U(\rho)+o(1).
+\]
+If profiles are omitted the same bounds hold with $I_k=1$.
+For $1\le\rho\le3$ and $\rho\ge9/2$ the bounds coincide.
+The remaining difference in rate bounds $(U-L)/\rho$
+is at most $1/234$.
+\end{corollary}
+
+\begin{proof}
+For all sufficiently large $k$ the class is nonempty. Use $k+c$
+ordinary bits for a fixed $c$ with $2^c>\rho$. Put
+$\lfloor N_k/2\rfloor$ doubletons at distinct sites including
+words zero and one, reserving word three for an extra singleton
+when needed. Exchange the $e$ readings only at word zero. The
+complete supports agree, and a cell containing zero and three
+also contains one. This proves the mixed-cell condition.
+
+Propositions~\ref{prop:first-deadline} and~\ref{prop:deadline-extra}
+give the three upper bounds. The rate bounds differ most at
+$\rho=13/3$, since $(U-L)/\rho$ equals $(\rho-3)/(72\rho)$
+from $3$ to $13/3$ and $(9-2\rho)/(18\rho)$ from there
+to $9/2$. This also settles the limit at $\rho=1$.
+
+Odd sizes have an additional obstruction. If a smallest unequal
+labeled projection uses $t$ tests, then $t>k$. The difference
+alternates with absolute value $a>0$ on the response cube.
+Writing $\chi$ for its sign and $b_w$ for the second table's counts,
+equality of second moments gives
+\[
+ 0=\sum_w \big[(b_w+a\chi(w))^2-b_w^2\big]
+    =2a\sum_w\chi(w)b_w+2^t a^2.
+\]
+Thus $N_k\equiv\sum_w\chi(w)b_w\equiv0\pmod2$. At odd size
+all labeled laws agree and every common tree has equal leaf sizes.
+
+\paragraph{Three densities suffice.}
+Consider three sequences with the same address and payload
+lengths at each order. The first consists only of the changed
+singletons P, so reading the first address and the payload
+certifies every name. Use the constructions of
+Theorem~\ref{thm:deadline-tight} and
+Proposition~\ref{prop:deadline-large} for the other two.
+For the latter use $q=d$ and the existence argument for the
+permutation list. All three have identical P sites with the
+same readings, padding ordinary tests by zero where needed.
+The limiting triples of population and optimal counts in
+units of $2^k$ are
+\[
+       (1,1,1),\qquad (3,3/2,1),\qquad (9/2,4/3,2/3).
+\]
+The same sequence of primes may be used, taking a diagonal
+subsequence for the last triple. Lemma~\ref{lem:mixture}
+interpolates the first two and separately the last two.
+Their differences in counts give exactly the two increasing
+segments of $L$.
+
+For $\rho>1$ approach $\min\{\rho,9/2\}$ from below with
+strictly interior mixtures. We can therefore choose a finite
+mixed seed of arbitrarily large order $k_0$, writing
+$K_0=2^{k_0}$, with $N_0/K_0<\rho$ and $g_0/K_0$ arbitrarily
+close to $L(\rho)$. Choose a seed with at least one boundary
+slice and at least one ordinary slice of the second family.
+
+\paragraph{Filling to the prescribed size.}
+Fix this seed. Apply the parity lift with $\ell=k-k_0$ new
+shares, giving $t=2^\ell$ copies per name. The difference
+in counts becomes $tg_0$. We will fill to $N_k$ for even
+sizes and to $N_k+1$ for odd sizes when profiles are omitted.
+The deficit from $tN_0$ is even and eventually positive.
+Choose a fixed number of new ordinary tests, called tags,
+more than $(\rho+1)K_0$. Give each old row zero on all
+these tests. This finite addition fits the allowance
+$r(k)$ for all large enough $k$.
+
+Fix a P site on a boundary slice of this mixed seed.
+Use the same ordinary site for every additional name.
+For each tag in turn put a changed doubleton at every setting
+of the $\ell$ new shares, setting this tag to one and all
+other tags to zero. Stop once the deficit is filled. Each
+full tag thus adds $2t$ names, and at most one tag is partial.
+The tags distinguish these sites from the seed and from one
+another.
+
+Every new doubleton contributes equally at both readings of
+the replaced test. Any ordinary cell mixing a new site with
+an unchanged singleton also contains its original P site
+at zero tags, and hence has both required witnesses.
+For profiles, a discrepant batch must observe $e$, every lift
+share and every share used in forming the mixture, since
+only P contributes discrepancies. The new rows occur only
+at one mixture boundary setting, where all the singletons
+change and the two counts at $e$ still interchange.
+
+The seed strategy on A ignores tags. For a fixed setting of
+the $\ell$ shares, all added rows follow at most two paths, so
+they spoil at most $2t$ old successes in total. For B, restrict
+any tree to the seed rows. Its successes there are bounded by
+the lifted B optimum, since the tags are constant. A success on
+a full tag must read all $\ell$ shares and $e$. Otherwise
+toggling one missing bit supplies a competitor on that tag.
+At a fixed setting of these $\ell+1$ bits the full tags can
+be distinguished only by individual tag tests. After the first
+positive tag the tag is known. On the path with all negative
+tag answers at most $k_0$ such purchases can contribute to a
+success, with at most one further tag identified by exclusion.
+Thus at most $2t(k_0+1)$ full-tag successes and at most $2t$
+partial-tag successes are possible.
+
+For odd sizes when profiles are omitted, delete one old
+unchanged R singleton from the second family. Choose an R
+own address outside the set of possible signal addresses,
+which has size $O(d+q)$. The opposite label cannot occur there.
+Deleting this name preserves the labeled matches
+and removes no doubleton witness. Each optimal count changes
+by at most one.
+
+Consequently along the applicable sizes
+\[
+   \liminf G_k/K\ \ge\ g_0/K_0-2(k_0+3)/K_0 .
+\]
+Taking seeds with $k_0\to\infty$ proves the lower bound.
+\end{proof}
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/density.pdf}
+\caption{\textbf{How the library size limits the effect of one change.}
+Both panels give bounds on the largest difference in optimal
+certification rates at $k+1$ purchases as $k$ grows, with an
+even number of distinct responses. The shaded region is a gap
+between analytic bounds. No sampled data enter the plot. At
+odd sizes the two instruments have equal optimal rates.}
+\label{fig:density}
+\end{figure}
+
+\paragraph{How much is exposed at odd size?}
+One can recover even more directly from means alone. Let $h(x)$
+be a histogram on binary words, possibly with repetitions.
+Let $B_J$ be the sum of squares of the cell sizes for $J$, or
+$N$ times the mean surviving size for a uniform row.
+For $w_S=\sum_x h(x)(-1)^{\sum_{j\in S}x_j}$, orthogonality gives
+\[
+  2^{|J|}B_J=\sum_{S\subseteq J}w_S^2 .
+\]
+Subset inversion recovers all squared coefficients. Equivalently,
+the batch means count ordered pairs agreeing on specified positions
+and determine the histogram of pair differences. This is the
+two-point reconstruction setting of \citet[Theorem 8]{pebody2016}.
+
+Let $c_j$ count ones on test $j$. The number of rows with odd
+parity on $S$ equals $\sum_{j\in S}c_j$ modulo two, so
+$w_S\equiv N-2\sum_{j\in S}c_j\pmod4$. With odd $N$, the two signs
+of each magnitude have distinct residues. Thus labeled singleton
+counts determine all signs and inversion recovers the entire word
+histogram. If no polarities are given, orient each column with its
+minority answer labeled one using $c_j=(N-|w_{\{j\}}|)/2$.
+The same calculation recovers the histogram up to independent bit
+flips. It does not restore the mapping to physical names.
+The program in \file{tools/oddprofile} implements this calculation
+and checks all odd supports on four bits.

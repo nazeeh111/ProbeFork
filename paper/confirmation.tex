@@ -1,0 +1,78 @@
+\subsubsection{The credit advantage did not replicate}
+\label{app:confirmation}
+
+After seeing the twelve-seed result we fixed a new comparison
+on the same five-test populations. The question is conditional
+on the training cases, evaluation census and optimizer. We varied
+the optimization seed, using every integer from 17001 to 17064,
+and did not pool the results with the earlier runs.
+The protocol and the preflight check are in
+\file{experiments/confirmation} and
+\file{results/confirmation/preflight}. Before these fits, the
+training code reproduced the earlier Together and Paired runs
+at seed 1009, including their traces and final tensors.
+
+Within each seed use the same initial weights and 384 updates
+of 48 pairs. The system, truth, arm order, test permutation and
+independent action noise are common to the three conditions.
+Together and Paired use the same credits as before.
+For Rotated, match the first slot of pair $i$ to the second slot
+of pair $i+D$ modulo 48, reciprocally, with a uniform nonzero
+shift $D$ drawn independently for each update. Subtract half
+of this partner's centered reward. Repeated draws of the same
+system can coincide even after rotation. This control keeps the
+subtraction and changes the alignment.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Fresh optimization runs.}
+The first four columns give final certification by held-out size.
+Final is the planned aggregate, weighting the four sizes by
+ordered pairs. First substitutes optimal continuation after the
+chosen opening. Plan uses one-step rollout. All scores are
+percentages. The final columns total measured tests and CPU
+seconds during training across 64 seeds per condition. Each
+condition used 2,359,296 episodes and 7,077,888 padded actions.}
+\label{tab:confirmation}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+Policy & 12 & 14 & 18 & 20 & Final & First & Plan & Tests & CPU s\\
+\midrule
+\readrows{generated/confirmation}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+We specified two comparisons of direct final certification
+on the same 195,072 held-out pairs. Average uniformly within a
+pair over both arms, every candidate and all 120 tie priorities.
+Use 50,000 common bootstrap resamples of the 64 paired seeds
+and the 1.25 and 98.75 percentiles of each mean difference,
+a Bonferroni choice for two comparisons. The directional
+replication required a positive lower endpoint against Together.
+Evidence for correct alignment required both lower endpoints
+to be positive.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/confirmation.pdf}
+\caption{\textbf{Partner credit across optimization seeds.}
+Each dot compares two final policies at one shared seed.
+Diamonds mark means and bars show paired percentile intervals
+at $98.33\pct$ in the earlier study and $97.5\pct$ in the new
+one. Wins count strictly positive differences. The two fresh
+comparisons share the same Paired runs.}
+\label{fig:confirmation}
+\end{figure}
+
+Neither criterion was met. Paired minus Together was $-0.15$
+percentage points $[-0.44,0.16]$, median $-0.25$, with 26
+positive and 38 negative seeds. Paired minus Rotated was
+$+0.27$ points $[-0.11,0.68]$, median $+0.18$, with 34 positive
+and 30 negative seeds. There were no ties. As a descriptive
+check, recomputing the first mean after omitting each seed
+in turn gave values between $-0.195$ and $-0.117$ points.
+The fixed-population mean is close to zero compared with the
+earlier estimate. The intervals do not establish equivalence
+between credit rules.

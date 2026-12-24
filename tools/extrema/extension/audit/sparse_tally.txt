@@ -1,0 +1,8 @@
+signed changes 13698
+orbits 71
+changed 4 pairs 14633352 unequal 439040 380160 0 0 0 0 0 0
+changed 6 pairs 1224288 unequal 16896 19968 29952 29952 29952 29952 29952 29952
+changed 8 pairs 3348900 unequal 34816 34816 34816 34816 34816 34816 34816 34816
+changed 10 pairs 284256 unequal 0 0 0 0 0 0 0 0
+changed 12 pairs 100080 unequal 0 0 0 0 0 0 0 0
+ordered total 19590876

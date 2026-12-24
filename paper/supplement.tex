@@ -1,0 +1,160 @@
+\section{Two ways to report from evidence}\label{app:reader}
+
+The main experiments use the exact proof constructor. We also train supervised
+readers that predict both a candidate set and the verdict. A claim of unresolved
+status receives the first test separating the \emph{proposed} set if one exists.
+All other verification is unchanged.
+
+\paragraph{Training.}
+For each numerical training seed train a reader for 480 Adam updates of 64
+transcripts. Cycle through the four arms of the circuit training pool.
+Sample a uniform row and a random subset of measurements without replacement.
+One in five batches uses the full menu. Otherwise sample the number of
+measurements uniformly from zero through four. For each ordered pair of
+candidates $i,j$, the four inputs are $x_i,x_j,y_{ij},\ind\{i=j\}$, where
+$x_i$ is the number of contradictions to the readings divided by the total
+menu width $m$, and $y_{ij}$ is Hamming distance on the full predictions
+divided by $m$. The loss sums binary cross-entropy on membership and
+three-class cross-entropy on the verdict. Use the final checkpoint.
+
+The general reader uses a shared two-layer pair embedding of widths 16 and 12,
+mean and maximum over $j$, then a 24-unit hidden layer with a linear membership
+head. For the verdict, pool the candidate vectors using mean and maximum,
+then use a 24-unit hidden layer with three output logits. Hidden activations
+use SiLU. A positive membership logit includes a row. Fit a separate temperature
+per seed on 5,120 validation examples, using 81 logarithmically spaced values
+in $[0.25,4]$ and minimum negative log likelihood \citep{guo}.
+We report the sum of squared errors for the three probabilities \citep{brier}
+and expected calibration error of the winning probability with ten equal-width
+bins. Calibration of verdict probabilities does not establish correctness of
+a supplied witness.
+
+\paragraph{A checkable architecture.}
+After seeing errors from the general reader, we replaced pooling by an explicit
+logical structure with four trainable scalars $(a,b,c,d)$ and the same data,
+objective and update budget. Let
+\begin{align*}
+ u_i&=6(a-8b x_i), &v_{ij}&=6(8c y_{ij}-d),\\
+ M&=\max_{i\ne j}\min(u_i,u_j), &
+ D&=\max_{i\ne j}\min(u_i,u_j,v_{ij}).
+\end{align*}
+Use $u_i$ as membership logits and $(-M,\min(M,-D),D)$ for the three
+verdicts in the order of Section~\ref{sec:objects}. If
+\[
+ a>0,\quad d>0,\quad 8b>ma,\quad 8c>md,
+\]
+the reader is correct under exact arithmetic for every realizable transcript
+on a binary table of width $m>0$ with at least two candidates. Indeed, a nonzero
+normalized discrepancy is at least $1/m$. The signs of $u$ and $v$ therefore
+recognize exactly the survivors and exactly the distinct signatures.
+$M>0$ means two rows survive and $D>0$ means two survivors have different
+signatures. Exactly one verdict logit is positive and has the correct label.
+The inequalities can be tested on the exact rational values of the exported
+binary weights. Floating-point replay remains a separate test. This architecture
+builds in most of the desired solution. The exact interpreter needs no training.
+
+\section{Supplemental policies}\label{app:language}
+
+\paragraph{Text scoring.}
+We asked SmolLM2-135M-Instruct and Qwen3-0.6B \citep{smollm2,qwen3}
+about a candidate measurement. For example, the basic input is
+\begin{quote}\small\ttfamily\raggedright
+Will this binary probe help identify a single class before the budget runs out?
+Answer Yes or No.\\
+Probes left including this one: 3\\
+Remaining classes by outcome: 4 or 12\\
+Answer:
+\end{quote}
+The action score is the next-token logit for \texttt{\textvisiblespace Yes}
+minus that for \texttt{\textvisiblespace No}. The two branch counts are
+sorted numbers of distinct surviving signatures. A second version adds the
+total number of redundant informative follow-up cuts across the two hypothetical
+branches, capped at three. This is computed without an optimal action label.
+A pilot and development data informed this choice. It gives the scorer access
+to some higher-order information. The shorter input cannot change across
+matched roots.
+
+Use a rank-eight update to the final feed-forward down projection only,
+with 16,896 and 32,768 trainable scalars respectively. For each prompt cache
+the final token's residual $h$ after that projection, its input $z$, the final
+RMS normalization weights and the two output vectors. At each step compute
+$h+BAz$, normalize and score the two tokens. This is algebraically the
+updated model's final computation on the cached input. The cache uses
+dequantized float32 weights from Q4\_1 and Q4\_K\_M checkpoints. It need not
+match a native quantized kernel exactly. Each model has 256 basic and 1,024
+extended prompts, covering budgets one through four and up to sixteen rows.
+The large-panel cohort is excluded. There is no free-form response. Use all
+twelve seeds and the same paired and conventional schedules, plus the unmodified
+logits of both pretrained models. The exact filter still supplies the report.
+
+\paragraph{Off-the-shelf integration.}
+One 8,192-step masked PPO run \citep{ppo,sb3} on the verdict interface
+exposed an abstention failure. The initial policy earned eight positive rewards
+on 192 evaluation episodes. After training it immediately stopped unresolved
+on all 192. This illustrates a local solution with zero reward. Its action
+space, observation encoding and compute differ from those of the primary
+selectors. No algorithm ranking follows from this integration test.
+
+\section{Experiments on archived measurements}\label{app:recordings}
+
+Airfoil Self-Noise \citep{airfoil} contains 1,503 readings grouped into 106
+configurations. We used the 80 configurations covering ten common frequencies,
+with the ordinary band at 800--2,500 Hz and the additional band at
+3,150--6,300 Hz. Low Resolution Spectrometer \citep{iras} contains 531
+astronomical spectra with 44 blue and 49 red channels. These bands overlap.
+The archive normalizes each full spectrum to a common mean. An added test
+reads the red channels of that same normalized record. Shuffle each source once, form disjoint groups of
+sixteen and discard the three remaining spectra. This gives five and 33 groups
+respectively.
+
+Within a group, place thresholds midway between consecutive distinct observed
+levels. A binary comparator reads either one channel or the difference of two
+channels in one band. Allow all within-band differences for airfoils and adjacent
+channels for spectra. This assumes a difference comparator costs one unit.
+In an initial pilot, absolute airfoil measurements gave no accepted matched
+design in 128 attempts. The pilot used the same 80 eligible configurations.
+The final groups were drawn afresh. We retained absolute measurements in an
+ordinary comparison. Sample four ordinary absolute, four ordinary differential and four
+matched differential designs per group. Average first over the four designs,
+then over groups. The uncertainty calculation resamples whole groups and
+training seeds independently. Five groups give little information about
+sampling uncertainty. Neither a row nor a different threshold on the same
+library is an independent experimental unit.
+
+\section{One possibly incorrect reading}\label{app:error}
+
+The target is the noiseless full response class. Before the episode assign
+weight $9m$ to a clean record and weight one to a flip at each individual test,
+including tests never purchased. Thus any corruption has prior probability
+$0.1$. This is a probability model for planning. A certificate must hold for
+every retained explanation, independently of that prior. Related one-lie
+search games allow different families of questions \citep{ellis2008}.
+Persistent noisy outcomes are also studied for decision trees minimizing
+expected acquisition cost \citep{jia2024noisy}.
+
+Let $Z,O$ contain the rows contradicting respectively zero and one purchased
+bits. Let $U$ be the set of unasked tests. If the next answer agrees with rows
+$A$, set
+\[
+ Z'=Z\cap A,\qquad O'=(O\cap A)\cup(Z\setminus A),\qquad U'=U\setminus\{j\}.
+\]
+All compatible worlds have mass $(9m+|U|)|Z|+|O|$ in unnormalized units.
+A zero-error row still permits a flip in any unasked position. A one-error
+row has spent its error. Child masses sum to the parent mass. Use the Bellman
+recursion of Section~\ref{sec:generate} with this mass, all unasked tests,
+and the requirement that $Z\cup O$ lies in one clean class.
+
+For two possible rows $i,j$ in different classes let $r_i,r_j$ be one on $Z$
+and zero on $O$. There exists a common completion consistent with at most
+one error per row precisely when their distance on $U$ is at most $r_i+r_j$.
+Necessity follows from the triangle inequality. For sufficiency, distribute
+the differing positions between the two error allowances and reproduce
+the already observed prefix. A pair and a full word witness the obstruction
+to guaranteed recovery. This is an existential obstruction. A different
+future record may still resolve the class.
+
+We compare the compressed recursion with an explicit table of equally weighted
+worlds on every twentieth apparatus in each primary domain, including both
+horizons and both refinements. Unit tests also exhaust nonempty supports on
+the three-bit cube. Neither calculation addresses simultaneous multiple errors,
+adaptive instrument faults or new mechanisms entering the library.

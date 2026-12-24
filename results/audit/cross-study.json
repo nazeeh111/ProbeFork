@@ -1,0 +1,30 @@
+{
+  "detectors": 509,
+  "fresh_vs_external": {
+    "fresh": {
+      "families": 320,
+      "overlapping_panel_invariants": 0,
+      "panels": 1280,
+      "same_seed_number": 0
+    },
+    "homometric": {
+      "families": 128,
+      "overlapping_panel_invariants": 0,
+      "panels": 512,
+      "same_seed_number": 64
+    }
+  },
+  "netlist_panels": 960,
+  "netlist_seed_numbers": 480,
+  "stimulus_changed": 379,
+  "stimulus_changed_by_design": {
+    "add8u_0FP": 74,
+    "add8u_5HQ": 49,
+    "mul8u_1JFF": 128,
+    "mul8u_2AC": 128
+  },
+  "stimulus_unchanged_by_design": {
+    "add8u_0FP": 52,
+    "add8u_5HQ": 78
+  }
+}

@@ -1,0 +1,198 @@
+{
+  "pair_optima": {
+    "A-serial": 364,
+    "A-switching": 390,
+    "B-serial": 360,
+    "B-switching": 384
+  },
+  "serial-37": {
+    "training": {
+      "steps": 4096,
+      "completed": 594,
+      "solved": 111,
+      "unfinished_purchases": 2
+    },
+    "regenerated_training_draws": 595,
+    "A": {
+      "initial": 104,
+      "trained": 224,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 85,
+      "trained": 224,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 0,
+    "losses": [],
+    "gains": []
+  },
+  "serial-61": {
+    "training": {
+      "steps": 4096,
+      "completed": 608,
+      "solved": 113,
+      "unfinished_purchases": 3
+    },
+    "regenerated_training_draws": 609,
+    "A": {
+      "initial": 103,
+      "trained": 202,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 117,
+      "trained": 202,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 0,
+    "losses": [],
+    "gains": []
+  },
+  "serial-83": {
+    "training": {
+      "steps": 4096,
+      "completed": 613,
+      "solved": 107,
+      "unfinished_purchases": 3
+    },
+    "regenerated_training_draws": 614,
+    "A": {
+      "initial": 9,
+      "trained": 227,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 13,
+      "trained": 227,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 0,
+    "losses": [],
+    "gains": []
+  },
+  "switching-37": {
+    "training": {
+      "steps": 4096,
+      "completed": 515,
+      "solved": 141,
+      "unfinished_purchases": 6
+    },
+    "regenerated_training_draws": 516,
+    "A": {
+      "initial": 140,
+      "trained": 224,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 71,
+      "trained": 224,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 0,
+    "losses": [],
+    "gains": []
+  },
+  "switching-61": {
+    "training": {
+      "steps": 4096,
+      "completed": 525,
+      "solved": 127,
+      "unfinished_purchases": 0
+    },
+    "regenerated_training_draws": 525,
+    "A": {
+      "initial": 131,
+      "trained": 242,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 94,
+      "trained": 242,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 48,
+    "losses": [
+      293,
+      295,
+      299,
+      302,
+      309,
+      310
+    ],
+    "gains": [
+      317,
+      319,
+      323,
+      326,
+      333,
+      334
+    ]
+  },
+  "switching-83": {
+    "training": {
+      "steps": 4096,
+      "completed": 527,
+      "solved": 119,
+      "unfinished_purchases": 4
+    },
+    "regenerated_training_draws": 528,
+    "A": {
+      "initial": 15,
+      "trained": 240,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "B": {
+      "initial": 10,
+      "trained": 240,
+      "entropy": 300,
+      "trained_uses_5": 576
+    },
+    "changed_sequences": 0,
+    "losses": [],
+    "gains": []
+  },
+  "total_deployments": 20736,
+  "single_pool": {
+    "train_unique": 96,
+    "eval_unique": 48,
+    "exact_overlap": 0
+  },
+  "single_before": {
+    "spent": 477,
+    "unjustified": 122,
+    "return": -121,
+    "valid": 63,
+    "-1": 129,
+    "immediate_refusal": 0,
+    "0": 55,
+    "1": 8,
+    "panels": 47,
+    "unique_pairs": 163,
+    "inputs": 305,
+    "rollouts": 192
+  },
+  "single_after": {
+    "spent": 0,
+    "unjustified": 0,
+    "return": 0,
+    "valid": 192,
+    "0": 192,
+    "immediate_refusal": 192,
+    "panels": 47,
+    "unique_pairs": 163,
+    "inputs": 47,
+    "rollouts": 192
+  }
+}

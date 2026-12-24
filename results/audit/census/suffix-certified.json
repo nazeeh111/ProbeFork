@@ -1,0 +1,22 @@
+{
+  "parameter_replay": true,
+  "candidate_counts": [
+    12,
+    14,
+    16,
+    18,
+    20
+  ],
+  "five_bit_supports": 1995537270,
+  "suffixes_per_size": 255,
+  "decisive_four_word_suffixes": 48,
+  "decisive_five_word_suffixes": 24,
+  "distinct_required_vectors": 50,
+  "trained_certified": 60,
+  "least_trained_logit_gap": "1312145/1048576",
+  "initializations_certified": [
+    127,
+    191,
+    223
+  ]
+}

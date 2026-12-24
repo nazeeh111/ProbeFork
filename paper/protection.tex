@@ -1,0 +1,278 @@
+\section{How much does protecting a list of diagnoses cost?}
+\label{app:joint-names}
+
+Work with distinct complete binary words, a uniform prior and the exact
+reader. The inclusion price of a feasible set of names is the drop in
+the maximum count when all must be certified simultaneously.
+A common incumbent is one rule taking the public menu, required
+names and transcript as input. Its stopping decisions can differ
+between menus on the same sequence of bits.
+
+\begin{theorem}\label{thm:joint-names}
+Let $b\ge6$, $2\le K\le 2^{b-2-\lceil\log_2 b\rceil}$ and $n=2^b$.
+There are two menus on $2n$ named rows with $2b+K$ tests and budget
+$b+1$. One test changes on just four rows. The complete labeled response
+laws and every named fixed success set agree. Both optima are $2n-8$.
+Every list of fewer than $K$ names can be included at zero price in
+either menu. The price of omitting each individual name also agrees.
+The two menus admit the same incumbent success set of
+$2K$ rows. Its normalized inclusion price is zero in B and at least
+\[
+                 1-\frac{4K+12b-4}{n}
+\]
+in A. At the unrestricted optimum, A need sacrifice only two of these
+names. The normalized price difference approaches one even for
+$K=\Theta(n/\log n)$.
+\end{theorem}
+
+\begin{proof}
+First consider a local library of all $b$-bit strings $x$ with budget
+$b$. Write $x_0$ for the low bit and $u_j$ for unit vector $j$.
+Choose $K$ disjoint pairs of centers $(c_i,d_i)$ with all $2K$ suffixes
+at Hamming distance at least three. For example, take binary
+suffixes whose one positions have bitwise XOR zero, indexing positions
+from 1 through $b-1$ \citep{hamming1950}. No change of one or two bits
+preserves this check. At most $\lceil\log_2 b\rceil$ independent
+linear constraints leave at least $2K$ suffixes. The last pair has
+low bit one, all earlier pairs zero. Call centers high and low
+accordingly.
+
+For each pair $i$ supply a version of coordinate zero that is correct
+except at $c_i\oplus u_0$ and $d_i\oplus u_0$, where it gives the
+corresponding center's bit. Say this version omits pair $i$.
+For each suffix coordinate $j$ supply two versions with the same
+rule at $c_i\oplus u_j,d_i\oplus u_j$, omitting the first or last
+pair. Finally supply a marker which reads $x_0$ in every radius-one
+ball about a center. It also reads one at $x\oplus u_0\oplus u_j$
+for each high center $x$ and $j>0$. Elsewhere it reads zero.
+The extra points lie outside all balls by suffix separation.
+
+Every coordinate test loses at least four rows if chosen first.
+It eliminates none of the $b$ unit neighbors of each omitted center.
+No test eliminates more than one such neighbor of a given center.
+Thus each of the two centers finishes with at least one rival in its
+own disjoint ball. The marker first also loses at least four rows.
+Its one side has $2K+4b-4$ rows and the other side has at most $n/2$
+leaves. Their combined count is at most
+$n/2+2K+4b-4\le n-8<n-4$. Here $2K\le n/16$ and
+$4b+4\le7n/16$ for $b\ge6$.
+
+Conversely, start with coordinate zero omitting any pair. After answer
+$a$ use the suffix versions omitting a pair with low bit $1-a$.
+All readings are true bits except that the two altered words at the
+first measurement coincide with their centers. Their suffix readings
+are still correct by disjointness of the balls. Thus exactly four
+rows are lost, and the loss sets for the $K$ choices are disjoint.
+In particular complete words are distinct.
+
+If one member of every pair must be included, the marker is compulsory.
+Relative to an ideal cube in which all readings are their named
+coordinates and the marker is always zero, at most $E=2K+6b-4$
+rows are exceptional. These are the $2K+4(b-1)$ altered neighbors,
+the two high centers and the $2(b-1)$ added marker points.
+Route the ideal cube through the marker-zero subtree of any such
+policy, stopping on any otherwise undefined branch. Each nonempty nominal leaf has at least two words since at
+most $b-1$ coordinate tests remain. An actually certified
+nonexceptional row must have a distinct exceptional companion at
+its nominal leaf. Otherwise another nonexceptional row would follow
+the same path. Hence at most $2E$ rows are certified.
+
+Any subset of centers can itself be the exact success set of a policy.
+Buy the marker. Use the suffix versions omitting the
+opposite low bit, stopping whenever no requested center remains.
+All suffix readings are genuine, and the marker separates each center
+from its suffix twin. If a branch first loses all requested centers
+on coordinate $j$, it contains $x\oplus u_j$ and
+$x\oplus u_j\oplus u_0$ for a center $x$ remaining on the other side.
+Both have the same marker as $x$. Such a stop cannot resolve a
+noncenter. Both marker outcomes initially have at least two rows.
+
+Now take rows $(x,s)$ for $s=0,1$, with all local readings ignoring $s$.
+An additional test $e$ returns $s$ in A. In B reverse it at both copies
+of $c_1$ and both copies of $d_K$. This is a permutation of complete
+words. No fixed batch without $e$ can certify anything. With $e$,
+a name is isolated exactly when its $x$ is isolated by the local
+readings. For either outcome of $e$, the problem contains one copy of
+each $x$. Its optimal count, with or without required names, can be
+optimized separately at budget $b$. Indeed, simulate any global policy
+on the given side by supplying the answer to $e$ for free. Stop after
+$b$ local tests. Every global success must have bought $e$, so this
+simulation preserves all its successes on that side. The reverse
+construction buys $e$ first. This proves the unrestricted count and,
+by the disjoint loss sets, the assertion for all lists shorter than $K$.
+
+For a single name that exchanged words, complementing the entire
+$e$ column permutes the full population and exchanges the two copies
+of its local word. Thus the maximum count subject to missing that
+word is the same for either copy. Other names keep their complete
+words, proving the individual omission claim.
+
+Protect all $(c_i,0)$ and $(d_i,1)$. The marker policy after $e$
+gives precisely this incumbent set on both menus. In A both sides
+must protect one member per pair. Their combined count is at most
+$4E$, while the most that an unrestricted optimizer
+can keep is $2K-2$ of the requested names. The strict marker
+bound forces every optimum on each side to start by omitting a
+pair, and the coordinate-zero schedules attain this count. In B the zero side has no requested member
+of pair one and the one side none of pair $K$. Each can omit the
+vacant pair at no cost. Subtraction and normalization give the bound.
+\end{proof}
+
+This is a control for individual obligations. Exchanging names inside
+old classes is excluded from the sampled training population. The
+finite checks in \file{tools/keepcheck/swapped.py} include a
+$b=6,K=2$ instance with suffixes $0,7,25,30$ on five bits.
+On the two 128-row menus both optima are 120. Full retention permits
+88 and 120 successes respectively.
+
+\subsection{Changing just two entries}
+Fix a list feasible in both menus. When every old word occurs twice,
+one exchange can move at most one
+obligation between the two $e$ sides. The side losing the obligation
+can improve and the other can only deteriorate. The normalized price
+change is therefore at most $1/2$. The bound is sharp asymptotically.
+Protect only the $(c_i,0)$ names above and flip just the two copies of
+$c_1$. In A the zero side must begin with the marker. In B each side
+can avoid one pair. With singletons also permitted among old words,
+even one exchange can change the price by a fraction tending to
+one. The next construction retains complete labeled counts and
+every fixed identifying family and every individual inclusion
+price. Individual omission prices can differ.
+
+Use $b\ge6$, $n=2^b$ and the same local construction with two groups
+of one center each, at words $L=0$ and $H=15$, taking bit zero as
+the low bit. Write $q_j^L,q_j^H$ for the versions omitting respectively
+$L,H$ at bit $j$, and $p$ for the marker. There are $3b$ exceptional
+rows. Add a response word $Z$ with marker zero, bit-zero readings
+$(0,1)$ and both readings at every suffix position equal to the
+corresponding bit of 48. For $j>0$ let $Z_j$ flip only $q_j^L$
+and $Z'_j$ flip both versions of coordinate $j$ relative to $Z$.
+These new words differ from all cube words. Only the two bit-zero
+neighbors of $H,L$ have the same pair $(0,1)$ at bit zero. Neither
+has the specified suffix in the $L$-omitting readings or a suffix
+at distance one from it.
+
+Let $e$ indicate which of the following two banks contains a row.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item The zero bank has $n+1$ rows, the entire cube and $Z$.
+\item The one bank has $4b$ rows, comprising $L,H$, all $H\oplus u_j$,
+all $H\oplus u_j\oplus u_0$ with $j>0$, and
+$Z,Z_j,Z'_j$ for positive $j$.
+\end{itemize}
+Exchange the $e$ answers at $H$ only. To isolate either $H$ copy,
+a fixed batch needs $e$, all suffix tests $q_j^L$ and at least one
+of $q_0^L,p$. Both banks contain the neighbors witnessing necessity.
+The only other cube word with this suffix is $H\oplus u_0$, so the
+conditions suffice. No other naming flag can change.
+
+Protect $L,H$ from the original zero bank and $Z$ from the original
+one bank. At budget $b+1$ a common incumbent starts with $e,p$,
+then reads the suffix as in the preceding proof on the zero side
+of $e$ and always uses $q_j^L$ on the one side. Stop as soon as no
+protected name remains. The added words guarantee two rivals on
+each discarded suffix branch, giving exactly the protected set.
+
+In A the zero-bank centers each need to exclude their full star of
+$b$ neighbors and the opposite-bank copy. Thus any preserving tree
+opens with $e$ or $p$. After $e=0$ it must buy $p$. After $p=0$
+it must buy $e$. Indeed, $L$ still needs $e$ and all suffix tests
+$q_j^H$, while $Z$ needs $e$ and every $q_j^L$ to exclude its
+counterpart and neighbors $Z_j$. Only $b$ purchases remain.
+Hence every unaltered cube row spends two steps before reading
+a nominal coordinate. The preceding nominal-leaf count gives at
+most $6b$ cube successes and $10b+1$ overall.
+
+In B start with $e$. On its zero side use $q_0^H$ and the opposite
+suffix schedule. One center-neighbor collision and at most one
+further collision with $Z$ leave at least $n-3$ successes including
+$L$. The one side can retain $H$ and $Z$ with the incumbent rule.
+This already makes the normalized price difference tend to one.
+
+\paragraph{A single exchange can preserve every individual inclusion price.}
+Write $N=n+4b+1$ for the size of the asymmetric example. Its
+small bank can actually be solved completely with $b$ readings
+after $e$. Read all $q_j^L$ for $j>0$. The resulting suffixes
+are zero for $L$, within distance one of the suffix of $H$,
+or within distance one of that of 48. These three sets are
+disjoint. Each pair in the $H$ group splits on $q_0^L$.
+For the suffix of $Z_j,Z'_j$ use $q_j^H$. This improves B's
+preserving count to at least $N-4$ and the normalized price
+difference to at least $1-(10b+5)/N$.
+
+In fact both exchanged names can be certified together at an
+unrestricted optimum, for every $b\ge6$. First, $N-3$ successes
+including both are attainable. Buy $e$ and solve the small bank
+as above. In the large bank open with $q_5^L$.
+\begin{itemize}
+\setlength\itemsep{1pt}
+\item On zero, read $q_3^L$. If this gives one, read the other
+$b-2$ coordinates with superscript $L$. If it gives zero, use
+superscript $H$. The latter cell consists of the cube with bits
+3 and 5 zero plus 8 and 32. All remaining coordinates there are
+genuine, so only the triple $\{0,8,32\}$ fails.
+\item On one the cell is the cube with bit 5 set, with 32
+replaced by $Z$. Read all $q_i^L$ for $i\notin\{4,5\}$. If the
+answers are all zero, $q_0^H$ distinguishes 48 from $Z$.
+Otherwise finish with $q_4^L$.
+\end{itemize}
+
+A better optimum could lose at most two rows. Opening with $p$
+cannot achieve this, as its zero branch has $n+2$ rows and at
+most $n$ leaves. A coordinate opening omitting $L$ forces
+the large $L$ to fail together with at least one unit neighbor
+or its other copy. Neither is $H$, so both $H$ rows must then
+succeed. An opening omitting $H$ forces both its copies to
+fail, since both banks contain its entire neighborhood. To lose
+only those two, the copies must share a leaf without buying $e$.
+Their last test must distinguish a remaining unit neighbor. Both
+copies of that neighbor would then still be together in the
+sibling leaf, a contradiction.
+
+It remains to check an opening $e$. The large bank has $n+1$
+rows and at most $n$ leaves. It would need exactly one doubleton
+leaf and $n-1$ singletons. A marker opening there gives at most
+$n/2+2b<n-1$ successes. Again omitting $L$ gives the desired
+conclusion. Suppose the first local test is $q_j^H$.
+The $H$ branch has $n/2+1$ cube rows, so $Z$ must be on the
+other side. This excludes $j=0$ and $j\ge6$. For $j=4,5$,
+both centers remain together. To lose only $H$ and one neighbor,
+each remaining test must eliminate one neighbor of each center
+while they are together. Only $p$ can do this. Its two branches
+allow at most $n/4+2b<n/2$ successes, too few.
+
+For $j=1,2,3$ the zero branch consists of the half cube $x_j=0$
+with $H\oplus u_j$ replaced by $Z$. All $n/2$ rows there would
+have to succeed, so every following split must be balanced.
+On the path of $L$ every test must eliminate a remaining unit
+neighbor. Thus it must be $p$ or a version omitting $H$.
+As long as only positions $i\ge6$ have been read and fixed to
+zero since the opening in this bank, at least 32 rows remain.
+The marker has just two ones. Among positions 1 through 5 other
+than $j$, the replacement reverses each bit, preventing balance.
+Eventually $q_0^H$ must be used.
+
+Follow its one branch and continue fixing any newly read
+positions $i\ge6$ to zero. At least 16 rows remain. Both
+versions of each suffix position agree with the ordinary bit
+on the remaining cube rows. Positions 1 through 5 other than
+$j$ are still unbalanced by the replacement, and $j$ is constant.
+The marker has one positive row and $q_0^L$ has just two zero
+rows, $1$ and $Z$. Once the extra positions run out there is
+no balanced split, which is impossible. This finishes the claim.
+
+The exchanged names therefore both have zero inclusion price.
+Every other inclusion price agrees by equality of the complete
+labeled law and the unchanged response word of that name.
+This conclusion concerns inclusion. In the 89-row example
+the two exchanged words cost one and two successes respectively
+to omit.
+
+\paragraph{Finite checks.}
+At $b=6$ the menus each contain 89 rows. The changed rows are 15
+and 66. Requiring rows 0, 15 and 78 permits 49 successes in A and
+85 in B. Both maxima are 86, each requiring one fewer incumbent
+success. At $b=7$ the analogous counts are 58, 153 and 154 respectively.
+These checks are in \file{tools/keepcheck/swapped.py}
+and \file{tools/keepcheck/test_audit.py}. An independent check of
+the asymmetric construction is in \file{tools/check_sparse.py}.

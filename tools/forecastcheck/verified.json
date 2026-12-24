@@ -1,0 +1,500 @@
+{
+  "controls": {
+    "contrast": {
+      "history": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          1
+        ],
+        [
+          6,
+          0
+        ]
+      ],
+      "last_tests": [
+        2,
+        3
+      ]
+    },
+    "rejections": 3,
+    "symbolic_and_physical_pairs": 4
+  },
+  "core-3": {
+    "batches": 32,
+    "conflicting_pairs": 8,
+    "different_above_k": 3,
+    "episodes": 96,
+    "ones": [
+      8,
+      8,
+      4,
+      4,
+      8
+    ],
+    "rows": 16,
+    "values": {
+      "counts": [
+        32,
+        128
+      ],
+      "known": [
+        32,
+        128
+      ],
+      "left": [
+        16,
+        64
+      ],
+      "raw": [
+        16,
+        88
+      ],
+      "right": [
+        16,
+        64
+      ]
+    },
+    "width": 5
+  },
+  "core-4": {
+    "batches": 64,
+    "conflicting_pairs": 16,
+    "different_above_k": 3,
+    "episodes": 192,
+    "ones": [
+      16,
+      16,
+      16,
+      8,
+      8,
+      16
+    ],
+    "rows": 32,
+    "values": {
+      "counts": [
+        64,
+        320
+      ],
+      "known": [
+        64,
+        320
+      ],
+      "left": [
+        32,
+        160
+      ],
+      "raw": [
+        32,
+        208
+      ],
+      "right": [
+        32,
+        160
+      ]
+    },
+    "width": 6
+  },
+  "core-5": {
+    "batches": 128,
+    "conflicting_pairs": 32,
+    "different_above_k": 3,
+    "episodes": 384,
+    "ones": [
+      32,
+      32,
+      32,
+      32,
+      16,
+      16,
+      32
+    ],
+    "rows": 64,
+    "values": {
+      "counts": [
+        128,
+        768
+      ],
+      "known": [
+        128,
+        768
+      ],
+      "left": [
+        64,
+        384
+      ],
+      "raw": [
+        64,
+        480
+      ],
+      "right": [
+        64,
+        384
+      ]
+    },
+    "width": 7
+  },
+  "core-6": {
+    "batches": 256,
+    "conflicting_pairs": 64,
+    "different_above_k": 3,
+    "episodes": 768,
+    "ones": [
+      64,
+      64,
+      64,
+      64,
+      64,
+      32,
+      32,
+      64
+    ],
+    "rows": 128,
+    "values": {
+      "counts": [
+        256,
+        1792
+      ],
+      "known": [
+        256,
+        1792
+      ],
+      "left": [
+        128,
+        896
+      ],
+      "raw": [
+        128,
+        1088
+      ],
+      "right": [
+        128,
+        896
+      ]
+    },
+    "width": 8
+  },
+  "guarded-3": {
+    "batches": 128,
+    "conflicting_pairs": 2,
+    "different_above_k": 12,
+    "episodes": 144,
+    "ones": [
+      11,
+      10,
+      6,
+      4,
+      8,
+      2,
+      11
+    ],
+    "rows": 24,
+    "values": {
+      "counts": [
+        26,
+        190
+      ],
+      "known": [
+        26,
+        190
+      ],
+      "left": [
+        13,
+        95
+      ],
+      "raw": [
+        24,
+        164
+      ],
+      "right": [
+        13,
+        95
+      ]
+    },
+    "width": 7
+  },
+  "guarded-4": {
+    "batches": 256,
+    "conflicting_pairs": 10,
+    "different_above_k": 12,
+    "episodes": 240,
+    "ones": [
+      19,
+      18,
+      16,
+      10,
+      8,
+      8,
+      2,
+      19
+    ],
+    "rows": 40,
+    "values": {
+      "counts": [
+        58,
+        398
+      ],
+      "known": [
+        58,
+        398
+      ],
+      "left": [
+        29,
+        199
+      ],
+      "raw": [
+        44,
+        352
+      ],
+      "right": [
+        29,
+        199
+      ]
+    },
+    "width": 8
+  },
+  "guarded-5": {
+    "batches": 512,
+    "conflicting_pairs": 26,
+    "different_above_k": 12,
+    "episodes": 432,
+    "ones": [
+      35,
+      34,
+      32,
+      32,
+      18,
+      16,
+      8,
+      2,
+      35
+    ],
+    "rows": 72,
+    "values": {
+      "counts": [
+        122,
+        862
+      ],
+      "known": [
+        122,
+        862
+      ],
+      "left": [
+        61,
+        431
+      ],
+      "raw": [
+        80,
+        640
+      ],
+      "right": [
+        61,
+        431
+      ]
+    },
+    "width": 9
+  },
+  "guarded-6": {
+    "batches": 1024,
+    "conflicting_pairs": 58,
+    "different_above_k": 12,
+    "episodes": 816,
+    "ones": [
+      67,
+      66,
+      64,
+      64,
+      64,
+      34,
+      32,
+      8,
+      2,
+      67
+    ],
+    "rows": 136,
+    "values": {
+      "counts": [
+        250,
+        1902
+      ],
+      "known": [
+        250,
+        1902
+      ],
+      "left": [
+        125,
+        951
+      ],
+      "raw": [
+        144,
+        1316
+      ],
+      "right": [
+        125,
+        951
+      ]
+    },
+    "width": 10
+  },
+  "unrestricted": {
+    "classes": 6561,
+    "comparisons": 113724,
+    "finite_orders": [
+      3,
+      18
+    ],
+    "first_inductive_order": 15,
+    "scale": 8192
+  },
+  "wide": {
+    "core-34": {
+      "counts": [
+        68719476736,
+        2405181685760
+      ],
+      "episodes": 42,
+      "known": [
+        68719476736,
+        2405181685760
+      ],
+      "names": 34359738368,
+      "prefix": 28,
+      "raw": [
+        34359738368,
+        2216203124736
+      ]
+    },
+    "core-68": {
+      "counts": [
+        1180591620717411303424,
+        81460821829501379936256
+      ],
+      "episodes": 42,
+      "known": [
+        1180591620717411303424,
+        81460821829501379936256
+      ],
+      "names": 590295810358705651712,
+      "prefix": 62,
+      "raw": [
+        590295810358705651712,
+        78214194872528498851840
+      ]
+    },
+    "core-7": {
+      "counts": [
+        512,
+        4096
+      ],
+      "episodes": 42,
+      "known": [
+        512,
+        4096
+      ],
+      "names": 256,
+      "prefix": 1,
+      "raw": [
+        256,
+        2688
+      ],
+      "unrestricted": {
+        "counts": [
+          512,
+          4096
+        ],
+        "known": [
+          512,
+          4096
+        ],
+        "left": [
+          256,
+          2048
+        ],
+        "raw": [
+          256,
+          2432
+        ],
+        "right": [
+          256,
+          2048
+        ]
+      }
+    },
+    "guarded-34": {
+      "counts": [
+        68719476730,
+        2405181686318
+      ],
+      "episodes": 90,
+      "known": [
+        68719476730,
+        2405181686318
+      ],
+      "names": 34359738376,
+      "prefix": 28,
+      "raw": [
+        34359738384,
+        2216203125412
+      ]
+    },
+    "guarded-68": {
+      "counts": [
+        1180591620717411303418,
+        81460821829501379937358
+      ],
+      "episodes": 90,
+      "known": [
+        1180591620717411303418,
+        81460821829501379937358
+      ],
+      "names": 590295810358705651720,
+      "prefix": 62,
+      "raw": [
+        590295810358705651728,
+        78214194872528498853060
+      ]
+    },
+    "guarded-7": {
+      "counts": [
+        506,
+        4222
+      ],
+      "episodes": 90,
+      "known": [
+        506,
+        4222
+      ],
+      "names": 264,
+      "prefix": 1,
+      "raw": [
+        272,
+        2932
+      ],
+      "unrestricted": {
+        "counts": [
+          506,
+          4222
+        ],
+        "known": [
+          506,
+          4222
+        ],
+        "left": [
+          253,
+          2111
+        ],
+        "raw": [
+          272,
+          2792
+        ],
+        "right": [
+          253,
+          2111
+        ]
+      }
+    }
+  }
+}

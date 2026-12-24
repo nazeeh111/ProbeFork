@@ -1,0 +1,17 @@
+# At which decisions do the transfer gains accrue?
+
+This diagnostic was designed after learning the main results, investigating the last purchase and examining the population of six-test matched instruments. It uses the original [numerical archives](../results/paths). The results have no confirmatory status. No actor is refitted or selected for this analysis.
+
+## Counterfactual
+
+Run a fixed deployed policy through the first $t$ decisions. At every still-active history switch to the exact planner. Keep the candidate library, readings, uniform prior, hard budget and resolution target unchanged. A voluntary stop before this switch is binding. Define $H_t$ as the number certified by this rule. A switch at zero recovers the exact reference, while a switch at the budget gives the original policy. The differences $L_t=H_{t-1}-H_t$ are nonnegative and sum to the gap to optimal certification. At one measurement remaining the planner can do no more than certify the immediate pure children of a split. At two remaining it can choose which such opportunity to create.
+
+For every complete transcript tree, count each visited node once using its whole compatible set. Enforce an identical action or stop for all rows in a node. The lost count at a purchase is the optimal value of its live set less the sum of the two optimal child counts. At a voluntary stop subtract the number already certified. Charge zero on all subsequent stages. Termination after the last action is automatic. Check earlier archives' opening values, terminal survivors, class partitions, reference counts and fixed scores.
+
+## Units and outputs
+
+Use all 76 main archives, all 158 recorded policies per menu, both budgets, every system and all truths. Save integer prefix values per menu and policy. Summarize the original study arms and budgets at the sample weights of the main comparisons. The two stress cohorts additionally have a designated selection budget. Report the results separately by cohort and budget, and at equal budget weight. Use 'first' for loss at depth zero, 'last' for loss at the final decision, and 'middle' for all others together. Report the total and the first, middle and last contributions to the paired versus initialized and paired versus conventional numerical comparisons. Also include comparisons with row entropy, the ordinary-menu control and greedy entropy rollout. Keep the same training seed in each comparison. A classical rule is deterministic.
+
+On the primary optical systems compute descriptive, pointwise 95% percentile intervals with 10,000 resamples, drawing whole optimization seeds and systems independently with replacement, preserving the comparison, arms and budgets. Use NumPy default_rng seed 81281 and the original study's resampling implementation. Do not resample candidate rows or decisions. The gain by stage is the second policy's mean loss minus the first policy's. Its sum must reproduce the archived difference in overall success. Publish all contrasts and individual seed means.
+
+These quantities describe **where the policies give up attainable diagnoses in expectation**, including earlier decisions' effects on which branches the policies visit. They do not measure the effect of training a specific layer, holding all encountered histories fixed, or deploying a new controller. They also do not match the [individual diagnosis analysis](COVERAGE.md), which asks when a named row first becomes impossible.

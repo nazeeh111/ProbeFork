@@ -1,0 +1,82 @@
+{
+  "base": {
+    "core_sizes": [
+      15,
+      16,
+      15,
+      16
+    ],
+    "core_subsets": 256,
+    "perfect_prices": [
+      188,
+      200,
+      211
+    ],
+    "preferred": [
+      6,
+      5,
+      3
+    ],
+    "prefixes": 344
+  },
+  "k2d3": {
+    "erasure_saving_slope": 45,
+    "flip_cost_below_one": 456,
+    "histories": 219,
+    "known": [
+      3,
+      4
+    ],
+    "names": 76,
+    "perfect_cost": 368,
+    "subsets": 2048,
+    "successes": 6
+  },
+  "k2d4": {
+    "erasure_saving_slope": 61,
+    "flip_cost_below_one": 552,
+    "histories": 258,
+    "known": [
+      3,
+      4
+    ],
+    "names": 92,
+    "perfect_cost": 434,
+    "subsets": 4096,
+    "successes": 6
+  },
+  "k3d3": {
+    "erasure_saving_slope": 90,
+    "flip_cost_below_one": 1216,
+    "histories": 1634,
+    "known": [
+      6,
+      8
+    ],
+    "names": 152,
+    "perfect_cost": 780,
+    "subsets": 4096,
+    "successes": 12
+  },
+  "k4d3": {
+    "erasure_saving_slope": 180,
+    "flip_cost_below_one": 3040,
+    "histories": 9943,
+    "known": [
+      12,
+      16
+    ],
+    "names": 304,
+    "perfect_cost": 1648,
+    "subsets": 8192,
+    "successes": 24
+  },
+  "order_one": {
+    "histories": 11,
+    "names": 10,
+    "perfect_cost": 30,
+    "subsets": 32,
+    "successes": 2,
+    "threshold": "4/5"
+  }
+}

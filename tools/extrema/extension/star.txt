@@ -1,0 +1,13 @@
+active core 1 passed
+active core 2 passed
+active core 3 passed
+active core 4 passed
+active core 5 passed
+active core 6 passed
+active core 7 passed
+active core 8 passed
+k 4 N 30 roots [25, 25, 25, 25, 25, 24, 24] [24, 24, 24, 24, 24, 24, 24] fixed 24
+k 5 N 48 roots [43, 43, 43, 43, 43, 43, 42, 42] [42, 42, 42, 42, 42, 42, 42, 42] fixed 42
+k 6 N 82 roots [77, 77, 77, 77, 77, 77, 77, 76, 76] [76, 76, 76, 76, 76, 76, 76, 76, 76] fixed 76
+k 7 N 148 roots [143, 143, 143, 143, 143, 143, 143, 143, 142, 142] [142, 142, 142, 142, 142, 142, 142, 142, 142, 142] fixed 142
+k 8 N 278 roots [273, 273, 273, 273, 273, 273, 273, 273, 273, 272, 272] [272, 272, 272, 272, 272, 272, 272, 272, 272, 272, 272] fixed 272

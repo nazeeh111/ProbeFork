@@ -1,0 +1,106 @@
+{
+  "address_match": {
+    "raw_addresses": 4096,
+    "zero_or_positive_trials": 524288
+  },
+  "adversarial_pivots": {
+    "p": 2053,
+    "Q": 77,
+    "private_min": 1293,
+    "max_collisions": 760
+  },
+  "bank_transcripts": {
+    "answer_patterns": 19972,
+    "overlapping_labels": 3712,
+    "max_ratio": 1.1654257493648879,
+    "max_overlap_ratio": 1.1093385943153018,
+    "bound": 1.6497975308641974
+  },
+  "early_stop": {
+    "full_list": [
+      0,
+      1,
+      2
+    ],
+    "first_hit_lists": [
+      [
+        0
+      ],
+      [
+        0,
+        1
+      ],
+      [
+        0,
+        1,
+        2
+      ],
+      [
+        0,
+        1,
+        2
+      ]
+    ]
+  },
+  "adaptive_bias": {
+    "states": 85140,
+    "optimal_guess_eight_hard": {
+      "0": "257/512",
+      "1": "33151/65536",
+      "2": "8473/16384",
+      "3": "35863/65536"
+    }
+  },
+  "cap_dp": {
+    "AA": {
+      "capped": 16,
+      "pooled": 22
+    },
+    "AB": {
+      "capped": 12,
+      "pooled": 22
+    },
+    "BB": {
+      "capped": 9,
+      "pooled": 22
+    }
+  },
+  "finite_bounds": [
+    {
+      "L": 1024,
+      "p": 65537,
+      "d": 1,
+      "cap_extra": 0,
+      "lower_A_ppt": 999999999883,
+      "upper_B_ppt": 500000004192,
+      "lower_gap_ppt": 499999995692
+    },
+    {
+      "L": 4096,
+      "p": 262147,
+      "d": 2,
+      "cap_extra": 64,
+      "lower_A_ppt": 999999999996,
+      "upper_B_ppt": 250000000081,
+      "lower_gap_ppt": 749999999916
+    },
+    {
+      "L": 9216,
+      "p": 589829,
+      "d": 3,
+      "cap_extra": 192,
+      "lower_A_ppt": 999999999999,
+      "upper_B_ppt": 125000000011,
+      "lower_gap_ppt": 874999999989
+    },
+    {
+      "L": 16384,
+      "p": 1048583,
+      "d": 4,
+      "cap_extra": 384,
+      "lower_A_ppt": 999999999999,
+      "upper_B_ppt": 62500000002,
+      "lower_gap_ppt": 937499999998
+    }
+  ]
+}

@@ -1,0 +1,73 @@
+{
+  "add8u_0FP": {
+    "bench": "ffb80459e6bf79646727798024023548b4f89708104ea086182e7f3e11d388e1",
+    "forces": 86,
+    "inputs": [
+      0,
+      2,
+      257,
+      259,
+      263,
+      287,
+      518,
+      771,
+      1028,
+      1036,
+      1799,
+      2056,
+      3084,
+      3086,
+      3100,
+      3341,
+      3343
+    ],
+    "stream": "6f2f0bba9942ec1f619761c3633a4e034c6be78c9809c92c606936faff5ce72a",
+    "words": 1462
+  },
+  "add8u_5HQ": {
+    "bench": "4f0df1f4c2d85aabeee6e195f9fac5b037471953ccff5450a1cdc49be09782a7",
+    "forces": 38,
+    "inputs": [
+      0,
+      1,
+      2,
+      4,
+      8,
+      259,
+      263,
+      271,
+      1307,
+      3084,
+      3086
+    ],
+    "stream": "233481641cf7704c2bc2a8ae26a40b5ba5af85904d9f8a9f4cb37795f4978eb1",
+    "words": 418
+  },
+  "mul8u_1JFF": {
+    "bench": "69e2d9270c25b0da4cbe73663a1518721b1458a56cc76c82f272945763eae9d4",
+    "forces": 352,
+    "inputs": [
+      0,
+      257,
+      259,
+      1040,
+      1297,
+      1299
+    ],
+    "stream": "368119a29ee7e4ebf0035990b054c451d2346869bd115822392ca4b564b57f05",
+    "words": 2112
+  },
+  "mul8u_2AC": {
+    "bench": "76605892e258fa3e083fb18edcb15afcb79749036747439d3def8e3c632b07dd",
+    "forces": 488,
+    "inputs": [
+      0,
+      257,
+      259,
+      1040,
+      1297
+    ],
+    "stream": "3f87781b70ff1e5dbbdb2f30c57e6a4eb5e3fd8d43206fac80bf3e8c5c49314a",
+    "words": 2440
+  }
+}

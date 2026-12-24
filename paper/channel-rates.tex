@@ -1,0 +1,66 @@
+\paragraph{Unequal priors.}
+That the gain needs two specimens depends on balance. Take prior
+weights $u>v>0$. Relative to always choosing A, a signal favoring
+B with common mass $m$ saves
+$\max\{v-(u-v)m,0\}/((u+v)N)$. For each fixed singleton choice
+$0,1,2$ there is a seed $x$ equal to $4,6,2$ respectively where
+the adaptive mass is zero and the fixed mass is positive.
+For pairs $01,02,12$ take $x=0,3,0$ respectively. Choose $e$
+for the required sign. Thus already on one specimen the gain
+at both interior budgets is at least
+$\min(v,u-v)/((u+v)N)$. Interchanging arms handles the other
+strict prior. The common failure event on earlier batches preserves
+strictness for any finite positive number of specimens.
+
+\paragraph{More than two batches.}
+Return to equal priors. At $j=2$, the fixed pair with the smallest
+$n_1$ dominates all other fixed pairs. To simulate a larger $n_1$,
+add the required common mass from the pooled output to exclusive
+symbols of each sign. Hence feedback between batches never helps.
+At $j=1$, it helps at every $r\ge2$ by using the two-specimen
+improvement after an uninformative prefix. For $k\ge7$ the best
+last flag depends on the odds $t\ge1$ favoring the more probable
+arm. The earlier tails give either flag 0 for $1<t<9/5$ or
+flag 1 for $t>9/5$. Indeed for $3/2<t<2$ their loss difference
+in favor of flag 0, in units of minority prior mass divided
+by $N$, is $-(t-1)+4(2-t)$. The other intervals follow by
+truncating the saving at zero. The additional calculations in
+\file{tools/calibrationcheck/between.md} quantify the impact of
+crossing this threshold.
+
+\paragraph{Error exponents.}
+Fix $k$ and $j\in\{1,2\}$ and let $r$ grow. For a specimen
+experiment $M$ with normalized outcome laws $P_M,Q_M$, put
+$\rho_M=\sum_o\sqrt{P_M(o)Q_M(o)}$. For precommitted batches
+and for feedback between them the best arm-error exponent
+$-\lim_{r\to\infty}r^{-1}\log p_r$ is $-\log\min_J\rho_J$.
+Adapting within specimens strictly increases it to $-\log\rho_*$
+for the dominant experiment $*$.
+
+We give a direct argument allowing one-sided outcomes. Under an
+auxiliary process use the same rule for selecting $M$ but sample
+the next outcome according to
+$R_M(o)=\sqrt{P_M(o)Q_M(o)}/\rho_M$. A common outcome always
+exists. By sign symmetry the log-likelihood increments have
+conditional mean zero and absolute value at most $\log 2$
+on this support. Their sum $S_r$ has
+$\E_R|S_r|\le\sqrt r\log 2$ by orthogonality and Cauchy--Schwarz.
+For the chosen rule with the optimal terminal decision, summing
+the smaller of the two path probabilities gives
+\[
+ 2p_r = \E_R\!\left[e^{-|S_r|/2}\prod_{t=1}^r\rho_{M_t}\right]
+ \ge (\min_M\rho_M)^r e^{-\sqrt r(\log 2)/2}
+\]
+by Jensen's inequality. Repeating a minimizing experiment bounds
+the same quantity above by $(\min_M\rho_M)^r$. Apply this to
+the fixed flag subsets, then to the dominant experiment alone by
+Proposition~\ref{prop:calibration-channel}.
+Finally
+\[
+ N(1-\rho_M)=\sum_y\left(m_M(y)+\tfrac12-
+                \sqrt{m_M(y)(m_M(y)+1)}\right).
+\]
+Each summand decreases strictly with the common mass. Each fixed
+choice has at least one strict excess over the adaptive minimum,
+as in the seed witnesses above. For example, at $j=2$ and $k\ge7$
+the difference $\min_J\rho_J-\rho_*$ is $4(\sqrt{2}-1)/N$.

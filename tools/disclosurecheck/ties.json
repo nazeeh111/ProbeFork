@@ -1,0 +1,75 @@
+{
+  "archive": "d541d20b647a48cf2b71a8a2d1e8c8fcab8afa49e70a24634622857d8c089886",
+  "by_budget": {
+    "3": {
+      "counts": {
+        "archived": 2553,
+        "certified": 5781,
+        "cost": 30214,
+        "lower": 2465,
+        "upper": 2652,
+        "variable_systems": 42
+      },
+      "known": {
+        "archived": 2524,
+        "certified": 5785,
+        "cost": 30194,
+        "lower": 2430,
+        "upper": 2654,
+        "variable_systems": 58
+      },
+      "mask": {
+        "archived": 2566,
+        "certified": 5768,
+        "cost": 30194,
+        "lower": 2458,
+        "upper": 2676,
+        "variable_systems": 48
+      },
+      "raw": {
+        "archived": 2559,
+        "certified": 5707,
+        "cost": 30174,
+        "lower": 2445,
+        "upper": 2675,
+        "variable_systems": 53
+      }
+    },
+    "4": {
+      "counts": {
+        "archived": 5595,
+        "certified": 9767,
+        "cost": 36879,
+        "lower": 5595,
+        "upper": 5595,
+        "variable_systems": 0
+      },
+      "known": {
+        "archived": 5596,
+        "certified": 9772,
+        "cost": 36862,
+        "lower": 5596,
+        "upper": 5596,
+        "variable_systems": 0
+      },
+      "mask": {
+        "archived": 5591,
+        "certified": 9759,
+        "cost": 36886,
+        "lower": 5591,
+        "upper": 5591,
+        "variable_systems": 0
+      },
+      "raw": {
+        "archived": 5527,
+        "certified": 9654,
+        "cost": 37038,
+        "lower": 5527,
+        "upper": 5527,
+        "variable_systems": 0
+      }
+    }
+  },
+  "per_cell": 10240,
+  "systems": 320
+}

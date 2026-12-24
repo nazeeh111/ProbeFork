@@ -1,0 +1,3088 @@
+{
+  "same-rows": {
+    "n": 22,
+    "width": 6,
+    "budget": 3,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        1,
+        5
+      ]
+    ],
+    "batches": 64,
+    "old_classes": 14,
+    "mixed": 44,
+    "fixed": 3,
+    "fixed_sets": [
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "possible": [
+      0,
+      2,
+      3,
+      5,
+      12,
+      13,
+      18,
+      20,
+      21
+    ],
+    "left": {
+      "optimum": 4,
+      "rows": [
+        {
+          "row": 0,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 2,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 14,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 18,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 21,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        }
+      ],
+      "attainable": 53,
+      "optimal_masks": [
+        266276
+      ],
+      "forced": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        4
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    "right": {
+      "optimum": 3,
+      "rows": [
+        {
+          "row": 0,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 2,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 14,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 18,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 21,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        }
+      ],
+      "attainable": 50,
+      "optimal_masks": [
+        13,
+        44,
+        4132,
+        270344,
+        274432,
+        1048585,
+        1048588,
+        1048612,
+        1048616,
+        1060864,
+        1318912,
+        2097157,
+        2097188,
+        3145729,
+        3145732,
+        3145760
+      ],
+      "forced": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        3
+      ]
+    }
+  },
+  "same-rows-seven": {
+    "n": 22,
+    "width": 7,
+    "budget": 3,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        5,
+        6
+      ]
+    ],
+    "batches": 128,
+    "old_classes": 14,
+    "mixed": 84,
+    "fixed": 2,
+    "fixed_sets": [
+      [
+        1,
+        5
+      ],
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        1,
+        2,
+        5
+      ],
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        1,
+        4,
+        5
+      ],
+      [
+        0,
+        4,
+        6
+      ],
+      [
+        1,
+        4,
+        6
+      ],
+      [
+        1,
+        5,
+        6
+      ],
+      [
+        4,
+        5,
+        6
+      ]
+    ],
+    "possible": [
+      0,
+      1,
+      6,
+      7,
+      12,
+      14,
+      16,
+      17,
+      20
+    ],
+    "left": {
+      "optimum": 5,
+      "rows": [
+        {
+          "row": 0,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 7,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 17,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        }
+      ],
+      "attainable": 125,
+      "optimal_masks": [
+        1130626
+      ],
+      "forced": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        5
+      ]
+    },
+    "right": {
+      "optimum": 4,
+      "rows": [
+        {
+          "row": 0,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 7,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 17,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        }
+      ],
+      "attainable": 117,
+      "optimal_masks": [
+        195,
+        4163,
+        4290,
+        65730,
+        81923,
+        81985,
+        82050,
+        82112,
+        131203,
+        131265,
+        135171,
+        135233,
+        135298,
+        135360,
+        196738,
+        196800,
+        1048707,
+        1048769,
+        1052675,
+        1052737,
+        1052802,
+        1052864,
+        1114115,
+        1114177,
+        1114242,
+        1114304
+      ],
+      "forced": [
+        4,
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        4
+      ]
+    }
+  },
+  "same-rows-wide": {
+    "n": 22,
+    "width": 8,
+    "budget": 3,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        1,
+        7
+      ],
+      [
+        0,
+        5,
+        7
+      ]
+    ],
+    "batches": 256,
+    "old_classes": 14,
+    "mixed": 186,
+    "fixed": 3,
+    "fixed_sets": [
+      [
+        0,
+        1,
+        4
+      ],
+      [
+        0,
+        4,
+        5
+      ],
+      [
+        0,
+        4,
+        7
+      ]
+    ],
+    "possible": [
+      0,
+      1,
+      3,
+      6,
+      7,
+      9,
+      12,
+      14,
+      17,
+      19
+    ],
+    "left": {
+      "optimum": 4,
+      "rows": [
+        {
+          "row": 0,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 1,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 7,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 20,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        }
+      ],
+      "attainable": 112,
+      "optimal_masks": [
+        195,
+        579,
+        4289,
+        4290,
+        4673,
+        4674,
+        16577,
+        16961,
+        131139,
+        131203,
+        131649,
+        135233,
+        135234,
+        135240,
+        135297,
+        135298,
+        147521,
+        147585,
+        524355,
+        528449,
+        528450,
+        540737
+      ],
+      "forced": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        4
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        4
+      ]
+    },
+    "right": {
+      "optimum": 5,
+      "rows": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 1,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 7,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 20,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        }
+      ],
+      "attainable": 136,
+      "optimal_masks": [
+        671809
+      ],
+      "forced": [
+        4,
+        4,
+        4,
+        3,
+        4,
+        3,
+        4,
+        5
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        5
+      ]
+    }
+  },
+  "same-rows-narrow": {
+    "n": 22,
+    "width": 6,
+    "budget": 4,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        1,
+        5
+      ]
+    ],
+    "batches": 64,
+    "old_classes": 14,
+    "mixed": 42,
+    "fixed": 9,
+    "fixed_sets": [
+      [
+        0,
+        1,
+        4,
+        5
+      ]
+    ],
+    "possible": [
+      0,
+      1,
+      2,
+      4,
+      5,
+      6,
+      7,
+      8,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      19,
+      20,
+      21
+    ],
+    "left": {
+      "optimum": 12,
+      "rows": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 2,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 5,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 6,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 7,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 8,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 11,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 12,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 14,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 15,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 16,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 17,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 20,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 21,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 2,
+          "minimum_tests": 4
+        }
+      ],
+      "attainable": 74373,
+      "optimal_masks": [
+        2111991,
+        2112983,
+        2144727,
+        2173431,
+        2175479,
+        2176471,
+        2177463,
+        2178503,
+        2194883,
+        2208215,
+        2210247,
+        2226627,
+        2234871,
+        2235863,
+        2239959,
+        2242807,
+        2243799,
+        2259317,
+        2260309,
+        2267607,
+        2275543,
+        2275671,
+        2275735,
+        2292053,
+        2296311,
+        2298359,
+        2299351,
+        2300343,
+        2301383,
+        2303447,
+        2304247,
+        2305479,
+        2306295,
+        2307287,
+        2308279,
+        2309319,
+        2317763,
+        2320757,
+        2321859,
+        2322647,
+        2322677,
+        2322805,
+        2323797,
+        2323907,
+        2324789,
+        2325699,
+        2325827,
+        2325829,
+        2331095,
+        2333127,
+        2339031,
+        2339223,
+        2341063,
+        2341255,
+        2349507,
+        2355541,
+        2357443,
+        2357571,
+        2357573,
+        2357635,
+        2635223,
+        2637143,
+        2652533,
+        2653525,
+        2666967,
+        2668759,
+        2668887,
+        2685269,
+        2713973,
+        2715863,
+        2715893,
+        2716021,
+        2717013,
+        2717123,
+        2718005,
+        2719043,
+        2719045,
+        2748757,
+        2748867,
+        2750659,
+        2750787,
+        2750789,
+        2758103,
+        2760023,
+        2762199,
+        2764119,
+        2766039,
+        2767959,
+        2775413,
+        2776405,
+        2780501,
+        2781399,
+        2781429,
+        2781557,
+        2782549,
+        2782659,
+        2783349,
+        2783541,
+        2784341,
+        2784579,
+        2784581,
+        2789847,
+        2791767,
+        2797783,
+        2797911,
+        2797975,
+        2799703,
+        2799767,
+        2799895,
+        2808149,
+        2816085,
+        2816277,
+        2836853,
+        2838743,
+        2838773,
+        2838901,
+        2839893,
+        2840003,
+        2840885,
+        2841923,
+        2841925,
+        2842839,
+        2842869,
+        2842997,
+        2843989,
+        2844099,
+        2844789,
+        2844981,
+        2846019,
+        2846021,
+        2846837,
+        2847829,
+        2847939,
+        2848821,
+        2849859,
+        2849861,
+        2871637,
+        2871747,
+        2873667,
+        2873669,
+        2879573,
+        2879683,
+        2879765,
+        2879811,
+        2879875,
+        2881603,
+        2881605,
+        2881667,
+        2881795,
+        2881797,
+        3153367,
+        3157463,
+        3158519,
+        3159511,
+        3160503,
+        3161543,
+        3191255,
+        3193047,
+        3193239,
+        3216855,
+        3218887,
+        3219959,
+        3220951,
+        3221943,
+        3222983,
+        3235267,
+        3239363,
+        3256535,
+        3256727,
+        3256775,
+        3258567,
+        3258759,
+        3273155,
+        3274947,
+        3275139,
+        3280343,
+        3281399,
+        3282391,
+        3283383,
+        3284423,
+        3288279,
+        3289335,
+        3290327,
+        3291319,
+        3292359,
+        3304789,
+        3305687,
+        3305717,
+        3305845,
+        3306837,
+        3306947,
+        3307829,
+        3308867,
+        3308869,
+        3314135,
+        3316119,
+        3322071,
+        3322199,
+        3322263,
+        3323991,
+        3324055,
+        3324183,
+        3338581,
+        3340565,
+        3342839,
+        3343831,
+        3344823,
+        3345863,
+        3350775,
+        3351767,
+        3352759,
+        3353799,
+        3362243,
+        3363031,
+        3363061,
+        3363189,
+        3364181,
+        3364291,
+        3365173,
+        3366211,
+        3366213,
+        3367127,
+        3367157,
+        3367285,
+        3368277,
+        3368387,
+        3369269,
+        3370179,
+        3370307,
+        3370309,
+        3379607,
+        3379655,
+        3381639,
+        3387543,
+        3387591,
+        3389575,
+        3398019,
+        3403971,
+        3404053,
+        3404099,
+        3404101,
+        3404163,
+        3405891,
+        3405955,
+        3406083,
+        3406085,
+        3675607,
+        3677527,
+        3679703,
+        3681623,
+        3693909,
+        3698005,
+        3698903,
+        3698933,
+        3699061,
+        3700053,
+        3700163,
+        3701045,
+        3702083,
+        3702085,
+        3715287,
+        3715415,
+        3715479,
+        3717207,
+        3717271,
+        3717399,
+        3731797,
+        3733589,
+        3733781,
+        3756247,
+        3756277,
+        3756405,
+        3757397,
+        3757507,
+        3758389,
+        3759427,
+        3759429,
+        3760343,
+        3760373,
+        3760501,
+        3761493,
+        3761603,
+        3762485,
+        3763523,
+        3763525,
+        3797077,
+        3797187,
+        3797269,
+        3797315,
+        3797317,
+        3797379,
+        3799107,
+        3799109,
+        3799171,
+        3799299,
+        3799301,
+        3802583,
+        3804503,
+        3810519,
+        3812439,
+        3820885,
+        3821783,
+        3821813,
+        3821941,
+        3822933,
+        3823043,
+        3823925,
+        3824963,
+        3824965,
+        3828821,
+        3829877,
+        3830869,
+        3831861,
+        3832901,
+        3838359,
+        3840279,
+        3846231,
+        3846295,
+        3848215,
+        3854677,
+        3856661,
+        3862613,
+        3864597,
+        3883223,
+        3883253,
+        3883381,
+        3884373,
+        3884483,
+        3885365,
+        3886403,
+        3886405,
+        3891317,
+        3892309,
+        3892419,
+        3893301,
+        3894339,
+        3894341,
+        3920149,
+        3920197,
+        3920259,
+        3922179,
+        3922181,
+        3928085,
+        3928131,
+        3928133,
+        3928195,
+        3930115,
+        3930117
+      ],
+      "forced": [
+        12,
+        12,
+        6,
+        10,
+        12,
+        12
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        5,
+        12
+      ]
+    },
+    "right": {
+      "optimum": 13,
+      "rows": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        },
+        {
+          "row": 2,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 5,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 6,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 7,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        },
+        {
+          "row": 8,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 11,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 4
+        },
+        {
+          "row": 12,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 4
+        },
+        {
+          "row": 14,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 15,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 4
+        },
+        {
+          "row": 16,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 17,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 4
+        },
+        {
+          "row": 20,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        },
+        {
+          "row": 21,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 4
+        }
+      ],
+      "attainable": 78529,
+      "optimal_masks": [
+        1751383,
+        1751447,
+        1833283,
+        1833347,
+        2799959,
+        2800023,
+        2881859,
+        2881923,
+        3717463,
+        3717527,
+        3799363,
+        3799427,
+        3848279,
+        3848343,
+        3930179,
+        3930243
+      ],
+      "forced": [
+        13,
+        12,
+        6,
+        10,
+        12,
+        12
+      ],
+      "values": [
+        0,
+        0,
+        2,
+        5,
+        13
+      ]
+    }
+  },
+  "first-six": {
+    "n": 32,
+    "width": 6,
+    "budget": 3,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        1,
+        5
+      ],
+      [
+        0,
+        2,
+        5
+      ],
+      [
+        0,
+        4,
+        5
+      ]
+    ],
+    "batches": 64,
+    "old_classes": 21,
+    "mixed": 68,
+    "fixed": 2,
+    "fixed_sets": [
+      [
+        0,
+        1,
+        3
+      ]
+    ],
+    "possible": [
+      0,
+      2,
+      3,
+      4,
+      20,
+      26,
+      30,
+      31
+    ],
+    "left": {
+      "optimum": 2,
+      "rows": [
+        {
+          "row": 0,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 2,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 22,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 23,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 24,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 25,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 26,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 27,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 28,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 29,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 30,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 31,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        }
+      ],
+      "attainable": 19,
+      "optimal_masks": [
+        9,
+        12,
+        24,
+        67108872,
+        1073741832,
+        2147483649,
+        2147483652,
+        2147483664,
+        2214592512,
+        3221225472
+      ],
+      "forced": [
+        2,
+        2,
+        2,
+        2,
+        1,
+        1
+      ],
+      "values": [
+        0,
+        0,
+        0,
+        2
+      ]
+    },
+    "right": {
+      "optimum": 3,
+      "rows": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 2,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 3,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 4,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 11,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 12,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 13,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 14,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 15,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 22,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 23,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 24,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 25,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 26,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 27,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 28,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 29,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 30,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 31,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        }
+      ],
+      "attainable": 23,
+      "optimal_masks": [
+        67108873,
+        2214592513
+      ],
+      "forced": [
+        3,
+        2,
+        2,
+        2,
+        1,
+        2
+      ],
+      "values": [
+        0,
+        0,
+        0,
+        3
+      ]
+    }
+  },
+  "other-six": {
+    "n": 26,
+    "width": 6,
+    "budget": 3,
+    "first_difference": 3,
+    "changed_next": [
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        3,
+        4,
+        5
+      ]
+    ],
+    "batches": 64,
+    "old_classes": 16,
+    "mixed": 62,
+    "fixed": 2,
+    "fixed_sets": [
+      [
+        0,
+        3,
+        5
+      ],
+      [
+        1,
+        3,
+        5
+      ],
+      [
+        2,
+        3,
+        5
+      ]
+    ],
+    "possible": [
+      0,
+      1,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      17,
+      25
+    ],
+    "left": {
+      "optimum": 4,
+      "rows": [
+        {
+          "row": 0,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 11,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 3
+        },
+        {
+          "row": 12,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 14,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "costly",
+          "solve_loss": 1,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 22,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 23,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 24,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 25,
+          "status": "mandatory",
+          "solve_loss": 0,
+          "miss_loss": 1,
+          "minimum_tests": 2
+        }
+      ],
+      "attainable": 54,
+      "optimal_masks": [
+        33556483
+      ],
+      "forced": [
+        4,
+        3,
+        3,
+        3,
+        3,
+        3
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        4
+      ]
+    },
+    "right": {
+      "optimum": 3,
+      "rows": [
+        {
+          "row": 0,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 1,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 2,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 3,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 4,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 5,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 6,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 7,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 8,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 9,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 10,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 11,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 12,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 13,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 14,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 15,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 16,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 17,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 3
+        },
+        {
+          "row": 18,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 19,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 20,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 21,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 22,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 23,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 24,
+          "status": "impossible",
+          "solve_loss": null,
+          "miss_loss": 0,
+          "minimum_tests": null
+        },
+        {
+          "row": 25,
+          "status": "optional",
+          "solve_loss": 0,
+          "miss_loss": 0,
+          "minimum_tests": 2
+        }
+      ],
+      "attainable": 47,
+      "optimal_masks": [
+        19456,
+        33554435,
+        33556481,
+        33557504,
+        33558530,
+        33566720,
+        33570817,
+        33587201,
+        33591296,
+        33685505
+      ],
+      "forced": [
+        3,
+        3,
+        3,
+        3,
+        3,
+        2
+      ],
+      "values": [
+        0,
+        0,
+        1,
+        3
+      ]
+    }
+  }
+}

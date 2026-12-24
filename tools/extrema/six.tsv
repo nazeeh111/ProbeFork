@@ -1,0 +1,13 @@
+target	rows	A	B	roots_A	roots_B	fixed	gap	penalty
+gap	16	1226110040901943913	1226109847628415638	13,12,13,12,12,12,	12,12,12,12,12,12,	10	1	0
+changed	unordered_trades	orbits
+8	260	4
+12	3712	7
+rows	matched	gap	benefit	disjoint	gap_disjoint	benefit_disjoint
+10	12480	0	0	0	0	0
+11	0	0	0	0	0	0
+12	1474080	0	0	0	0	0
+13	0	0	0	0	0	0
+14	52679040	0	0	0	0	0
+15	0	0	0	0	0	0
+16	985130960	122880	0	0	0	0

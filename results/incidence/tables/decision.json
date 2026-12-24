@@ -1,0 +1,11 @@
+{
+  "draws": 30000,
+  "level": 0.9833333333333333,
+  "positive": {
+    "initial": true,
+    "own": false,
+    "pooled": false
+  },
+  "protocol": "53b10675de0afc7305609fdff2b67eef9e075d63c658564daa6607181577eb84",
+  "rng": 973151
+}

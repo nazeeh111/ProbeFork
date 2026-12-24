@@ -1,0 +1,367 @@
+{
+  "handoff": {
+    "vectors": 312,
+    "counts": {
+      "smol:101": [
+        8,
+        7
+      ],
+      "smol_standard:101": [
+        8,
+        8
+      ],
+      "smol_ordinary:101": [
+        8,
+        7
+      ],
+      "smol_summary:101": [
+        6,
+        8
+      ],
+      "grid:101": [
+        8,
+        8
+      ],
+      "smol:113": [
+        8,
+        8
+      ],
+      "smol_standard:113": [
+        8,
+        8
+      ],
+      "smol_ordinary:113": [
+        6,
+        8
+      ],
+      "smol_summary:113": [
+        8,
+        6
+      ],
+      "grid:113": [
+        8,
+        8
+      ],
+      "smol:127": [
+        8,
+        7
+      ],
+      "smol_standard:127": [
+        8,
+        6
+      ],
+      "smol_ordinary:127": [
+        8,
+        8
+      ],
+      "smol_summary:127": [
+        6,
+        8
+      ],
+      "grid:127": [
+        8,
+        7
+      ],
+      "smol:139": [
+        8,
+        6
+      ],
+      "smol_standard:139": [
+        6,
+        8
+      ],
+      "smol_ordinary:139": [
+        8,
+        6
+      ],
+      "smol_summary:139": [
+        6,
+        8
+      ],
+      "grid:139": [
+        8,
+        8
+      ],
+      "smol:151": [
+        8,
+        6
+      ],
+      "smol_standard:151": [
+        8,
+        7
+      ],
+      "smol_ordinary:151": [
+        6,
+        8
+      ],
+      "smol_summary:151": [
+        8,
+        8
+      ],
+      "grid:151": [
+        8,
+        7
+      ],
+      "smol:163": [
+        6,
+        8
+      ],
+      "smol_standard:163": [
+        8,
+        7
+      ],
+      "smol_ordinary:163": [
+        6,
+        8
+      ],
+      "smol_summary:163": [
+        6,
+        8
+      ],
+      "grid:163": [
+        8,
+        7
+      ],
+      "smol:179": [
+        8,
+        8
+      ],
+      "smol_standard:179": [
+        6,
+        8
+      ],
+      "smol_ordinary:179": [
+        8,
+        8
+      ],
+      "smol_summary:179": [
+        8,
+        8
+      ],
+      "grid:179": [
+        7,
+        8
+      ],
+      "smol:191": [
+        6,
+        8
+      ],
+      "smol_standard:191": [
+        8,
+        6
+      ],
+      "smol_ordinary:191": [
+        8,
+        8
+      ],
+      "smol_summary:191": [
+        6,
+        8
+      ],
+      "grid:191": [
+        7,
+        8
+      ],
+      "smol:211": [
+        8,
+        6
+      ],
+      "smol_standard:211": [
+        8,
+        6
+      ],
+      "smol_ordinary:211": [
+        8,
+        7
+      ],
+      "smol_summary:211": [
+        8,
+        6
+      ],
+      "grid:211": [
+        8,
+        8
+      ],
+      "smol:223": [
+        8,
+        8
+      ],
+      "smol_standard:223": [
+        6,
+        7
+      ],
+      "smol_ordinary:223": [
+        8,
+        8
+      ],
+      "smol_summary:223": [
+        8,
+        8
+      ],
+      "grid:223": [
+        8,
+        7
+      ],
+      "smol:239": [
+        6,
+        6
+      ],
+      "smol_standard:239": [
+        8,
+        6
+      ],
+      "smol_ordinary:239": [
+        6,
+        6
+      ],
+      "smol_summary:239": [
+        8,
+        6
+      ],
+      "grid:239": [
+        8,
+        8
+      ],
+      "smol:251": [
+        7,
+        8
+      ],
+      "smol_standard:251": [
+        6,
+        7
+      ],
+      "smol_ordinary:251": [
+        8,
+        6
+      ],
+      "smol_summary:251": [
+        6,
+        6
+      ],
+      "grid:251": [
+        8,
+        7
+      ]
+    },
+    "max_error": 3.814697265625e-06,
+    "changed_direct": 0,
+    "changed_forced": 0
+  },
+  "three_left": {
+    "vectors": 318,
+    "counts": {
+      "smol:179": [
+        1,
+        4
+      ],
+      "smol_ordinary:251": [
+        3,
+        5
+      ]
+    },
+    "max_error": 1.9073486328125e-06
+  },
+  "three_right": {
+    "vectors": 318,
+    "counts": {
+      "smol:179": [
+        1,
+        4
+      ],
+      "smol_ordinary:251": [
+        5,
+        5
+      ]
+    },
+    "max_error": 1.9073486328125e-06
+  },
+  "three_clone_left": {
+    "vectors": 340,
+    "counts": {
+      "grid:179": [
+        4,
+        4
+      ],
+      "smol:239": [
+        5,
+        5
+      ]
+    },
+    "max_error": 9.5367431640625e-07
+  },
+  "three_clone_right": {
+    "vectors": 340,
+    "counts": {
+      "grid:179": [
+        4,
+        4
+      ],
+      "smol:239": [
+        4,
+        5
+      ]
+    },
+    "max_error": 9.5367431640625e-07
+  },
+  "four_clone_left": {
+    "vectors": 1349,
+    "counts": {
+      "smol:179": [
+        10,
+        12
+      ],
+      "smol:191": [
+        13,
+        13
+      ]
+    },
+    "max_error": 9.5367431640625e-07
+  },
+  "four_clone_right": {
+    "vectors": 1349,
+    "counts": {
+      "smol:179": [
+        10,
+        12
+      ],
+      "smol:191": [
+        11,
+        13
+      ]
+    },
+    "max_error": 1.9073486328125e-06
+  },
+  "changed_0": [
+    0,
+    1,
+    8,
+    9,
+    11,
+    15,
+    29
+  ],
+  "changed_1": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    10,
+    12,
+    13,
+    14,
+    16,
+    17,
+    18,
+    20,
+    21,
+    24,
+    25,
+    26,
+    27,
+    28,
+    30,
+    31
+  ]
+}

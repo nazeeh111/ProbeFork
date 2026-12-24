@@ -1,0 +1,349 @@
+\subsection{What a measurement mask reveals}
+\label{app:masks}
+
+Many reinforcement learning interfaces tell the agent which
+actions are legal \citep{huang2020mask}. Action availability
+can itself be stochastic \citep{boutilier2018sas}. Here every unused
+measurement stays legal. We isolate the \emph{information} in a
+different mask. At each actual history the instrument marks the
+unused tests for which both outcomes are possible in its true
+setting. A constant test remains available, and the mask does
+not say which constant it gives.
+
+Use the fair hidden setting and the informed terminal reader of
+Appendix~\ref{app:feedback}. Allow repeated full responses and
+award one success for each name in a resolved response class,
+including an irreducible tie. Let $R,M,C$ be the maximum pooled
+successes out of $2N$ with raw readings, the informative mask and
+exact conditional answer counts respectively. Define
+\[
+       x=\frac{M-R}{2N},\qquad y=\frac{C-M}{2N}.
+\]
+These are increases in the probability of a verified conclusion.
+The policies may differ from the first measurement onward.
+
+\begin{theorem}[Two prices of disclosure]\label{thm:masks}
+Assume only equal labeled laws through order $k$ and a budget
+of $k+1$. If the largest full class on \emph{either one} of the
+two instruments has at most $W$ names, then
+\begin{equation}\label{eq:mask-trade}
+ x,y\ge0,\qquad x+(1+3/W)y\le\tfrac12,\qquad
+ x+2y\le W\,2^k/N.
+\end{equation}
+The largest possible $y$ is $W/[2(W+3)]$ for every $k\ge1$.
+Equality requires $N=(W+3)2^k$ and at least $k+3$ tests.
+
+For distinct complete words the closure over orders is exactly
+the triangle $x,y\ge0,\ x+4y\le1/2$. This remains true at
+width $k+4$ with only one test changed, equal profiles and
+named diagnoses for every fixed subset, and no signed permutation
+relating the response multisets.
+\end{theorem}
+
+\begin{proof}
+More information can be ignored. If there are at most $k$ tests
+all names can be resolved to their classes at every information level.
+Otherwise use the first $k$ choices of a count-optimal tree,
+padding any early stops. Every signal before depth $k$ is
+computable from the raw history. In an occupied prefix cell
+each setting has the same number $n$ of names. Optimize the
+last choice including stopping, writing $r,m,c$ for the
+three local maxima. Put $u=m-r$ and $v=c-m$.
+
+If the two masks differ, $m=c$ since the mask discloses the
+setting. A raw policy can copy the choice for the unrestricted
+arm. It loses at most $\min(n,2W)$ on the other arm, since
+one test can resolve at most two full classes there.
+If the masks agree then $m=r$. When there is no splitting
+test, stopping suffices. Otherwise copy an optimal splitting
+test of the unrestricted arm. Such a choice is always possible
+since splitting cannot undo a resolution. On the arm subject
+to the cap this test splits too. With just two remaining
+classes it resolves both. With three, every split resolves a
+class, so the loss $d$ compared with an optimal choice on this
+arm is at most $W-1$ and at most $(n-2)-1$. With four or more,
+at most one class can be resolved and it has size at most
+$\min(W,n-3)$. Consequently a positive loss implies
+$d\le W$ and $n\ge d+3$. Since $v\le d$ (even the
+separate optima gain only $d$ over this replay), we have
+\[
+             Wu+(W+3)v\le Wn,\qquad u+2v\le2W .
+\]
+Sum over at most $2^k$ cells. The left sides are
+$(W+3)c-Wr-3m$ and $2c-r-m$. Globally $C$ is the
+sum of the $c$ values, while $R,M$ are at least the
+corresponding sums. This proves~\eqref{eq:mask-trade}.
+For an integer refinement let $z$ count cells with $v>0$.
+Then $C-M\le Wz$. Such cells cost at most $n-3$ or $W$
+in local $c-r$, whichever is smaller. Hence
+$C-R+3z\le N$ and $C-R+Wz\le2W\,2^k$. One may replace
+$z$ by $\lceil(C-M)/W\rceil$ in both inequalities.
+
+For maximal $y$ we need $x=0$ and every occupied cell must
+have $v=Wn/(W+3)$. The proof forces $d=W$, $n=W+3$
+and four classes on the capped arm. No prefix purchase along
+such a path can have been conditionally constant. Removing it
+would leave at most $k-1$ effective constraints with identical
+survivors on each arm, so even the last forecasts would agree.
+Hence all $2^k$ paths occur. With only two tests left, four
+different complete responses occupy a full square, and neither
+test can isolate a class. At least three tests must remain.
+
+\paragraph{Attaining the count premium.}
+Let $L=2^{k-1}$. For each context $a$ of $k-1$ bits and each
+$p\in\{0,1\}$ take the following four ordinary payload words
+in coordinates $i,j,s$. Their multiplicities are $W,1,1,1$,
+in that order.
+\[
+\begin{array}{c|cccc}
+p=0&100&010&011&001\\
+p=1&110&101&000&001
+\end{array}
+\qquad
+e_A=p\oplus\operatorname{parity}(a),\quad e_B=1-e_A .
+\]
+Both menus have the same complete classes by name. A global
+reversal preserves all profiles and all named successes.
+A labeled discrepancy needs $e$, every context bit and at least
+one payload position. The same cancellation holds separately
+for each class size. At depth $k$ any differing forecast therefore
+completes exactly such a set. Each payload coordinate varies
+at either value of $p$, so the masks still agree.
+
+Treat the $k$ tests $a,e$ as interchangeable shares. At fixed
+$p$ and payload, the first $k-1$ share answers in order of request
+are free uniform bits and the last is determined by their parity
+and the setting. Fewer than $k-1$ shares cannot certify a class,
+since flipping two unseen shares preserves $p$ and changes the
+context. Fix a tape of $k-1$ free answers and supply them without
+charge in request order. On any successful path at most two
+other purchases remain. Any branch trying a third such purchase
+can be stopped unsuccessfully. For an upper bound give the tape
+in advance and allow the last share, with the known parity
+removed, at either of the two purchases. Conversely, buying
+$a$ first realizes this reduction. For counts it suffices
+to upper bound by knowledge of the setting.
+
+With two purchases left a first payload test can earn at most
+$W,W,1$ per arm for $i,j,s$ respectively. Only its positive
+branch can isolate a class, as seen by projecting the two
+rows of the display onto each additional coordinate.
+Buying the last share first gives two branches, each permitting
+one class of size $W$ using $i$ at $p=0$ or $j$ at $p=1$.
+Without knowing the setting the same choice cannot earn a
+success on both arms in a branch. Counts distinguish the
+two possibilities by the number predicting $i=1$, either
+$W$ or $W+1$. Thus
+\[
+ N=2L(W+3),\qquad R=M=2WL,\qquad C=4WL .
+\]
+This proves attainment with both inequalities tight.
+
+\paragraph{Removing a signed relabeling with repeated words.}
+Here and below a doubleton denotes two distinct complete
+responses at one ordinary site, one of each $e$ reading.
+For $k\ge4$ append flags $v,w=0$ to the construction.
+At $a=0,1,2$, in binary with bit zero least significant,
+add an unchanged doubleton at $ijs=001$, $vw=10$.
+At $a=0,1$ also add one unchanged $e=0$ name at
+$ijs=001$, $vw=11$. Any ordinary cell meeting both colors
+contains the changed doubleton at $001,00$ and the unchanged
+one at $001,10$ at the unchanged endpoint's context.
+Thus neither color can give a pure class after a mixed split.
+At a discrepant batch all context bits are bought. The two
+settings exchange the core contributions at contexts zero
+and one, which have identical added rows. Elsewhere the
+additions are balanced on $e$. This preserves the profile
+and the labeled matches through $k$. The masks still coincide. A differing forecast
+must complete a projection on $a,e$ and a single payload bit.
+The core already has full support on every such projection.
+
+The vector of strict column majorities has only $s$ set
+for $W=1$, no bit set for $W=2$, and only $i$ set for
+$W\ge3$, by summing the displayed multiplicities and the
+eight guard names. Distance from this vector is invariant
+under a signed permutation. Write $P_p(z)$ for the payload
+distance enumerator at $p$, counting names. The difference
+of the two full enumerators is
+$(1-z)^k(P_0(z)-P_1(z))$, by parity.
+The two polynomials differ in the linear coefficient for
+$W=1$ and in the constant coefficient otherwise.
+
+For $k\ge5$ the new optima are
+\[
+       R=M=2WL+16,\qquad C=4WL,\qquad N=2L(W+3)+8 .
+\]
+Indeed restricting a raw tree to the core bounds its core
+successes. Buy $j$ and, when positive, buy $i$ and all context
+bits on the $i=1$ branch. This resolves the $110$ class for
+each context on both arms. If $j=0$ buy $v$ and, on the guard
+branch, read the first two context bits, $e,w$. This resolves
+every added name. The counts strategy still resolves all heavy
+classes since the additions have $i=j=0$. For the upper bound
+collapse each full class to one name, multiplying its maximum
+possible contribution by $W$. On this support the known-arm
+optima at $k=5,6,7$ are $32,64,128$ per arm by the finite
+recursion below. For $k>7$ preload $k-7$ context bits outside
+the first two. Eight positions are permanent. The all-zero
+prefix leaves the guarded order-seven case, and every other
+prefix the unguarded case with two constant flags. The common
+prefix argument of Proposition~\ref{prop:common-prefix} gives
+the same count per part. This proves the stated formula.
+In particular the endpoint remains sharp as a supremum.
+
+\paragraph{One fewer payload test.}
+At width at most $k+2$ there is a sharper ceiling
+$y\le (W-1)/[2(W+2)]$. The only remaining case with
+a positive gain on the capped arm is three classes. Four
+would occupy the entire two-dimensional square. Thus
+$d\le W-1$ and $n\ge d+3$. For equality take
+$(10,01,00)$ at $p=0$ and $(01,10,00)$ at $p=1$ with
+multiplicities $W,1,1$ and the original shares. The masks
+coincide. Per tape a first payload purchase permits just its
+positive branch to succeed, resolving $W+1$ names per arm
+with the last share. A first purchase of the last share
+also earns $W+1$ per arm on average without counts. With
+counts one can always isolate the heavy class, giving $2W$
+per arm. These are the optima, by the same tape reduction.
+This pair allows a global polarity reversal. At width
+$k+1$ or below, $y=0$.
+
+For $W\ge2$, width $k+3$ already permits approaching the
+unrestricted ceiling without a signed equivalence of the
+\emph{multisets}. In the three-bit payload replace $101$ at
+$p=1$ by $100$. The four first-test bounds per tape are
+unchanged. At the now vacant site $101$ add two fixed classes
+with sizes $(2,1)$ in $e=0,1$ at each of $a=0,1$, and
+$(1,1)$ at $a=2$, using $k\ge3$. Every mixed cell contains
+both a fixed pair and a changed pair, using $100$ or $001$
+between the endpoints. The same context exchange proves the
+profile match, and all masks agree by full support. The
+majority word has only $i$ set. The difference of distance
+enumerators is
+$(1-z)^k[W-1-(W+1)z+z^2+z^3]$.
+Restriction to the core gives $M=R\le2WL+16$. Counts
+still earn at least $4W(L-3)$ away from the three exceptional
+contexts. This argument uses multiplicity. Forgetting it
+can restore a signed equivalence of the supports.
+
+\paragraph{Filling the triangle at width $k+4$.}
+Set $W=1$, $t=k-1$, and use $t$ ordinary context bits $a$.
+Keep the same formula for $e$, but replace the payload.
+For integers $-1\le b\le d\le t$, include the following
+sites according to the Hamming weight $|a|$. All their
+$e$ readings reverse.
+\begin{center}
+\begin{tabular}{@{}lccrrrr@{}}
+\toprule
+Contexts & Sites for $p=0$ & Sites for $p=1$ & $N$ & $R$ & $M$ & $C$\\
+\midrule
+$|a|\le b$ & $100,011,010,001$ & $010,101,100,001$ &8&2&2&4\\
+$b<|a|\le d$ & $011,001$ & $101,001$ &4&4&8&8\\
+$|a|>d$ & $011$ & $101$ &2&4&4&4\\
+\bottomrule
+\end{tabular}
+\end{center}
+The four totals at right are contributions per context in
+a homogeneous population. In a mixture add the following
+corrections to their sums. With $U_j=\binom{t-1}{j}$,
+interpreted as zero outside its range, the correction to
+$(R,M,C)$ at $t\ge2$ is
+\begin{equation}\label{eq:slices}
+ \begin{cases}
+ (6U_b+4U_d,2U_b,0)& b<d,\\
+ (8U_b,8U_b,6U_b)& b=d .
+ \end{cases}
+\end{equation}
+The known optimum equals $C$. These formulas account for
+policies that switch to payload tests before determining the
+entire context.
+
+To verify them, first preload $t-2$ context bits by
+Proposition~\ref{prop:common-prefix}. Only four tests are
+outside this exchangeable set of $t$ bits. As in
+Appendix~\ref{app:response-curve}, if a required tag is
+still pending at the disclosure, all remaining choices are
+equivalent tags. Otherwise the signal comes at its original
+decision. Thus preloading preserves all three optimal counts.
+If the paid bits have weight $q$, remove their known parity
+from $e$. The residual thresholds are $b-q,d-q$ clipped
+to $[-1,2]$. The ten order-three cases are
+\[
+\begin{array}{c|rrrrrrrrrr}
+(b,d)&(-1,-1)&(-1,0)&(-1,1)&(-1,2)&(0,0)&(0,1)&(0,2)&(1,1)&(1,2)&(2,2)\\\hline
+N&8&10&14&16&14&18&20&26&28&32\\
+R&16&20&20&16&22&24&20&18&16&8\\
+M&16&20&28&32&22&24&28&18&16&8\\
+C&16&20&28&32&22&24&28&22&20&16
+\end{array}
+\]
+Subtracting the homogeneous sums gives~\eqref{eq:slices}
+at $t=2$. For $t>2$ sum these residual corrections with
+weights $\binom{t-2}{q}$. Each $U_j$ is the sum of the
+weights for $q=j$ and $q=j-1$. When distinct thresholds
+coalesce under clipping they are both at the same endpoint
+$-1$ or $2$, with zero correction. This proves the formula.
+
+To remove the global flip take $b\ge5$. Add a bit $v=0$
+on the core, and eight unchanged names. At each of $a=0,1$
+add a doubleton at $ijs=000,v=0$ and a singleton at
+$ijs=000,v=1,e=0$. At $a=2$ add a doubleton at $ijs=100,v=1$.
+Add $(8,16,16,2)$ to $(N,R,M,C)$. For this correction
+preload $k-6$ high context bits outside the first two. The
+zero prefix leaves a homogeneous order-six first row of the
+table, since $b\ge5$. Its actual $(N,R,M,C)$ is
+$(264,80,80,130)$ with the additions, versus
+$(256,64,64,128)$ without. All other prefixes exclude the
+additions and leave $v$ constant. This proves the correction
+and preserves the equality with the known optimum.
+
+Only the two changed singletons $011,101$ per context
+contribute to a labeled difference. Their opposite signs
+and the parity of $a$ require a discrepant batch to contain
+all context bits, $e$ and at least one of $i,j$.
+At such a batch the additions at zero and one again
+correspond by exchanging contexts, and the addition at two
+is balanced. For a mixed ordinary cell, take one endpoint
+of each color. If the changed endpoint is a singleton, the
+cell contains a changed doubleton at the unchanged endpoint's
+context. In fact $010$ lies between $011$ and either $000$ or $100$,
+and $100$ lies between $101$ and either of those sites.
+Both doubletons exist at every guard context. If the unchanged endpoint is a
+singleton the cell contains the unchanged doubleton there
+with $v=0$. Thus the fixed diagnoses agree.
+
+Finally $v$ alone has smaller marginal count four, minimizing
+over polarity, so $v$ is fixed. On the four $v=1$ names,
+only $i,a_1$ have two ones, $a_0,e$ have one each and the
+others have zero. Only the first pair could be complemented.
+Their global counts are below half, excluding this. The unit
+$i$ word is present, the unit $a_1$ word absent, so $i$ is
+fixed. The unit $s$ word on B can map only to a unit $s$
+or $j$ word on A, since high context unit words are absent.
+But the word with support $\{i,s\}$ on B would then map to
+one of $\{i,s\},\{i,j\}$ on A, neither present.
+
+To obtain any desired point in the triangle assign name
+fractions $8y,2x,1-2x-8y$ to the three rows of the display.
+Choose the context fractions proportional to these numbers
+divided by $8,4,2$, respectively. Binomial quantiles for the
+two cumulative fractions suffice, raising thresholds to five
+when necessary. The largest layer, and hence each correction
+in~\eqref{eq:slices}, is $O(2^t/\sqrt t)$, whereas
+$N\ge2^{t+1}$. The errors vanish, proving the closure.
+\end{proof}
+
+\paragraph{Finite calculation.}
+At each pair of compatible name sets, stopping earns the sizes
+of those sets that equal a complete class. When the two public
+messages differ, add the separately optimized counts on each
+side. Otherwise maximize over stopping and, for every unused
+test, the sum of the two child optima after partitioning both
+sets by its answer. Recurse to zero budget, retaining an excluded
+setting as the empty set. A branch with fewer purchases wins an
+equal-count tie in the aggregate cost comparison. The independent
+enumeration in \file{tools/maskcheck} checks the small bases,
+uses permutations of unmeasured high bits to check larger
+cases and compares with the packaged implementations.
+The general inequalities also have kernel-checked proofs
+in \file{tools/feedbackbound}.\par

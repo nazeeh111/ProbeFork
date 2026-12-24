@@ -1,0 +1,218 @@
+[
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "5ef976b4bc81a11681b14d47ab4d932098d5590ffce5f0da0b13d48644138232",
+    "mode": "count",
+    "seed": 101,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "c36bec25e7b7ca5b871974f2a9bc7d9128ccbdf85a5dfe4e866a5a1058dcad81",
+    "mode": "basis",
+    "seed": 101,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "22383b0efd6c2f75ad72793c3ac95a939633efcd7f9fd430d35d8db6a16e6827",
+    "mode": "count",
+    "seed": 113,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "c563e8e039c6e7d7b44c4b377c41b32c7d72b3ce2edc31d5e0c81878dd9a5272",
+    "mode": "basis",
+    "seed": 113,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "4084a710e483df5db510e97950811585ca63ceae933151655a9fe38d82c51f93",
+    "mode": "count",
+    "seed": 127,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "aee7b297afab15f7745294839bd8e5fe2cf5217f23df79f720ab4f11c936c916",
+    "mode": "basis",
+    "seed": 127,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "3ee19f7abd5c61577ba0c82824739937aa9eb2a3e8c5f889ccae1f035761b0a6",
+    "mode": "count",
+    "seed": 139,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "72b44251db8af902e73468e80b97279812bbba6aa2915fed51812006919a793d",
+    "mode": "basis",
+    "seed": 139,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "24718bc0872d7713fded85b30cc4388a0633691f05601802a569e71bcd3bb873",
+    "mode": "count",
+    "seed": 151,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "50c4a4c4d77753ff2f84e3cd76c6732b8ed2837eaaf0a942a5970db38536a3a9",
+    "mode": "basis",
+    "seed": 151,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "0fc26ac93e9a31a090240bedb93734c7cea7b17010cb576b0319c59e5a37a5ff",
+    "mode": "count",
+    "seed": 163,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "fc0ab6cf387f31a0b641c4e1eb1d390ffd8c0b1f020c7c389499857ba0e105fe",
+    "mode": "basis",
+    "seed": 163,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "f68df83c6b550da82849b8754d04b22a2993b9fa8b236ec2b089f0b4c08d5245",
+    "mode": "count",
+    "seed": 179,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "802a160c05f4d982efb5c01069de08f61ad7a768121ebd6eb54c870fceeb9825",
+    "mode": "basis",
+    "seed": 179,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "994be8c63724d09eb0225f3a479bf0288bc4157c5b683759d7bf2f075c322ace",
+    "mode": "count",
+    "seed": 191,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "bba7b53910b18f0b0e24fd586294a4956442c34d0079b574d43e4606887da2c7",
+    "mode": "basis",
+    "seed": 191,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "45ece8893f43245eb7413827e0b317815d759533e39cc2b0cfc652f96f012c1d",
+    "mode": "count",
+    "seed": 211,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "a6f957b3083b140ad71a575b7387f1c5b8ea22825bc1d73e41055951cb0216de",
+    "mode": "basis",
+    "seed": 211,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "78ed2693755dd5a67b68754585cbe37accc1c27d2c8d78644b919f46f569d922",
+    "mode": "count",
+    "seed": 223,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "0feb6039317ca57166db18902965c97957bca68334ef0546e18e9ab98b6fb6a4",
+    "mode": "basis",
+    "seed": 223,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "649f41794225617976fe4e97f88f6a54cb474f70b5a121a60b59940a134f5577",
+    "mode": "count",
+    "seed": 239,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "53698b21f46ff72244be233db3574183ac4a0c4938054a4be649a9eccd02f3a3",
+    "mode": "basis",
+    "seed": 239,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "b24b12e637debbc898ccbb4f52857fbc67cee83894403a54abee298f23002038",
+    "mode": "count",
+    "seed": 251,
+    "tolerance": 1e-08,
+    "updates": 384
+  },
+  {
+    "checkpoints": 13,
+    "episodes": 36864,
+    "matched_archive": "5fd0017ffcb9fcddeae1ecda6242019f08d665f03da4a0dbdf2c6884b3dcbefe",
+    "mode": "basis",
+    "seed": 251,
+    "tolerance": 1e-08,
+    "updates": 384
+  }
+]

@@ -1,0 +1,69 @@
+\subsection{Training directly on the profile-matched population}
+\label{sec:strict}
+
+The preceding census evaluates policies fitted on random circuits.
+We also designed a separate size-transfer experiment on the census
+itself. Use all 1,560 weighted representatives with 16 cases
+(161,280 ordered pairs) as the training population. Hold out
+the other 195,072 ordered pairs, with 12, 14, 18 or 20 cases.
+All tasks have five tests and three purchases.
+The population and results of the earlier selectors were already
+known. This exploratory analysis has a locally fixed protocol
+and fresh optimization seeds.
+
+Each update draws 48 weighted pairs and a uniform hidden case
+and common test permutation per pair. Compare conventional training
+on both arms together with moving the second draw, including
+its case, test permutation and action noise, forward by 192 updates
+modulo 384. This preserves the complete multiset of exogenous
+draws. Another control replaces the two new columns while preserving
+their individual positive counts, the common old table and all
+old doubleton splits. It changes both profile matching and selection
+for incompatible openings. We also fit the paired baseline and
+its restricted-input variant. Each of the five conditions uses
+the same numerical architecture, 384 updates, 96 trajectories
+per update and twelve fresh seeds. The deployment protocol is
+the census protocol above. Intervals resample optimization seeds
+only. The census population is fixed.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Transfer from 16 candidates to other sizes.}
+The first five numerical columns are direct final certification at
+each size. The final three aggregate over the four held-out sizes,
+weighted by the ordered pair counts. First allows perfect continuation
+after the direct opening. Plan uses one-step rollout. Percentages.}
+\label{tab:size-transfer}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Held out} & Train & \multicolumn{3}{c}{Held-out aggregate}\\
+\cmidrule(lr){2-5}\cmidrule(lr){6-6}\cmidrule(lr){7-9}
+Policy & 12 & 14 & 18 & 20 & 16 & Final & First & Plan\\
+\midrule
+\readrows{generated/size-transfer}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+For the three planned comparisons on held-out direct certification,
+we used the same 20,000 paired seed resamples with two-sided
+percentile intervals of level $1-0.05/3$.
+Paired minus Together was $+0.84$ percentage points
+$[0.10,1.76]$, positive on ten seeds. Neither presenting the two
+arms together nor using the original rather than the replacement
+columns gave a clear benefit. Together minus Apart was $-0.41$
+$[-1.13,0.33]$ and Together minus Replaced was $-0.35$
+$[-1.38,0.69]$. Only 416 out of 161,280 units of weight in
+Replaced still met all the original conditions.
+
+The favorable result concerns a particular credit assignment
+and comparison. After replanning, Replaced and Paired achieved
+almost the same certification (Table~\ref{tab:size-transfer}).
+Uniform sampling over ordered pairs gives the 18- and 20-candidate
+systems $84.06\pct$ of the test mass. The initial policy and the
+apparent difficulty differ substantially across sizes. A separate
+replay reconstructed the draws, every optimizer update in all 60
+fits and every deployment under all tie priorities.
+
+\input{confirmation}

@@ -1,0 +1,69 @@
+seed 0 r=0 N=10 counts=7,6 pure=4,4
+seed 0 r=1 N=14 counts=14,14 pure=8,8
+seed 0 r=2 N=22 counts=22,22 pure=16,16
+seed 0 r=3 N=38 counts=38,38 pure=32,32
+seed 0 r=4 N=70 counts=70,70 pure=64,64
+seed 0 r=5 N=134 counts=134,134 pure=128,128
+seed 0 r=6 N=262 counts=262,262 pure=256,256
+seed 0 r=7 N=518 counts=518,518 pure=512,512
+seed 1 r=0 N=16 counts=5,4 pure=4,4
+seed 1 r=1 N=20 counts=14,13 pure=8,8
+seed 1 r=2 N=28 counts=25,25 pure=16,16
+seed 1 r=3 N=44 counts=41,41 pure=32,32
+seed 1 r=4 N=76 counts=73,73 pure=64,64
+seed 1 r=5 N=140 counts=137,137 pure=128,128
+seed 1 r=6 N=268 counts=265,265 pure=256,256
+seed 1 r=7 N=524 counts=521,521 pure=512,512
+seed 2 r=0 N=22 counts=2,1 pure=4,4
+seed 2 r=1 N=26 counts=9,10 pure=8,8
+seed 2 r=2 N=34 counts=26,26 pure=16,16
+seed 2 r=3 N=50 counts=42,42 pure=32,32
+seed 2 r=4 N=82 counts=74,74 pure=64,64
+seed 2 r=5 N=146 counts=138,138 pure=128,128
+seed 2 r=6 N=274 counts=266,266 pure=256,256
+seed 2 r=7 N=530 counts=522,522 pure=512,512
+seed 3 r=0 N=20 counts=2,2 pure=6,6
+seed 3 r=1 N=26 counts=11,11 pure=12,12
+seed 3 r=2 N=38 counts=28,29 pure=24,24
+seed 3 r=3 N=62 counts=52,53 pure=48,48
+seed 3 r=4 N=110 counts=100,101 pure=96,96
+seed 3 r=5 N=206 counts=196,197 pure=192,192
+seed 3 r=6 N=398 counts=388,389 pure=384,384
+seed 3 r=7 N=782 counts=772,773 pure=768,768
+seed 4 r=0 N=16 counts=4,3 pure=8,8
+seed 4 r=1 N=24 counts=12,11 pure=16,16
+seed 4 r=2 N=40 counts=28,27 pure=32,32
+seed 4 r=3 N=72 counts=60,59 pure=64,64
+seed 4 r=4 N=136 counts=124,123 pure=128,128
+seed 4 r=5 N=264 counts=252,251 pure=256,256
+seed 4 r=6 N=520 counts=508,507 pure=512,512
+seed 4 r=7 N=1032 counts=1020,1019 pure=1024,1024
+benefit k=4 N=28 losses=5,6 fixed loss=6 Z sets=1
+earlier k=4 N=30 losses=5,6 fixed loss=6
+value k=5 N=44 losses=6,5 fixed loss=8
+benefit k=5 N=46 losses=5,6 fixed loss=6 Z sets=20
+earlier k=5 N=48 losses=5,6 fixed loss=6
+value k=6 N=78 losses=6,5 fixed loss=8
+benefit k=6 N=80 losses=5,6 fixed loss=6 Z sets=1001
+earlier k=6 N=82 losses=5,6 fixed loss=6
+value k=7 N=144 losses=6,5 fixed loss=8
+benefit k=7 N=146 losses=5,6 fixed loss=6 Z sets=1
+earlier k=7 N=148 losses=5,6 fixed loss=6
+value k=8 N=274 losses=6,5 fixed loss=9
+benefit k=8 N=276 losses=5,6 fixed loss=6 Z sets=1
+earlier k=8 N=278 losses=5,6 fixed loss=6
+value k=9 N=530 losses=6,5 fixed loss=8
+benefit k=9 N=534 losses=5,6 fixed loss=6 Z sets=1
+earlier k=9 N=536 losses=5,6 fixed loss=6
+value k=10 N=1044 losses=6,5 fixed loss=8
+benefit k=10 N=1048 losses=5,6 fixed loss=6 Z sets=1
+earlier k=10 N=1050 losses=5,6 fixed loss=6
+value k=11 N=2070 losses=6,5 fixed loss=8
+benefit k=11 N=2074 losses=5,6 fixed loss=6 Z sets=1
+earlier k=11 N=2076 losses=5,6 fixed loss=6
+value k=12 N=4120 losses=6,5 fixed loss=8
+benefit k=12 N=4124 losses=5,6 fixed loss=6 Z sets=1
+earlier k=12 N=4126 losses=5,6 fixed loss=6
+value k=13 N=8218 losses=6,5 fixed loss=9
+benefit k=13 N=8222 losses=5,6 fixed loss=6 Z sets=1
+earlier k=13 N=8224 losses=5,6 fixed loss=6

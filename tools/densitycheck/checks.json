@@ -1,0 +1,274 @@
+{
+  "address": {
+    "U_rows": 16384,
+    "W_raw_multiplicity_histogram": {
+      "0": 6144,
+      "4": 2048
+    },
+    "address_width": 10,
+    "identical_strata": 64,
+    "multiplicity_per_label_address_and_marker_pair": 1,
+    "n": 4,
+    "projection_counts_per_stratum": {
+      "adaptive_templates": 32,
+      "cases": 16384,
+      "fixed_templates": 32
+    }
+  },
+  "explicit": [
+    {
+      "Q": 4,
+      "binary_modulus": 7,
+      "powering": [
+        {
+          "dimension": 2,
+          "entries": 16,
+          "largest_character_sum": 4,
+          "largest_root_count": 1,
+          "nontrivial_characters": 3
+        },
+        {
+          "dimension": 4,
+          "entries": 16,
+          "largest_character_sum": 12,
+          "largest_root_count": 3,
+          "nontrivial_characters": 15
+        }
+      ],
+      "uniform_shears": {
+        "image_dimension_at_mean_zero": 5,
+        "nonzero_differences": 15,
+        "ordered_Gram_checks": 25,
+        "squared_contraction_bound": "1/4"
+      }
+    },
+    {
+      "Q": 8,
+      "binary_modulus": 11,
+      "powering": [
+        {
+          "dimension": 3,
+          "entries": 64,
+          "largest_character_sum": 16,
+          "largest_root_count": 2,
+          "nontrivial_characters": 7
+        },
+        {
+          "dimension": 6,
+          "entries": 64,
+          "largest_character_sum": 40,
+          "largest_root_count": 5,
+          "nontrivial_characters": 63
+        }
+      ],
+      "uniform_shears": {
+        "image_dimension_at_mean_zero": 13,
+        "nonzero_differences": 63,
+        "ordered_Gram_checks": 169,
+        "squared_contraction_bound": "1/8"
+      }
+    },
+    {
+      "Q": 16,
+      "binary_modulus": 19,
+      "powering": [
+        {
+          "dimension": 4,
+          "entries": 256,
+          "largest_character_sum": 48,
+          "largest_root_count": 3,
+          "nontrivial_characters": 15
+        },
+        {
+          "dimension": 8,
+          "entries": 256,
+          "largest_character_sum": 112,
+          "largest_root_count": 7,
+          "nontrivial_characters": 255
+        }
+      ],
+      "uniform_shears": {
+        "image_dimension_at_mean_zero": 29,
+        "nonzero_differences": 255,
+        "ordered_Gram_checks": 841,
+        "squared_contraction_bound": "1/16"
+      }
+    }
+  ],
+  "labels": {
+    "adaptive_exposure": {
+      "actual_miss_probability": "247/1024",
+      "block_length": 3,
+      "blocks": 7,
+      "correct_guess_mass": "1",
+      "guessed_transcripts": 224,
+      "independent_miss_probability": "1/4",
+      "readings": 5,
+      "sum_of_joint_TV_errors": "39529/65536"
+    },
+    "full_map": {
+      "address_bits": 4879681,
+      "cases": {
+        "H": 3,
+        "L": 5,
+        "fallback": 4
+      },
+      "majority_vectors": 12,
+      "moment_count": 42,
+      "offsets": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "prime": 47,
+      "selected_bit_assignments": 12288,
+      "unstable_boundary_examples": 8
+    }
+  },
+  "local": {
+    "G": {
+      "eligible_per_phase": {
+        "abv": 2,
+        "ahv": 2,
+        "atv": 2,
+        "bhv": 2,
+        "btv": 2
+      },
+      "ordered_eligible_per_phase": 60,
+      "two_phase_subsets_without_winners": 57,
+      "without_primary_per_phase": 4
+    },
+    "L": {
+      "eligible_per_phase": {
+        "abv": 2,
+        "ahv": 2,
+        "atv": 1,
+        "av": 1,
+        "ave": 2,
+        "bhv": 2,
+        "btv": 1,
+        "bv": 1,
+        "bve": 2
+      },
+      "ordered_collision_checks": 216,
+      "ordered_eligible_per_phase": 76,
+      "two_phase_subsets_without_winners": 57,
+      "without_primary_per_phase": 4
+    },
+    "W": {
+      "eligible_per_phase": {
+        "abv": 2,
+        "ahv": 2,
+        "ave": 2,
+        "bhv": 2,
+        "bve": 2
+      },
+      "ordered_collision_checks": 432,
+      "ordered_eligible_per_phase": 60,
+      "two_phase_subsets_without_winners": 57,
+      "without_primary_per_phase": 0
+    },
+    "negative_control_free_E_removal": {
+      "first": [
+        "abe",
+        "D",
+        "010110"
+      ],
+      "spurious_winners": 28
+    }
+  },
+  "mixture": {
+    "boundary": {
+      "all_batches": 256,
+      "higher_order_labeled_differences": 32,
+      "optimal_counts": [
+        4,
+        4
+      ],
+      "order": 2,
+      "rows": 28
+    },
+    "mixed": {
+      "all_batches": 1024,
+      "higher_order_labeled_differences": 32,
+      "optimal_counts": [
+        20,
+        20
+      ],
+      "order": 4,
+      "rows": 104
+    },
+    "negative_named_mask_without_boundary": 767,
+    "overlap_sites": 4,
+    "seeds": [
+      {
+        "all_batches": 256,
+        "higher_order_labeled_differences": 32,
+        "optimal_counts": [
+          4,
+          4
+        ],
+        "order": 2,
+        "rows": 24
+      },
+      {
+        "all_batches": 256,
+        "higher_order_labeled_differences": 32,
+        "optimal_counts": [
+          4,
+          4
+        ],
+        "order": 2,
+        "rows": 24
+      }
+    ],
+    "tape_budget_control": {
+      "lifted_budget": 11,
+      "other_path_without_truncation": 4,
+      "retained_path_paid": 3,
+      "seed_budget": 3
+    }
+  },
+  "population": {
+    "P_parity_pairs": 2304,
+    "base": 2432,
+    "batch_coverage": {
+      "identical_by_row_without_e": 67108864,
+      "labeled_by_parity_with_e": 64869376,
+      "profile_by_projection_with_e": 62208,
+      "profile_by_separated_singletons_with_e": 2177280,
+      "projected_representatives": 3456,
+      "rows_in_projected_class": 2112,
+      "total_batches": 134217728
+    },
+    "completed": 3136,
+    "negative_batch_masks": {
+      "missing_W_completion": 67158143,
+      "missing_unchanged_flag_pairs": 131727231,
+      "single_P_label_restored": 67108864
+    },
+    "opposite_endpoint_tests": 630784,
+    "order": 9,
+    "rows_by_group": {
+      "D_G": 256,
+      "D_L": 768,
+      "D_W": 384,
+      "E": 256,
+      "P": 512,
+      "R": 256,
+      "completion": 192,
+      "flag_changed": 256,
+      "flag_unchanged": 256
+    },
+    "strategy_AB_base": [
+      576,
+      320
+    ],
+    "strategy_AB_completed": [
+      512,
+      256
+    ],
+    "width": 27
+  }
+}

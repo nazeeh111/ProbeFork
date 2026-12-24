@@ -25,3 +25,11 @@ paper/*.toc
 
 pytest-cache-files-*/
 .taste-skill/
+# Evidence directories whose names may match common global ignores.
+!/results/coverage/
+!/results/coverage/**
+!/results/text/validation/native.log
+!/results/confirmation/preflight/pilot.log
+# Released PDF and self-contained source bundle live under output/.
+paper/main.pdf
+paper/main.bbl

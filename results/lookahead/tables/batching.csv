@@ -1,0 +1,13 @@
+file,trajectories,paths_changed,outcomes_changed,delta,changed_counts,changed_roots
+optics-3-left.npz,327680,0,0,0,0,0
+optics-3-right.npz,327680,0,0,0,0,0
+optics-4-left.npz,327680,0,0,0,0,0
+optics-4-right.npz,327680,0,0,0,0,0
+stress-circuit-3-left.npz,131072,0,0,0,0,0
+stress-circuit-3-right.npz,131072,0,0,0,0,0
+stress-circuit-4-left.npz,131072,0,0,0,0,0
+stress-circuit-4-right.npz,131072,0,0,0,0,0
+stress-optics-3-left.npz,81920,0,0,0,0,0
+stress-optics-3-right.npz,81920,0,0,0,0,0
+stress-optics-4-left.npz,81920,0,0,0,0,0
+stress-optics-4-right.npz,81920,0,0,0,0,0

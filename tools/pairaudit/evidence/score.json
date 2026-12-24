@@ -1,0 +1,38 @@
+{
+  "cases": 3,
+  "patterns_per_case": 64,
+  "permutations_per_pattern": 6,
+  "positive": {
+    "marginal_derivative": "0",
+    "joint_derivative": "1/24",
+    "independent_truth_derivative": "0",
+    "expected_ascent": {
+      "own": "0",
+      "aligned": "1/48",
+      "shuffled": "0",
+      "averaged": "0"
+    }
+  },
+  "negative": {
+    "marginal_derivative": "0",
+    "joint_derivative": "-1/24",
+    "independent_truth_derivative": "0",
+    "expected_ascent": {
+      "own": "0",
+      "aligned": "-1/48",
+      "shuffled": "0",
+      "averaged": "0"
+    }
+  },
+  "shifted": {
+    "marginal_derivative": "1/16",
+    "joint_derivative": "1/12",
+    "independent_truth_derivative": "1/16",
+    "expected_ascent": {
+      "own": "1/16",
+      "aligned": "1/24",
+      "shuffled": "1/32",
+      "averaged": "1/32"
+    }
+  }
+}

@@ -15,6 +15,7 @@ from torch.nn import functional as F
 from safetensors.torch import load_file, save_file
 
 from .catalog import records, canonical
+from .witness import WitnessReader
 
 LABELS=("identified","ambiguous","unresolved")
 
@@ -96,10 +97,10 @@ def temperature(model,validation):
     return float(grid[scores.argmin()]),float(scores.min())
 
 
-def fit(seed,data,validation,steps=480,batch=64):
+def fit(seed,data,validation,steps=480,batch=64,*,factory=Reader):
     torch.manual_seed(seed)
     rng=np.random.default_rng(seed+34419)
-    model=Reader()
+    model=factory()
     opt=torch.optim.Adam(model.parameters(),lr=.006)
     means=[]
     log=[]
@@ -151,6 +152,7 @@ def assess(reader,cols,paths):
 
 
 def train(args):
+    factory = WitnessReader if args.witness else Reader
     tr=source(args.corpus/"matched.jsonl.gz")
     val=source(args.corpus/"validation.jsonl.gz")
     args.out.mkdir(exist_ok=True,parents=True)
@@ -158,15 +160,17 @@ def train(args):
         name=args.out/f"reader-{seed}.safetensors"
         log=name.with_suffix(".json")
         if name.exists():
-            copy=Reader()
+            copy=factory()
             copy.load_state_dict(load_file(str(name)))
             if not log.exists():
                 raise ValueError("incomplete reader checkpoint")
             continue
-        model,report=fit(seed,tr,val)
+        model,report=fit(seed,tr,val,factory=factory)
+        if args.witness:
+            report["certificate"]=model.certificate()
         log.write_text(canonical(report)+"\n")
         save_file(model.state_dict(),str(name))
-        reloaded=Reader()
+        reloaded=factory()
         reloaded.load_state_dict(load_file(str(name)))
         if not all(torch.equal(p,q) for p,q in zip(model.parameters(),reloaded.parameters())):
             raise ValueError("checkpoint changed")
@@ -178,6 +182,7 @@ def main():
     p.add_argument("corpus",type=Path)
     p.add_argument("out",type=Path)
     p.add_argument("--seeds",type=int,nargs="+",required=True)
+    p.add_argument("--witness",action="store_true",help="learn four thresholds with witness pooling")
     args=p.parse_args()
     torch.set_num_threads(1)
     torch.use_deterministic_algorithms(True)

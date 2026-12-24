@@ -1,0 +1,12 @@
+{
+  "trained_max_forced": 8,
+  "min_forced_clearance": 0.39629364013671875,
+  "direct_optimal": 0,
+  "optimistic_optimal": 11,
+  "rollout_optimal": 7,
+  "padding_gap_grid179": [
+    0.5022449493408203,
+    -0.16786277294158936,
+    1.0317384004592896
+  ]
+}

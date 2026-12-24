@@ -1,0 +1,15 @@
+{
+  "unjustified_rejected": 32,
+  "other_rejected": 40,
+  "forbidden_purchases": 48,
+  "public_masks_and_steps": 780,
+  "legitimate": 88,
+  "unresolved": 26,
+  "certified": 62,
+  "malformed": 48,
+  "early_report": 8,
+  "repeat": 8,
+  "disallowed_switch": 4,
+  "short_limit": 2,
+  "ambiguity_certified": 1
+}

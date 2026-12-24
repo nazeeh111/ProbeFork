@@ -1,0 +1,20 @@
+# Keep the same source bytes on each platform. Scripts and protocols are hashed.
+* text=auto eol=lf
+*.gz -text
+*.npz -text
+*.pdf -text
+*.png -text
+*.safetensors -text
+*.dat -text
+
+# Retain original line endings in the recordings and replay artifacts.
+probefork/data/** -text
+results/** -text
+results/text/validation/*.txt -text whitespace=-blank-at-eol
+tools/extrema/audit/verified.txt -text whitespace=-blank-at-eol
+tools/extrema/witnesses.txt -text whitespace=-blank-at-eof
+
+# Retain the exact reviewed files bound by protocol hashes and nested manifests.
+experiments/**/PROTOCOL.md -text whitespace=-blank-at-eof
+tools/joint/*.md -text whitespace=-blank-at-eof
+tools/joint/incentive.svg -text whitespace=-blank-at-eol

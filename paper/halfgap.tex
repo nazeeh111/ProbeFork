@@ -1,0 +1,89 @@
+\subsection{How large can the disagreement be?}
+\label{sec:halfgap}
+
+Supplying every local reduct specifies \emph{which} tests could
+certify a row. A decision rule still needs to know \emph{when} to
+use them. This remaining distinction can cost almost half the population.
+
+\begin{theorem}[All fixed diagnoses preserved]\label{thm:half}
+For every $k\ge2$, consider pairs of binary tables with uniform weights,
+distinct complete words in each table, one changed column $e$,
+the matches in~\eqref{eq:match} and $D_A(i)=D_B(i)$ for every named row.
+Write $V_A,V_B$ for the maximum numbers certified at a common hard budget.
+Over all finite populations, widths and budgets,
+\[
+                    \sup |V_A-V_B|/N=1/2 .
+\]
+Both versions of $e$ can strictly refine the old table. More generally
+the supremum for $d\ge1$ changed columns is $1-2^{-d}$.
+\end{theorem}
+
+\paragraph{Why there is a bound.}
+Let $\delta(i)$ be the vector of bit differences on the changed
+columns for row $i$. For each possible vector $c$, run an A-optimal
+tree on B, flipping the measured answers indicated by $c$ for planning.
+Stop on an impossible planning history. Keep the real answers for
+verification. Every A success with $\delta(i)=c$ still succeeds by
+the named match. Summing over the $s\le 2^d$ possible vectors gives
+$V_A\le sV_B$. Using the most likely vector loses at most the mass
+outside it. By symmetry, for success probabilities under any common prior,
+\[
+ |v_A-v_B|\le 1-\max_c\Pr(\delta=c)\le1-2^{-d}.
+\]
+The multiplicative bound is also a deterministic-signal instance of
+\citet[Theorem~5.1]{alvim2012}, taking policies as actions and the
+success indicators as gains. The question here is whether the bound can
+be approached while preserving the fixed evidence.
+
+\paragraph{Why the bound is attainable in the limit.}
+In the construction of Appendix~\ref{app:half}, one of two banks of
+tests reads the hidden data. The other produces deterministic functions
+of the same data that initially look like fair bits. The single
+changed test encodes which bank is correct together with a parity
+of local unknowns. In A an affordable first round reveals this parity.
+In B many of the unknowns are still uncertain when most early purchases
+must be committed to the right bank. Guessing the bank is then about
+as effective as any strategy. Sparse additional pairs of rows prevent
+a fixed batch from exposing the change through the names it isolates.
+This is an existence result on very large finite tables.
+
+\paragraph{The budget matters.}
+At exactly $k+1$ purchases, changing one test can already double
+the optimal count. A 30-row example attains two diagnoses versus
+one at three purchases, and its lifts attain the same ratio at
+the minimum width $k+4$ for every $k$. Yet the probability gap
+is strictly below $1/6$ on every such finite problem, even
+without restricting the width.
+
+To see why the last purchase constrains the difference, replay
+A's decisions through $k$ purchases on B and optimize the final
+choice afresh. Each prefix cell has the same size in both menus.
+The best last split can lose only one success, and only in cells
+of size at least four. A loss also requires a discrepancy in the
+counts on the $k+1$ purchased tests. Matching every $k$ of them
+forces its sign to alternate across all binary words. Even branches
+of the tree away from the loss must then contain rows whose
+readings changed. Proposition~\ref{prop:first-deadline} uses those
+rows to prove the bound.
+
+\paragraph{The one-sixth bound is sharp.}
+Theorem~\ref{thm:deadline-tight} constructs a sequence approaching
+$1/6$ while maintaining every fixed profile and named diagnosis.
+As $k$ grows, the two optimal rates approach $1/2$ and $1/3$.
+There are two copies of an address. At some addresses B needs one
+particular bit from the other copy. Finding that bit too early
+spends the slack required for other diagnoses. The proof charges
+each resulting excess success to a missed diagnosis elsewhere.
+The limiting statement even holds with width at most $k+r(k)$
+for any $r(k)\to\infty$. It leaves the fixed additive width
+case open. No finite pair attains the supremum.
+
+The number of candidates matters even at large orders. For a
+prescribed even population $N$ with $N/2^k\to\rho\in[1,3]$,
+the maximal rate gap tends to $(\rho-1)/(4\rho)$ under the
+same growing width allowance. For $\rho\ge9/2$ the limit is
+$2/(3\rho)$. The two bounds in the intermediate range differ
+by at most $1/234$ in probability. On odd populations the gap
+is zero at every budget. Omitting just the full-profile
+requirement removes this parity restriction
+(Corollary~\ref{cor:density} and Figure~\ref{fig:density}).

@@ -1,0 +1,79 @@
+\section{Which decisions can the batch data determine?}
+\label{sec:theory}
+
+Take $k\ge2$. First suppose all complete response words within a table are distinct.
+A conclusive leaf then has one row. With at most $k$ purchases the labeled
+counts in~\eqref{eq:match} specify the size of every leaf of every
+decision tree. The first interesting question is what happens at $k+1$.
+
+\paragraph{Guessing versus proving.}
+Suppose the agent may guess one row at the end. After a common
+adaptive prefix of length $k$, a cell of size $s$ contributes
+$\min(s,2)$ correct guesses with one more purchase. If $s\ge2$,
+some unused test separates two rows and one guess in each branch
+succeeds. Thus optimal guessing agrees across the two menus.
+For a proof, each successful branch must be a singleton.
+With two remaining binary tests, at most four different suffixes
+are possible and the optimal last purchase certifies $\min(s,4-s)$.
+With three tests left, a size-four cell can instead split either
+$2+2$ or $1+3$. The prefix counts need not specify which is possible.
+
+In fact the smallest width $m$ permitting a certification gap at
+budget $k+1$ is $k+3$ (Theorem~\ref{thm:cert}). Figure~\ref{fig:pair}
+is a witness for $k=2$. For larger $k$, replace the changed bit by
+$k-1$ readings of prescribed parity, with every consistent assignment
+equally represented. Any $k-2$ of these readings are fair bits carrying
+no information about the original row. They are nevertheless needed to
+identify the additional coordinates. The last reading gives the
+original bit by parity. This lifts both the matching order and the
+budget by $k-2$ without diluting the gap (Lemma~\ref{lem:lift}).
+
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/menus.pdf}
+  \caption{\textbf{Same batch profiles, different value of adaptation.} Each row is an actual mask geometry in an ideal diffraction model. Four ordinary readings are shared. Choose either configuration of the last detector, with reference field $+2i$ (A) or $-2i$ (B). All 32 indexed profiles agree. Five batches identify different \emph{names}. With three measurements, separate trees optimize the two objectives. The displayed fixed optima also attain B's adaptive optima.}
+  \label{fig:pair}
+\end{figure}
+
+\paragraph{Different goals can reverse the decision.}
+At the five-test threshold the names need not agree. In
+Figure~\ref{fig:pair}, batch $a,b,e$ identifies rows 4 and 6 in A
+and rows 7 and 8 in B. For an even split in A, buy $a$ and $e$,
+then $c$ if the bits agree and $b$ otherwise. Each of the eight
+leaves contains two masks. To certify the most individual masks,
+\emph{reverse} the final choice. Four masks then have a unique
+explanation. In B, even an optimal adaptive policy can certify
+only three. A fixed batch achieves three on both.
+
+\paragraph{A criterion for other objectives.}
+For a convex function $F$ on nonnegative integers with $F(0)=0$,
+minimize $\sum_\ell F(s_\ell)/N$ over adaptive trees with leaf sizes
+$s_\ell$. Expected posterior size takes $F(s)=s^2$, posterior entropy
+takes $s\log_2 s$, and the miss probability with a list of $q$ guesses
+takes $(s-q)_+$. At width $m\ge k+1$ and budget $k+1$ the optimal
+values can differ for two tables satisfying~\eqref{eq:match} exactly when
+\[
+ F(r-1)+F(r+1)>2F(r)\quad\text{at some integer }2\le r\le2^{m-k-1}-2 .
+\]
+One changed column suffices. Intuitively, a final child has capacity
+$2^{m-k-1}$. Changing its size by one is useful for detecting curvature
+only away from the two endpoints. Theorem~\ref{thm:convex} gives a
+simultaneous construction and proves necessity.
+
+\paragraph{Does the first choice matter?}
+Let $Q_i(j)$ be the best certified count on menu $i$ when test $j$
+is required first and $V_i=\max_j Q_i(j)$. A common distribution over
+first actions followed by optimal local continuations loses at least
+\begin{equation}\label{eq:shared}
+ R=\frac{V_A+V_B-\max_j\{Q_A(j)+Q_B(j)\}}{2N}
+\end{equation}
+under equal menu weights. A best common test attains equality
+by linearity. At $m=k+3$ and budget $k+1$, the largest such loss
+has order $1/k$ (Theorem~\ref{thm:opening}). A different restriction
+can cost a constant. If an agent sees only conditional summaries
+along the history it actually visits, even the parity readings
+can postpone the first informative decision without making it easier.
+Appendix~\ref{app:width} specifies a summary model with loss $1/14$.
+The public tables in \PF\ permit computing hypothetical branches.
+We will use $R$ to measure the opportunity for a policy to benefit
+from that information.

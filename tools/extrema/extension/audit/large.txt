@@ -1,0 +1,7 @@
+400 direct small-instance controls passed
+two mixed edges d 19 n 19 H 18 weights [(9, 9)] L 6 losses (6, 6) game states 1898
+one mixed edge, disjoint heavy supports d 19 n 19 H 18 weights [(9, 9)] L 3 losses (3, 3) game states 1777
+one key, two copies d 20 n 19 H 18 weights [(9, 9), (9, 9)] L 3 losses (3, 3) game states 882
+one key, three copies d 20 n 19 H 18 weights [(9, 9), (9, 9), (9, 9)] L 0 losses (0, 0) game states 774
+two copied groups, no key d 21 n 19 H 18 weights [(9, 9), (9, 9), (9, 9), (9, 9)] L 0 losses (0, 0) game states 137
+two copied groups, two keys d 21 n 19 H 18 weights [(9, 9), (9, 9), (9, 9), (9, 9)] L 0 losses (0, 0) game states 314

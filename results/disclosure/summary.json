@@ -1,0 +1,1327 @@
+{
+  "paths": {
+    "adder": "f5eb27c9a85beab1c2efad6c8060ace4324d78fbab1227b15cce96a6f5d276ee",
+    "circuit": "1dd02252e0c8deb66cc5f921aa041072623a660d6b2a9070739e71d549c0022f",
+    "five": "1bc5b40838da031ac291d707161371cb7c25a8927453062bbe901d87c07b02e7",
+    "homometry": "bada1c6ba19c1453bdd435566e7de4c419692f05bb896060be514be88cf69256",
+    "new-adder": "4268fc0abb05ef8905382eb8dabd08415d8ed61402e751b4002c3bb90846b074",
+    "new-aperture": "6c57b94bb44bdc99e2519f107fb55818837c9b1f31c821bed8fa6f7cddfa3180",
+    "new-phase": "e5eb4ead5d2bec53ff6b6ce40e7254a2eaf50344cb120667333df6d1dacb9ac7",
+    "optics": "d541d20b647a48cf2b71a8a2d1e8c8fcab8afa49e70a24634622857d8c089886",
+    "phase": "e73a7a910efcc9a7ffde036e0e979d21e7fd3d89e7c78a743c2acec51ea98a9c",
+    "rewire": "1107efdd67e1bf739f8cf97dd4adb48e9fd560c7a18605ec6c5cf633cc922a8b",
+    "six": "cb74590396c31c55f76a60bb732decc30a7ae97b00a1ded2f6405d1525da6fd4",
+    "stress-circuit": "f674d89b3b396e145bb23dfe53422180c3c81448abbf515f878a739149fa5e19",
+    "stress-optics": "f83c317978b1d2a5929887697fc9743e33a737b421f89b81ab7753dd20913d60",
+    "wide": "38afdda32fa90e456a6820cd09ee5bc276fcc291701ec8c6adccd7b3ba16c27f"
+  },
+  "populations": [
+    {
+      "budget": 3,
+      "cohort": "optics",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/320",
+          "improved": "11/320",
+          "rate": "13/10240"
+        },
+        "known-counts": {
+          "cost_only": "7/320",
+          "improved": "1/80",
+          "rate": "1/2560"
+        },
+        "mask-raw": {
+          "cost_only": "1/160",
+          "improved": "23/320",
+          "rate": "61/10240"
+        }
+      },
+      "pointwise_95": {
+        "counts-mask": {
+          "improved": [
+            0.015625,
+            0.05625
+          ],
+          "rate": [
+            0.0005859375,
+            0.0021484375
+          ]
+        },
+        "known-counts": {
+          "improved": [
+            0.003125,
+            0.025
+          ],
+          "rate": [
+            9.765625e-05,
+            0.00078125
+          ]
+        },
+        "mask-raw": {
+          "improved": [
+            0.04375,
+            0.1
+          ],
+          "rate": [
+            0.0033203125,
+            0.008984375
+          ]
+        }
+      },
+      "population": 320,
+      "records": 320,
+      "values": {
+        "counts": {
+          "ambiguity": "807/2560",
+          "cost": "15107/5120",
+          "success": "5781/10240",
+          "unique": "2553/10240"
+        },
+        "known": {
+          "ambiguity": "3261/10240",
+          "cost": "15097/5120",
+          "success": "1157/2048",
+          "unique": "631/2560"
+        },
+        "mask": {
+          "ambiguity": "1601/5120",
+          "cost": "15097/5120",
+          "success": "721/1280",
+          "unique": "1283/5120"
+        },
+        "raw": {
+          "ambiguity": "787/2560",
+          "cost": "15087/5120",
+          "success": "5707/10240",
+          "unique": "2559/10240"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "optics",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "9/320",
+          "improved": "3/320",
+          "rate": "1/1280"
+        },
+        "known-counts": {
+          "cost_only": "13/320",
+          "improved": "1/64",
+          "rate": "1/2048"
+        },
+        "mask-raw": {
+          "cost_only": "7/32",
+          "improved": "31/320",
+          "rate": "21/2048"
+        }
+      },
+      "population": 320,
+      "records": 320,
+      "values": {
+        "counts": {
+          "ambiguity": "1043/2560",
+          "cost": "36879/10240",
+          "success": "9767/10240",
+          "unique": "1119/2048"
+        },
+        "known": {
+          "ambiguity": "261/640",
+          "cost": "18431/5120",
+          "success": "2443/2560",
+          "unique": "1399/2560"
+        },
+        "mask": {
+          "ambiguity": "521/1280",
+          "cost": "18443/5120",
+          "success": "9759/10240",
+          "unique": "5591/10240"
+        },
+        "raw": {
+          "ambiguity": "4127/10240",
+          "cost": "18519/5120",
+          "success": "4827/5120",
+          "unique": "5527/10240"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "circuit",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "11/160",
+          "improved": "1/80",
+          "rate": "1/2560"
+        },
+        "known-counts": {
+          "cost_only": "3/80",
+          "improved": "3/80",
+          "rate": "9/5120"
+        },
+        "mask-raw": {
+          "cost_only": "3/160",
+          "improved": "1/80",
+          "rate": "1/2560"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "631/5120",
+          "cost": "463/160",
+          "success": "2249/5120",
+          "unique": "809/2560"
+        },
+        "known": {
+          "ambiguity": "643/5120",
+          "cost": "741/256",
+          "success": "1129/2560",
+          "unique": "323/1024"
+        },
+        "mask": {
+          "ambiguity": "157/1280",
+          "cost": "1861/640",
+          "success": "2247/5120",
+          "unique": "1619/5120"
+        },
+        "raw": {
+          "ambiguity": "79/640",
+          "cost": "1493/512",
+          "success": "449/1024",
+          "unique": "1613/5120"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "circuit",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/80",
+          "improved": "1/80",
+          "rate": "1/1280"
+        },
+        "known-counts": {
+          "cost_only": "1/32",
+          "improved": "1/80",
+          "rate": "1/2560"
+        },
+        "mask-raw": {
+          "cost_only": "21/160",
+          "improved": "1/32",
+          "rate": "9/2560"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "861/5120",
+          "cost": "4903/1280",
+          "success": "4927/5120",
+          "unique": "2033/2560"
+        },
+        "known": {
+          "ambiguity": "863/5120",
+          "cost": "19607/5120",
+          "success": "4929/5120",
+          "unique": "2033/2560"
+        },
+        "mask": {
+          "ambiguity": "861/5120",
+          "cost": "19613/5120",
+          "success": "4923/5120",
+          "unique": "2031/2560"
+        },
+        "raw": {
+          "ambiguity": "429/2560",
+          "cost": "4909/1280",
+          "success": "981/1024",
+          "unique": "4047/5120"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "rewire",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "3/64",
+          "improved": "1/32",
+          "rate": "5/4096"
+        },
+        "known-counts": {
+          "cost_only": "1/64",
+          "improved": "1/32",
+          "rate": "1/1024"
+        },
+        "mask-raw": {
+          "cost_only": "1/64",
+          "improved": "5/128",
+          "rate": "1/512"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "285/2048",
+          "cost": "11869/4096",
+          "success": "1959/4096",
+          "unique": "1389/4096"
+        },
+        "known": {
+          "ambiguity": "581/4096",
+          "cost": "5937/2048",
+          "success": "1963/4096",
+          "unique": "691/2048"
+        },
+        "mask": {
+          "ambiguity": "285/2048",
+          "cost": "2979/1024",
+          "success": "977/2048",
+          "unique": "173/512"
+        },
+        "raw": {
+          "ambiguity": "71/512",
+          "cost": "5959/2048",
+          "success": "973/2048",
+          "unique": "689/2048"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "rewire",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/128",
+          "improved": "3/128",
+          "rate": "9/4096"
+        },
+        "known-counts": {
+          "cost_only": "3/128",
+          "improved": "1/32",
+          "rate": "3/2048"
+        },
+        "mask-raw": {
+          "cost_only": "17/128",
+          "improved": "7/128",
+          "rate": "11/2048"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "125/512",
+          "cost": "15233/4096",
+          "success": "3791/4096",
+          "unique": "2791/4096"
+        },
+        "known": {
+          "ambiguity": "1003/4096",
+          "cost": "15231/4096",
+          "success": "3797/4096",
+          "unique": "1397/2048"
+        },
+        "mask": {
+          "ambiguity": "249/1024",
+          "cost": "119/32",
+          "success": "1891/2048",
+          "unique": "1393/2048"
+        },
+        "raw": {
+          "ambiguity": "491/2048",
+          "cost": "7629/2048",
+          "success": "235/256",
+          "unique": "1389/2048"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "adder",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/16",
+          "improved": "1/128",
+          "rate": "1/4096"
+        },
+        "known-counts": {
+          "cost_only": "1/64",
+          "improved": "3/128",
+          "rate": "3/4096"
+        },
+        "mask-raw": {
+          "cost_only": "1/128",
+          "improved": "1/32",
+          "rate": "5/4096"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "205/2048",
+          "cost": "11725/4096",
+          "success": "867/2048",
+          "unique": "331/1024"
+        },
+        "known": {
+          "ambiguity": "207/2048",
+          "cost": "367/128",
+          "success": "1737/4096",
+          "unique": "1323/4096"
+        },
+        "mask": {
+          "ambiguity": "205/2048",
+          "cost": "11787/4096",
+          "success": "1733/4096",
+          "unique": "1323/4096"
+        },
+        "raw": {
+          "ambiguity": "51/512",
+          "cost": "5905/2048",
+          "success": "27/64",
+          "unique": "165/512"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "adder",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "0",
+          "improved": "1/64",
+          "rate": "3/4096"
+        },
+        "known-counts": {
+          "cost_only": "1/32",
+          "improved": "3/128",
+          "rate": "3/4096"
+        },
+        "mask-raw": {
+          "cost_only": "3/32",
+          "improved": "3/64",
+          "rate": "3/512"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "17/128",
+          "cost": "1977/512",
+          "success": "1925/2048",
+          "unique": "1653/2048"
+        },
+        "known": {
+          "ambiguity": "273/2048",
+          "cost": "7907/2048",
+          "success": "3853/4096",
+          "unique": "3307/4096"
+        },
+        "mask": {
+          "ambiguity": "273/2048",
+          "cost": "15813/4096",
+          "success": "3847/4096",
+          "unique": "3301/4096"
+        },
+        "raw": {
+          "ambiguity": "67/512",
+          "cost": "15823/4096",
+          "success": "3823/4096",
+          "unique": "3287/4096"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "phase",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "0",
+          "improved": "1/32",
+          "rate": "1/1024"
+        },
+        "known-counts": {
+          "cost_only": "1/32",
+          "improved": "0",
+          "rate": "0"
+        },
+        "mask-raw": {
+          "cost_only": "0",
+          "improved": "15/128",
+          "rate": "37/4096"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "1397/4096",
+          "cost": "3021/1024",
+          "success": "2393/4096",
+          "unique": "249/1024"
+        },
+        "known": {
+          "ambiguity": "1403/4096",
+          "cost": "6035/2048",
+          "success": "2393/4096",
+          "unique": "495/2048"
+        },
+        "mask": {
+          "ambiguity": "1401/4096",
+          "cost": "6041/2048",
+          "success": "2389/4096",
+          "unique": "247/1024"
+        },
+        "raw": {
+          "ambiguity": "1345/4096",
+          "cost": "6031/2048",
+          "success": "147/256",
+          "unique": "1007/4096"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "phase",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/32",
+          "improved": "3/128",
+          "rate": "3/2048"
+        },
+        "known-counts": {
+          "cost_only": "3/64",
+          "improved": "1/128",
+          "rate": "1/2048"
+        },
+        "mask-raw": {
+          "cost_only": "1/4",
+          "improved": "17/128",
+          "rate": "59/4096"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "1801/4096",
+          "cost": "7315/2048",
+          "success": "3945/4096",
+          "unique": "67/128"
+        },
+        "known": {
+          "ambiguity": "1801/4096",
+          "cost": "14625/4096",
+          "success": "3947/4096",
+          "unique": "1073/2048"
+        },
+        "mask": {
+          "ambiguity": "1801/4096",
+          "cost": "14631/4096",
+          "success": "3939/4096",
+          "unique": "1069/2048"
+        },
+        "raw": {
+          "ambiguity": "1765/4096",
+          "cost": "14715/4096",
+          "success": "485/512",
+          "unique": "2115/4096"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "homometry",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "0",
+          "improved": "5/128",
+          "rate": "5/4096"
+        },
+        "known-counts": {
+          "cost_only": "3/128",
+          "improved": "3/128",
+          "rate": "3/4096"
+        },
+        "mask-raw": {
+          "cost_only": "1/128",
+          "improved": "17/128",
+          "rate": "45/4096"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "1261/4096",
+          "cost": "12109/4096",
+          "success": "2333/4096",
+          "unique": "67/256"
+        },
+        "known": {
+          "ambiguity": "1275/4096",
+          "cost": "12105/4096",
+          "success": "73/128",
+          "unique": "1061/4096"
+        },
+        "mask": {
+          "ambiguity": "315/1024",
+          "cost": "12105/4096",
+          "success": "291/512",
+          "unique": "267/1024"
+        },
+        "raw": {
+          "ambiguity": "307/1024",
+          "cost": "6045/2048",
+          "success": "2283/4096",
+          "unique": "1055/4096"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "homometry",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "3/128",
+          "improved": "3/128",
+          "rate": "5/4096"
+        },
+        "known-counts": {
+          "cost_only": "1/64",
+          "improved": "1/32",
+          "rate": "5/4096"
+        },
+        "mask-raw": {
+          "cost_only": "17/64",
+          "improved": "15/128",
+          "rate": "41/4096"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "1687/4096",
+          "cost": "7343/2048",
+          "success": "3853/4096",
+          "unique": "1083/2048"
+        },
+        "known": {
+          "ambiguity": "1691/4096",
+          "cost": "459/128",
+          "success": "1929/2048",
+          "unique": "2167/4096"
+        },
+        "mask": {
+          "ambiguity": "1685/4096",
+          "cost": "459/128",
+          "success": "481/512",
+          "unique": "2163/4096"
+        },
+        "raw": {
+          "ambiguity": "831/2048",
+          "cost": "3699/1024",
+          "success": "3807/4096",
+          "unique": "2145/4096"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "wide",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/24",
+          "improved": "0",
+          "rate": "0"
+        },
+        "known-counts": {
+          "cost_only": "5/96",
+          "improved": "1/96",
+          "rate": "1/4224"
+        },
+        "mask-raw": {
+          "cost_only": "0",
+          "improved": "1/32",
+          "rate": "1/1408"
+        }
+      },
+      "population": 96,
+      "records": 96,
+      "values": {
+        "counts": {
+          "ambiguity": "45/704",
+          "cost": "377/132",
+          "success": "607/2112",
+          "unique": "59/264"
+        },
+        "known": {
+          "ambiguity": "17/264",
+          "cost": "6023/2112",
+          "success": "405/1408",
+          "unique": "943/4224"
+        },
+        "mask": {
+          "ambiguity": "45/704",
+          "cost": "1513/528",
+          "success": "607/2112",
+          "unique": "59/264"
+        },
+        "raw": {
+          "ambiguity": "45/704",
+          "cost": "1513/528",
+          "success": "1211/4224",
+          "unique": "941/4224"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "wide",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "5/96",
+          "improved": "1/48",
+          "rate": "1/2112"
+        },
+        "known-counts": {
+          "cost_only": "5/96",
+          "improved": "1/96",
+          "rate": "1/4224"
+        },
+        "mask-raw": {
+          "cost_only": "1/48",
+          "improved": "1/48",
+          "rate": "1/1056"
+        }
+      },
+      "population": 96,
+      "records": 96,
+      "values": {
+        "counts": {
+          "ambiguity": "35/352",
+          "cost": "16727/4224",
+          "success": "3007/4224",
+          "unique": "2587/4224"
+        },
+        "known": {
+          "ambiguity": "35/352",
+          "cost": "8359/2112",
+          "success": "47/66",
+          "unique": "647/1056"
+        },
+        "mask": {
+          "ambiguity": "19/192",
+          "cost": "127/32",
+          "success": "3005/4224",
+          "unique": "2587/4224"
+        },
+        "raw": {
+          "ambiguity": "19/192",
+          "cost": "2791/704",
+          "success": "3001/4224",
+          "unique": "861/1408"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "stress-circuit",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "65/128",
+          "improved": "3/32",
+          "rate": "3/1024"
+        },
+        "known-counts": {
+          "cost_only": "0",
+          "improved": "1",
+          "rate": "67/2048"
+        },
+        "mask-raw": {
+          "cost_only": "35/128",
+          "improved": "5/128",
+          "rate": "3/2048"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "451/4096",
+          "cost": "45/16",
+          "success": "841/2048",
+          "unique": "1231/4096"
+        },
+        "known": {
+          "ambiguity": "515/4096",
+          "cost": "12157/4096",
+          "success": "227/512",
+          "unique": "1301/4096"
+        },
+        "mask": {
+          "ambiguity": "27/256",
+          "cost": "11805/4096",
+          "success": "835/2048",
+          "unique": "619/2048"
+        },
+        "raw": {
+          "ambiguity": "415/4096",
+          "cost": "6007/2048",
+          "success": "13/32",
+          "unique": "1249/4096"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "stress-circuit",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/32",
+          "improved": "0",
+          "rate": "0"
+        },
+        "known-counts": {
+          "cost_only": "9/128",
+          "improved": "1/64",
+          "rate": "3/4096"
+        },
+        "mask-raw": {
+          "cost_only": "17/64",
+          "improved": "7/128",
+          "rate": "9/2048"
+        }
+      },
+      "population": 128,
+      "records": 128,
+      "values": {
+        "counts": {
+          "ambiguity": "349/2048",
+          "cost": "7841/2048",
+          "success": "249/256",
+          "unique": "1643/2048"
+        },
+        "known": {
+          "ambiguity": "175/1024",
+          "cost": "15673/4096",
+          "success": "3987/4096",
+          "unique": "3287/4096"
+        },
+        "mask": {
+          "ambiguity": "349/2048",
+          "cost": "7845/2048",
+          "success": "249/256",
+          "unique": "1643/2048"
+        },
+        "raw": {
+          "ambiguity": "695/4096",
+          "cost": "1969/512",
+          "success": "1983/2048",
+          "unique": "3271/4096"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "stress-optics",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "0",
+          "improved": "1/40",
+          "rate": "1/1280"
+        },
+        "known-counts": {
+          "cost_only": "3/80",
+          "improved": "0",
+          "rate": "0"
+        },
+        "mask-raw": {
+          "cost_only": "1/80",
+          "improved": "1/40",
+          "rate": "3/2560"
+        }
+      },
+      "population": 80,
+      "records": 80,
+      "values": {
+        "counts": {
+          "ambiguity": "159/1280",
+          "cost": "3783/1280",
+          "success": "1167/2560",
+          "unique": "849/2560"
+        },
+        "known": {
+          "ambiguity": "79/640",
+          "cost": "3781/1280",
+          "success": "1167/2560",
+          "unique": "851/2560"
+        },
+        "mask": {
+          "ambiguity": "157/1280",
+          "cost": "189/64",
+          "success": "233/512",
+          "unique": "851/2560"
+        },
+        "raw": {
+          "ambiguity": "77/640",
+          "cost": "3781/1280",
+          "success": "581/1280",
+          "unique": "427/1280"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "stress-optics",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/8",
+          "improved": "1/40",
+          "rate": "3/2560"
+        },
+        "known-counts": {
+          "cost_only": "0",
+          "improved": "1",
+          "rate": "109/2560"
+        },
+        "mask-raw": {
+          "cost_only": "13/20",
+          "improved": "9/80",
+          "rate": "19/2560"
+        }
+      },
+      "population": 80,
+      "records": 80,
+      "values": {
+        "counts": {
+          "ambiguity": "443/2560",
+          "cost": "1207/320",
+          "success": "55/64",
+          "unique": "1757/2560"
+        },
+        "known": {
+          "ambiguity": "119/640",
+          "cost": "1949/512",
+          "success": "2309/2560",
+          "unique": "1833/2560"
+        },
+        "mask": {
+          "ambiguity": "441/2560",
+          "cost": "9667/2560",
+          "success": "2197/2560",
+          "unique": "439/640"
+        },
+        "raw": {
+          "ambiguity": "43/256",
+          "cost": "9749/2560",
+          "success": "1089/1280",
+          "unique": "437/640"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "new-aperture",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/320",
+          "improved": "3/80",
+          "rate": "7/5120"
+        },
+        "known-counts": {
+          "cost_only": "11/320",
+          "improved": "1/64",
+          "rate": "1/2048"
+        },
+        "mask-raw": {
+          "cost_only": "1/320",
+          "improved": "3/32",
+          "rate": "73/10240"
+        }
+      },
+      "population": 320,
+      "records": 320,
+      "values": {
+        "counts": {
+          "ambiguity": "21/64",
+          "cost": "1511/512",
+          "success": "2939/5120",
+          "unique": "1259/5120"
+        },
+        "known": {
+          "ambiguity": "3401/10240",
+          "cost": "7549/2560",
+          "success": "5883/10240",
+          "unique": "1241/5120"
+        },
+        "mask": {
+          "ambiguity": "1679/5120",
+          "cost": "15099/5120",
+          "success": "733/1280",
+          "unique": "1253/5120"
+        },
+        "raw": {
+          "ambiguity": "1641/5120",
+          "cost": "3017/1024",
+          "success": "5791/10240",
+          "unique": "2509/10240"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "new-aperture",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "7/320",
+          "improved": "1/80",
+          "rate": "7/10240"
+        },
+        "known-counts": {
+          "cost_only": "9/320",
+          "improved": "1/40",
+          "rate": "9/10240"
+        },
+        "mask-raw": {
+          "cost_only": "7/32",
+          "improved": "47/320",
+          "rate": "27/2048"
+        }
+      },
+      "population": 320,
+      "records": 320,
+      "values": {
+        "counts": {
+          "ambiguity": "4301/10240",
+          "cost": "36587/10240",
+          "success": "9663/10240",
+          "unique": "2681/5120"
+        },
+        "known": {
+          "ambiguity": "4309/10240",
+          "cost": "18289/5120",
+          "success": "1209/1280",
+          "unique": "5363/10240"
+        },
+        "mask": {
+          "ambiguity": "4301/10240",
+          "cost": "3659/1024",
+          "success": "1207/1280",
+          "unique": "1071/2048"
+        },
+        "raw": {
+          "ambiguity": "529/1280",
+          "cost": "7353/2048",
+          "success": "9521/10240",
+          "unique": "5289/10240"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "new-phase",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "0",
+          "improved": "7/160",
+          "rate": "1/640"
+        },
+        "known-counts": {
+          "cost_only": "3/160",
+          "improved": "3/160",
+          "rate": "3/5120"
+        },
+        "mask-raw": {
+          "cost_only": "1/160",
+          "improved": "3/32",
+          "rate": "9/1024"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "437/1280",
+          "cost": "1881/640",
+          "success": "3003/5120",
+          "unique": "251/1024"
+        },
+        "known": {
+          "ambiguity": "441/1280",
+          "cost": "7521/2560",
+          "success": "1503/2560",
+          "unique": "621/2560"
+        },
+        "mask": {
+          "ambiguity": "87/256",
+          "cost": "7523/2560",
+          "success": "599/1024",
+          "unique": "251/1024"
+        },
+        "raw": {
+          "ambiguity": "849/2560",
+          "cost": "1503/512",
+          "success": "295/512",
+          "unique": "313/1280"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "new-phase",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "7/160",
+          "improved": "1/160",
+          "rate": "1/2560"
+        },
+        "known-counts": {
+          "cost_only": "9/160",
+          "improved": "1/160",
+          "rate": "1/2560"
+        },
+        "mask-raw": {
+          "cost_only": "37/160",
+          "improved": "1/8",
+          "rate": "1/80"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "1109/2560",
+          "cost": "18213/5120",
+          "success": "4847/5120",
+          "unique": "2629/5120"
+        },
+        "known": {
+          "ambiguity": "1109/2560",
+          "cost": "9103/2560",
+          "success": "4849/5120",
+          "unique": "2631/5120"
+        },
+        "mask": {
+          "ambiguity": "1109/2560",
+          "cost": "2277/640",
+          "success": "969/1024",
+          "unique": "2627/5120"
+        },
+        "raw": {
+          "ambiguity": "549/1280",
+          "cost": "18337/5120",
+          "success": "4781/5120",
+          "unique": "517/1024"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "new-adder",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "9/160",
+          "improved": "1/160",
+          "rate": "1/5120"
+        },
+        "known-counts": {
+          "cost_only": "3/80",
+          "improved": "1/160",
+          "rate": "1/5120"
+        },
+        "mask-raw": {
+          "cost_only": "1/160",
+          "improved": "1/80",
+          "rate": "3/5120"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "251/2560",
+          "cost": "1857/640",
+          "success": "2143/5120",
+          "unique": "1641/5120"
+        },
+        "known": {
+          "ambiguity": "63/640",
+          "cost": "14843/5120",
+          "success": "67/160",
+          "unique": "41/128"
+        },
+        "mask": {
+          "ambiguity": "25/256",
+          "cost": "14919/5120",
+          "success": "1071/2560",
+          "unique": "821/2560"
+        },
+        "raw": {
+          "ambiguity": "253/2560",
+          "cost": "3727/1280",
+          "success": "2139/5120",
+          "unique": "1633/5120"
+        }
+      }
+    },
+    {
+      "budget": 4,
+      "cohort": "new-adder",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1/160",
+          "improved": "1/160",
+          "rate": "1/2560"
+        },
+        "known-counts": {
+          "cost_only": "3/80",
+          "improved": "3/160",
+          "rate": "1/1024"
+        },
+        "mask-raw": {
+          "cost_only": "9/80",
+          "improved": "3/80",
+          "rate": "1/256"
+        }
+      },
+      "population": 160,
+      "records": 160,
+      "values": {
+        "counts": {
+          "ambiguity": "33/256",
+          "cost": "1975/512",
+          "success": "4753/5120",
+          "unique": "4093/5120"
+        },
+        "known": {
+          "ambiguity": "331/2560",
+          "cost": "987/256",
+          "success": "2379/2560",
+          "unique": "4/5"
+        },
+        "mask": {
+          "ambiguity": "33/256",
+          "cost": "19743/5120",
+          "success": "4751/5120",
+          "unique": "4091/5120"
+        },
+        "raw": {
+          "ambiguity": "653/5120",
+          "cost": "9881/2560",
+          "success": "4731/5120",
+          "unique": "2039/2560"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "five",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "275/464",
+          "improved": "2/29",
+          "rate": "157/83520"
+        },
+        "known-counts": {
+          "cost_only": "0",
+          "improved": "1",
+          "rate": "32285/935424"
+        },
+        "mask-raw": {
+          "cost_only": "25/464",
+          "improved": "0",
+          "rate": "0"
+        }
+      },
+      "population": 356352,
+      "records": 3338,
+      "values": {
+        "counts": {
+          "ambiguity": "0",
+          "cost": "1218221/467712",
+          "success": "254713/1169280",
+          "unique": "254713/1169280"
+        },
+        "known": {
+          "ambiguity": "0",
+          "cost": "2658821/935424",
+          "success": "168611/668160",
+          "unique": "168611/668160"
+        },
+        "mask": {
+          "ambiguity": "0",
+          "cost": "17873/6720",
+          "success": "50503/233856",
+          "unique": "50503/233856"
+        },
+        "raw": {
+          "ambiguity": "0",
+          "cost": "1558391/584640",
+          "success": "50503/233856",
+          "unique": "50503/233856"
+        }
+      }
+    },
+    {
+      "budget": 3,
+      "cohort": "six",
+      "differences": {
+        "counts-mask": {
+          "cost_only": "1",
+          "improved": "0",
+          "rate": "0"
+        },
+        "known-counts": {
+          "cost_only": "0",
+          "improved": "1",
+          "rate": "5074723/294053760"
+        },
+        "mask-raw": {
+          "cost_only": "0",
+          "improved": "0",
+          "rate": "0"
+        }
+      },
+      "population": 1520640,
+      "records": 150,
+      "values": {
+        "counts": {
+          "ambiguity": "0",
+          "cost": "148993205/58810752",
+          "success": "5368483/58810752",
+          "unique": "5368483/58810752"
+        },
+        "known": {
+          "ambiguity": "0",
+          "cost": "2008487/753984",
+          "success": "483593/4455360",
+          "unique": "483593/4455360"
+        },
+        "mask": {
+          "ambiguity": "0",
+          "cost": "30018811/11309760",
+          "success": "5368483/58810752",
+          "unique": "5368483/58810752"
+        },
+        "raw": {
+          "ambiguity": "0",
+          "cost": "30018811/11309760",
+          "success": "5368483/58810752",
+          "unique": "5368483/58810752"
+        }
+      }
+    }
+  ],
+  "protocol": "c3caecc88a5c9ae1e2098f4fc4918525ddb3cd8e9c225e67dba4a6f7db89ea11"
+}

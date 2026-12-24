@@ -1,0 +1,237 @@
+\section{Checking the separations}
+\label{app:finite}
+
+\paragraph{Scope of machine verification.}
+The accompanying Lean development checks the deterministic decision
+recurrences, separation examples, order lifting, convex width criterion
+and row lower bounds. It checks the mixed-cell characterization,
+the named width and horizon thresholds, the three finite witnesses,
+individual prices and the two-purchase result in Appendix~\ref{app:two}.
+It also proves the one-error bound, scalable
+construction and attenuation law. For the all-length leading constant,
+the efficient-covering theorem is an explicit hypothesis. The dyadic
+subsequence requires no such input. The build checked the dependencies
+of 200 selected declarations under Lean 4.36.0, allowing only propositional
+extensionality, classical choice and quotient soundness. Separate checks
+in \file{tools/namedbound}, \file{tools/firstdeadline} and
+\file{tools/refinement} cover the count ratio, the strict finite bound
+and the refinement $8g\le N+2^k$.
+The separate development in \file{tools/feedbackbound}
+covers hidden-setting replay with and without the named
+match, both inequalities in~\eqref{eq:mask-trade} including
+the class-size version, and the two distinct-word endpoints
+under parity extension. The population minima in Proposition~\ref{prop:population},
+the asymptotic sharpness constructions, calibration and shared-deadline
+theorems, neural and gradient
+computations and physical simulators are outside these guarantees.
+
+\subsection{Final purchases at the seed}
+
+In a cell of $s$ distinct rows suppose $u$ predict a positive on one unasked test.
+That test certifies $\ind\{u=1\}+\ind\{s-u=1\}$ rows. On a singleton one may
+simply stop. For each two-test prefix in Figure~\ref{fig:pair}, maximize over the
+three remaining tests. Table~\ref{tab:prefix} records the counts. For a forced root
+condition on its answer, sum the two relevant entries for each possible second
+experiment, maximize that sum and add the two branch optima. After $a,e$ in A, all
+four cells can give a certificate. In B two cannot. Adapting the second test in B
+can recover one certificate but cannot reach four.
+
+\begin{table}[ht]
+\centering\small
+\caption{Number of rows certified by the best last test in the information
+example. Each string gives counts for $00,01,10,11$ in the indicated column order.}
+\label{tab:prefix}
+\begin{tabular}{@{}lcc@{\qquad\qquad}lcc@{}}
+\toprule
+Prefix & A & B & Prefix & A & B\\
+\midrule
+$a,b$ & 1011 & 1011 & $b,d$ & 1110 & 1110\\
+$a,c$ & 0101 & 0101 & $b,e$ & 1101 & 1101\\
+$a,d$ & 1011 & 1011 & $c,d$ & 0020 & 0020\\
+$a,e$ & 1111 & 0110 & $c,e$ & 0011 & 0011\\
+$b,c$ & 0101 & 0101 & $d,e$ & 1101 & 1101\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Three further pairs give direct checks of the other claims. The encoding follows
+Section~\ref{sec:seed}. The rows labeled $Q$ give forced counts at three steps.
+
+\begin{center}\small
+\begin{tabular}{@{}lccc@{}}
+\toprule
+ & Minimum rows & Largest shared loss & Largest value gap\\
+\midrule
+$a$ & \texttt{0101101010} & \texttt{00010101010101} & \texttt{0101010110010011}\\
+$b$ & \texttt{1001110000} & \texttt{00110011001011} & \texttt{0011010001111111}\\
+$c$ & \texttt{1010101111} & \texttt{00001111000111} & \texttt{0000110000001111}\\
+$d$ & \texttt{0101100101} & \texttt{00000000111111} & \texttt{0000001111111111}\\
+$e_A$ & \texttt{1100001100} & \texttt{01011000011001} & \texttt{1111100010110101}\\
+$e_B$ & \texttt{0011000011} & \texttt{01100100011001} & \texttt{1111011010100101}\\
+\midrule
+$Q_A$ & $(6,6,5,6,7)$ & $(5,4,4,4,3)$ & $(4,5,3,3,5)$\\
+$Q_B$ & $(6,6,5,6,6)$ & $(3,4,4,4,5)$ & $(3,3,3,3,3)$\\
+Best fixed & 6 & 3 & 3\\
+\bottomrule
+\end{tabular}
+\end{center}
+The extrema refer to the five-test enumeration. To check each pair enumerate
+all $2^5$ subsets, count projected words and sort their counts. Check labeled
+counts through order two directly. There are $5\cdot4^2\cdot3^4=6{,}480$ complete
+depth-three trees without repetition per path. Routing the rows through each
+gives the forced vectors independently of the optimizing recursion.
+
+\subsection{A lower bound on rows}\label{app:rows}
+
+\begin{proposition}
+For uniform distinct full words, an optimal certification difference or disjoint
+optimal certification roots at budget $k+1$, $k\ge2$, requires even
+$N\ge2^k+6$. This uses only the labeled laws through order $k$ and the
+profiles at order $k+1$.
+\end{proposition}
+\begin{proof}
+If all labeled counts agree at order $k+1$, every tree through that depth
+has identical leaf sizes. Otherwise choose any unequal $(k+1)$-projection.
+Its signed count difference sums to zero along each coordinate. Thus it is a
+checkerboard with constant nonzero absolute integer value $d$. Call the two
+parities $+$ and $-$. With $h_w$ the smaller count at $w$, one arm adds $d$
+on $+$ and the other on $-$. Equal profiles, padded with empty cells, imply
+\[
+ 0=(t^d-1)\left(\sum_{w\in+}t^{h_w}-\sum_{w\in-}t^{h_w}\right).
+\]
+The multisets of $h_w$ coincide between parities. Consequently
+$N=d2^k+2\sum_{w\in+}h_w$ is even.
+
+Suppose $N<2^k+6$. If $d\ge2$ this forces $k=2,d=2,N=8$ and all $h_w=0$.
+Otherwise each parity has common mass at most two. Its positive $h_w$ are all
+one or all two, with identical multisets on both sides.
+Freeze a depth-$k$ prefix. For a last purchase with unequal labeled counts,
+apply the calculation to the projection on that path. The two children have
+opposite parity. When their $h_w$ agree, the split is identical up to order.
+Otherwise $d=1$ and one $h_w$ is zero, the other one or two. The prefix cell
+has size two or three. Its best final count is always two or one respectively,
+because distinct words must admit a split. Thus every common prefix has the
+same best completion, even with a prescribed root.
+\end{proof}
+
+\subsection{Finite extremal search}
+
+We assume one changed test, strict refinement in both arms, distinct full rows,
+uniform weights and~\eqref{eq:match}. We count ordered pairs of distinct
+\emph{supports} with labeled tests, designating the last as the change.
+Arbitrary permutations of rows are not counted. Each old word occurs zero,
+one or two times. A doubleton takes both values of the added test in both arms.
+Write $P,Q$ for the disjoint old-word sets changing from zero to one and from
+one to zero. Their counts agree on every old projection of size at most $k-1$.
+Remaining old words can have common zero and one layers $L,H$ respectively,
+with $L\cap H\ne\varnothing$ for strict refinement.
+
+For a subset $J$ of old tests let $f_J(X)$ count how many projected words have
+each possible cardinality, including zero. The profile constraint with the new test is
+\[
+ f_J(P\cup L)-f_J(Q\cup L)= f_J(P\cup H)-f_J(Q\cup H).
+\]
+Group layers by these vector differences, then consider pairs of layers in the
+same group. Permuting or complementing old columns and exchanging arms preserves
+the criteria. Orbit multiplicities restore the counts for labeled columns. For six
+tests we split the signed change by one old bit. Each slice must have vanishing
+moments through order one and the remaining order-two moments must cancel.
+We bound the search by the stated row cutoff.
+
+\begin{table}[ht]
+\centering\small
+\caption{Minimum rows under the stated finite search. The six-test search is complete
+through eighteen rows only. A dash denotes no occurrence within the search.}
+\label{tab:extrema}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+Property & $k=2,\ m=5$ & $k=3,\ m=6$\\
+\midrule
+Different optimal certificate counts & 10 & 16\\
+Adaptation improves certification in just one arm & 10 & 18\\
+Disjoint optimal certification roots & 12 & 18\\
+Different counts and disjoint certification roots & 14 & ---\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+At width five, at least four old words change. They must be singletons, so at
+most $4+2(16-4)=28$ rows are possible. Among 19,590,876 ordered pairs
+passing the constraints, the largest normalized gap in certification is $1/8$,
+and the greatest equal-prior regret from a shared first choice is $1/14$.
+The largest entropy and posterior-size gaps are both attained by
+Figure~\ref{fig:pair}. Their values are $\log_2(729/256)/16$ bits and $1/4$
+of a row respectively. The smallest number of rows exhibiting either
+uncertainty gap is twelve. A second enumeration uses separate code and
+omits the first six-test program's layer stabilizer reduction. The complete
+five-test tallies and six-test tallies through eighteen rows agree.
+The released enumerators retain integer scores, using $\prod_{s>0}s^s$ over
+nonempty leaves to compare entropies and $\sum s^2$ for posterior size.
+
+\subsection{A change in the feedback model}
+
+At $m=k+2$ a common prefix maximizing the sum of $\min(s,4-s)$ is optimal
+for certification in either matched table. At a size-two leaf the conditional
+one-test profile $[1,1]$ identifies a valid final purchase. Thus $k+3$ is sharp
+also for strictly positive loss under the restriction in Theorem~\ref{thm:cert}.
+
+Transcript-only policies can behave differently. For each $y\in\{0,1\}^k$
+put $p(y)=\bigoplus_i y_i$. In arm $a\in\{0,1\}$ take both
+$(0,1,y)$ and $(b,b,y)$ where $b=p(y)\oplus a$. Use the final bit of $y$
+as the changed measurement, aligning the second kind of rows by $(b,y_1,\ldots,y_{k-1})$.
+The $k$-laws agree by parity, and the full profiles agree by flipping the last
+$y$ coordinate. With arm knowledge or conditional profiles, first read $y$, then the
+one of the first two bits that separates the pair. This resolves every row. For
+$k=2$ a fixed triple has six occupied cells and hence permits six correct single
+guesses among eight rows. Adaptation improves guessing in both arms equally.
+The value equality in Theorem~\ref{thm:convex} is an across-arm statement.
+
+\section{Realizing the binary tables}\label{app:device}
+
+\paragraph{Parity circuit.}
+Use one enabled buffer per candidate, with exactly one buffer stuck low. Take
+the XOR of their outputs and a pin carrying the healthy parity. With buffer $i$
+faulty, the resulting syndrome equals the $i$th applied input bit. A stimulus vector
+therefore implements any desired column, with the same gate network for all probes.
+The generated study circuits use structurally sampled chips instead.
+
+\paragraph{Small diffraction device.}
+For \eqref{eq:light} take equal-weight masks with eleven open sites on
+$\{-2,-1,0,1,2\}^2$. The eight ordinary detector triples $(u,v,c)$ are
+\[
+ (0,2,1),\ (2,0,1),\ (2,2,1),\ (1,0,5),\ (1,1,5),\ (1,2,1),\
+ (1,3,9),\ (2,1,5).
+\]
+Figure~\ref{fig:pair} uses the first four triples for $a,b,c,d$ in order.
+At $(0,1)$ add alternative settings $(R,c)=(2i,10),(-2i,10),(3,7)$.
+The first two are twins and the third can supply the control. The accompanying
+library gives a constructive witness for all 2,048 binary strings on these eleven
+settings. It follows by enumerating the sixteen residue-site multiplicities,
+whose capacities are the numbers of sites per residue modulo four. This reduction
+retains each complex field. The independent checker expands intensity in ordered
+pairs of ray displacements, treating the reference as one additional ray.
+All 22,528 bits agree. One can select a mask for each desired row and omit unused
+ordinary tests.
+
+\paragraph{Arbitrary widths.}
+For $m$ detector positions choose a power of two $P\ge\max(m,4)$.
+At each order $j=0,\ldots,m-1$, use four separate stripes, each of width $P$.
+For stripe $q$ at order $j$, place one unit opening per $y=0,\ldots,P-1$ at
+\[
+ x=(4j+q)P+ ((t-jy) \bmod P),\qquad q=0,1,2,3.
+\]
+The offset $t$ is chosen separately in each stripe. Its field at frequency
+$(1,\ell)/P$ is
+\[
+ e^{-2\pi i t/P}\sum_{y=0}^{P-1}e^{-2\pi i(\ell-j)y/P}.
+\]
+It vanishes except at $\ell=j$, where quarter-period offsets contribute any
+of $P,-P,iP,-iP$. Ordinary orders therefore encode zero or one as field $0$
+or $4P$. At the last order the four contributions can sum to $P$ times
+\[
+ 0,\quad 2,\quad -2i,\quad 1-3i,\quad 2i,\quad 1+3i,\quad -3+i,\quad 4.
+\]
+With references $(iP,-iP,P)$ and common threshold $5P^2+1/2$ these give
+the three-bit patterns in lexicographic order. Every plate has $4mP$ openings.
+This is an exact finite Fourier construction. It assumes ideal spatial sampling
+and phase control. It does not predict tolerance to fabrication or alignment error.

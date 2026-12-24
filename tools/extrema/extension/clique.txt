@@ -1,0 +1,12 @@
+k 5 N 44 forced [38, 38, 38, 38, 38, 38, 38, 38] [39, 39, 39, 39, 39, 39, 38, 38] fixed 36
+Oracle and alignment passed
+k 6 N 78 forced [72, 72, 72, 72, 72, 72, 72, 72, 72] [73, 73, 73, 73, 73, 73, 73, 72, 72] fixed 70
+Oracle and alignment passed
+k 7 N 144 forced [138, 138, 138, 138, 138, 138, 138, 138, 138, 138] [139, 139, 139, 139, 139, 139, 139, 139, 138, 138] fixed 136
+Oracle and alignment passed
+k 8 N 274 forced [268, 268, 268, 268, 268, 268, 268, 268, 268, 268, 268] [269, 269, 269, 269, 269, 269, 269, 269, 269, 268, 268] fixed 265
+k 9 N 530 strategy replay passed
+k 10 N 1044 strategy replay passed
+k 11 N 2070 strategy replay passed
+k 12 N 4120 strategy replay passed
+k 13 N 8218 strategy replay passed

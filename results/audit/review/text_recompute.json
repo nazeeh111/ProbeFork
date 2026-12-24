@@ -1,0 +1,220 @@
+{
+  "counts": {
+    "precision_cost_changes": 0,
+    "precision_count_changes": 0,
+    "precision_root_changes": 0,
+    "replayed_policy_trajectories": 2048000
+  },
+  "descriptive": true,
+  "policies": {
+    "qwen-rich_frozen": {
+      "actors": 1,
+      "certified": 8311,
+      "rate": 0.405810546875,
+      "successes_by_seed": [
+        8311
+      ],
+      "switched": 0.2546875,
+      "tests": 66546
+    },
+    "qwen-rich_paired": {
+      "actors": 12,
+      "certified": 163629,
+      "rate": 0.66580810546875,
+      "successes_by_seed": [
+        13644,
+        13834,
+        13474,
+        13770,
+        13674,
+        13609,
+        13656,
+        13653,
+        13718,
+        13403,
+        13643,
+        13551
+      ],
+      "switched": 0.24348958333333334,
+      "tests": 816675
+    },
+    "qwen-rich_standard": {
+      "actors": 12,
+      "certified": 162588,
+      "rate": 0.661572265625,
+      "successes_by_seed": [
+        13649,
+        13554,
+        13513,
+        13668,
+        13384,
+        13432,
+        13661,
+        13395,
+        13709,
+        13663,
+        13413,
+        13547
+      ],
+      "switched": 0.25247395833333336,
+      "tests": 815711
+    },
+    "qwen_frozen": {
+      "actors": 1,
+      "certified": 9325,
+      "rate": 0.455322265625,
+      "successes_by_seed": [
+        9325
+      ],
+      "switched": 0.0,
+      "tests": 66922
+    },
+    "qwen_paired": {
+      "actors": 12,
+      "certified": 166256,
+      "rate": 0.6764973958333333,
+      "successes_by_seed": [
+        13909,
+        14056,
+        14324,
+        13829,
+        12991,
+        14078,
+        13933,
+        13862,
+        13763,
+        13832,
+        13987,
+        13692
+      ],
+      "switched": 0.0,
+      "tests": 818999
+    },
+    "qwen_standard": {
+      "actors": 12,
+      "certified": 165859,
+      "rate": 0.6748819986979167,
+      "successes_by_seed": [
+        14097,
+        14171,
+        14298,
+        14093,
+        13658,
+        12905,
+        13968,
+        12939,
+        13780,
+        13947,
+        13941,
+        14062
+      ],
+      "switched": 0.0,
+      "tests": 817712
+    },
+    "smol-rich_frozen": {
+      "actors": 1,
+      "certified": 6354,
+      "rate": 0.31025390625,
+      "successes_by_seed": [
+        6354
+      ],
+      "switched": 0.0609375,
+      "tests": 65648
+    },
+    "smol-rich_paired": {
+      "actors": 12,
+      "certified": 162001,
+      "rate": 0.6591837565104167,
+      "successes_by_seed": [
+        13503,
+        13450,
+        13189,
+        13456,
+        13652,
+        13354,
+        13376,
+        13928,
+        13781,
+        14053,
+        13347,
+        12912
+      ],
+      "switched": 0.15247395833333333,
+      "tests": 819815
+    },
+    "smol-rich_standard": {
+      "actors": 12,
+      "certified": 162077,
+      "rate": 0.6594930013020833,
+      "successes_by_seed": [
+        13390,
+        13841,
+        13624,
+        13373,
+        13932,
+        13348,
+        13320,
+        13478,
+        13645,
+        13622,
+        13437,
+        13067
+      ],
+      "switched": 0.16888020833333334,
+      "tests": 819429
+    },
+    "smol_frozen": {
+      "actors": 1,
+      "certified": 8779,
+      "rate": 0.428662109375,
+      "successes_by_seed": [
+        8779
+      ],
+      "switched": 0.0,
+      "tests": 65984
+    },
+    "smol_paired": {
+      "actors": 12,
+      "certified": 169242,
+      "rate": 0.6886474609375,
+      "successes_by_seed": [
+        14046,
+        14092,
+        14160,
+        14096,
+        14078,
+        14123,
+        14016,
+        14078,
+        14117,
+        14229,
+        14024,
+        14183
+      ],
+      "switched": 0.0,
+      "tests": 818993
+    },
+    "smol_standard": {
+      "actors": 12,
+      "certified": 169202,
+      "rate": 0.6884847005208333,
+      "successes_by_seed": [
+        13961,
+        14086,
+        14024,
+        14227,
+        14142,
+        14121,
+        14159,
+        13900,
+        14142,
+        14111,
+        14231,
+        14098
+      ],
+      "switched": 0.0,
+      "tests": 819283
+    }
+  },
+  "scope": "optics only, both budgets, both refined arms"
+}

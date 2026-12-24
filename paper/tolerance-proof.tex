@@ -1,0 +1,158 @@
+\section{Sharpness of the one-error bound}\label{app:tolerance}
+
+\input{tolerance}
+
+\paragraph{An explicit family.}
+For $q\ge5$ let $d=\lfloor\log_2 q\rfloor$ and $t=R/2^d$.
+Label the $q$ coordinates with $d$-bit vectors using all possible labels.
+Reserve the final $d+1$ positions for the $d$ unit vectors and zero, in order.
+Put into $E$ every even word with zero XOR of the labels of its positive
+positions. The reserved bits allow exactly one completion for each setting
+of the first $q-d-1$ bits. Any odd word can flip a bit bearing its XOR to
+reach $E$, as in the parity-check construction \citep{hamming1950}.
+
+For $O$ take the odd words with a strict zero majority in each of $d$
+disjoint blocks of size $h$, the largest odd number with $dh\le q-d-1$.
+Use only unreserved bits for the blocks. Each condition halves the number
+of words and the parity bit is free. An even word is a neighbor if it meets
+all conditions or fails in a single block with exactly $(h+1)/2$ ones there.
+Consequently
+\[
+ |\Gamma(O)|=t(1+d\beta_h),\qquad
+ \beta_h=2^{1-h}\binom{h}{(h+1)/2}.
+\]
+Exactly $2^{-d}$ of this neighborhood is in $E$. This proves the following
+exact clean difference for the explicit pair.
+\[
+ \frac{(1-2^{-d})(R-t(1+d\beta_h))}{R+2t}
+ =1-\frac{4+o(1)}{2^d},
+\]
+since $\beta_h=O(h^{-1/2})$. The generator has a simple four-bit variant
+with $O=\{0001,0010\}$ and one successful row. This differs from the
+stronger four-bit example in Appendix~\ref{app:coverage}.
+
+\paragraph{The leading constant for all lengths.}
+To remove the rounding to powers of two, use the radius-one covering result
+of \citet{kabatiansky1988}. A dominating set in the $(q-1)$-cube exists of
+size $t=(1+o(1))R/q$. Translate to include zero and append a bit making each
+word even. Every odd word has a neighbor in the resulting $E$. A covered
+prefix either is a member, requiring a change to the final bit, or differs by
+one and has the correct final bit already.
+
+Use $B'=\lceil 2\log_2 q\rceil$ disjoint blocks of largest common odd size
+$h$ fitting within the first $q-1$ bits, for sufficiently large $q$. Partition
+the odd words by their $B'$ majority signs. Each part has
+$u=R/2^{B'}=o(t)$ words and a neighborhood of size
+$u(1+B'\beta_h)=(1+o(1))u$. Take $\lceil t/u\rceil$ parts including the
+zero-majority part. Trim to $t$ words retaining the last unit vector.
+The resulting $O$ has $|\Gamma(O)|\le(t+u)(1+B'\beta_h)=(1+o(1))t$.
+Thus A certifies at least $R-(2+o(1))t$ clean records out of $R+2t$,
+while B still has none. This proves $G_q\ge1-(4+o(1))/q$.
+
+\paragraph{Reduction to two cases.}
+Let $D$ be the difference of support indicators on the $m$-cube. Its
+inner products with all parity functions of degree at most $m-2$ vanish
+by the labeled marginals. Multiplying by full parity leaves only the
+constant and individual signs. This affine function takes values in
+$\{-1,0,1\}$. The coefficient of the changed coordinate is zero since
+the old projection agrees with labels. Each nonzero sign coefficient has
+magnitude at least $1/2$, by comparing adjacent vertices. Their magnitudes
+sum to at most one by maximizing over signs. Strict refinement means there
+is some old tie, so $D$ has a zero. Apart from identical supports, up to
+complementing bits and exchanging arms we have either a half plus half
+of a sign, or half of each of two signs. This follows also by enumerating
+the possible values on the two endpoints of each edge.
+
+\paragraph{One flag.}
+The first case is exactly the design in Appendix~\ref{app:coverage} with an
+arbitrary common set on the other flag face. Its two parity counts must agree
+by the profile omitting the flag. For clean records including the flag, each
+projected flag-zero row has a neighbor on the same face, and every flag-one row
+has a flag-zero explanation. Hence reading $x$ gives the optimal clean counts
+$R-t-y$ and $R-t-z$, where
+\[
+ y=|\Gamma(O)\setminus E|,\qquad z=|\Gamma(E)\setminus O|.
+\]
+Suppose $z\ge y$. The edge counts from $E$ to $P_1\setminus O$ and from
+$O$ to $P_0\setminus E$ are equal, both $qt$ less the number of edges from
+$E$ to $O$. Therefore $z\le qy$ and $z\le\min(qt,R-t)$. The absolute
+difference in coverage is bounded by
+\[
+ (1-1/q)\frac{\min(qt,R-t)}{R+2t}\le \frac{q-1}{q+3}
+\]
+by optimizing at $t=R/(q+1)$ in the real relaxation.
+
+For a successful $q$-test record omitting the flag, all purchased bits are
+correct. For a record including the flag, the observed flag must be one. The unique
+active flag-zero completion of the observed regular bits is always possible.
+Thus a successful record of this type requires the error in the flag and no
+common row within projected distance one. In particular the active row
+qualifies as a clean success on the full $x$ projection. Reading $x$ attains
+every possible success, and its expected count is exactly the clean count
+times $1-\epsilon q/(q+1)$.
+
+\paragraph{Two flags.}
+The second case has one diagonal word per string $x$ of the remaining $m-2$
+bits. It carries 00 or 11 according to the parity of $x$, interchanging these
+in the other arm. Common words are off-diagonal, 01 or 10. Omitting a regular
+bit leaves two diagonal explanations for every off-diagonal observation.
+For a diagonal observation the matching regular prefix and every prefix at
+distance one extend to that diagonal. Omitting a flag instead projects the
+diagonal words onto a full parity half. Opposite-parity observations have
+$q$ explanations. Any success requires a diagonal truth and no measured error.
+
+A diagonal row with a common word at its $x$ cannot be certified even when
+clean. Otherwise the only blockers are off-diagonal neighbors in the regular
+cube whose retained flag equals its diagonal value. One can choose a usable
+flag exactly when at most one off-diagonal type occurs among these neighbors.
+This condition is invariant between arms. Read $x$ first and choose a flag
+for each $x$ to attain the bound. The optimal clean coverages agree. As all
+successes require no measured error, the expected scores have the same
+scaling as before. These conclusions apply also to trees stopping early,
+by padding to $q$ tests. This completes the proof of Theorem~\ref{thm:error}.
+
+\subsection{The first two exact maxima}
+\label{app:small-error}
+
+In fact $G_4=1/6$ and $G_5=2/11$. Only the one-flag case matters.
+Write $g(U)=|\Gamma(U)|$ for a set of one parity. Suppose $z\ge y$.
+Then
+\begin{align*}
+ z-y &= g(E)-g(O)+|E\cap\Gamma(O)|-|O\cap\Gamma(E)|,\\
+ z-y &\le R-g(O).
+\end{align*}
+The two incidence terms vanish together. For $t\ge1$ their difference
+is at most $t-1$. Equality at $t\ge2$ requires a common neighbor for
+all of $E$. At $t=1$ the gap is zero.
+
+For $|U|\le4$, let $d$ count distance-two pairs, $a$ count triangles
+of such pairs and $b$ indicate that $|U|=4$ and the four have a common
+neighbor. Inclusion--exclusion gives $g(U)=q|U|-2d+a-b$.
+A distance-two pair shares two neighbors. Three distinct words have
+a common neighbor exactly for a triangle, in which case it is unique.
+Indeed translate one to zero. The other two then have weight two and
+overlap at a single position. Four words have at most one common neighbor.
+
+For $q=4$ any pair has at least six neighbors, any triple at least seven.
+Thus the second bound gives at most $2/12$ at $t=2$ and at most $1/14$
+at larger $t$. The example in Appendix~\ref{app:coverage} attains $2/12$.
+
+For $q=5$ a pair has eight or ten neighbors, so $z-y\le3$ at $t=2$.
+Among three words at least one pair has distance two, since the three
+distances sum to at most ten. Thus $10\le g\le13$ on triples. Exceeding
+four at $t=3$ would require $g(E)=13$ and both units of incidence
+advantage. A common neighbor of $E$ instead forces $g(E)=10$.
+For four words $g\ge11$, since $d\le4$ gives at least 12, $d=5$ gives
+two triangles and 12, and $d=6$ gives $12-b$. Equality at 11 requires
+a common neighbor. This remains true for five words with 11 neighbors
+because every four-subset must have a common neighbor and overlapping
+triples determine the same one.
+
+At $t=4,5$ reaching $z-y=5$ would require $g(O)=11$,
+$E\subseteq\Gamma(O)$ and $z=R-t$. Translate the common neighbor
+of $O$ to zero. Then $O$ consists of units and $E$ has weights zero
+or two only. The all-one word is outside both $O$ and $\Gamma(E)$,
+a contradiction. For $t\ge6$ monotonicity of neighborhood size
+under inclusion gives at most $5/28<2/11$.
+Finally $E=\{00000,00011,11110\}$ and $O=\{00001,01101,10101\}$
+give five clean successes against one, attaining $4/22$.

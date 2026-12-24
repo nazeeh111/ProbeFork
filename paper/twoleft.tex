@@ -1,0 +1,122 @@
+\subsection{Exactly three coordinates suffice one step earlier}
+\label{app:twoleft}
+
+The full input can lose information needed for the first purchase
+when there are three left. For distinct complete words, the next
+decision has a different answer. Consider selecting a fixed subset
+of the 34 coordinates, identical for every splitting test.
+A decision rule may inspect all the projected vectors jointly, the
+test indices, legal mask, population size and remaining budget.
+It has no access to the public table, unprojected features or
+cached estimates from earlier decisions.
+
+\begin{proposition}\label{prop:twoleft}
+For uniform distinct binary response words and two purchases
+remaining, the smallest number of such coordinates that always
+permits a count-optimal next purchase is three. They can be
+coordinates 4, 28 and 29 (zero based), scored separately per test.
+\end{proposition}
+
+\begin{proof}
+For a proposed split let $s\le t$ be the two sizes, in the
+encoder's order. The input gives $x_4=s/(s+2)$ and the two
+fractions $x_{28},x_{29}$ of rows that can be isolated in each
+child by a single split, with zero by convention for a singleton.
+A child of size one already certifies one. A child of size two
+can certify both. A larger child can certify at most one, and
+does so precisely when its fraction is positive.
+
+Score the smaller child by its exact count using $x_4$ compared
+with $1/2$ and the sign of $x_{28}$. Add $\ind\{x_{29}>0\}$.
+If there are five or more survivors this gives the exact total
+since $t\ge3$. At four survivors it scores $2+2$ above $1+3$.
+For two or three survivors every split is optimal. With a final
+purchase left, $x_4=s/(s+1)$ alone suffices by choosing a test
+with this coordinate equal to $1/2$ whenever possible.
+
+For necessity, use the following sets of live words in decimal,
+least significant bit first. The lists of counts give the best
+number certified by fixing each first test and optimizing
+the last one. We display only splitting tests.
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+Live words & Counts & Swap\\
+\midrule
+$0,3,5,8,9,12,13,14,15,19,24,28,30$ & $2,0,1,1,1$ & $0,2$\\
+$2,4,7,8,13,19,22,23,25,26,27$ & $0,1,1,2,1$ & $3,2$\\
+$23,39,53,54,58,114$ & $2,2,3,2,2,2,2$ & $2,0$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Pad each to 16 words with the first available entries of
+$128,160,192,224,140,141,\ldots,145$, use eight columns
+and condition on test 7 returning zero. Exchanging the indicated
+columns moves the unique best opening and preserves the legal
+mask. The first exchange changes only coordinates $\{24,28\}$
+and the second only $\{25,29\}$. The third preserves all four
+of those coordinates. Thus three disjoint nonempty sets must
+be hit. The checker \file{tools/twoleft} calculates the coordinates
+as rationals, checks the floating-point implementation and
+verifies failure of every one of the 561 two-coordinate projections.
+\end{proof}
+
+A deployed rule using the three coordinates can finish every
+count-optimal opening on the distinct-word populations studied
+here. One simulated step with this rule therefore suffices to
+optimize certification at budget three. This is a consequence of
+the Bellman recurrence. Computing the inputs already involves
+examining how other tests split the prospective children.
+The result concerns information in those inputs, without a
+claim of computational advantage over the direct recursion.
+
+\paragraph{Which triples work?}
+With the original and current population sizes and width disclosed
+and exact coordinates, precisely ten triples suffice. Each consists
+of 28 and 29 together with one of $0,\ldots,7,20,30$. In fact these
+determine the best count after each forced splitting test. Each of
+0--7 determines one of the branch sizes. Coordinate 20 counts
+distinct cuts up to complement, divided by width. On the smaller
+child, zero and one cuts characterize sizes one and two respectively.
+With one cut all other tests are constants or copies up to complement.
+Coordinate 30 is zero for size one and positive for all larger sizes.
+When 28 is one, each row can be isolated and 30 is the reciprocal
+of the smaller size. Thus these coordinates can distinguish the
+three regimes $s=1,2,\ge3$ required in the proof.
+
+For the converse \file{tools/twoleft/classification.json} gives
+seven further exchanges on 16 rows and 11 tests. A triple must meet
+each set of changed coordinates. The first three disjoint sets are
+\[
+ \{24,28\},\quad\{25,29\},\quad
+ D=\{0,\ldots,7,10,\ldots,13,18,\ldots,21,30,31\}.
+\]
+The fourth exchange can affect only $15,17,23,29$ and thus forces
+29. The fifth can affect only $14,16,22,23,25,26,27,28$ and forces 28. The last two
+spare 28 and 29, and the intersection of their changes with $D$
+is $\{0,\ldots,7,20,30\}$. The rational checker enumerates all
+5,984 triples and verifies each change in unique maximizer.
+
+\paragraph{The limitation with duplicate predictions.}
+With repeated signatures, even all 34 features at all test positions
+can fail with two purchases left. Use 16 uniform rows, the seven masks
+\[
+ 61680,\ 4080,\ 67,\ 119,\ 140,\ 255,\ 35000
+\]
+and append 15360 or 49920. Both versions split the same two old
+triples. Their common partition has eight singleton classes and
+four doubletons. All 272 input entries agree. The optimal counts
+conditional on each first test are
+\[
+ (4,3,3,2,1,0,3,2),\qquad (3,4,3,2,1,0,3,2).
+\]
+Thus one common decision costs at least $1/32$ in average success,
+even with perfect continuation. An isolatable mass of two can mean
+one doubleton or two singletons. Only the former can yield two
+certifications in one binary split when six classes remain.
+All labeled counts and fixed certified totals through order two
+agree, but three fixed pairs identify different names. Eight
+higher profiles also differ. The witness in
+\file{tools/twoleft/duplicates.json} therefore concerns compression
+of the current observation, with weaker matching than in
+Theorem~\ref{thm:named}.

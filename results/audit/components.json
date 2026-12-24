@@ -1,0 +1,16 @@
+{
+  "can_trade": 165,
+  "can_trade_at_min_cost": 101,
+  "certified": 15557,
+  "conflict": 642,
+  "efficient_max_id": 8250,
+  "efficient_min_id": 8026,
+  "id_optimum": 9461,
+  "max_certified_at_id_optimum": 14179,
+  "max_id": 8368,
+  "measurements": 67056,
+  "min_id": 8008,
+  "published_id": 8120,
+  "tasks": 1280,
+  "trials": 20480
+}

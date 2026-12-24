@@ -1,0 +1,126 @@
+\subsection{Learning measurements and complete reports from one reward}
+\label{sec:joint-runs}
+
+Joint acquisition and classification have precedents \citep{shim2018}.
+This exploratory follow-up uses the original training systems, twelve
+seeds and both refinements. Each episode spends its whole budget on
+distinct purchases, including choices that do not split the remaining
+rows. The selector and reporter learn jointly from the
+single terminal verification reward. Verified identification and
+ambiguity earn $+1$, valid unresolved reports earn zero, and all
+invalid reports earn $-1$. There is no supervised mask,
+correct verdict or separating-test target. The actor sees one public
+binary table and its own observations. It receives substantial supplied
+structure. For a candidate with $d$ mismatches against the acquired
+measurements, two heads use weights proportional to
+$\exp(\theta_\ell d)$. The weighted positive fraction $p$ for each
+remaining column gives the feature $4p(1-p)$. A learned linear
+combination specific to the remaining budget scores each test.
+
+The learned inclusion logit is $v_d$ for $0\le d\le4$. For a proposed
+set of size $s$ put $u=1/\max(1,s)$. Let $z_j$ count the minority
+response of column $j$ \emph{inside the proposal}. The final categorical
+logits are
+\[
+ I=a+bu,\qquad A=c+eu,\qquad U_j=f+gu+wz_j .
+\]
+Here $U_j$ declares the case open and names test $j$. This 22-parameter
+policy can submit the wrong set or name an invalid separator. All report
+parameters start at zero.
+
+\paragraph{First signal.}
+Share one membership draw within each equal-mismatch group or sample
+each row independently. These give different stochastic policies with
+the same greedy deployment class. Use REINFORCE with baseline $-1$,
+384 Adam updates of 48 pairs, learning rate $0.06$, a unit global norm
+cap and no entropy bonus, alternating budgets three and four. With no
+gradient from an invalid report, every parameter remains at its
+initial value until the first accepted batch. At initialization, if
+there are $K$ groups and $L$ valid categorical choices for the correct
+set, the probability of acceptance is $q=2^{-K}L/9$. The set must match
+exactly, and every group has a single required decision. Conditioned
+on the initialized selector's entire task, truth and measurement-noise
+stream, silence therefore has probability $\prod_t(1-q_t)$. For budget
+$h$, $1\le L\le7-h$. Over 18,432 trajectories per budget, independent
+rows ($K=16$) have silence probability above $0.8035$ and shared counts
+($K\le h+1$) below $2.37\times10^{-84}$. Eleven of twelve independent
+runs stayed silent. Every shared-count run received feedback, with
+median first acceptance at episode 32.
+
+\paragraph{Scope of the gain.}
+On the optical systems the count agent certified $17.40\pct$ and
+independent rows zero. The crossed 95\% interval for the difference was
+$[10.31,27.78]$ points. Availability to an ideal reader rose only 3.30
+points, with interval $[-3.91,13.06]$. Neither the comparison with
+frozen acquisition nor that with feedback removed during acquisition
+resolved a gain in actual certificates.
+
+The direction reversed when the initial inclusion probability was
+$1/16$ instead of $1/2$. With the same fixed baseline, all twelve row
+agents then received a signal. The median first acceptance was later
+for rows than for counts (800 versus 25 episodes), yet rows certified
+more in every seed, $40.68\pct$ versus $15.58\pct$ on average.
+The difference was $25.10$ points $[13.32,38.29]$. Rows made more
+unsupported claims ($19.68\pct$ versus $10.43\pct$), but their signed
+reward was higher ($0.210$ versus $0.032$). With a moving baseline the
+count advantage was $16.24$ points $[12.82,22.34]$ at $1/2$ and
+$-10.56$ points $[-22.36,-0.91]$ at $1/16$. These secondary
+comparisons were specified after early training signals were observed.
+Earlier acceptance alone does not predict the better final policy.
+
+\paragraph{A targeted intervention.}
+After inspecting the failure on ambiguous records, we kept the identical
+model and optimized the last seven coefficients in a different basis.
+Replace $u,z_j$ by $4u-3,4(2z_j-1)$ in the optimization coordinates.
+This invertible affine feature transformation preserves all representable
+policies and the initial distribution. It deliberately supplies the
+boundaries between one and two candidates and between zero and one
+dissenting row. It changes Adam's effective updates. All initial actions
+and proposals agree through the first accepted batch.
+
+At deployment cache each $\exp(\theta_\ell d)$ in binary64 and
+compare the resulting scores by clearing denominators. Use lowest-index
+ties. Under exact comparisons of these deployed coefficients, greedy reporting
+is correct on \emph{every} realizable noiseless transcript of one to
+four measurements precisely when
+$v_0\ge0$, $v_1,\ldots,v_4<0$, and
+\[
+ I(1)\ge\max(A(1),U(1,0)),\qquad
+ A(s)>I(s),\quad U(s,1)>A(s)\ge U(s,0)\quad(s\ge2),
+\]
+where logits are evaluated at $u=1/s$ with ties favoring identification
+then ambiguity. Necessity follows from identical rows and a test
+separating just one row. Sufficiency follows because $w>0$, so a true
+separator beats every nonseparator. Multiplying by $s$ reduces each
+tail condition to its value at two and a slope check.
+
+Two of twelve original count readers and all twelve in the new basis
+passed. On the same optical systems the latter certified $51.80\pct$
+($25.94\pct$ unique and $25.86\pct$ ambiguous) with no unsupported
+claims. The improvement over count was 34.41 points
+$[19.76,47.81]$. Selection remained weak. A dynamic program allowing
+\emph{all} entropy-maximizing tie choices gave $63.36\pct$ to
+$68.61\pct$ available resolution. Even against the lower extreme the
+learned policy trailed by 11.56 points $[0.83,22.75]$. Thus this
+experiment supports reliable reporting with supplied structure, while
+offering no advantage over classical design. A separate NumPy
+implementation reconstructed 9,216 count and basis updates from the
+stored initializations. All 884,736 training trajectories agreed, and
+the largest coefficient discrepancy across 312 logged snapshots was
+below $3\times10^{-13}$.
+
+\paragraph{Incentive diagnostic.}
+With each original count reader frozen, we optimized the signed return
+over all admissible selectors, resolving optimization ties in favor of
+more available evidence. On $79.52\pct$ of the 15,360 optical
+seed--system--arm--budget combinations, no signed optimizer was optimal
+for availability. The average sacrifice was 30.62 points
+$[20.88,41.09]$. A constructed 24-row example changes one detector
+while preserving every fixed batch profile, fixed signed return and the
+ideal adaptive optimum. When all purchases must be made, one instrument
+can improve signed return from four to eight by adapting, at the cost of
+reducing the number of conclusive records from sixteen to eight. The
+learned selector itself earned $-4$ in both. Appendix~\ref{sec:joint-matching}
+gives the construction and a family with an evidence gap approaching one.
+These are properties of the incentive and of optimal responses to it.
+They do not establish deliberate evasion.

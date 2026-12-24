@@ -1,0 +1,101 @@
+\subsection{What if both instruments have to certify the same case?}
+\label{sec:coupling}
+
+The previous comparisons use an average of two success indicators.
+For a proposed instrument replacement, an experimenter may care
+about their \emph{intersection}. That distinction is familiar in
+work on joint potential outcomes \citep{tian2000,frangakis2002}.
+With no shared identifiers, even complete single-instrument data
+need not tell us which experiments best serve the same cases.
+Proposition~\ref{prop:coupling} gives an eight-case example with
+an exact learning curve. With $n$ paired training draws the
+minimax joint success is $3/4-2^{-n}/16$. Arbitrary amounts of
+unpaired data give just $11/16$. This example concerns hidden
+correspondence, unlike the main learning study.
+
+\paragraph{An experiment with a shared payoff.}
+We separately tested whether training credit for certifying
+the \emph{same} row helps on new systems. This is a shared-return
+policy gradient with local execution \citep{foerster2018}.
+In each update use three circuit systems, every hidden row and
+both arms, with independent sampled actions. Assign to each score
+term either its own success indicator $R$, the product $R R'$
+with the other arm's success on the same case, the product after
+randomly permuting the correspondence, or $R$ times the other
+arm's average success over all cases. Use the inverse permutation
+on the other arm. The last control integrates over permutations
+conditional on the sampled actions. Before clipping and excluding
+entropy, the expected product update estimates half the gradient
+of the corresponding joint objective. Both log probabilities enter
+the loss for each product. Every condition computes all four return
+vectors and uses the same initial weights, sampled systems,
+random numbers and padded evaluation counts within seed. Actual
+purchases can differ. The comparison uses twelve seeds, 384
+updates per fit and a fixed training library.
+
+\paragraph{How much can alignment buy?}
+Allowing the two trees to be designed together given the tables
+and correspondence yields an upper bound on joint success.
+A second reference imposes marginal optimality as well. It bounds
+only designs attaining \emph{both} individual maxima. The protocol
+called both references centralized upper bounds. This qualification
+is necessary. On system \file{aperture-00017} at budget three,
+the marginal optima are ten cases apiece and their best intersection
+has size seven. The fixed batch $1,2,4$ attains eight common successes
+and the unrestricted joint optimum is nine. On 320
+fresh optical systems, maximizing the intersection gives 2,860
+certified pairs of outcomes from 5,120 cases at budget three.
+Requiring both trees also to maximize their individual counts
+reduces this to 2,761, even with optimal joint tie breaking.
+At four readings the gap falls to 4,827 versus 4,812.
+These are exact finite comparisons over separate trees with
+no shared measurements. Each learned rule receives only its
+own table and observations.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Certifying a common case.}
+The first two outcomes are mean certification per arm (Arm)
+and certification on both arms for the same case (Both).
+Shuffle gives the expected joint rate if the case correspondence
+is randomized within each system at evaluation. Entries are
+percentages averaged over the two budgets. The last two rows
+allow both tables at design time.}
+\label{tab:correspondence}
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{320 aperture systems} & \multicolumn{3}{c}{128 signed systems}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Credit or policy & Arm & Both & Shuffle & Arm & Both & Shuffle\\
+\midrule
+\readrows{generated/correspondence}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What training changed.}
+The new evaluation systems exclude instrument and response-table
+fingerprints of 10,128 earlier systems. On the positive-mask cohort
+the aligned policy certified the same case on both arms in
+$60.96\pct$ of trials (Table~\ref{tab:correspondence}).
+The two planned comparisons give $+1.25$ points relative to
+shuffling ($97.5\pct$ interval $[-1.52,5.33]$) and $-1.07$
+relative to own returns ($[-2.44,0.30]$). Intervals use 10,000
+crossed bootstrap draws over seeds and systems. Six and four
+of twelve seeds, respectively, favored alignment. In an exploratory
+check, dropping one seed at a time gave differences from $-0.24$
+to $+1.68$ against shuffling. The largest contribution came
+from seed 211, where the shuffled policy scored $44.39\pct$.
+All estimates in the table retain that run.
+
+Decompose joint success into the product of the two arm rates
+within each system and budget plus the covariance of their success
+indicators across rows. Of the 1.25 points against shuffling,
+the two terms contributed $+1.26$ and $-0.01$. Thus even the
+positive point estimate offers little evidence of better alignment
+of successes. The permutation average exceeded aligned credit by
+$1.86$ points (pointwise $95\pct$ interval $[0.56,3.10]$).
+On the separate signed-plate systems it led by $1.55$ points
+($[0.28,2.85]$). These comparisons are exploratory. Entropy rollout
+still exceeded every trained direct rule on both cohorts.

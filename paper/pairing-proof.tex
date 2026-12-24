@@ -1,0 +1,174 @@
+\section{What the law of one gradient misses}
+\label{app:quartet}
+
+The following construction was found during a retrospective search of
+the finite examples. It uses only four presentations of the same diagnosis
+problem. In contrast to the main training design, a single truth is used for
+all four episodes of the update.
+
+\begin{proposition}\label{prop:quartet}
+There exist four matched five-test menus with 16 distinct words on one
+apparatus, two pairings and a stochastic policy with the following properties.
+Both pairings require different optimal first measurements within every pair.
+\begin{enumerate}\setlength\itemsep{0pt}
+\item Only the assignment of partners in~\eqref{eq:pg} changes. Every
+individual gradient contribution has the same distribution in both pairings.
+\item The expected average gradient is the same nonzero number with or
+without the partner. At $\alpha=1/2$ one pairing reduces the variance of
+the average and the other increases it relative to $\alpha=0$.
+\end{enumerate}
+The variance reversal extends to matched order $k$ at width $k+3$ after
+a common prefix of $k-2$ measurements.
+\end{proposition}
+
+\begin{proof}
+In the column mask convention use ordinary columns
+$(43692,13104,50112,64512)$ and last column
+$8314,4282,1594,2362$ for settings $0,1,2,3$ respectively.
+All six pairs match in the sense of Section~\ref{sec:theory}. One can
+verify this directly by sorting the multiplicities of projected words
+on each subset, and comparing labeled counts on every pair of tests.
+The first four columns give fourteen classes. Each last column separates
+both doubletons, while column 63 preserves the classes. As sets of
+response words each menu is obtained from setting 0 by complementing
+test 0 if the low setting bit is one, and interchanging tests 2 and 3
+if the high bit is one. The forced scores at budget three are
+$(3,4,5,4,3)$ for settings 0 and 1, and $(3,4,4,5,3)$ for the others.
+Thus pairing setting $i$ with $i\mathbin{\mathrm{xor}}2$ or with
+$i\mathbin{\mathrm{xor}}3$ gives disjoint count-optimal openings.
+
+Choose between two deterministic trees $T_0,T_1$ with probability
+$\sigma(\theta)$ of $T_1$. Give internal test indices in preorder,
+visiting the zero branch first. On setting 0 these are
+\[
+ T_0=(0,1,2,2,1,2,3),\qquad T_1=(2,1,0,4,0,4,1).
+\]
+Transport each tree by the indicated test permutation and answer flip.
+The policy can recover the setting from the public predictions, without
+the truth or other observations. These deliberately chosen trees need
+not attain the best continuation. A singleton leaf gives reward one.
+In order of the four settings, the success sets on zero-based rows are
+\[
+\begin{array}{c|cccc}
+ &0&1&2&3\\\hline
+ T_0&\{8,13\}&\{9,12\}&\{9,12\}&\{8,13\}\\
+ T_1&\{6,9,12\}&\{7,8,13\}&\{8,10,13\}&\{9,11,12\}.
+\end{array}
+\]
+At $\theta=0$ sample the four trees independently given a common uniform
+row. Let $U_i$ denote the selected tree index. The score is $U_i-1/2$,
+the entropy derivative vanishes and the mean reward is $b=5/32$.
+For every ordered pair $i\ne j$, counting the $16\cdot 4$ possibilities
+for the row and the two decisions gives, in binary lexicographic order,
+\[
+ \Law(U_i,R_i,R_j)=(25,3,2,2,23,3,4,2)/64.
+\]
+This determines the law of the entire individual contribution at any
+fixed $\alpha$. Its variance falls from $536/16384$ to $515/16384$
+under either pairing at $\alpha=1/2$. The expected ascent direction is $1/64$ for each setting.
+
+For the variance calculation let $c_i$ and $d_i$ be the half-sum and
+half-difference (tree one minus tree zero) of the row's two potential
+returns. Write $R_i=c_i+s_i d_i$ with independent fair signs $s_i$.
+For a reciprocal pairing $\pi$, expand
+\[
+ G_\alpha=\frac18\sum_i s_i\big[(R_i-b)-\alpha(R_{\pi(i)}-b)\big].
+\]
+Conditionally on the row, distinct sign monomials are orthogonal.
+Consequently the variance is the sum of
+\[
+ \mathrm{Var}\Big(\frac18\sum_i d_i\Big),\qquad
+ \frac1{64}\E\sum_i[(c_i-b)-\alpha(c_{\pi(i)}-b)]^2,\qquad
+ \frac{\alpha^2}{64}\E\sum_{\{i,j\}\in\pi}(d_i+d_j)^2.
+\]
+The last sum counts each unordered pair once. In units of $1/65536$ the
+three terms are $(48,220,0)$ without a partner, $(48,119,16)$ under
+XOR 2, and $(48,119,144)$ under XOR 3. Thus the totals are 268, 183
+and 311. For example, the mean $d_i d_j$ changes from $-1/16$ to
+$1/16$ while the mean $c_i c_j$ stays $1/16$. No episode, return or
+sampled action needs to change for this comparison.
+
+Lift the last test by Lemma~\ref{lem:lift}. After measuring the $k-2$
+auxiliary tests, invert the last answer according to their observed
+parity. The same seed policy applies with the identical joint law.
+Those auxiliary tests can themselves be optimal physical openings.
+The disjointness statement refers to the seed decision.
+\end{proof}
+
+\paragraph{Physical realization.}
+The circuit in Appendix~\ref{app:device} can use each of these columns
+as a stimulus. For a single optical pixel use six stripes per frequency
+with period $P$ as in the grating construction. In units of $P$, add a
+reference in one of four directions $1,-i,-1,i$ of magnitude two, with
+intensity cut $10P^2+1/2$. The four-bit row patterns are constant,
+one-hot or complements of one-hot. To realize all zeros or all ones
+use field zero or six. For one positive use a field of magnitude two
+pointing toward the positive reference. For one negative use magnitude
+four pointing away from that reference. Six unit contributions realize
+each field by cancellation of unused pairs. The public checker also
+replays the control, measured at a separate pixel.
+
+\paragraph{Integration for neural policies.}
+For fixed policy and truth let $X_i=\nabla Z_i$, $Y_i=R_i-b$ and
+$g_i=X_iY_i+0.005\nabla H_i$. Write $v_i=\E[X_iY_i\mid\text{truth}]$.
+The expected score is zero conditional on truth, and the actions in
+different episodes are conditionally independent. With any derangement
+$\pi$, put $G=\sum_i g_i/4$ and $W=\sum_i X_iY_{\pi(i)}/4$.
+The trace of the gradient covariance at $\alpha$ is $A-2\alpha B+\alpha^2 C$.
+Here $A$ is the trace for $G$, and, writing $\E_*$ for conditional
+expectation given the truth,
+\begin{align*}
+ 16 B &= \E \sum_i \E_*[g_i^\top X_i]\,\E_*[Y_{\pi(i)}],\\
+ 16 C &= \E \sum_i \left\{\E_*[\|X_i\|^2]\,\E_*[Y_{\pi(i)}^2]
+     +\ind\{\pi^2(i)=i\}\,v_i^\top v_{\pi(i)}\right\}.
+\end{align*}
+Every other cross term contains an independent zero-mean score.
+Unlike the unordered sign formula above the last sum here counts both
+directions. To compute $A$, add the average conditional trace of $G$ to
+the trace of its conditional mean over the sixteen rows.
+
+We use the actual float32 feature inputs and parameters promoted to double
+precision. For each of 36 initial or trained selectors we integrate over
+412 terminal histories on the canonical menu and map them to the other
+three by their isometries, after comparing every reachable input. A
+$44\times44$ Gram matrix of logit gradients suffices for all parameter
+inner products. The baseline is the exact menu mean in this numerical
+calculation. We keep all nine assignments and check selected whole-path
+derivatives by separate automatic differentiation. This finite integration
+has floating-point error. The scalar example above uses rational arithmetic.
+
+
+\paragraph{A post hoc test preserving every individual gradient law.}
+Of the twelve paired models, twelve conventional models and twelve
+initializations, only paired seed 179 changed the sign of the variance
+effect between XOR 2 and XOR 3. Its proportional changes were $-8.67\pct$
+and $+29.61\pct$. Those two assignments have different joint return
+probabilities for this policy. We therefore asked a stronger question
+after inspecting the results.
+
+Among derangements that pair each episode with a different optimal
+opening, fix the probability $q$ of its XOR 2 partner at each position.
+There are two bijections in each direction between $\{0,1\}$ and
+$\{2,3\}$. Solving the marginal constraints gives the general law
+\[
+\begin{array}{c|cccc}
+ (\pi(0),\pi(1),\pi(2),\pi(3)) &2301&3210&2310&3201\\\hline
+ \text{Probability}&q-t&1-q-t&t&t
+\end{array}
+\quad 0\le t\le\min(q,1-q).
+\]
+Draw one assignment for the minibatch independently of the trajectories.
+At fixed $q$, every episode retains the same joint distribution of its
+own data, partner index and partner data, including all action scores.
+Only the dependence among assignments changes. Since the expected
+gradient is the same, the variance trace is affine in $t$. The two
+endpoints are piecewise linear in $q$ with breakpoint $1/2$.
+
+Solving for opposite signs relative to conventional training in all
+36 cases yielded a single open interval, approximately
+$(0.739315,0.773431)$, again for paired seed 179. At $q=3/4$ the
+trace is 1.31681 without a partner, 1.32862 at $t=0$ and 1.31213 at
+$t=1/4$. Both assignments have joint success probability 0.046874.
+The difference in trace comes entirely from the reciprocal term in
+$C$. The calculation concerns one selected case and one quartet.
+No population frequency is inferred.

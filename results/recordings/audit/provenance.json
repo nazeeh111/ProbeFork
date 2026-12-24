@@ -1,0 +1,26 @@
+{
+  "airfoil": {
+    "uci": "https://archive.ics.uci.edu/dataset/291/airfoil+self+noise",
+    "text": "https://archive.ics.uci.edu/ml/machine-learning-databases/00291/airfoil_self_noise.dat",
+    "uci_whitespace_normalized_rows_equal": 1503,
+    "mirror": "https://raw.githubusercontent.com/rupakc/UCI-Data-Analysis/b2937bc0f36f570b5a6bb4049656f5239a1f334c/Airfoil%20Dataset/airfoil_self_noise.dat",
+    "mirror_bytes_equal": true,
+    "mirror_sha256": "10ee06e6cfb27dae6b44213d421d217012fb1f9b697592e73a4e4016b52d425f",
+    "second_csv": "https://raw.githubusercontent.com/ucsdidea/data_analysis_machine_learning/5fc75978cde17961a5e3a88f7c4708a2fb786c17/airfoil_self_noise.csv",
+    "second_csv_sha256": "a0b1302001a543f86dfe6020a7e93d9b59c701d53402b532830d1679f2dac621",
+    "csv_rows_equal": 1503
+  },
+  "iras": {
+    "uci": "https://archive.ics.uci.edu/dataset/93/low+resolution+spectrometer",
+    "catalog": "https://irsa.ipac.caltech.edu/IRASdocs/surveys/lrs_format.html",
+    "mirror": "https://raw.githubusercontent.com/datasets/openml-datasets/fb9026901dc935d653c24e561ab6fbf4bb2b5b4c/data/spectrometer/spectrometer.csv",
+    "mirror_sha256": "76683f33f450be3f092ffcf14cb312e9bfb80ba38efccc7dfe9a300c16a704ae",
+    "mirror_bytes_equal": true,
+    "mirror_arff": "https://raw.githubusercontent.com/datasets/openml-datasets/fb9026901dc935d653c24e561ab6fbf4bb2b5b4c/data/spectrometer/spectrometer.arff",
+    "mirror_arff_sha256": "cdac23db943fd497788848360a92f3672b5053995e071e1be75201f2bf0f8229",
+    "same_mirror_spectral_rows_equal": 531,
+    "same_mirror_channel_values_equal": 49383,
+    "independent_uci_data_comparison": false
+  },
+  "independent_uci_zip_comparison": false
+}

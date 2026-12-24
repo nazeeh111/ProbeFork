@@ -1,0 +1,8 @@
+{
+  "program": "248c51e019b249ab176b0d64ec092b6e709f8ba745c4ae5d43881e6d8a8ad6e6",
+  "adjoint": "14c5894aa00d5a3b9c4178fd8909c849e6b1f962d9b256cf452b6c40bdaaefb6",
+  "first_gradients": 48,
+  "components_per_gradient": 28033,
+  "max_relative_raw_norm_error": 7.167476330913042e-06,
+  "max_relative_clipped_vector_error": 1.4190704358893457e-05
+}

@@ -1,0 +1,154 @@
+{
+  "headline": [
+    {
+      "n": 22,
+      "width": 6,
+      "budget": 3,
+      "first_difference": 3,
+      "changed_next": [
+        [
+          0,
+          1,
+          5
+        ]
+      ],
+      "batches": 64,
+      "old_classes": 14,
+      "mixed": 44,
+      "fixed": 3,
+      "fixed_sets": [
+        [
+          2,
+          3,
+          5
+        ]
+      ],
+      "reachable": 9,
+      "left": {
+        "optimum": 4,
+        "mandatory": 4,
+        "costly": 5,
+        "optional": 0,
+        "impossible": 13
+      },
+      "right": {
+        "optimum": 3,
+        "mandatory": 0,
+        "costly": 0,
+        "optional": 9,
+        "impossible": 13
+      }
+    },
+    {
+      "n": 44,
+      "width": 7,
+      "budget": 4,
+      "first_difference": 4,
+      "changed_next": [
+        [
+          0,
+          1,
+          5,
+          6
+        ]
+      ],
+      "batches": 128,
+      "old_classes": 28,
+      "mixed": 132,
+      "fixed": 6,
+      "fixed_sets": [
+        [
+          2,
+          3,
+          5,
+          6
+        ]
+      ],
+      "reachable": 18,
+      "left": {
+        "optimum": 8,
+        "mandatory": 8,
+        "costly": 10,
+        "optional": 0,
+        "impossible": 26
+      },
+      "right": {
+        "optimum": 6,
+        "mandatory": 0,
+        "costly": 0,
+        "optional": 18,
+        "impossible": 26
+      }
+    },
+    {
+      "n": 88,
+      "width": 8,
+      "budget": 5,
+      "first_difference": 5,
+      "changed_next": [
+        [
+          0,
+          1,
+          5,
+          6,
+          7
+        ]
+      ],
+      "batches": 256,
+      "old_classes": 56,
+      "mixed": 396,
+      "fixed": 12,
+      "fixed_sets": [
+        [
+          2,
+          3,
+          5,
+          6,
+          7
+        ]
+      ],
+      "reachable": 36,
+      "left": {
+        "optimum": 16,
+        "mandatory": 16,
+        "costly": 20,
+        "optional": 0,
+        "impossible": 52
+      },
+      "right": {
+        "optimum": 12,
+        "mandatory": 0,
+        "costly": 0,
+        "optional": 36,
+        "impossible": 52
+      }
+    }
+  ],
+  "small": {
+    "seeds": 165,
+    "horizons": 682,
+    "rows": 4536,
+    "miss_at_two": 2304
+  },
+  "first_lift_right": {
+    "optimum": 6,
+    "attainable": 3556,
+    "optimal_sets": 468,
+    "auxiliary_first": 256,
+    "by_z_zero_count": {
+      "1": 14,
+      "2": 79,
+      "3": 282,
+      "4": 79,
+      "5": 14
+    },
+    "additional_set": [
+      0,
+      2,
+      3,
+      5,
+      20,
+      25
+    ]
+  }
+}

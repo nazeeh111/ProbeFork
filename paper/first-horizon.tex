@@ -1,0 +1,147 @@
+\subsection{One purchase beyond the matched orders}
+\label{app:first-deadline}
+
+\begin{proposition}\label{prop:first-deadline}
+Assume uniform distinct complete words, one changed test $e$,
+and the named and labeled matches of Theorem~\ref{thm:named}.
+With a budget of $k+1$, write $K=2^k$. If the optimal counts
+differ by $g>0$, let $r$ count the ones in the binary expansion
+of $K-g$. Then $r>0$ and
+\[
+     N>K+4g,\qquad 3g+r\le2K,\qquad 6g+r\le N .
+\]
+Only equality of the labeled counts up to $k$ and agreement of
+the named fixed successes are used.
+\end{proposition}
+
+\begin{proof}
+Suppose A is better. Use an A-optimal tree padded with unused
+tests to exactly $k+1$ purchases. If there are fewer tests then
+both can identify every row. Padding cannot lose a singleton.
+Take the $K$ possible histories through $k$ purchases, including
+zero-mass ones. Their counts are the same for A and B by the
+labeled match. Hold these decisions fixed and optimize the last
+purchase in each cell, separately for each menu.
+
+Call a prefix losing if the A count is larger. Its size is at least
+four, since below this the best one-test count is determined by
+size. It contributes one success on A and none on B. Thus the
+number $L$ of losing prefixes satisfies $L\ge g$. Each includes $e$.
+Otherwise all the earlier answers are identical by row and each
+possible last purchase certifies the same names. Further, its
+unique A success changes its $e$ bit. An unchanged row would still
+reach this prefix and be certified using the same set on B.
+
+Consider one losing prefix and A's final test. On this set of $k+1$
+indices there is a labeled word with count one in A and a different
+count in B. Indeed that same last test gives no B singleton in
+this cell. The difference of word counts changes sign on flipping
+any one coordinate, since the other $k$ have equal counts. Hence
+every word has nonzero difference. For each assignment of the $k$ ordinary readings, one $e$ bit
+has a positive count surplus in A. More changed rows
+carry this bit in A than carry the opposite bit.
+
+Consequently any $d$ of these $k+1$ readings, at any prescribed
+answers, select at least $2^{k-d}$ changed rows in A for $d\le k$.
+Without $e$, count the completions on the ordinary indices. With
+$e$, exactly half of their $2^{k-d+1}$ completions have the required
+surplus bit by alternation. The witnesses are distinct since their
+ordinary assignments differ.
+
+Partition the nonlosing prefixes into maximal complete subtrees
+containing no losing prefix. Each is rooted at a depth $d\le k$
+and has a losing descendant of its parent. Its $d$ readings lie
+among that descendant's $k+1$ indices, with the last of the $d$
+answers reversed. Thus this subtree contains at least $2^{k-d}$
+changed rows, as many as its depth-$k$ prefixes. Summing over
+these disjoint subtrees gives at least $K-L$ changed rows outside
+the losing prefixes.
+
+Let $H=K-L$. For each such subtree let $h=2^{k-d}$, and
+let $f,u$ count its changed and unchanged A rows.
+In the selected $k+1$ tests there are $h$ surplus A words
+consistent with its root. Each contains a changed A row.
+If a surplus word contains only one changed row, no changed
+row can carry the opposite $e$ bit on those ordinary answers,
+by strict surplus. Its ordinary cell therefore contains no
+changed doubleton. By the mixed-cell criterion in
+Appendix~\ref{app:named-proof}, it contains no unchanged rows
+either. The word identifies that row.
+
+Hence $f\ge h$, with strict inequality whenever $u>0$.
+Indeed if $u>0$, deleting $e$ from the subtree root conditions
+gives a mixed ordinary cell. Its changed doubleton contributes
+at least one row to the subtree. That row cannot be the unique
+changed row at a surplus word, since its other copy gives the
+opposite $e$ on the same ordinary assignment.
+
+Consider a second B policy that reverses $e$ for planning and
+retains the true observations for verification. Follow the A
+tree up to each selected subtree, and throughout the losing
+prefixes. This recovers all $L$ losing-prefix successes.
+Let $c$ be the best count from the corresponding B subtree root
+using the remaining purchases. Two continuations give lower bounds.
+Write $a$ for the actual A successes in the original subtree.
+Continuing the reversal simulation gives $c\ge a-u$, since
+every changed A success transfers by the named match. Alternatively,
+buy the remaining $k+1-d$ tests in the selected set. Of the $h$
+surplus words at least $2h-f$ have a unique changed row.
+Each of these A singletons reaches the corresponding B root
+and is still identified by this set, giving $c\ge2h-f$.
+
+We have $a-c\le u$ and also
+\[
+              a-c\le\min(2h-1,f-1).
+\]
+If $a<2h$ this follows from the second continuation and $c\ge0$.
+Otherwise the $2h$ terminal leaves are all singletons, so
+$f+u=2h$. Now $u<h\le f$, giving the result by the first
+continuation. Crucially the policy may choose a different
+continuation in each subtree, since it knows the observed prefix.
+
+Sum over the $s$ subtrees, with $\sum h=H$, $\sum f=F$ and
+$\sum u=U$. Thus
+\[
+ g\le\sum(a-c)\le\min(U,2H-s,F-s),\qquad
+ N\ge4L+F+U .
+\]
+Since $U\ge g>0$, some subtree has $f>h$, so
+$N>4L+H+g\ge K+4g$. Also $K-g=H+(L-g)$ is the sum of
+$s$ powers of two and $L-g$ ones. Carrying in binary gives
+$r\le s+L-g$. Hence
+\[
+ 2K\ge2L+g+s\ge3g+r,\qquad
+ N\ge4L+2g+s\ge6g+r.
+\]
+Finally $H>0$, so $r>0$.
+\end{proof}
+
+\paragraph{A sharp ratio, even at minimum width.}
+With the binary-mask convention of Appendix~\ref{app:named-proof},
+take 30 rows and five ordinary columns
+\[
+ 638186392,\quad946740766,\quad1066377184,\quad1072700416,\quad1073733632.
+\]
+Use $357390677$ and $725796557$ as the two versions of $e$.
+A check over all 64 batches gives the named and profile matches
+and all labeled counts through order two. The best fixed triples
+each identify one row. The forced vectors are $(1,1,1,2,1,2)$
+and $(1,1,1,1,1,1)$. Only A can certify both 10 and 22, and
+this is its unique two-case success set. The parity lift of
+Lemma~\ref{lem:lift} multiplies both counts by $t=2^{k-2}$
+and preserves all the required matches. Thus the ratio two
+is attained on $30t$ rows with $k+4$ tests at $k+1$ purchases.
+The additive rate difference is only $1/30$.
+
+Uniformity matters. Give the $2t$ lifted names of 10 and 22 weight
+14 each and every other row weight one. Their union is attainable
+on A. On B at least one of the two seed names can be certified,
+so its lifts are attainable. The uniform count maxima then give
+the weighted maxima $28t$ and $14t$ out of $56t$.
+This difference of $1/4$ preserves the original \emph{unweighted}
+matches. It need not preserve the labeled probabilities under
+the new prior. With weight $w$ in place of 14, $w\ge1$, the
+gap $w/(2w+28)$ tends to $1/2$. The Lean files in \file{tools/namedbound} and
+\file{tools/firstdeadline} check these finite-horizon results.
+The further integer bound in Proposition~\ref{prop:deadline-extra}
+is proved separately in \file{tools/refinement}.

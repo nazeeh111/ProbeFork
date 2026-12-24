@@ -1,0 +1,93 @@
+\section{Adaptation can increase reward by exposing less evidence}
+\label{sec:joint-matching}
+
+Freeze a reporter that gets the surviving set right, identifies singletons
+and names a valid separator whenever one exists, but fails on every
+conclusive tie. Nine of the twelve count checkpoints satisfy sufficient
+conditions for this behavior through four purchases. For larger budgets
+assume the same behavior. Write $S,P,I$ for the numbers of rows resolved
+in principle, actually certified, and rejected. Thus $S=P+I$ and the
+signed total is $R=P-I$. This is a constructed diagnostic motivated by
+the observed failure.
+
+\begin{proposition}
+Let $k\ge2$, $1\le p<k$, $r=2^p$, $M=2^k$ and $d\ge2$ an integer.
+There are $N=M(d+r+1)$ rows, budget $b=k+r$ and $b+1$ tests.
+Changing one test preserves the labeled laws through order $k$ and
+every indexed batch profile, even recording the multiset of complete
+class sizes in each cell. Both choices strictly refine the common base
+and induce the same partition. In both, the adaptive maxima of $S,P$
+are $N,M(r+1)$, achieved together. Require $b$ purchases. Only A gains
+signed reward from adaptation. Its gain over the best fixed batch equals
+its advantage over B. For \emph{every} pair of signed optimizers,
+\[
+ \frac{R_A^*-R_B^*}{N}=\frac{(d-1)(1-1/r)}{d+r+1},
+ \qquad
+ \frac{S_B^R-S_A^R}{N}=\frac{(d+1)(1-1/r)}{d+r+1}.
+\]
+Both approach one with $k=p+1$, $d=r^2$, $p\to\infty$. The reader can
+earn only zero or one on a singleton and zero or minus one otherwise,
+so neither normalized difference can exceed one.
+\end{proposition}
+
+\begin{proof}
+Use $k$ address bits $y$, the $r$ indicators of a context
+$C\subseteq[r]$ and a detector $g$. In each group with the same high
+$k-p$ bits, index the addresses $1,\ldots,r$ by using the reflected Gray
+code of $j-1$ for the low bits. At each address of parity $a$ place
+one class of size $d$ at $C=\varnothing$, with $g=a$ in A and $g=1-a$
+in B. The common singleton rows have these contexts.
+\[
+\begin{array}{rll}
+ g=a&&\{j\},\ \{i,j\}\ (i<j),\\
+ g=1-a & (j<r)&\{j,i\}\ (i>j),\\
+ g=1-a & (j=r)&\{i\}\ (1\le i\le r).
+\end{array}
+\]
+Either detector splits the sole extra base tie per group, at
+$j=r,C=\{r\}$. Omitting any address bit balances the changing parities.
+If a batch includes every address bit and $g$, only cells with no
+observed context ones matter. Let $U$ be the unmeasured context
+coordinates and $t=|U|$. At $g=a$ the eligible singletons number
+$\mathbf1_{j\in U}(1+|\{i\in U:i<j\}|)$. At $g=1-a$ they number
+$\mathbf1_{j\in U}|\{i\in U:i>j\}|$ for $j<r$ and $t$ at $j=r$.
+Both lists consist of $1,\ldots,t$ and $r-t$ zeros. Attaching the large
+class to opposite lists therefore preserves every required profile.
+
+For full resolution, read all but the lowest address bit. If the
+possible indices are $r-1,r$, check for context bits $(0,1)$ at these
+indices. That pattern forces index $r$, so skip the lowest address
+bit and read everything else. Otherwise omit $g$ since the base tie
+is impossible.
+
+Only one coordinate remains unmeasured at a leaf. A large class can
+remain open only alongside one singleton at the same address with
+matching $g$. If $h$ large classes and $\ell$ pairs of singletons
+remain open, then
+\[
+ P=M(r+1)-h-2\ell,\qquad I=d(M-h).
+\]
+Thus maximize $h$ with $\ell=0$ whenever attainable. In A omit context
+$j$ after reading the address. Every large class remains open, and
+other rows separate. In B only index $r$ can keep a large class open.
+Omitting context $r$ throughout achieves this without merging two
+singletons. This fixed batch has identical totals on A, proving both
+formulas.
+\end{proof}
+
+\paragraph{Stopping rules.}
+If voluntary early unresolved reports are legal, the arm difference
+vanishes. Read the context first and stop unresolved on the empty
+context. Else read $y$, except that $\{r\}$ needs only the high address
+bits and $g$. This achieves $P=S=M(r+1)$ and $I=0$ in either arm.
+Every optimizer with a strictly positive invalidity penalty must then
+forgo a fraction $d/(d+r+1)$ of available conclusions.
+
+At $k=r=2$ and $d=3$ the verified finite example has 24 rows. The best
+fixed signed total is four in both arms. A's adaptive optimum earns
+eight while reducing available evidence from 16 rows to eight and
+actual certificates from ten to eight. The learned selector itself
+earns minus four in both arms. The comparison concerns the objective,
+without attributing intent to the agent. The archive includes complete
+attainable triples, executable chips and positive aperture masks,
+and independent Verilog and diffraction checks.

@@ -1,0 +1,1708 @@
+{
+  "circuit": {
+    "gates": [
+      [
+        "and",
+        16,
+        16
+      ],
+      [
+        "or",
+        0,
+        1
+      ],
+      [
+        "and",
+        1,
+        1
+      ],
+      [
+        "or",
+        2,
+        3
+      ],
+      [
+        "and",
+        3,
+        3
+      ],
+      [
+        "or",
+        4,
+        5
+      ],
+      [
+        "and",
+        5,
+        5
+      ],
+      [
+        "or",
+        6,
+        7
+      ],
+      [
+        "and",
+        7,
+        7
+      ],
+      [
+        "or",
+        8,
+        9
+      ],
+      [
+        "and",
+        9,
+        9
+      ],
+      [
+        "or",
+        10,
+        11
+      ],
+      [
+        "and",
+        11,
+        11
+      ],
+      [
+        "or",
+        12,
+        13
+      ],
+      [
+        "and",
+        13,
+        13
+      ],
+      [
+        "or",
+        14,
+        15
+      ],
+      [
+        "and",
+        15,
+        15
+      ],
+      [
+        "or",
+        18,
+        20
+      ],
+      [
+        "and",
+        20,
+        21
+      ],
+      [
+        "xor",
+        20,
+        17
+      ],
+      [
+        "and",
+        36,
+        19
+      ],
+      [
+        "or",
+        35,
+        37
+      ],
+      [
+        "and",
+        20,
+        20
+      ],
+      [
+        "or",
+        22,
+        24
+      ],
+      [
+        "and",
+        24,
+        25
+      ],
+      [
+        "xor",
+        24,
+        17
+      ],
+      [
+        "and",
+        42,
+        23
+      ],
+      [
+        "or",
+        41,
+        43
+      ],
+      [
+        "and",
+        24,
+        24
+      ],
+      [
+        "or",
+        26,
+        28
+      ],
+      [
+        "and",
+        28,
+        29
+      ],
+      [
+        "xor",
+        28,
+        17
+      ],
+      [
+        "and",
+        48,
+        27
+      ],
+      [
+        "or",
+        47,
+        49
+      ],
+      [
+        "and",
+        28,
+        28
+      ],
+      [
+        "or",
+        30,
+        32
+      ],
+      [
+        "and",
+        32,
+        33
+      ],
+      [
+        "xor",
+        32,
+        17
+      ],
+      [
+        "and",
+        54,
+        31
+      ],
+      [
+        "or",
+        53,
+        55
+      ],
+      [
+        "and",
+        32,
+        32
+      ],
+      [
+        "or",
+        34,
+        40
+      ],
+      [
+        "and",
+        40,
+        44
+      ],
+      [
+        "xor",
+        40,
+        17
+      ],
+      [
+        "and",
+        60,
+        38
+      ],
+      [
+        "or",
+        59,
+        61
+      ],
+      [
+        "and",
+        40,
+        45
+      ],
+      [
+        "xor",
+        40,
+        17
+      ],
+      [
+        "and",
+        64,
+        39
+      ],
+      [
+        "or",
+        63,
+        65
+      ],
+      [
+        "and",
+        40,
+        40
+      ],
+      [
+        "or",
+        46,
+        52
+      ],
+      [
+        "and",
+        52,
+        56
+      ],
+      [
+        "xor",
+        52,
+        17
+      ],
+      [
+        "and",
+        70,
+        50
+      ],
+      [
+        "or",
+        69,
+        71
+      ],
+      [
+        "and",
+        52,
+        57
+      ],
+      [
+        "xor",
+        52,
+        17
+      ],
+      [
+        "and",
+        74,
+        51
+      ],
+      [
+        "or",
+        73,
+        75
+      ],
+      [
+        "and",
+        52,
+        52
+      ],
+      [
+        "or",
+        58,
+        68
+      ],
+      [
+        "and",
+        68,
+        72
+      ],
+      [
+        "xor",
+        68,
+        17
+      ],
+      [
+        "and",
+        80,
+        62
+      ],
+      [
+        "or",
+        79,
+        81
+      ],
+      [
+        "and",
+        68,
+        76
+      ],
+      [
+        "xor",
+        68,
+        17
+      ],
+      [
+        "and",
+        84,
+        66
+      ],
+      [
+        "or",
+        83,
+        85
+      ],
+      [
+        "and",
+        68,
+        77
+      ],
+      [
+        "xor",
+        68,
+        17
+      ],
+      [
+        "and",
+        88,
+        67
+      ],
+      [
+        "or",
+        87,
+        89
+      ],
+      [
+        "and",
+        68,
+        68
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        92
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        93,
+        94
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        95,
+        96
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        97,
+        98
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        100,
+        101
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        102,
+        103
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        104,
+        105
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        107
+      ],
+      [
+        "and",
+        108,
+        86
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        109,
+        110
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        111,
+        112
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "and",
+        114,
+        86
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        115,
+        116
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        117,
+        118
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        120
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        121,
+        122
+      ],
+      [
+        "and",
+        123,
+        90
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        124,
+        125
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        127,
+        128
+      ],
+      [
+        "and",
+        129,
+        90
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        130,
+        131
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        133
+      ],
+      [
+        "and",
+        134,
+        86
+      ],
+      [
+        "and",
+        135,
+        90
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        136,
+        137
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "and",
+        139,
+        86
+      ],
+      [
+        "and",
+        140,
+        90
+      ],
+      [
+        "xor",
+        91,
+        17
+      ],
+      [
+        "and",
+        141,
+        142
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        144
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        145,
+        146
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        147,
+        148
+      ],
+      [
+        "and",
+        149,
+        91
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        151,
+        152
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        153,
+        154
+      ],
+      [
+        "and",
+        155,
+        91
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        157
+      ],
+      [
+        "and",
+        158,
+        86
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        159,
+        160
+      ],
+      [
+        "and",
+        161,
+        91
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "and",
+        163,
+        86
+      ],
+      [
+        "xor",
+        90,
+        17
+      ],
+      [
+        "and",
+        164,
+        165
+      ],
+      [
+        "and",
+        166,
+        91
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        168
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        169,
+        170
+      ],
+      [
+        "and",
+        171,
+        90
+      ],
+      [
+        "and",
+        172,
+        91
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "xor",
+        86,
+        17
+      ],
+      [
+        "and",
+        174,
+        175
+      ],
+      [
+        "and",
+        176,
+        90
+      ],
+      [
+        "and",
+        177,
+        91
+      ],
+      [
+        "xor",
+        82,
+        17
+      ],
+      [
+        "and",
+        17,
+        179
+      ],
+      [
+        "and",
+        180,
+        86
+      ],
+      [
+        "and",
+        181,
+        90
+      ],
+      [
+        "and",
+        182,
+        91
+      ],
+      [
+        "and",
+        17,
+        82
+      ],
+      [
+        "and",
+        184,
+        86
+      ],
+      [
+        "and",
+        185,
+        90
+      ],
+      [
+        "and",
+        186,
+        91
+      ]
+    ],
+    "inputs": 17,
+    "out": 187
+  },
+  "classes": [
+    {
+      "aliases": [
+        {
+          "signal": "healthy",
+          "site": 17,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "28342fdc9cbcd2184eb96f93b78825ca0ef611c4465c4ef944ca73ac53e66a71"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][0]",
+          "site": 18,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "b70f71d2665b3ea57cc3f8f57c68161a054fa8e5101778dc2db7e05d35b9b679"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][0]",
+          "site": 18,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[1][0]",
+          "site": 34,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[2][0]",
+          "site": 58,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[3][0]",
+          "site": 78,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "9d301fae03e762148c00d44e368b422d2ec138c89ccc39c36ae05c5b2bdb5dc9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][0]",
+          "site": 19,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "ccab867ade6c91daef44f630f08c89ff6bb2b6c913e18957792f8bb0d7f2df06"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][0]",
+          "site": 19,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "351eb42c1d8aaf009588899a121f26fc3f5d65ba7a163c65ec68a94772546c11"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][1]",
+          "site": 20,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "02f782094e882aef549a124e9ca41ad00040af13a88fb9a9317f702977041a49"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][1]",
+          "site": 20,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "601cad4ded53c273e6b8a54053c07e424030969a757c8037781fad115af22bfc"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][1]",
+          "site": 21,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "5081e8192c5cae939bfa3459d90f9cc735ef7742bed40701ab85c61f8b28047d"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][1]",
+          "site": 21,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "5d02fd508a2394836786326babf5120f04255d60e19677001351e22564c18223"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][2]",
+          "site": 22,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "7178c7a920234d30b0515fca4acc39ea42b0dd6b2c3666bf4f924f38a8eb6021"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][2]",
+          "site": 22,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[1][1]",
+          "site": 40,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "1f95595d3c0a16329b6c6640a509a43e690be88fb89d9571472f1ca7df7a24cb"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][2]",
+          "site": 23,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "d27a1d2d680a49d8096314c78cfcbf4df93b658e9a4f11f638d1cbaa6fc1dc6a"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][2]",
+          "site": 23,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "bae4e2a0b59b8482ac54cc0e4b299447c4c2e9d8a1d8f18af388e5de896eaac3"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][3]",
+          "site": 24,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "1edc6008566c19acd4c5374b98b825f038b6c7b33e7065f05dda9ee2eed941b9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][3]",
+          "site": 24,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "41a7d87f311e18d184d7c5c7852178a62fd76dfd7b41f60fdb424096f9c835e5"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][3]",
+          "site": 25,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "e66405a94346d75480054693cc273ac270826a0ed32414b12f616d8f7863ee84"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][3]",
+          "site": 25,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "470038f6fc5c20b034378aea12c35117315df6f6ecd8c10a1dd4fb9688ac77e0"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][4]",
+          "site": 26,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "21f52c98e90ad0cad59c0a48a26d78e61a5bf48704542b9125ca410290af63e1"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][4]",
+          "site": 26,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[1][2]",
+          "site": 46,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[2][1]",
+          "site": 68,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "b8c67b5ab2cfd5e7d01c253794231f5c880915d91ef276a87c7736dcfc985080"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][4]",
+          "site": 27,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "e0c29b8a68560ba0ac25669483080a6e5d704f25e44a05741897cbaa3f382b31"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][4]",
+          "site": 27,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "e8f32684f2e72a8cd8e3ea601eb70cb809741f1de9b9be22120a9759d96e58d1"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][5]",
+          "site": 28,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "55f65e4c4742004fff12a6d8b47974d2808a3f99d02cc188f47e103e31ca0851"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][5]",
+          "site": 28,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "27d09e38241ac9c60fc9afe08ccb929632de1f89bb39497bd50de2dc57b91413"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][5]",
+          "site": 29,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "baa76227f2d9586cb258a35b09c5c246a336d9ace9f8d2a8ae067daf0101c169"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][5]",
+          "site": 29,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "29fc1ea88866e4e4d7eaba766f968e95d4b6d65df49050aaa6b3eccc12ebc2de"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][6]",
+          "site": 30,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "a7bfe3e0466fd7c4bf903d3220c807201d3a0d7745fdbaf3bd5653866720674b"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][6]",
+          "site": 30,
+          "stuck": 1
+        },
+        {
+          "signal": "stage_valid[1][3]",
+          "site": 52,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "93cb363cb41e024fda4717cb8194cb79049f25be5fd7c9ce5c2950c960e605e9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][6]",
+          "site": 31,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "d2f96b83939aafce2dfdee4c583928d160363f29b7e4ee29ff5e28c1c5b9c9e8"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][6]",
+          "site": 31,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "e3287cface4a0ad218307f71de1ab47f2fd2305d2ec3446f7766b6f36b578a95"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][7]",
+          "site": 32,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "83bed0ccd133952623e3c26c6cfaf0fcba5ed4c712ef9f6b03f35f46f87f69bb"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[0][7]",
+          "site": 32,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "740e2df810d6ba7a6f4d11ab9d0b553e418004aa2636368d29eb2ce727cc6fe3"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][7]",
+          "site": 33,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "6835566bcf49f92938cf661a4fda8bed19949a3908a17cbfb70f9e1ea714c12f"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[0][7]",
+          "site": 33,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "f884f5f82ae1ba62d4b650546decba6df4e71b1d908a9d4e7061c6c13767bcc0"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[1][0]",
+          "site": 34,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "80cc959e7e515162bfeb492324c3f0f5876785adbe3745368f72e68ba20e1d87"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][0]",
+          "site": 38,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "5100fba77e05b46f5198a2fbd395cd36fbc1412865b13fe71d12f6974b22e843"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][0]",
+          "site": 38,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "6cb17471fd6f1c3bf890e0a4f22fc0ad15df401f1a1b5f2f6efd727f73356757"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][1]",
+          "site": 39,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "f4f71a2bc2b44b49dcdc4e679c39ade555445405f1d1920f8d9382ea1cf4e398"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][1]",
+          "site": 39,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "a41aaff345a0c765730109e5c157f8bb4a404ed5f61e66f4aa745cefe10eb106"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[1][1]",
+          "site": 40,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "35d19017dff55b1f825b9c13cf044a07d70487a6dbe56cc11c082637571ca22b"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][2]",
+          "site": 44,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "9fe1c3f88c284cda6c1e4c21a6b8e64726946ca3cdffb94943aab11693ef5ef6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][2]",
+          "site": 44,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "6d2f5fe768ad39581246e5f3189ac81e47eabf4e5f1671e2c954c6a76ca3251e"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][3]",
+          "site": 45,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "6413fb9cef895da3b046df227788b68f5df0c03d711bee589ed9dc1964cf46f6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][3]",
+          "site": 45,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "16129e91f5183f090fecc8fce9619b14d695dab1ac350c1b73e260e5006798e7"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[1][2]",
+          "site": 46,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "da7c1acbab45954974d45f542fa792ff6aaa41c91cf03547a086e6fdf35b04b5"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][4]",
+          "site": 50,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "a5edd98a6abff5cb60e8cca1c9db64f8bf433a783d777e2d2dabfbc7c6ad2de6"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][4]",
+          "site": 50,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "3e136682662239d09e07d1f517fce810b10f0bcf552e6b7bd756645aa819d8a9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][5]",
+          "site": 51,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "f725aa47f8b4c83ce3898bc40e779b4e1c2835459a178c1662778a4c1ae0a7f5"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][5]",
+          "site": 51,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "b376045236e5a738e86d88a2ec624000dbf9dd861ab41d4405f57ce372889c05"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[1][3]",
+          "site": 52,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "874151d6b9ec25589997145dcccc9ea2adb032cc427daab8e27ad1f0f8a6efa1"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][6]",
+          "site": 56,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "71a15423cc922fc75d6f2fa0d83651a4690ad3c7b1b16e52292539548ce3cbe2"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][6]",
+          "site": 56,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "251971f4ec16830df41074950abb6696bf86cd62eef0f7be5e4e61424cfa835c"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][7]",
+          "site": 57,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "bf79608accf9653b1e1c2d5a34a5eb1335fb2416859f0e8d855b300f05f4fb24"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[1][7]",
+          "site": 57,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "12b736152952dcbff8bdf719da386a2980127513f96c346e50dc080bc813e237"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[2][0]",
+          "site": 58,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "f372fa34238647a8f380594f8d67defc4378ba63c441e2655565b0f69974e4ae"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][0]",
+          "site": 62,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "6530f0be2ae943e53e9e4ca3a6301a24d612a60fd3322c15a98091d0535cb15e"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][0]",
+          "site": 62,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "92b0ba2b0790c6d4b3c987eecdf91bfef7116a5779bd20db95058779821686d5"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][1]",
+          "site": 66,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "a48b98dccbeecb8271c7b908cec5b34751274e88c23d939e5058f8c9f96ca50c"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][1]",
+          "site": 66,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "8e5e9635a8508971d3e5053fc201b75b62cde89e0c1c6edb841628e5770bb417"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][2]",
+          "site": 67,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "07ef8c84e66907fe62d1a5668d32b444f92c2627b6e4c11f8f9e6a0f1525c8fd"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][2]",
+          "site": 67,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "0783d43c9c832976db0b91c724a835605b89235536a693b94e210120993e00d3"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[2][1]",
+          "site": 68,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "0bfc3f70b272605667b642faa37bd99546e1d03077934f50ecfc1732cf548708"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][3]",
+          "site": 72,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "5905f6711a8e48d121e527b80fe017b03e194bb2402e7f816a13f9c7ad52aeae"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][3]",
+          "site": 72,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "e63e03b1799e62812aee77c615c5f41d3e4fb9919f5900b5e8b7a885c4a3edd2"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][4]",
+          "site": 76,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "8a6f8fb382468923e5a8f0bfaabc04d89ea98ff153eb496ec30da86566df2c61"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][4]",
+          "site": 76,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "2ae72b1de1660f5938397726324302b45b454ee586b3e029300bc6a136fe456a"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][5]",
+          "site": 77,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "cc89890b746b9dced78c78f2cb7c223aa9bb23e9ef81e511d178ca6fd02ebcbb"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[2][5]",
+          "site": 77,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "d35b9c0f360b80ad3a44b018025208c1311bdcb7e5ab639d00653167ad694e52"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_valid[3][0]",
+          "site": 78,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "83da2851a3653094b2d9178aee34378a69734ec88c0327280b768984c2a6a4f9"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][0]",
+          "site": 82,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "8a1a7079c407292e270a59b7c85ab5735cd7f0318c860024c8152785a577d5b4"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][0]",
+          "site": 82,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "41fa8c007100c8b48ceac88af13ac5908665a4edfcc37666860eb8ac484e1e35"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][1]",
+          "site": 86,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "0279a5be74f9e964d8c91efa9a39150733cad429d9da4b127f2123be406974ba"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][1]",
+          "site": 86,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "d82305a0c3d50cd476f52f26bcfa4e1bf85a9e004e16059047c35dc33ad00397"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][2]",
+          "site": 90,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "30a5bd1d05fb6511fd7407faa1ea206a165e5e7c6b8e13539526ffc95048d276"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][2]",
+          "site": 90,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "22b7f198d6190313b4866fcb525d6001e8ab0e997cd0f72c9afba5db8e895de2"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][3]",
+          "site": 91,
+          "stuck": 0
+        }
+      ],
+      "responses_sha256": "085ab4d4bf81f294d4bbd822fd188a4705d45faa6a4c4b360e68d932d8468b16"
+    },
+    {
+      "aliases": [
+        {
+          "signal": "stage_enc[3][3]",
+          "site": 91,
+          "stuck": 1
+        }
+      ],
+      "responses_sha256": "048ef507666512f8e5cdda827b7f5a2f3ef0d2b3f4dec21b78b65022a8aa8ad7"
+    }
+  ],
+  "counts": {
+    "parity": {
+      "accepted": 32,
+      "attempts": 171,
+      "not_matched": 139
+    },
+    "pins": {
+      "accepted": 64,
+      "attempts": 64
+    }
+  },
+  "diagnostics": {
+    "detectable_aliases": 7,
+    "deviations": 0,
+    "external_classes": 76,
+    "ineffective": 0,
+    "mae": 0.0,
+    "maximum": 0,
+    "named_signals": 41,
+    "vectors": 65536
+  },
+  "external_wires": [
+    78,
+    82,
+    86,
+    90,
+    91,
+    99,
+    106,
+    113,
+    119,
+    126,
+    132,
+    138,
+    143,
+    150,
+    156,
+    162,
+    167,
+    173,
+    178,
+    183,
+    187
+  ],
+  "inputs": 16,
+  "outputs": 21,
+  "sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5",
+  "vectors": 65536
+}

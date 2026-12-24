@@ -1,0 +1,489 @@
+% Technical review supplement. See novelty.md for scope and status.
+% Core decision tree, active learning, and experimental design context
+
+@incollection{moore1956gedanken,
+  author = {Moore, Edward F.},
+  title = {Gedanken-Experiments on Sequential Machines},
+  editor = {Shannon, Claude E. and McCarthy, John},
+  booktitle = {Automata Studies},
+  year = {1956},
+  publisher = {Princeton University Press},
+  pages = {129--154},
+  doi = {10.1515/9781400882618-006},
+  url = {https://doi.org/10.1515/9781400882618-006}
+}
+
+@article{hyafil1976trees,
+  author = {Hyafil, Laurent and Rivest, Ronald L.},
+  title = {Constructing Optimal Binary Decision Trees Is {NP}-Complete},
+  journal = {Information Processing Letters},
+  volume = {5},
+  number = {1},
+  pages = {15--17},
+  year = {1976},
+  doi = {10.1016/0020-0190(76)90095-8},
+  url = {https://people.csail.mit.edu/rivest/pubs/HR76.pdf}
+}
+
+@article{krause2009optimal,
+  author = {Krause, Andreas and Guestrin, Carlos},
+  title = {Optimal Value of Information in Graphical Models},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {35},
+  pages = {557--591},
+  year = {2009},
+  doi = {10.1613/jair.2737},
+  url = {https://jair.org/index.php/jair/article/download/10616/25390}
+}
+
+@inproceedings{golovin2010equivalence,
+  author = {Golovin, Daniel and Krause, Andreas and Ray, Debajyoti},
+  title = {Near-Optimal {Bayesian} Active Learning with Noisy Observations},
+  booktitle = {Advances in Neural Information Processing Systems},
+  volume = {23},
+  year = {2010},
+  url = {https://proceedings.neurips.cc/paper_files/paper/2010/hash/1e6e0a04d20f50967c64dac2d639a577-Abstract.html}
+}
+
+@article{golovin2011adaptive,
+  author = {Golovin, Daniel and Krause, Andreas},
+  title = {Adaptive Submodularity: Theory and Applications in Active Learning and Stochastic Optimization},
+  journal = {Journal of Artificial Intelligence Research},
+  volume = {42},
+  pages = {427--486},
+  year = {2011},
+  doi = {10.1613/jair.3278},
+  url = {https://arxiv.org/abs/1003.3967}
+}
+
+@article{nowak2011geometry,
+  author = {Nowak, Robert D.},
+  title = {The Geometry of Generalized Binary Search},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {57},
+  number = {12},
+  pages = {7893--7906},
+  year = {2011},
+  doi = {10.1109/TIT.2011.2169298},
+  url = {https://arxiv.org/abs/0910.4397}
+}
+
+@article{naghshvar2013gains,
+  author = {Naghshvar, Mohammad and Javidi, Tara},
+  title = {Sequentiality and Adaptivity Gains in Active Hypothesis Testing},
+  journal = {IEEE Journal of Selected Topics in Signal Processing},
+  volume = {7},
+  number = {5},
+  pages = {768--782},
+  year = {2013},
+  doi = {10.1109/JSTSP.2013.2261279},
+  url = {https://arxiv.org/abs/1211.2291}
+}
+
+@article{nitinawarat2013controlled,
+  author = {Nitinawarat, Sirin and Atia, George K. and Veeravalli, Venugopal V.},
+  title = {Controlled Sensing for Multihypothesis Testing},
+  journal = {IEEE Transactions on Automatic Control},
+  volume = {58},
+  number = {10},
+  pages = {2451--2464},
+  year = {2013},
+  doi = {10.1109/TAC.2013.2261188},
+  url = {https://arxiv.org/abs/1205.0858}
+}
+
+@inproceedings{javdani2014regions,
+  author = {Javdani, Shervin and Chen, Yuxin and Karbasi, Amin and Krause, Andreas and Bagnell, Drew and Srinivasa, Siddhartha},
+  title = {Near Optimal {Bayesian} Active Learning for Decision Making},
+  booktitle = {Proceedings of the Seventeenth International Conference on Artificial Intelligence and Statistics},
+  series = {Proceedings of Machine Learning Research},
+  publisher = {PMLR},
+  volume = {33},
+  pages = {430--438},
+  year = {2014},
+  url = {https://proceedings.mlr.press/v33/javdani14.html}
+}
+
+@inproceedings{damaschke2015testcover,
+  author = {Damaschke, Peter},
+  title = {Randomized Adaptive Test Cover},
+  booktitle = {Algorithms and Complexity},
+  series = {Lecture Notes in Computer Science},
+  volume = {9079},
+  pages = {182--193},
+  year = {2015},
+  doi = {10.1007/978-3-319-18173-8_13},
+  url = {https://www.cse.chalmers.se/~ptr/tcrandf.pdf}
+}
+
+@article{ghuge2024adaptivity,
+  author = {Ghuge, Rohan and Gupta, Anupam and Nagarajan, Viswanath},
+  title = {The Power of Adaptivity for Stochastic Submodular Cover},
+  journal = {Operations Research},
+  volume = {72},
+  number = {3},
+  pages = {1156--1176},
+  year = {2024},
+  doi = {10.1287/opre.2022.2388},
+  url = {https://arxiv.org/abs/2106.16115}
+}
+
+% Information, experiments, and matched entropies
+
+@article{shannon1953lattice,
+  author = {Shannon, Claude E.},
+  title = {The Lattice Theory of Information},
+  journal = {Transactions of the IRE Professional Group on Information Theory},
+  volume = {1},
+  number = {1},
+  pages = {105--107},
+  year = {1953},
+  doi = {10.1109/TIT.1953.1188572},
+  url = {https://doi.org/10.1109/TIT.1953.1188572}
+}
+
+@article{blackwell1953equivalent,
+  author = {Blackwell, David},
+  title = {Equivalent Comparisons of Experiments},
+  journal = {The Annals of Mathematical Statistics},
+  volume = {24},
+  number = {2},
+  pages = {265--272},
+  year = {1953},
+  doi = {10.1214/aoms/1177729032},
+  url = {https://doi.org/10.1214/aoms/1177729032}
+}
+
+@article{chan2001combinatorial,
+  author = {Chan, Terence H.},
+  title = {A Combinatorial Approach to Information Inequalities},
+  journal = {Communications in Information and Systems},
+  volume = {1},
+  number = {3},
+  pages = {241--254},
+  year = {2001},
+  doi = {10.4310/CIS.2001.v1.n3.a1},
+  url = {https://intlpress.com/site/pub/files/_fulltext/journals/cis/2001/0001/0003/CIS-2001-0001-0003-a001.pdf}
+}
+
+@misc{thakor2013networks,
+  author = {Thakor, Satyajit and Chan, Terence and Grant, Alex},
+  title = {On the Capacity of Networks with Correlated Sources},
+  year = {2013},
+  howpublished = {arXiv:1309.1517},
+  archivePrefix = {arXiv},
+  eprint = {1309.1517},
+  primaryClass = {cs.IT},
+  doi = {10.48550/arXiv.1309.1517},
+  url = {https://arxiv.org/abs/1309.1517}
+}
+
+@article{thakor2017bounds,
+  author = {Thakor, Satyajit and Chan, Terence and Grant, Alex},
+  title = {Capacity Bounds for Networks With Correlated Sources and Characterisation of Distributions by Entropies},
+  journal = {IEEE Transactions on Information Theory},
+  volume = {63},
+  number = {6},
+  pages = {3540--3553},
+  year = {2017},
+  doi = {10.1109/TIT.2017.2681078},
+  url = {https://arxiv.org/abs/1607.02822}
+}
+
+@article{rauh2017coarse,
+  author = {Rauh, Johannes and Banerjee, Pradeep Kr. and Olbrich, Eckehard and Jost, J{\"u}rgen and Bertschinger, Nils and Wolpert, David},
+  title = {Coarse-Graining and the {Blackwell} Order},
+  journal = {Entropy},
+  volume = {19},
+  number = {10},
+  pages = {527},
+  year = {2017},
+  doi = {10.3390/e19100527},
+  url = {https://arxiv.org/abs/1701.07602}
+}
+
+@article{james2017multivariate,
+  author = {James, Ryan G. and Crutchfield, James P.},
+  title = {Multivariate Dependence beyond {Shannon} Information},
+  journal = {Entropy},
+  volume = {19},
+  number = {10},
+  pages = {531},
+  year = {2017},
+  doi = {10.3390/e19100531},
+  url = {https://www.mdpi.com/1099-4300/19/10/531}
+}
+
+@article{james2018dit,
+  author = {James, R. G. and Ellison, C. J. and Crutchfield, J. P.},
+  title = {{dit}: A {Python} Package for Discrete Information Theory},
+  journal = {Journal of Open Source Software},
+  volume = {3},
+  number = {25},
+  pages = {738},
+  year = {2018},
+  doi = {10.21105/joss.00738},
+  url = {https://doi.org/10.21105/joss.00738}
+}
+
+% Designs, trades, and moments
+
+@article{tang2001characteristics,
+  author = {Tang, Boxin},
+  title = {Theory of {$J$}-Characteristics for Fractional Factorial Designs and Projection Justification of Minimum {$G_2$}-Aberration},
+  journal = {Biometrika},
+  volume = {88},
+  number = {2},
+  pages = {401--407},
+  year = {2001},
+  doi = {10.1093/biomet/88.2.401},
+  url = {https://doi.org/10.1093/biomet/88.2.401}
+}
+
+@article{stufken2007enumeration,
+  author = {Stufken, John and Tang, Boxin},
+  title = {Complete Enumeration of Two-Level Orthogonal Arrays of Strength {$d$} with {$d+2$} Constraints},
+  journal = {The Annals of Statistics},
+  volume = {35},
+  number = {2},
+  pages = {793--814},
+  year = {2007},
+  doi = {10.1214/009053606000001325},
+  url = {https://arxiv.org/abs/0708.1908}
+}
+
+@article{krotov2018gaps,
+  author = {Krotov, Denis S.},
+  title = {On the Gaps of the Spectrum of Volumes of Trades},
+  journal = {Journal of Combinatorial Designs},
+  volume = {26},
+  number = {3},
+  pages = {119--126},
+  year = {2018},
+  doi = {10.1002/jcd.21592},
+  url = {https://arxiv.org/abs/1811.00015}
+}
+
+@article{boreale2015quantitative,
+  author = {Boreale, M. and Pampaloni, Francesca},
+  title = {Quantitative Information Flow under Generic Leakage Functions and Adaptive Adversaries},
+  journal = {Logical Methods in Computer Science},
+  volume = {11},
+  number = {4},
+  year = {2015},
+  doi = {10.2168/LMCS-11(4:5)2015},
+  url = {https://lmcs.episciences.org/1606}
+}
+
+@article{sason2018bounds,
+  author = {Sason, Igal},
+  title = {Tight Bounds on the {R{\'e}nyi} Entropy via Majorization with Applications to Guessing and Compression},
+  journal = {Entropy},
+  volume = {20},
+  number = {12},
+  pages = {896},
+  year = {2018},
+  doi = {10.3390/e20120896},
+  url = {https://arxiv.org/abs/1812.03324}
+}
+
+@article{ghorbani2020trades,
+  author = {Ghorbani, Ebrahim and Kamali, Sara and Khosrovshahi, Gholamreza B. and Krotov, Denis},
+  title = {On the Volumes and Affine Types of Trades},
+  journal = {The Electronic Journal of Combinatorics},
+  volume = {27},
+  number = {1},
+  pages = {P1.29},
+  year = {2020},
+  doi = {10.37236/8367},
+  url = {https://arxiv.org/abs/1810.02296}
+}
+
+@article{montanaro2014composition,
+  author = {Montanaro, Ashley},
+  title = {A Composition Theorem for Decision Tree Complexity},
+  journal = {Chicago Journal of Theoretical Computer Science},
+  volume = {2014},
+  number = {6},
+  year = {2014},
+  doi = {10.4086/cjtcs.2014.006},
+  url = {https://cjtcs.cs.uchicago.edu/articles/2014/6/contents.html}
+}
+
+@inproceedings{anshu2018composition,
+  author = {Anshu, Anurag and Gavinsky, Dmitry and Jain, Rahul and Kundu, Srijita and Lee, Troy and Mukhopadhyay, Priyanka and Santha, Miklos and Sanyal, Swagato},
+  title = {A Composition Theorem for Randomized Query Complexity},
+  booktitle = {37th IARCS Annual Conference on Foundations of Software Technology and Theoretical Computer Science (FSTTCS 2017)},
+  series = {Leibniz International Proceedings in Informatics},
+  volume = {93},
+  pages = {10:1--10:13},
+  year = {2018},
+  doi = {10.4230/LIPIcs.FSTTCS.2017.10},
+  url = {https://drops.dagstuhl.de/entities/document/10.4230/LIPIcs.FSTTCS.2017.10}
+}
+
+@inproceedings{chen2019subcubes,
+  author = {Chen, Sitan and Moitra, Ankur},
+  title = {Beyond the Low-Degree Algorithm: Mixtures of Subcubes and Their Applications},
+  booktitle = {Proceedings of the 51st Annual ACM SIGACT Symposium on Theory of Computing},
+  pages = {869--880},
+  year = {2019},
+  doi = {10.1145/3313276.3316375},
+  url = {https://arxiv.org/abs/1803.06521}
+}
+
+@inproceedings{schutz2026afabench,
+  author = {Sch{\"u}tz, Valter and Wu, Han and Rezvan, Reza and Aronsson, Linus and Haghir Chehreghani, Morteza},
+  title = {{AFABench}: A Generic Framework for Benchmarking Active Feature Acquisition},
+  booktitle = {Proceedings of the 32nd ACM SIGKDD Conference on Knowledge Discovery and Data Mining},
+  year = {2026},
+  doi = {10.1145/3770855.3817493},
+  url = {https://arxiv.org/abs/2508.14734}
+}
+
+% Preprints and public author versions checked for this review
+
+@misc{hwang2026marginals,
+  author = {Hwang, Yunjae and Seok, Byoungjin},
+  title = {{What Response Marginals Miss: Adaptive Query Complexity of Functional Backdoor Recovery}},
+  year = {2026},
+  howpublished = {arXiv:2610.07771},
+  archivePrefix = {arXiv},
+  eprint = {2610.07771},
+  primaryClass = {cs.CR},
+  doi = {10.48550/arXiv.2610.07771},
+  url = {https://arxiv.org/abs/2610.07771}
+}
+
+@misc{sengupta2026depth,
+  author = {Sengupta, Biswa},
+  title = {{Depth or Description? When a One-Step Latent Score Replaces Lookahead in Proactive Information Acquisition}},
+  year = {2026},
+  howpublished = {arXiv:2611.07155},
+  archivePrefix = {arXiv},
+  eprint = {2611.07155},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2611.07155},
+  url = {https://arxiv.org/abs/2611.07155}
+}
+
+@misc{hassoon2026gated,
+  author = {Hassoon, Ahmed and Dredze, Mark},
+  title = {{Capability-Gated Planning: Cost-to-Goal Discovery and the Limits of Myopic Experiment Selection}},
+  year = {2026},
+  howpublished = {arXiv:2608.05085},
+  archivePrefix = {arXiv},
+  eprint = {2608.05085},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2608.05085},
+  url = {https://arxiv.org/abs/2608.05085}
+}
+
+@misc{zhang2026certified,
+  author = {Zhang, Linzhe and Xu, Changming},
+  title = {{Certified Task-Conditioned Active Observability}},
+  year = {2026},
+  howpublished = {arXiv:2609.28520},
+  archivePrefix = {arXiv},
+  eprint = {2609.28520},
+  primaryClass = {stat.ML},
+  doi = {10.48550/arXiv.2609.28520},
+  url = {https://arxiv.org/abs/2609.28520}
+}
+
+@misc{bingham2026lagrangian,
+  author = {Bingham, Joseph},
+  title = {{The Lagrangian Structure of Cost-Penalized Active Feature Acquisition}},
+  year = {2026},
+  howpublished = {arXiv:2610.21919},
+  archivePrefix = {arXiv},
+  eprint = {2610.21919},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2610.21919},
+  url = {https://arxiv.org/abs/2610.21919}
+}
+
+@misc{li2026synergy,
+  author = {Li, Jie and Dhali, Maruf A. and Bouma, Hjalmar R.},
+  title = {{When Does Synergy Help Active Feature Acquisition? A PID-Based Study}},
+  year = {2026},
+  howpublished = {arXiv:2609.32301},
+  archivePrefix = {arXiv},
+  eprint = {2609.32301},
+  primaryClass = {cs.LG},
+  doi = {10.48550/arXiv.2609.32301},
+  url = {https://arxiv.org/abs/2609.32301}
+}
+
+@misc{hu2026routeaudit,
+  author = {Hu, Miaobo and Hu, Shuhao and Guo, Xiaobo and Wang, Xin and Wang, Bokun and Fu, Tianshu and Zha, Daren},
+  title = {{RouteAudit: Falsifiable Certificates for Adaptive Value in Budgeted Multi-Verifier Routing}},
+  year = {2026},
+  howpublished = {arXiv:2610.02808},
+  archivePrefix = {arXiv},
+  eprint = {2610.02808},
+  primaryClass = {cs.AI},
+  doi = {10.48550/arXiv.2610.02808},
+  url = {https://arxiv.org/abs/2610.02808}
+}
+
+@misc{li2026queryorder,
+  author = {Li, Peida},
+  title = {{When query order changes the cost of ranking from rounded summaries}},
+  year = {2026},
+  howpublished = {arXiv:2612.09019},
+  archivePrefix = {arXiv},
+  eprint = {2612.09019},
+  primaryClass = {stat.ML},
+  doi = {10.48550/arXiv.2612.09019},
+  url = {https://arxiv.org/abs/2612.09019}
+}
+
+@misc{gao2026union,
+  author = {Gao, Andrew and Gao, William},
+  title = {{A negative answer to Linial and Nisan's adaptive approximate inclusion-exclusion question and a sharp threshold for model pool selection}},
+  year = {2026},
+  howpublished = {arXiv:2612.23797},
+  archivePrefix = {arXiv},
+  eprint = {2612.23797},
+  primaryClass = {cs.DS},
+  doi = {10.48550/arXiv.2612.23797},
+  url = {https://arxiv.org/abs/2612.23797}
+}
+
+@misc{rossa2026action,
+  author = {Rossa, Tom and Phillips, Angus and Rainforth, Tom},
+  title = {{Action-BED: Task-Driven Bayesian Experimental Design with Singly Intractable Objectives}},
+  year = {2026},
+  howpublished = {arXiv:2606.23662},
+  archivePrefix = {arXiv},
+  eprint = {2606.23662},
+  primaryClass = {stat.ML},
+  doi = {10.48550/arXiv.2606.23662},
+  url = {https://arxiv.org/abs/2606.23662}
+}
+
+@misc{pu2017acquire,
+  author = {Pu, Yewen and Kaelbling, Leslie P. and Solar-Lezama, Armando},
+  title = {{Learning to Acquire Information}},
+  year = {2017},
+  howpublished = {arXiv:1704.06131},
+  archivePrefix = {arXiv},
+  eprint = {1704.06131},
+  primaryClass = {cs.AI},
+  doi = {10.48550/arXiv.1704.06131},
+  url = {https://arxiv.org/abs/1704.06131}
+}
+
+% Method attribution for this review only
+@misc{kassis2026skills,
+  author = {Kassis, Timothy and Agarwal, Vinayak and He, Yuhuan and Patel, Darshil and Brueckner, Aubrey M.},
+  title = {{Scientific Agent Skills: A Library of Procedural Knowledge for Research Agents}},
+  year = {2026},
+  howpublished = {arXiv:2609.00065},
+  archivePrefix = {arXiv},
+  eprint = {2609.00065},
+  primaryClass = {cs.CL},
+  doi = {10.48550/arXiv.2609.00065},
+  url = {https://arxiv.org/abs/2609.00065}
+}

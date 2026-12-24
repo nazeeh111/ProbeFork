@@ -1,0 +1,264 @@
+{
+  "cases": {
+    "401-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 1993,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "401-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 3021,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "401-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2623,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "401-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4101,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "401-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2646,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "401-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4102,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 1888,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 3077,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2532,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4024,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2627,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "409-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4137,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 2510,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 3928,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2637,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4104,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2533,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "419-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4062,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 1769,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 2890,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2638,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4047,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2608,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "431-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4122,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 1649,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 2530,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2599,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4098,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2580,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "443-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4031,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-initial-3": {
+      "affected_episodes": 0,
+      "decision_states": 1622,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-initial-4": {
+      "affected_episodes": 0,
+      "decision_states": 2418,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-paired-3": {
+      "affected_episodes": 0,
+      "decision_states": 2642,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-paired-4": {
+      "affected_episodes": 0,
+      "decision_states": 4121,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-standard-3": {
+      "affected_episodes": 0,
+      "decision_states": 2575,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    },
+    "457-standard-4": {
+      "affected_episodes": 0,
+      "decision_states": 4020,
+      "disagreements": 0,
+      "largest_margin": 0,
+      "worst": null
+    }
+  },
+  "counts": {
+    "affected_episodes": 0,
+    "decision_states": 109504,
+    "disagreements": 0,
+    "evaluated_episodes": 221184
+  },
+  "shared_bank_verified": true,
+  "updated_selector_and_both_low_rank_factors": true
+}

@@ -1,0 +1,504 @@
+{
+  "features": {
+    "adder": {
+      "cap_1": {
+        "actions_different": 60,
+        "systems_different": 47
+      },
+      "cap_3": {
+        "actions_different": 144,
+        "systems_different": 88
+      },
+      "cap_None": {
+        "actions_different": 151,
+        "systems_different": 89
+      },
+      "full_arm_diff": 843,
+      "full_systems_differ": 128,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 4,
+        "total": 1792,
+        "unique": 1734
+      },
+      "train_root_restricted": {
+        "hits": 822,
+        "total": 1792,
+        "unique": 801
+      },
+      "train_root_rich": {
+        "hits": 1792,
+        "total": 1792,
+        "unique": 87
+      },
+      "train_root_short": {
+        "hits": 1792,
+        "total": 1792,
+        "unique": 31
+      }
+    },
+    "circuit": {
+      "cap_1": {
+        "actions_different": 82,
+        "systems_different": 59
+      },
+      "cap_3": {
+        "actions_different": 188,
+        "systems_different": 114
+      },
+      "cap_None": {
+        "actions_different": 201,
+        "systems_different": 118
+      },
+      "full_arm_diff": 1052,
+      "full_systems_differ": 160,
+      "root_actions": 1120,
+      "same_restricted": 160,
+      "train_root_full": {
+        "hits": 1,
+        "total": 2240,
+        "unique": 2168
+      },
+      "train_root_restricted": {
+        "hits": 922,
+        "total": 2240,
+        "unique": 1040
+      },
+      "train_root_rich": {
+        "hits": 2240,
+        "total": 2240,
+        "unique": 99
+      },
+      "train_root_short": {
+        "hits": 2240,
+        "total": 2240,
+        "unique": 31
+      }
+    },
+    "homometry": {
+      "cap_1": {
+        "actions_different": 109,
+        "systems_different": 76
+      },
+      "cap_3": {
+        "actions_different": 179,
+        "systems_different": 100
+      },
+      "cap_None": {
+        "actions_different": 182,
+        "systems_different": 100
+      },
+      "full_arm_diff": 808,
+      "full_systems_differ": 127,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 0,
+        "total": 1792,
+        "unique": 1674
+      },
+      "train_root_restricted": {
+        "hits": 42,
+        "total": 1792,
+        "unique": 871
+      },
+      "train_root_rich": {
+        "hits": 1684,
+        "total": 1792,
+        "unique": 112
+      },
+      "train_root_short": {
+        "hits": 1748,
+        "total": 1792,
+        "unique": 43
+      }
+    },
+    "matched": {
+      "cap_1": {
+        "actions_different": 730,
+        "systems_different": 547
+      },
+      "cap_3": {
+        "actions_different": 1693,
+        "systems_different": 1049
+      },
+      "cap_None": {
+        "actions_different": 1777,
+        "systems_different": 1081
+      },
+      "full_arm_diff": 10167,
+      "full_systems_differ": 1536,
+      "root_actions": 10752,
+      "same_restricted": 1536,
+      "train_root_full": {
+        "hits": 21504,
+        "total": 21504,
+        "unique": 20834
+      },
+      "train_root_restricted": {
+        "hits": 21504,
+        "total": 21504,
+        "unique": 7304
+      },
+      "train_root_rich": {
+        "hits": 21504,
+        "total": 21504,
+        "unique": 141
+      },
+      "train_root_short": {
+        "hits": 21504,
+        "total": 21504,
+        "unique": 42
+      }
+    },
+    "optics": {
+      "cap_1": {
+        "actions_different": 271,
+        "systems_different": 183
+      },
+      "cap_3": {
+        "actions_different": 438,
+        "systems_different": 239
+      },
+      "cap_None": {
+        "actions_different": 444,
+        "systems_different": 241
+      },
+      "full_arm_diff": 2013,
+      "full_systems_differ": 320,
+      "root_actions": 2240,
+      "same_restricted": 320,
+      "train_root_full": {
+        "hits": 1,
+        "total": 4480,
+        "unique": 4215
+      },
+      "train_root_restricted": {
+        "hits": 106,
+        "total": 4480,
+        "unique": 2172
+      },
+      "train_root_rich": {
+        "hits": 4212,
+        "total": 4480,
+        "unique": 134
+      },
+      "train_root_short": {
+        "hits": 4360,
+        "total": 4480,
+        "unique": 48
+      }
+    },
+    "phase": {
+      "cap_1": {
+        "actions_different": 106,
+        "systems_different": 75
+      },
+      "cap_3": {
+        "actions_different": 199,
+        "systems_different": 106
+      },
+      "cap_None": {
+        "actions_different": 199,
+        "systems_different": 106
+      },
+      "full_arm_diff": 798,
+      "full_systems_differ": 128,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 0,
+        "total": 1792,
+        "unique": 1684
+      },
+      "train_root_restricted": {
+        "hits": 48,
+        "total": 1792,
+        "unique": 882
+      },
+      "train_root_rich": {
+        "hits": 1674,
+        "total": 1792,
+        "unique": 129
+      },
+      "train_root_short": {
+        "hits": 1732,
+        "total": 1792,
+        "unique": 46
+      }
+    },
+    "repoptics": {
+      "cap_1": {
+        "actions_different": 142,
+        "systems_different": 99
+      },
+      "cap_3": {
+        "actions_different": 265,
+        "systems_different": 143
+      },
+      "cap_None": {
+        "actions_different": 267,
+        "systems_different": 144
+      },
+      "full_arm_diff": 1210,
+      "full_systems_differ": 192,
+      "root_actions": 1344,
+      "same_restricted": 192,
+      "train_root_full": {
+        "hits": 0,
+        "total": 2688,
+        "unique": 2528
+      },
+      "train_root_restricted": {
+        "hits": 90,
+        "total": 2688,
+        "unique": 1309
+      },
+      "train_root_rich": {
+        "hits": 2480,
+        "total": 2688,
+        "unique": 134
+      },
+      "train_root_short": {
+        "hits": 2596,
+        "total": 2688,
+        "unique": 47
+      }
+    },
+    "reptrain": {
+      "cap_1": {
+        "actions_different": 835,
+        "systems_different": 592
+      },
+      "cap_3": {
+        "actions_different": 1817,
+        "systems_different": 1047
+      },
+      "cap_None": {
+        "actions_different": 1902,
+        "systems_different": 1082
+      },
+      "full_arm_diff": 10229,
+      "full_systems_differ": 1536,
+      "root_actions": 10752,
+      "same_restricted": 1536,
+      "train_root_full": {
+        "hits": 18,
+        "total": 21504,
+        "unique": 20909
+      },
+      "train_root_restricted": {
+        "hits": 9672,
+        "total": 21504,
+        "unique": 7231
+      },
+      "train_root_rich": {
+        "hits": 21495,
+        "total": 21504,
+        "unique": 137
+      },
+      "train_root_short": {
+        "hits": 21502,
+        "total": 21504,
+        "unique": 42
+      }
+    },
+    "rewire": {
+      "cap_1": {
+        "actions_different": 94,
+        "systems_different": 64
+      },
+      "cap_3": {
+        "actions_different": 226,
+        "systems_different": 112
+      },
+      "cap_None": {
+        "actions_different": 238,
+        "systems_different": 114
+      },
+      "full_arm_diff": 841,
+      "full_systems_differ": 128,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 0,
+        "total": 1792,
+        "unique": 1730
+      },
+      "train_root_restricted": {
+        "hits": 288,
+        "total": 1792,
+        "unique": 865
+      },
+      "train_root_rich": {
+        "hits": 1772,
+        "total": 1792,
+        "unique": 125
+      },
+      "train_root_short": {
+        "hits": 1788,
+        "total": 1792,
+        "unique": 42
+      }
+    },
+    "stress-circuit": {
+      "cap_1": {
+        "actions_different": 85,
+        "systems_different": 62
+      },
+      "cap_3": {
+        "actions_different": 167,
+        "systems_different": 93
+      },
+      "cap_None": {
+        "actions_different": 174,
+        "systems_different": 95
+      },
+      "full_arm_diff": 849,
+      "full_systems_differ": 128,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 1,
+        "total": 1792,
+        "unique": 1738
+      },
+      "train_root_restricted": {
+        "hits": 802,
+        "total": 1792,
+        "unique": 805
+      },
+      "train_root_rich": {
+        "hits": 1790,
+        "total": 1792,
+        "unique": 102
+      },
+      "train_root_short": {
+        "hits": 1792,
+        "total": 1792,
+        "unique": 34
+      }
+    },
+    "stress-optics": {
+      "cap_1": {
+        "actions_different": 64,
+        "systems_different": 43
+      },
+      "cap_3": {
+        "actions_different": 100,
+        "systems_different": 56
+      },
+      "cap_None": {
+        "actions_different": 104,
+        "systems_different": 57
+      },
+      "full_arm_diff": 592,
+      "full_systems_differ": 80,
+      "root_actions": 640,
+      "same_restricted": 80,
+      "train_root_full": {
+        "hits": 0,
+        "total": 1280,
+        "unique": 1223
+      },
+      "train_root_restricted": {
+        "hits": 0,
+        "total": 1280,
+        "unique": 609
+      },
+      "train_root_rich": {
+        "hits": 1238,
+        "total": 1280,
+        "unique": 94
+      },
+      "train_root_short": {
+        "hits": 1256,
+        "total": 1280,
+        "unique": 34
+      }
+    },
+    "validation": {
+      "cap_1": {
+        "actions_different": 52,
+        "systems_different": 38
+      },
+      "cap_3": {
+        "actions_different": 143,
+        "systems_different": 83
+      },
+      "cap_None": {
+        "actions_different": 148,
+        "systems_different": 85
+      },
+      "full_arm_diff": 863,
+      "full_systems_differ": 128,
+      "root_actions": 896,
+      "same_restricted": 128,
+      "train_root_full": {
+        "hits": 0,
+        "total": 1792,
+        "unique": 1757
+      },
+      "train_root_restricted": {
+        "hits": 826,
+        "total": 1792,
+        "unique": 794
+      },
+      "train_root_rich": {
+        "hits": 1790,
+        "total": 1792,
+        "unique": 98
+      },
+      "train_root_short": {
+        "hits": 1792,
+        "total": 1792,
+        "unique": 33
+      }
+    },
+    "wide": {
+      "full_arm_diff": 939,
+      "full_systems_differ": 96,
+      "root_actions": 960,
+      "same_restricted": 96
+    }
+  },
+  "hash": {
+    "adder": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "circuit": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "homometry": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "matched": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "optics": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "phase": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "raw-circuit": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "raw-optics": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "repoptics": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "reptrain": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "rewire": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "stress-circuit": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "stress-optics": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "unconditioned": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "validation": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "wide": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2"
+  },
+  "same_invariant_siblings": {
+    "circuit": 2,
+    "homometry": 8,
+    "matched": 9,
+    "optics": 5,
+    "phase": 5,
+    "repoptics": 6,
+    "reptrain": 8,
+    "rewire": 1,
+    "stress-circuit": 2,
+    "validation": 1
+  },
+  "totals": {
+    "bits": 2465472,
+    "families": 4688,
+    "panels": 22272,
+    "systems": 8208,
+    "unique_invariants": 22225,
+    "unique_systems": 8208
+  }
+}

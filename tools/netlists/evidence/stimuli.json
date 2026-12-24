@@ -1,0 +1,30 @@
+{
+  "add8u_0FP": {
+    "capable": 16384,
+    "input_classes": 6,
+    "mixed_classes": 4,
+    "paired_diagnostic_inputs": 16384,
+    "paired_stimuli": 4128768
+  },
+  "add8u_5HQ": {
+    "capable": 16384,
+    "input_classes": 5,
+    "mixed_classes": 5,
+    "paired_diagnostic_inputs": 16384,
+    "paired_stimuli": 274071552
+  },
+  "mul8u_1JFF": {
+    "capable": 10752,
+    "input_classes": 7,
+    "mixed_classes": 7,
+    "paired_diagnostic_inputs": 10752,
+    "paired_stimuli": 64618496
+  },
+  "mul8u_2AC": {
+    "capable": 10752,
+    "input_classes": 70,
+    "mixed_classes": 66,
+    "paired_diagnostic_inputs": 10752,
+    "paired_stimuli": 100743168
+  }
+}

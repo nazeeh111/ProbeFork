@@ -9,7 +9,7 @@ import time
 import numpy as np
 import torch
 
-from .catalog import records, digest
+from .catalog import records
 from .native import inputs, oracle, actions, CLASSICAL
 from .train import restore, scoring, tip
 from .smol import Bank
@@ -119,14 +119,17 @@ def eval_panel(n,cols,b,models,seeds,*,random_repeats=8):
 
 def load_agents(checkpoints,modes,seeds):
     agents=[]
-    smol=None
+    if not seeds or len(set(seeds)) != len(seeds) or len(set(modes)) != len(modes):
+        raise ValueError("expected distinct seeds and modes")
     for seed in seeds:
         agents.append((f"init:{seed}",scoring("standard",seed).eval(),"standard"))
         for mode in modes:
             path=checkpoints/f"{mode}-{seed}.safetensors"
             agent,meta=restore(path)
-            if meta["mode"]!=mode or int(meta["seed"])!=seed:
-                raise ValueError("checkpoint identity mismatch")
+            cfg=json.loads(meta["config"])
+            if (meta["mode"]!=mode or meta["seed"]!=str(seed)
+                or cfg["mode"]!=mode or cfg["seed"]!=seed):
+                raise ValueError(f"checkpoint identity mismatch at {path}")
             agents.append((f"{mode}:{seed}",agent,mode))
             if mode=="smol":
                 smol=Bank(*(getattr(agent,k).clone() for k in Bank._fields))
@@ -134,41 +137,65 @@ def load_agents(checkpoints,modes,seeds):
     return agents
 
 
+def panel(rows, arm, b, models, seeds):
+    """Generate the entire archive from the catalog, without consulting a cache."""
+    n=rows[0]["n"]
+    data=np.asarray([r["columns"][arm] for r in rows],np.uint32)
+    ids=np.asarray([r["id"] for r in rows])
+    slot=np.asarray([r.get("family",{}).get("slot",-1) for r in rows])
+    scores=eval_panel(n,data,b,models,seeds)
+    never=np.full(len(data),-1,dtype=np.int32)
+    if arm in {"left","right","control"}:
+        for s in np.unique(slot):
+            take=slot==s
+            never[take]=oracle(n,data[take],b,skip=int(s))[0][:,0]
+    return dict(ids=ids,columns=data,slot=slot,never=never,**scores)
+
+
+def match_archive(saved, expected, path):
+    """A legal tree may still be the wrong policy's tree. Compare every field."""
+    if sorted(saved) != sorted(expected):
+        raise ValueError(f"unexpected archive members at {path}")
+    for key, value in expected.items():
+        actual = saved[key]
+        if actual.dtype != value.dtype or not np.array_equal(actual, value):
+            detail = ""
+            if key in {"traces", "live"} and actual.shape == value.shape:
+                bad = np.nonzero(np.any(actual != value, axis=tuple(range(1, value.ndim))))[0]
+                detail = f" for {[str(expected['names'][i]) for i in bad]}"
+            raise ValueError(f"{key} mismatch{detail} at {path}")
+
+
 def evaluate(catalog,out,models,seeds,horizon=None):
     rows=list(records(catalog))
-    n=rows[0]["n"]
-    b=horizon or rows[0]["budget"]
+    if (not rows or len({r["id"] for r in rows}) != len(rows)
+        or any(r["n"] != rows[0]["n"] or r["columns"].keys() != rows[0]["columns"].keys()
+               for r in rows)):
+        raise ValueError("empty, duplicate or inconsistent evaluation cohort")
+    b=rows[0]["budget"] if horizon is None else horizon
+    if len({name for name, _, _ in models}) != len(models):
+        raise ValueError("duplicate policy names")
     out=Path(out)
     out.mkdir(parents=True,exist_ok=True)
     start=time.monotonic()
     for arm in rows[0]["columns"]:
         path=out/(Path(catalog).name.split(".")[0]+f"-{b}-{arm}.npz")
-        data=np.asarray([r["columns"][arm] for r in rows],np.uint32)
-        ids=np.asarray([r["id"] for r in rows])
-        slot=np.asarray([r.get("family",{}).get("slot",-1) for r in rows])
+        result=panel(rows,arm,b,models,seeds)
         if path.is_file():
             with np.load(path,allow_pickle=False) as f:
-                if not np.array_equal(ids,f["ids"]) or not np.array_equal(data,f["columns"]) or list(f["names"])[-len(models):]!=[x[0] for x in models]:
-                    raise ValueError(f"source changed for {path}")
-                for traces,live in zip(f["traces"],f["live"]):
-                    if not np.array_equal(replay(n,data,traces)[0],live):
-                        raise ValueError("saved trajectory mismatch")
-            print(path,"verified previous run",flush=True)
+                match_archive(f,result,path)
+            print(path,"regenerated and matched previous run",flush=True)
             continue
-        scores=eval_panel(n,data,b,models,seeds)
-        never=np.full(len(data),-1,dtype=np.int32)
-        if arm in {"left","right","control"}:
-            for s in np.unique(slot):
-                take=slot==s
-                never[take]=oracle(n,data[take],b,skip=int(s))[0][:,0]
         tmp=path.with_suffix(".tmp.npz")
-        np.savez_compressed(tmp,ids=ids,columns=data,slot=slot,never=never,**scores)
+        np.savez_compressed(tmp,**result)
+        with np.load(tmp,allow_pickle=False) as f:
+            match_archive(f,result,tmp)
         tmp.replace(path)
-        print(path,len(data),round(time.monotonic()-start,2),flush=True)
+        print(path,len(rows),round(time.monotonic()-start,2),flush=True)
         if arm=="left":
-            for name,l in zip(scores["names"],scores["live"]):
+            for name,l in zip(result["names"],result["live"]):
                 if not name.startswith("random:"):
-                    print(name,round(float((l==scores["cell"]).mean()),4),end=" ",flush=True)
+                    print(name,round(float((l==result["cell"]).mean()),4),end=" ",flush=True)
             print(flush=True)
 
 

@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · Shared deadline</title>
+<style>
+:root {
+  --surface:#131316; --raised:#232326; --edge:#39393e; --ink:#f5f5f6;
+  --sub:#bdbdc3; --dim:#a1a1a9; --mint:#72e0cc; --tint:#163c37;
+  --mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+  --pad:24px; --gap:20px;
+}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:#19191c;font:15px/1.5 "Public Sans",-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1320px;margin:auto;padding:0 32px 48px}
+header,.row,.name,.brand,.hero,.actions{display:flex;align-items:center;gap:12px}
+header,.name,.hero{justify-content:space-between}
+header{min-height:72px;border-bottom:1px solid var(--edge)}
+.brand{font-weight:600;font-size:18px;line-height:24px}
+.brand svg{width:28px;height:28px;color:var(--mint)}
+.brand span{color:var(--dim);font-weight:400;font-size:14px;border-left:1px solid var(--edge);padding-left:12px}
+h1,h2,h3,p,ol,ul{margin:0}
+h1,h2,h3,strong,b{font-weight:600}
+h1{font-size:clamp(24px,2.5vw,32px);line-height:1.2;letter-spacing:-.55px}
+h2{font-size:18px;line-height:24px}
+h3{font-size:15px;line-height:24px}
+p{color:var(--sub);text-wrap:pretty}
+p+p{margin-top:12px}
+small,.small{font-size:13px;line-height:20px;color:var(--dim)}
+code{font:14px var(--mono);color:var(--ink)}
+button,select{font:inherit;color:inherit;border:1px solid #505057;border-radius:8px;min-height:36px;background:transparent;padding:4px 12px;line-height:20px;font-size:14px;cursor:pointer;touch-action:manipulation}
+button,summary{transition:background-color .15s ease,border-color .15s ease}
+button:hover:enabled,select:hover{background:var(--raised);border-color:var(--sub)}
+button:disabled{cursor:default;color:var(--dim);border-color:var(--edge)}
+:focus-visible{outline:2px solid var(--mint);outline-offset:3px}
+button.primary{background:var(--ink);color:var(--surface);font-weight:600;min-height:44px;width:100%;white-space:normal}
+button.primary:hover:enabled{background:#dcdce1}
+button.secondary{min-height:40px}
+button[aria-pressed=true]{border-color:var(--mint);color:var(--mint);background:var(--tint)}
+.hero{margin:28px 0 20px;flex-wrap:wrap}
+.hero p{max-width:64ch;margin-top:8px}
+.segment{display:flex;gap:4px}
+.segment button{min-height:40px;min-width:100px}
+.slab{border:1px solid #303034;background:var(--surface);border-radius:16px;padding:var(--pad);min-width:0}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(292px,.81fr);gap:var(--gap);align-items:start}
+.line{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));list-style:none;padding:0;gap:8px}
+.timeline{display:grid;grid-template-columns:120px minmax(0,1fr);align-items:center;gap:16px;margin-bottom:var(--gap);padding:16px var(--pad)}
+.line li{padding:4px 0;text-align:center;color:var(--dim);border-bottom:2px solid var(--edge);font:13px/20px var(--mono);min-height:32px}
+.line .used{color:var(--ink);border-color:var(--sub)}
+.line .next{border-color:var(--mint);color:var(--mint)}
+.line .result{margin-left:6px;color:var(--mint)}
+.device{border-top:2px solid transparent;padding-top:calc(var(--pad) - 1px)}
+.device.active{border-top-color:var(--mint)}
+.masks{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px 8px;margin:16px 0 12px}
+.mask{display:flex;flex-direction:column;align-items:center;gap:2px;background:transparent;border:1px solid transparent;padding:4px 0 2px;min-width:0;color:var(--sub);font-size:12px;line-height:16px}
+.mask svg{width:100%;max-width:40px;aspect-ratio:1;display:block;color:var(--ink)}
+.mask.positive svg{color:var(--mint)}
+.mask.positive{color:var(--mint)}
+.mask.out svg{color:#48484f}
+.mask.out{color:#8d8d96}
+.legend{min-height:24px;margin-bottom:16px;display:flex;justify-content:space-between;gap:4px;flex-wrap:wrap}
+.mint{color:var(--mint)}
+.probes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin-top:8px}
+.probes button{padding:4px 0;min-height:56px;line-height:20px}
+.probes span{display:block;font-size:12px;color:var(--dim)}
+.probes .used{background:var(--raised)}
+.side{display:grid;gap:16px}
+.side .row{gap:8px}
+.counter{font-size:36px;font-weight:500;line-height:44px;letter-spacing:-1px}
+.counter small{letter-spacing:0;font-size:18px;margin-left:4px}
+.rule{border-top:1px solid var(--edge);padding-top:16px}
+.readout{display:grid;gap:8px}
+.readout .name{gap:8px;flex-wrap:wrap}
+.bar{height:8px;border-radius:4px;background:var(--mint);overflow:hidden}
+.bar div{background:#9b9ba4;height:100%}
+.actions{flex-wrap:wrap;gap:8px}
+.actions button{flex:1 1 104px}
+.explain{margin-top:var(--gap);display:grid;gap:var(--gap);grid-template-columns:1fr 1fr}
+.explain .slab{padding-top:16px;padding-bottom:16px}
+summary{cursor:pointer;font-weight:500;line-height:32px}
+details p{font-size:14px;margin-top:12px}
+table{width:100%;border-collapse:collapse;text-align:right;font-size:14px}
+th,td{border-bottom:1px solid var(--edge);padding:8px 4px;line-height:20px}
+th:first-child,td:first-child{text-align:left}
+th{font-weight:500;color:var(--sub)}
+dialog{padding:24px;width:min(460px,94vw);border:1px solid #505057;background:var(--surface);color:var(--ink);border-radius:16px}
+dialog::backdrop{background:#08080ac9}
+dialog table{margin:16px 0}
+dialog .line{gap:3px;margin-top:8px}
+dialog .line li{font-size:12px;line-height:16px}
+dialog .line .result{display:block;margin:0}
+dialog th,dialog td{padding-inline:2px}
+@media(max-width:430px){
+  dialog table{font-size:12px}
+  dialog .line li{font-size:10px}
+}
+.plate{display:flex;align-items:center;gap:20px;margin-top:16px}
+.plate svg{color:var(--mint);width:112px;flex:none}
+[hidden]{display:none!important}
+@media(max-width:1140px){
+  :root{--gap:16px;--pad:16px}
+  main{padding:0 20px 40px}
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .side{grid-column:1/-1;grid-template-columns:repeat(3,minmax(0,1fr));align-items:center}
+  .side .rule{border-top:0;padding:0}
+  .masks{margin-top:12px}
+  .mask svg{max-width:36px}
+}
+@media(max-width:760px){
+  main{padding:0 12px 32px}
+  .hero{align-items:start;gap:16px;margin:20px 4px 16px}
+  .brand{font-size:16px;gap:8px}
+  .brand span{display:none}
+  header{min-height:64px;padding:0 4px}
+  header .row{gap:4px}
+  header button{padding:4px 8px}
+  .grid,.side,.explain{grid-template-columns:minmax(0,1fr)}
+  .side{grid-row:1;gap:12px}
+  .device{padding:12px}
+  .timeline{display:block;padding-block:12px}
+  .line{margin-top:8px;gap:4px}
+  .line li{font-size:11px;line-height:16px;min-height:40px}
+  .line .result{margin:0;display:block}
+  .masks{margin:12px 0 8px;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px}
+  .mask{padding-inline:0}
+  .mask svg{max-width:28px}
+  .counter{font-size:28px;line-height:32px}
+  .readout{gap:4px}
+  .legend{margin-bottom:8px}
+  .actions button{min-height:44px}
+  .segment{width:100%}
+  .segment button{width:50%;height:44px}
+  .side h2{font-size:16px}
+}
+@media(max-width:380px){
+  .masks{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .probes span{font-size:11px}
+  dialog{padding:16px}
+  .plate svg{width:80px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <path d="M2 16h9L22 5h4M11 16l11 11h4M2 11h7m-7 10h7" stroke="currentColor" stroke-width="2" fill="none"/>
+        <g fill="currentColor"><circle cx="27" cy="5" r="3"/><circle cx="27" cy="27" r="3"/></g>
+      </svg>
+      ProbeFork <span>Shared deadline</span>
+    </div>
+    <div class="row">
+      <button data-do="reset">Restart</button>
+      <button data-do="new">New pair</button>
+    </div>
+  </header>
+  <div class="hero">
+    <div>
+      <h1>Identify two masks in nine readings</h1>
+      <p>Each device hides one of the 24 masks. Choose a detector on either device, preview its two outcomes and spend one reading to see which occurred.</p>
+    </div>
+    <div>
+      <h3>Detector 5 reference</h3>
+      <div class="segment" role="group" aria-label="Instrument for both devices">
+        <button id="arm0" data-do="arm" data-id="0" aria-pressed="true">A &nbsp; +2i</button>
+        <button id="arm1" data-do="arm" data-id="1" aria-pressed="false">B &nbsp; −2i</button>
+      </div>
+    </div>
+  </div>
+  <section class="slab timeline" aria-label="Acquired measurements">
+    <h2 id="budget">9 left</h2>
+    <ol class="line" id="line"></ol>
+  </section>
+  <div class="grid">
+    <section class="slab device" id="device0" aria-label="Device I"></section>
+    <section class="slab device" id="device1" aria-label="Device II"></section>
+    <aside class="slab side" aria-label="Measurement planner">
+      <div>
+        <h2 id="goal">Pairs still solvable</h2>
+        <div class="counter" id="score"></div>
+        <p id="interpret"></p>
+      </div>
+      <div class="rule readout" id="preview"></div>
+      <div class="actions rule">
+        <button class="primary" id="buy" data-do="buy">Measure</button>
+        <button class="secondary" id="best" data-do="best">Select best</button>
+        <button class="secondary" id="stop" data-do="stop">End run</button>
+        <button class="secondary" id="replay" data-do="replay" hidden>Replay both strategies</button>
+      </div>
+    </aside>
+  </div>
+  <div id="notice" role="status" style="position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden"></div>
+  <section class="explain">
+    <details class="slab" open>
+      <summary>What do the counts mean?</summary>
+      <p>A detector’s number counts pairs that can be identified on time if you buy that reading next and then play optimally. It includes both possible answers. Only readings that can eliminate a candidate are offered.</p>
+      <p>Each bright mask agrees with every reading on that device. Mint masks predict a one for the selected detector. Select a mask to inspect its apertures and all six predictions.</p>
+      <p>Each new pair uses two independent, uniform draws. A and B share these masks but keep separate records. Restart clears only the current instrument. Each planner uses only its own readings.</p>
+    </details>
+    <details class="slab" open>
+      <summary>When should you switch devices?</summary>
+      <table>
+        <caption class="small">Best coverage from the start, out of 576 pairs</caption>
+        <thead><tr><th scope="col">Rule</th><th scope="col">A</th><th scope="col">B</th></tr></thead>
+        <tbody id="totals"></tbody>
+      </table>
+      <p>Both instruments solve the same number of single masks at every deadline, even if you prescribe the first detector. But they take different amounts of time to finish. Switching lets you see what the second device needs before committing to the first.</p>
+      <p>End a run to compare both strategies on the same pair. For a repeatable case where switching helps, <button data-do="example">load an example</button>.</p>
+    </details>
+  </section>
+  <details class="slab" style="margin-top:var(--gap)">
+    <summary>How does a mask produce a reading?</summary>
+    <p>Every opening on the five-by-five grid contributes one wave. Coordinates run from −2 to 2, with positive y upward. For a detector at frequency (u, v)/4 the opening at (x, y) adds (−i)<sup>ux+vy</sup> to the field. The squared magnitude after adding the reference is the intensity. The detector returns one above threshold and zero below.</p>
+    <p>Only detector 5 has a reference. Changing its sign changes the interference pattern on both devices. This is a noiseless optical simulation. The six readings together distinguish every mask. Running out of time is different from a physical ambiguity.</p>
+  </details>
+  <noscript>Enable JavaScript to run the optical simulator and planner offline.</noscript>
+</main>
+<dialog id="inspect" aria-labelledby="title"><div id="content"></div><button data-do="close">Close</button></dialog>
+<script id="masks" type="application/json">
+{"detectors":[[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0},{"cut":5,"ref":[0,0],"u":1,"v":1},{"cut":10,"ref":[0,2],"u":0,"v":1}],[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0},{"cut":5,"ref":[0,0],"u":1,"v":1},{"cut":10,"ref":[0,-2],"u":0,"v":1}]],"sites":[[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-1,1],[1,1,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,2,1]],[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]],[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,0,1],[1,1,1]],[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-1,1],[1,0,1],[1,1,1]],[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,0,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-2,1],[1,-1,1],[1,1,1],[2,-1,1]],[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[1,0,1],[1,1,1],[2,-1,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[1,-2,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-1,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,1,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,-1,1],[2,-1,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[1,-2,1],[1,2,1],[2,-1,1],[2,0,1]],[[-2,-2,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,0,1],[1,1,1]],[[-2,-2,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,2,1]],[[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1]],[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[1,-2,1],[1,2,1],[2,0,1],[2,1,1]]]}
+</script>
+<script id="engine">
+"use strict"
+const Line = (() => {
+  const BASE = 2 ** 24
+  const FULL = BASE - 1
+  const range = n => Array.from({length:n}, (_, i) => i)
+  const count = n => {
+    let k = 0
+    for (; n; n &= n-1) k++
+    return k
+  }
+  const single = n => n > 0 && !(n & (n-1))
+  const rows = n => range(24).filter(i => n & (1 << i))
+  const size = ([a,b]) => count(a) * count(b)
+  const done = ([a,b]) => single(a) && single(b)
+  const power = (sites, p) => {
+    let [x,y] = p.ref
+    for (const [i,j,w] of sites) {
+      const phase = (i*p.u + j*p.v) & 3
+      x += w * [1,0,-1,0][phase]
+      y += w * [0,-1,0,1][phase]
+    }
+    return x*x + y*y
+  }
+  function compile(data, side) {
+    const probes = data.detectors[side]
+    const signals = data.sites.map(s => probes.map(p => power(s,p)))
+    const columns = probes.map((p,j) => signals.reduce(
+      (c,row,i) => c | (Number(row[j] > p.cut) << i), 0))
+    if (new Set(signals.map(v => v.map((x,j) => Number(x > probes[j].cut)).join(""))).size !== 24)
+      throw Error("This example needs 24 distinct six-bit signatures")
+    return {probes,signals,columns,sites:data.sites}
+  }
+  function planner(table, serial=false) {
+    const memo = new Map()
+    function value(a,b,h) {
+      if (single(a) && single(b)) return 1
+      if (!h) return 0
+      if (!serial && b<a) [a,b]=[b,a]
+      // For h <= 9 the integer key is strictly below 2^52.
+      const key = (h*BASE + a)*BASE + b
+      if (memo.has(key)) return memo.get(key)
+      let best=0
+      for (const c of table.columns) {
+        const x=a&c, y=b&c
+        if (x && x!==a) best=Math.max(best,value(x,b,h-1)+value(a^x,b,h-1))
+        if ((!serial || single(a)) && y && y!==b)
+          best=Math.max(best,value(a,y,h-1)+value(a,b^y,h-1))
+      }
+      memo.set(key,best)
+      return best
+    }
+    function options([a,b],h) {
+      const possible=[]
+      if (h>0) for (const d of [0,1]) {
+        if (serial && d===1 && !single(a)) continue
+        table.columns.forEach((c,j) => {
+          const s=d ? b : a
+          const yes=s&c
+          if (!yes || yes===s) return
+          const parts=[s^yes,yes].map(t => d ? [a,t] : [t,b])
+          const wins=parts.map(([u,v]) => value(u,v,h-1))
+          possible.push({d,j,parts,wins,q:wins[0]+wins[1]})
+        })
+      }
+      // The first maximum is deterministic, including when every count is zero.
+      return possible.sort((x,y) => y.q-x.q)
+    }
+    return {value,options}
+  }
+  function trial(table, solver, truth) {
+    const targets = truth.slice()
+    if (targets.length!==2 || !targets.every(i => Number.isInteger(i) && i>=0 && i<24))
+      throw Error("Invalid hidden pair")
+    const history=[]
+    let live=[FULL,FULL], ended=false
+    function state() {
+      const h=9-history.length
+      const available=ended ? [] : solver.options(live,h)
+      const candidates=live.map(rows)
+      const verdict=ended ? (done(live) ? "identified" : "unresolved") : "active"
+      return {live:live.slice(),candidates,history:history.map(x=>x.slice()),h,available,
+        verdict,truth:ended ? targets.slice() : null,
+        best:ended ? Number(done(live)) : solver.value(...live,h)}
+    }
+    function finish() {
+      if (ended) throw Error("Run already ended")
+      // Reconstruct both certificates from recorded evidence, independently
+      // of the live masks used by the planner.
+      for (const d of [0,1]) {
+        const matches=range(24).filter(i=>history.every(([k,j,y]) =>
+          d!==k || Number(table.signals[i][j] > table.probes[j].cut)===y))
+        if (!matches.includes(targets[d]) || matches.length!==count(live[d]) ||
+            matches.some(i => !(live[d] & (1<<i)))) throw Error("Inconsistent certificate")
+      }
+      ended=true
+    }
+    function buy(d,j) {
+      const action=state().available.find(a=>a.d===d && a.j===j)
+      if (!action) throw Error("Reading unavailable")
+      const p=table.probes[j]
+      const y=Number(power(table.sites[targets[d]],p)>p.cut)
+      history.push([d,j,y])
+      live=action.parts[y]
+      if (done(live) || history.length===9) finish()
+      return y
+    }
+    return {state,buy,finish}
+  }
+  function rollout(t,s,truth) {
+    const game=trial(t,s,truth)
+    for (;;) {
+      const o=game.state()
+      if (o.verdict!=="active") return o
+      const {d,j}=o.available[0]
+      game.buy(d,j)
+    }
+  }
+  return {count,rows,size,compile,planner,trial,rollout,FULL}
+})()
+</script>
+<script id="view">
+"use strict"
+const el = id => document.getElementById(id)
+const data = JSON.parse(el("masks").textContent)
+const instruments = [0,1].map(side => Line.compile(data,side))
+const either = instruments.map(t => Line.planner(t))
+const serial = instruments.map(t => Line.planner(t,true))
+const budget = 9
+const full = Line.FULL
+const nameOf = d => d===0 ? "I" : "II"
+const tag = i => String(i).padStart(2,"0")
+const label = ({d,j}) => nameOf(d) + " · D" + j
+const announce = text => { el("notice").textContent=text }
+const draw = () => [0,1].map(() => Math.floor(24*Math.random()))
+let games, truth, side=0, selected=[null,null], example=false
+function start(which) {
+  example=which==="example"
+  truth=example ? [1,3] : draw()
+  games=instruments.map((t,i)=>Line.trial(t,either[i],truth))
+  selected=[null,null]
+}
+function current(s) {
+  const action=selected[side]
+  return s.available.find(x=>action && x.d===action.d && x.j===action.j) || s.available[0]
+}
+function glyph(i) {
+  let pixels=""
+  for (const [x,y] of data.sites[i])
+    pixels+='<rect x="'+(11+5*x)+'" y="'+(11-5*y)+'" width="4" height="4" rx=".65"/>'
+  return '<svg aria-hidden="true" viewBox="0 0 26 26" fill="currentColor">'+
+    '<rect width="26" height="26" rx="2" fill="#09090b"/>'+pixels+'</svg>'
+}
+function trace(hist,over=true) {
+  return Array.from({length:budget},(_,k)=>{
+    if (k>=hist.length)
+      return '<li'+(k===hist.length&&!over?' class="next"':'')+' aria-label="Unused '+(k+1)+'">'+(k+1)+'</li>'
+    const [d,j,y]=hist[k]
+    return '<li class="used" aria-label="Device '+nameOf(d)+', detector '+j+', read '+y+'">'+
+      nameOf(d)+'·'+j+'<span class="result">'+y+'</span></li>'
+  }).join("")
+}
+function plate(d,s,p) {
+  const t=instruments[side]
+  const active=p && p.d===d
+  const masks=data.sites.map((_,i)=>{
+    const live=Boolean(s.live[d]&(1<<i))
+    const bright=active && live && ((t.columns[p.j] >> i)&1)
+    const desc=live ? (active ? (bright?" predicts one":" predicts zero") : " possible") : " eliminated"
+    const klass="mask"+(!live?" out":bright?" positive":"")
+    return '<button class="'+klass+'" data-do="mask" data-id="'+i+'" aria-label="Inspect mask '+
+      tag(i)+', device '+nameOf(d)+','+desc+'">'+glyph(i)+tag(i)+'</button>'
+  }).join("")
+  const controls=t.columns.map((_,j)=>{
+    const prior=s.history.find(([k,m])=>k===d && m===j)
+    const offer=s.available.find(x=>x.d===d && x.j===j)
+    const value=prior ? "→ "+prior[2] : offer ? String(offer.q) : "—"
+    const desc=prior ? "observed "+prior[2] : offer ? offer.q+" solvable pairs" : "unavailable"
+    return '<button id="test'+d+j+'" data-do="select" data-id="'+(d*6+j)+'" aria-pressed="' +
+      Boolean(active && p.j===j)+'" aria-label="Device '+nameOf(d)+', detector '+j+', '+desc+'"'+
+      (prior?' class="used"':'')+(offer?'':' disabled')+'>D'+j+'<span>'+value+'</span></button>'
+  }).join("")
+  const n=s.candidates[d].length
+  el("device"+d).className="slab device"+(active?" active":"")
+  el("device"+d).innerHTML='<div class="name"><h2>Device '+nameOf(d)+'</h2><span class="'+
+    (n===1?'mint':'small')+'">'+(n===1?'Mask '+tag(s.candidates[d][0])+' identified':n+' possible')+
+    '</span></div><div class="masks">'+masks+'</div><div class="legend small">'+
+    (active ? '<span class="mint">Mint predicts 1</span><span>White predicts 0</span>'
+      : '<span>Select a mask to inspect it</span>')+
+    '</div><div class="rule"><h3>Detector <span class="small"> · solvable pairs</span></h3>'+
+    '<div class="probes">'+controls+'</div></div>'
+}
+function update() {
+  const s=games[side].state(), p=current(s), total=Line.size(s.live)
+  const ended=s.verdict!=="active"
+  for (const d of [0,1]) {
+    el("arm"+d).setAttribute("aria-pressed", String(d===side))
+    plate(d,s,p)
+  }
+  el("line").innerHTML=trace(s.history,ended)
+  el("budget").textContent=ended ? s.history.length+" used" : s.h+" left"
+  for (const key of ["buy","best","stop"]) el(key).hidden=ended
+  el("replay").hidden=!ended
+  el("goal").textContent=!ended ? (example ? "Example · best coverage" : "Best coverage") :
+    (s.verdict==="identified" ? "Both identified" : "Unresolved")
+  if (ended) {
+    el("score").innerHTML=total+"<small>"+(total===1?"pair":"pairs")+" left</small>"
+    el("interpret").textContent=s.verdict==="identified" ?
+      "Only one pair agrees with the readings. Both diagnoses check out." :
+      "Several pairs still explain these readings. No unique diagnosis is justified."
+    el("preview").innerHTML='<h3>Hidden masks</h3><div class="name">'+
+      s.truth.map((v,d)=>'<span>Device '+nameOf(d)+' &nbsp; <b>'+tag(v)+'</b></span>').join("")+'</div>'
+    return
+  }
+  el("score").innerHTML=s.best+'<small> / '+total+' pairs</small>'
+  el("interpret").textContent=s.best ? "An optimal plan can identify "+(100*s.best/total).toFixed(1)+
+    "% of the remaining pairs." : "No plan can finish on time. You can still narrow the search."
+  const sizes=p.parts.map(Line.size)
+  el("preview").innerHTML='<div class="name"><h3>'+label(p)+'</h3><span class="small">'+
+    (p.q===s.best ? (s.best?"Best choice":"No winning move") : (s.best-p.q)+" fewer solvable")+'</span></div>'+
+    '<div class="bar" aria-hidden="true"><div style="width:'+(100*sizes[0]/total)+'%"></div></div>'+
+    [0,1].map(k=>'<div class="name"><span'+(k?' class="mint"':'')+'>If '+k+'</span><span>'+
+      p.wins[k]+' of '+sizes[k]+' solvable</span></div>').join("")
+  el("buy").textContent="Measure "+label(p)
+  el("best").disabled=p.q===s.best
+}
+function popup(title,html) {
+  el("content").innerHTML='<h2 id="title">'+title+'</h2>'+html
+  el("inspect").showModal()
+}
+function inspect(i) {
+  const t=instruments[side]
+  const rows=t.probes.map((p,j)=>{
+    const v=t.signals[i][j]
+    return '<tr><th scope="row">D'+j+'</th><td>('+p.u+','+p.v+')</td><td>'+(j===5?
+      (side===0?'+2i':'−2i'):'0')+'</td><td>'+v+'</td><td>'+(p.cut+.5)+'</td><td class="mint">'+
+      Number(v>p.cut)+'</td></tr>'
+  }).join("")
+  popup("Mask "+tag(i),'<div class="plate">'+glyph(i)+'<p>'+data.sites[i].length+
+    ' openings on a 5 × 5 grid. Each prediction comes from the same mask.</p></div>'+
+    '<table><thead><tr><th>D</th><th>(u,v)</th><th>Ref</th><th>Power</th>'+
+    '<th>Cut</th><th>Bit</th></tr></thead><tbody>'+rows+'</tbody></table>')
+}
+function replay() {
+  const past=games[side].state()
+  if (!past.truth) return
+  const trials=[serial[side],either[side]].map((solver,k)=>{
+    const s=Line.rollout(instruments[side],solver,past.truth)
+    return '<div class="rule" style="margin:16px 0"><div class="name"><h3>'+
+      (k?"Allow switches":"Finish I first")+'</h3><span class="mint">'+
+      (s.verdict==="identified"?"Identified":Line.size(s.live)+" pairs left")+
+      '</span></div><ol class="line">'+trace(s.history)+'</ol></div>'
+  })
+  popup("Same masks, two plans",'<p style="margin-top:8px">Each plan is optimal for its rule across all 576 pairs. Ties favor device I, then the lowest detector number.</p>'+
+    trials.join("")+'<p class="small" style="margin-bottom:16px">Each entry shows the device, detector and observed bit. An optimal plan can still fail on a particular pair.</p>')
+}
+document.addEventListener("click", event=>{
+  const button=event.target.closest("button[data-do]")
+  if (!button || button.disabled || button.hidden) return
+  const {do:op,id}=button.dataset, i=Number(id)
+  const g=games[side], s=g.state()
+  if (op==="close") return el("inspect").close()
+  if (op==="mask") return inspect(i)
+  if (op==="replay") return replay()
+  let note=""
+  if (op==="arm") {
+    side=i
+    note="Instrument "+(side===0?"A":"B")+". "
+  } else if (op==="new" || op==="example") {
+    start(op)
+    note=(example?"Example":"New pair")+" loaded. "
+  } else if (op==="reset") {
+    games[side]=Line.trial(instruments[side],either[side],truth)
+    selected[side]=null
+    note="Restarted. "
+  } else if (op==="select") {
+    selected[side]={d:Math.floor(i/6),j:i%6}
+  } else if (op==="best") {
+    selected[side]=null
+  } else if (op==="buy") {
+    const p=current(s)
+    note=label(p)+" read "+g.buy(p.d,p.j)+". "
+    selected[side]=null
+  } else if (op==="stop") {
+    g.finish()
+  } else return
+  update()
+  const next=games[side].state()
+  const action=current(next)
+  if (action) {
+    announce(note+next.h+" readings left. "+label(action)+" selected. "+action.q+
+      " of "+Line.size(next.live)+" pairs solvable.")
+    if (op==="select") el("test"+action.d+action.j).focus()
+    if (op==="best" || op==="example") el("buy").focus()
+  } else {
+    announce(note+el("goal").textContent+". "+Line.size(next.live)+" pairs remain.")
+    if (op==="buy" || op==="stop") el("replay").focus()
+  }
+})
+el("totals").innerHTML=[serial,either].map((list,i)=>
+  '<tr><th scope="row">'+(i?"Allow switches":"Finish I first")+'</th>'+
+  list.map(s=>'<td>'+s.value(full,full,budget)+'</td>').join("")+'</tr>').join("")
+start("new")
+update()
+</script>
+</body>
+</html>

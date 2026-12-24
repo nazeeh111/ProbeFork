@@ -1,0 +1,21 @@
+{
+  "archives": {
+    "adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2"
+  },
+  "protocol": "fff41fb3705e43f355256755588eca2fda6554eb99a46241cbf9bc36468e900d"
+}

@@ -1,0 +1,23 @@
+{
+  "generator": 689147,
+  "positive_vs": {
+    "smol_init": true,
+    "smol_standard": false
+  },
+  "protocol": "a4e58c2d496c2115317eae95976bbc9276884f2acaa20e89327e014861245905",
+  "resamples": 50000,
+  "seeds": [
+    101,
+    113,
+    127,
+    139,
+    151,
+    163,
+    179,
+    191,
+    211,
+    223,
+    239,
+    251
+  ]
+}

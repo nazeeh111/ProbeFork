@@ -1,0 +1,104 @@
+{
+  "changed_forms": 37,
+  "signed_pairs": 21,
+  "by_population": {
+    "6": {
+      "positions": 9
+    },
+    "8": {
+      "positions": 243
+    },
+    "10": {
+      "positions": 3144
+    },
+    "12": {
+      "positions": 25950
+    },
+    "14": {
+      "positions": 153459,
+      "two_per_interval": 802,
+      "alignable": 130,
+      "profiles": 130
+    },
+    "16": {
+      "positions": 692274,
+      "two_per_interval": 14068,
+      "alignable": 964,
+      "profiles": 668
+    },
+    "18": {
+      "positions": 2476551,
+      "two_per_interval": 119949,
+      "alignable": 6574,
+      "profiles": 4194
+    },
+    "20": {
+      "positions": 7210566,
+      "two_per_interval": 657048,
+      "alignable": 30774,
+      "profiles": 15454
+    },
+    "22": {
+      "positions": 17399250,
+      "two_per_interval": 2582924,
+      "alignable": 117248,
+      "profiles": 49612,
+      "gaps": 72
+    }
+  },
+  "first": {
+    "n": 22,
+    "a": [
+      32,
+      1,
+      33,
+      3,
+      35,
+      7,
+      8,
+      40,
+      10,
+      42,
+      13,
+      45,
+      47,
+      48,
+      17,
+      49,
+      19,
+      51,
+      55,
+      29,
+      61,
+      31
+    ],
+    "b": [
+      32,
+      1,
+      33,
+      35,
+      3,
+      39,
+      8,
+      40,
+      42,
+      10,
+      45,
+      13,
+      15,
+      48,
+      17,
+      49,
+      51,
+      19,
+      23,
+      61,
+      29,
+      63
+    ],
+    "scores": [
+      4,
+      3
+    ]
+  }
+}

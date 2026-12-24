@@ -1,0 +1,145 @@
+{
+  "bank_sha256": "469d218512d107b035edf6ffacb9fc3701c54556eb5f1001ea52068c2025c71b",
+  "minor": {
+    "columns": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16
+    ],
+    "scale": 33554432,
+    "scaled_determinant": "45536974753791700139519751001755318013649427325823268348326086812605138751229343867636110054648564249747480552069515522123258892894267768832"
+  },
+  "candidate_splits": 40690,
+  "minimum": [
+    {
+      "columns": [
+        4104,
+        8208,
+        32,
+        17344,
+        32768,
+        62464,
+        2048
+      ],
+      "residual": [
+        0,
+        0,
+        0,
+        1,
+        2,
+        4,
+        8,
+        8,
+        8,
+        8
+      ],
+      "optimal_before": 3,
+      "optimal_after": 0,
+      "changed_coordinates": [
+        0,
+        1,
+        8,
+        9,
+        11,
+        15,
+        29
+      ]
+    },
+    {
+      "columns": [
+        5056,
+        8252,
+        972,
+        17392,
+        32768,
+        62464,
+        2048
+      ],
+      "residual": [
+        0,
+        0,
+        6,
+        6,
+        10,
+        10,
+        13,
+        13,
+        13,
+        13
+      ],
+      "optimal_before": 0,
+      "optimal_after": 1,
+      "changed_coordinates": [
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        10,
+        12,
+        13,
+        14,
+        16,
+        17,
+        18,
+        20,
+        21,
+        24,
+        25,
+        26,
+        27,
+        28,
+        30,
+        31
+      ]
+    }
+  ],
+  "grid": {
+    "comparisons": 40084,
+    "min_score_gap": 0.042438507080078125,
+    "max_reference_error": 8.873599357528406e-07
+  },
+  "smol": {
+    "max_scalar_error": 8.344650268554688e-07,
+    "comparisons": 40084,
+    "min_score_gap": 0.04243898391723633,
+    "max_reference_error": 7.530521896503828e-06
+  },
+  "grid_bounded": {
+    "comparisons": 40084,
+    "min_score_gap": 0.041656494140625,
+    "max_reference_error": 2.9748227404979843e-05
+  },
+  "smol_bounded": {
+    "max_scalar_error": 6.258487701416016e-07,
+    "comparisons": 40084,
+    "min_score_gap": 0.041656494140625,
+    "max_reference_error": 0.00010986328123863132
+  },
+  "grid_universal": {
+    "comparisons": 40084,
+    "min_score_gap": 1.895427703857422e-05,
+    "max_reference_error": 3.5518470420381476e-07
+  },
+  "smol_universal": {
+    "max_scalar_error": 6.258487701416016e-07,
+    "comparisons": 40084,
+    "min_score_gap": 1.8894672393798828e-05,
+    "max_reference_error": 5.00336414743785e-07
+  }
+}

@@ -1,0 +1,65 @@
+\subsection{Can replanning keep every earlier success?}
+\label{sec:retention}
+
+An experimenter might reject a proposed improvement that loses even
+one diagnosis already obtainable. The corresponding regression in
+classification has been studied in model updates \citep{yan2021updates}.
+Whereas safe improvement in batch RL accounts for uncertain dynamics
+\citep{laroche2019}, our forward model is known. We can apply constrained
+rollout \citep{bertsekas2020} to the exact set of successes.
+
+At each public state simulate the incumbent on every remaining row.
+Let $I$ be its certified set. For each prospective next test compute
+the union $W_j$ of certified rows from the incumbent continuations
+on its two answers. Maximize the ordinary rollout criterion only among
+choices with $I\subseteq W_j$, then replan on the observed branch.
+The incumbent choice qualifies. By induction, each child retains all
+successes of its incumbent continuation, so the new policy certifies
+at least $W_j$. With the same menu and exact reader it weakly improves
+certification under \emph{every} prior on these rows. Conversely,
+a single lost row violates such a guarantee under a point mass.
+The argument provides no bound on individual expenditure.
+
+For the best achievable performance under this constraint use the
+incumbent's \emph{initial} success set throughout the tree. Given
+$s$ successes and $k$ retained from that set, maximize $(N+1)k+s$.
+The incumbent is feasible. Reversing priorities to $(N+1)s+k$
+minimizes the number of losses at the unconstrained optimal total.
+The weights are integral, so one can also replicate the corresponding
+rows and use the original optimality checker. For example, every best
+fixed batch in Figure~\ref{fig:named} resolves row 13. That row costs
+one to include on A. Thus its one additional success from adaptation
+cannot be achieved while preserving all three fixed successes.
+
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Gains and regressions under a fixed instrument.}
+Added and lost count outcomes relative to the paired numerical selector.
+The denominator for both percentages is all candidate trials,
+245,760 on the primary optics and 147,456 on the second optical sample.
+The latter uses the same twelve original policies. The two exact rows
+optimize success counts and retention in different orders.}
+\label{tab:retention}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Sample & Policy & Certified (\%) & Added & Lost & Lost (\%) & Tests\\
+\midrule
+\readrows{generated/retention}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The aggregate gain of 5.09 points from ordinary rollout on primary
+diffraction obscures a loss of 14,986 prior successes
+(Table~\ref{tab:retention}). In 6,726 of 15,360 combinations of system,
+arm, budget and seed at least one success disappeared.
+Preserving rollout gained 2.72 points ($95\pct$ interval $[2.23,3.24]$).
+Even exact planning with full retention could gain only 3.11 points
+($[2.57,3.66]$). Conversely the best unconstrained count required losing
+at least 7,086 prior successes. The second optical sample shows a
+similar pattern. These are retrospective comparisons using the original
+decisions and crossed seed--system resampling. The set guarantee
+assumes exact simulation and the same deterministic policy for a
+given live set in simulation and deployment.

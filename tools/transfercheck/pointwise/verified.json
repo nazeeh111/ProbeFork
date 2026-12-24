@@ -1,0 +1,721 @@
+{
+  "seven": {
+    "feature_bank_sha256": "4aa9d7b03db3a0ceb335315c31ad2f7910f72632fb649c7d414d1f0735f65ea0",
+    "full": {
+      "extra_loss": "0",
+      "menu_groups": 2,
+      "orders": 5040,
+      "scalar": "7/76",
+      "shared": "3/38",
+      "sizes": {
+        "38": {
+          "additional_conflicts": [],
+          "pairs": 1,
+          "same_indexed_features": 0,
+          "scalar": "7/76",
+          "shared": "3/38",
+          "whole": "7/76"
+        }
+      },
+      "whole": "7/76"
+    },
+    "restricted": {
+      "extra_loss": "0",
+      "menu_groups": 1,
+      "orders": 5040,
+      "scalar": "3/38",
+      "shared": "3/38",
+      "sizes": {
+        "38": {
+          "additional_conflicts": [],
+          "pairs": 1,
+          "same_indexed_features": 1,
+          "scalar": "3/38",
+          "shared": "3/38",
+          "whole": "3/38"
+        }
+      },
+      "whole": "3/38"
+    }
+  },
+  "six": {
+    "feature_bank_sha256": "1053d12c7d2a1579aca51e5082a08de5e696c76107cf17991c9c7f4da54e410e",
+    "full": {
+      "extra_loss": "1369/540540",
+      "menu_groups": 174,
+      "orders": 720,
+      "scalar": "27502763/294053760",
+      "shared": "5368483/58810752",
+      "sizes": {
+        "26": {
+          "additional_conflicts": [
+            {
+              "feature_ids": [
+                [
+                  302,
+                  5797,
+                  284,
+                  5501,
+                  304,
+                  289
+                ],
+                [
+                  302,
+                  5797,
+                  284,
+                  5501,
+                  304,
+                  290
+                ]
+              ],
+              "forced_counts": [
+                [
+                  3,
+                  3,
+                  4,
+                  2,
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  3,
+                  3,
+                  2,
+                  4,
+                  3
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 12,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  300,
+                  2766,
+                  286,
+                  6795,
+                  308,
+                  295
+                ],
+                [
+                  300,
+                  2766,
+                  286,
+                  6795,
+                  308,
+                  292
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  4,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  3,
+                  4,
+                  3
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 13,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  302,
+                  2762,
+                  284,
+                  6793,
+                  308,
+                  291
+                ],
+                [
+                  302,
+                  2762,
+                  284,
+                  6793,
+                  308,
+                  288
+                ]
+              ],
+              "forced_counts": [
+                [
+                  3,
+                  3,
+                  4,
+                  2,
+                  3,
+                  3
+                ],
+                [
+                  3,
+                  3,
+                  3,
+                  2,
+                  4,
+                  3
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 14,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  300,
+                  6794,
+                  286,
+                  2764,
+                  304,
+                  293
+                ],
+                [
+                  300,
+                  6794,
+                  286,
+                  2764,
+                  304,
+                  294
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  4,
+                  3,
+                  3,
+                  3
+                ],
+                [
+                  2,
+                  2,
+                  3,
+                  3,
+                  4,
+                  3
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 15,
+              "weight": 15360
+            }
+          ],
+          "pairs": 168960,
+          "same_indexed_features": 107520,
+          "scalar": "7/52",
+          "shared": "7/52",
+          "whole": "81/572"
+        },
+        "28": {
+          "additional_conflicts": [
+            {
+              "feature_ids": [
+                [
+                  6907,
+                  3141,
+                  6871,
+                  2385,
+                  6917,
+                  265
+                ],
+                [
+                  6907,
+                  3141,
+                  6871,
+                  2385,
+                  6917,
+                  261
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 52,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6902,
+                  5436,
+                  6867,
+                  2380,
+                  6935,
+                  239
+                ],
+                [
+                  6902,
+                  5436,
+                  6867,
+                  2380,
+                  6935,
+                  238
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 53,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6903,
+                  5428,
+                  6868,
+                  2419,
+                  6937,
+                  240
+                ],
+                [
+                  6903,
+                  5428,
+                  6868,
+                  2419,
+                  6937,
+                  237
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  1,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 54,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6902,
+                  3130,
+                  6867,
+                  3137,
+                  6935,
+                  239
+                ],
+                [
+                  6902,
+                  3130,
+                  6867,
+                  3137,
+                  6935,
+                  238
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 57,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6903,
+                  3135,
+                  6868,
+                  3140,
+                  6937,
+                  240
+                ],
+                [
+                  6903,
+                  3135,
+                  6868,
+                  3140,
+                  6937,
+                  237
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 58,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6898,
+                  3138,
+                  6873,
+                  5433,
+                  6925,
+                  256
+                ],
+                [
+                  6898,
+                  3138,
+                  6873,
+                  5433,
+                  6925,
+                  255
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 59,
+              "weight": 15360
+            }
+          ],
+          "pairs": 583680,
+          "same_indexed_features": 391680,
+          "scalar": "401/4256",
+          "shared": "97/1064",
+          "whole": "59/608"
+        },
+        "30": {
+          "additional_conflicts": [
+            {
+              "feature_ids": [
+                [
+                  6972,
+                  7292,
+                  6961,
+                  4001,
+                  6983,
+                  366
+                ],
+                [
+                  6972,
+                  7292,
+                  6961,
+                  4001,
+                  6983,
+                  365
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  1,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 49,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6976,
+                  7294,
+                  6966,
+                  4617,
+                  6992,
+                  342
+                ],
+                [
+                  6976,
+                  7294,
+                  6966,
+                  4617,
+                  6992,
+                  343
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  1,
+                  3,
+                  2,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  1,
+                  2,
+                  2,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 51,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6972,
+                  6355,
+                  6961,
+                  4627,
+                  6988,
+                  367
+                ],
+                [
+                  6972,
+                  6355,
+                  6961,
+                  4627,
+                  6988,
+                  364
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 53,
+              "weight": 15360
+            },
+            {
+              "feature_ids": [
+                [
+                  6976,
+                  6357,
+                  6966,
+                  6350,
+                  6992,
+                  342
+                ],
+                [
+                  6976,
+                  6357,
+                  6966,
+                  6350,
+                  6992,
+                  343
+                ]
+              ],
+              "forced_counts": [
+                [
+                  2,
+                  2,
+                  3,
+                  1,
+                  2,
+                  2
+                ],
+                [
+                  2,
+                  2,
+                  2,
+                  1,
+                  3,
+                  2
+                ]
+              ],
+              "joint_loss": 1,
+              "record_within_size": 55,
+              "weight": 15360
+            }
+          ],
+          "pairs": 568320,
+          "same_indexed_features": 437760,
+          "scalar": "379/4440",
+          "shared": "1/12",
+          "whole": "129/1480"
+        },
+        "32": {
+          "additional_conflicts": [],
+          "pairs": 176640,
+          "same_indexed_features": 145920,
+          "scalar": "119/1472",
+          "shared": "5/64",
+          "whole": "119/1472"
+        },
+        "34": {
+          "additional_conflicts": [],
+          "pairs": 23040,
+          "same_indexed_features": 23040,
+          "scalar": "5/68",
+          "shared": "5/68",
+          "whole": "5/68"
+        }
+      },
+      "whole": "448373/4667520"
+    },
+    "restricted": {
+      "extra_loss": "0",
+      "menu_groups": 148,
+      "orders": 720,
+      "scalar": "5368483/58810752",
+      "shared": "5368483/58810752",
+      "sizes": {
+        "26": {
+          "additional_conflicts": [],
+          "pairs": 168960,
+          "same_indexed_features": 168960,
+          "scalar": "7/52",
+          "shared": "7/52",
+          "whole": "7/52"
+        },
+        "28": {
+          "additional_conflicts": [],
+          "pairs": 583680,
+          "same_indexed_features": 583680,
+          "scalar": "97/1064",
+          "shared": "97/1064",
+          "whole": "97/1064"
+        },
+        "30": {
+          "additional_conflicts": [],
+          "pairs": 568320,
+          "same_indexed_features": 568320,
+          "scalar": "1/12",
+          "shared": "1/12",
+          "whole": "1/12"
+        },
+        "32": {
+          "additional_conflicts": [],
+          "pairs": 176640,
+          "same_indexed_features": 176640,
+          "scalar": "5/64",
+          "shared": "5/64",
+          "whole": "5/64"
+        },
+        "34": {
+          "additional_conflicts": [],
+          "pairs": 23040,
+          "same_indexed_features": 23040,
+          "scalar": "5/68",
+          "shared": "5/68",
+          "whole": "5/68"
+        }
+      },
+      "whole": "5368483/58810752"
+    }
+  }
+}

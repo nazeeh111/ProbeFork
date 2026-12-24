@@ -1,0 +1,36 @@
+import FeedbackChecks
+
+open ProbeFork ProbeFork.Feedback ProbeFork.Feedback.Examples
+
+-- The hypotheses matter. Replacing only two of the four detector bits
+-- preserves the profile and the labeled first-order laws, but the gain is four.
+set_option maxHeartbeats 2000000 in
+example : value .counts (table 12 [2,8]) (table 6 [2,8]) (List.range 4)
+    (List.range 4) [0,1,2] 2 ≤
+    value .raw (table 12 [2,8]) (table 6 [2,8]) (List.range 4)
+      (List.range 4) [0,1,2] 2 + 2 := by
+  decide +kernel
+
+-- Increasing the weight four on the second gain to five fails.
+set_option maxHeartbeats 2000000 in
+example : let T := table 240 [97,22,170]
+          let U := table 15 [97,22,170]
+          let f := fun v => value v T U (List.range 8) (List.range 8) [0,1,2,3] 2
+          (f .mask - f .raw) + 5 * (f .counts - f .mask) ≤ 8 := by
+  decide +kernel
+
+-- Tightening the discrete bound by one fails even when all names match.
+set_option maxHeartbeats 2000000 in
+example : let T := table 12 [2,8]
+          let U := table 3 [2,8]
+          let f := fun v => value v T U (List.range 4) (List.range 4) [0,1,2] 2
+          (f .mask - f .raw) + 2 * (f .counts - f .mask) < 2 * 2^1 := by
+  decide +kernel
+
+-- A mask alone cannot always reproduce the value of the counts.
+set_option maxHeartbeats 2000000 in
+example : value .mask (table 240 [97,22,170]) (table 15 [97,22,170])
+    (List.range 8) (List.range 8) [0,1,2,3] 2 =
+    value .counts (table 240 [97,22,170]) (table 15 [97,22,170])
+      (List.range 8) (List.range 8) [0,1,2,3] 2 := by
+  decide +kernel

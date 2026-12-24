@@ -1,0 +1,8 @@
+{
+  "total": 96,
+  "certified": 2,
+  "unresolved": 94,
+  "rejected_lucky_at_reset": 96,
+  "rejected_incomplete_at_full_budget": 94,
+  "public_mask_checks": 960
+}

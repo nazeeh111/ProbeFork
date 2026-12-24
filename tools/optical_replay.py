@@ -9,6 +9,7 @@ from __future__ import annotations
 
 import argparse
 import json
+from cmath import exp, pi
 from collections import Counter
 from functools import cache
 from itertools import combinations
@@ -45,9 +46,35 @@ def _response(sites, detector) -> int:
     return int(2 * power > 2 * cut + 1)
 
 
+def _grating(panel):
+    """Direct complex sum, independent of any cancellation or stripe identity."""
+    setup=panel["apparatus"]
+    period=setup["period"]
+    if panel["domain"]!="optics" or type(period) is not int or period<4 or period&(period-1):
+        raise ValueError("expected a grating with power-of-two period")
+    roots=[exp(-2j*pi*i/period) for i in range(period)]
+    rows=[]
+    for mask in panel["hypotheses"]:
+        holes={(x,y) for x,y,w in mask["sites"] if w==1 and
+               0<=x<period*setup["stripes"] and 0<=y<period}
+        if len(holes)!=period*setup["stripes"] or len(holes)!=len(mask["sites"]):
+            raise ValueError("invalid grating")
+        bits=[]
+        for probe,invert in zip(panel["probes"],panel["invert"],strict=True):
+            field=sum(roots[(x*probe["u"]+y*probe["v"])%period] for x,y in sorted(holes))
+            intensity=abs(field+complex(*probe["ref"]))**2
+            if abs(intensity-round(intensity))>1e-4:
+                raise ValueError("measured intensity off the integer grid")
+            bits.append(int(intensity>probe["cut"]+0.5)^invert)
+        rows.append(bits)
+    return rows
+
+
 def replay(panel: dict) -> list[list[int]]:
     """Compute the bit matrix with one row per mask, including detector polarity."""
     setup = panel["apparatus"]
+    if setup.get("geometry")=="grating":
+        return _grating(panel)
     if panel["domain"] != "optics" or not _integer(setup["period"], (4,)):
         raise ValueError("Expected a quarter-grid optical panel")
     radius = setup["radius"]

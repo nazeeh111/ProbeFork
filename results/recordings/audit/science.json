@@ -1,0 +1,147 @@
+{
+  "airfoil": {
+    "configuration_count": 106,
+    "numerically_distinct": 106,
+    "retained": 80,
+    "missing_by_channel": {
+      "800": 9,
+      "1000": 7,
+      "1250": 6,
+      "1600": 3,
+      "2000": 1,
+      "2500": 2,
+      "3150": 3,
+      "4000": 4,
+      "5000": 11,
+      "6300": 17
+    },
+    "included_chord_counts": {
+      "0.3048": 11,
+      "0.2286": 17,
+      "0.1524": 18,
+      "0.0508": 8,
+      "0.0254": 11,
+      "0.1016": 15
+    },
+    "excluded_chord_counts": {
+      "0.3048": 1,
+      "0.2286": 1,
+      "0.0508": 10,
+      "0.0254": 9,
+      "0.1016": 5
+    },
+    "included_speed_counts": {
+      "71.3": 24,
+      "55.5": 16,
+      "39.6": 24,
+      "31.7": 16
+    },
+    "excluded_speed_counts": {
+      "39.6": 9,
+      "71.3": 9,
+      "55.5": 4,
+      "31.7": 4
+    },
+    "median_angle_included": 4.4,
+    "median_angle_excluded": 6.7
+  },
+  "iras": {
+    "normalized_means": [
+      4999.9972118279575,
+      5000.002578709677
+    ],
+    "negative_channels": 17,
+    "negative_spectra": 9,
+    "usable_spectral_rows": 531,
+    "unique_position_pairs": 531
+  },
+  "menus": {
+    "airfoil-absolute": {
+      "counts": {
+        "probes": 140,
+        "rounded": 53,
+        "mismatch": 0,
+        "tables": 20,
+        "duplicate": 20,
+        "unique_rows": 149,
+        "all_rows": 320
+      },
+      "margin_median": 0.257,
+      "margin_min": 0.005,
+      "within_family_invariant_collisions": []
+    },
+    "airfoil-difference": {
+      "counts": {
+        "probes": 140,
+        "rounded": 0,
+        "mismatch": 0,
+        "tables": 20,
+        "duplicate": 20,
+        "unique_rows": 144,
+        "all_rows": 320
+      },
+      "margin_median": 0.1325,
+      "margin_min": 0.005,
+      "within_family_invariant_collisions": []
+    },
+    "airfoil-paired": {
+      "counts": {
+        "probes": 180,
+        "rounded": 0,
+        "mismatch": 0,
+        "tables": 40,
+        "duplicate": 40,
+        "unique_rows": 418,
+        "all_rows": 640
+      },
+      "margin_median": 0.11,
+      "margin_min": 0.005,
+      "within_family_invariant_collisions": []
+    },
+    "iras-absolute": {
+      "counts": {
+        "probes": 924,
+        "rounded": 904,
+        "mismatch": 0,
+        "tables": 132,
+        "duplicate": 132,
+        "unique_rows": 1201,
+        "all_rows": 2112
+      },
+      "margin_median": 42.651775,
+      "margin_min": 0.1228,
+      "within_family_invariant_collisions": []
+    },
+    "iras-difference": {
+      "counts": {
+        "probes": 924,
+        "rounded": 670,
+        "mismatch": 0,
+        "tables": 132,
+        "duplicate": 129,
+        "unique_rows": 1481,
+        "all_rows": 2112
+      },
+      "margin_median": 17.769225,
+      "margin_min": 0.06,
+      "within_family_invariant_collisions": []
+    },
+    "iras-paired": {
+      "counts": {
+        "probes": 1188,
+        "rounded": 860,
+        "mismatch": 0,
+        "tables": 264,
+        "duplicate": 200,
+        "unique_rows": 3468,
+        "all_rows": 4224
+      },
+      "margin_median": 15.34775,
+      "margin_min": 0.00345,
+      "within_family_invariant_collisions": [
+        "iras-paired-25-0",
+        "iras-paired-29-0"
+      ]
+    }
+  }
+}

@@ -1,0 +1,10 @@
+# Deterministic deployment convention
+
+This implementation note follows the written protocol and the eight-update training-only smoke check. It precedes any greedy outcome scoring for the study. It fixes a numerical detail that matters when columns have mathematically identical soft split balance. No empirical trajectory drove this choice.
+
+For a fixed temperature $\theta$, evaluate $\exp(d\theta)$ separately once for each of the five possible mismatch counts $d$ using Python binary64 arithmetic. Preserve the resulting five dyadic numbers in the release. For that head scale them by one common power of two to integer weights. For a column $j$ let $W$ be the sum over all rows and $X_j$ the sum over rows predicting one. The soft split feature is exactly $4X_j(W-X_j)/W^2$ under this rounding convention. To rank columns, use integer arithmetic to clear the denominators across heads. This is algebraically the same two-head selector as in training. Greedy decisions are independent of particular row summation orders, batching and polarity. Whenever two scores agree choose the lowest available index.
+
+For a proposed set with $S=\max(1,s)$, multiply all label and separator logits by $S$ and a common power of two clearing their parameter denominators. Then apply the same tie rule to the integer logits. A zero inclusion logit includes the candidate. These rules deliberately separate exact ranking of cached dyadic coefficients from the original policy-gradient computation with floating-point softmax and Adam. A direct floating-point deployment can break ties differently. This is no guarantee that optimized weights reproduce on every CPU.
+
+Preserve the final greedy trajectories over all simulated truths. At evaluation, equivalent histories can share decision and verification work, but the observed bit and final outcome must be recoverable per truth. Explicitly check the second implementation for experimental choices and claims. The score never uses the claimant's implied candidate set to generate evidence.
+

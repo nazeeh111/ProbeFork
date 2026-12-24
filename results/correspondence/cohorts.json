@@ -1,0 +1,46 @@
+{
+  "earlier": 10128,
+  "inputs": {
+    "results/contexts/challenge/challenge3.jsonl.gz": "7cd2808df97f06edc1ebe702524a30dd730077ad980c26d911f500ca73be10ba",
+    "results/contexts/challenge/challenge4.jsonl.gz": "4d3fe48440755cc5739d0bfc344ddb6ee6c1e6c6999af404fe605c0526464ba4",
+    "results/contexts/data/test3.jsonl.gz": "e7740cfcdf1be5e37375721df02ba744d8d23128363137d3b7d85977f1759252",
+    "results/contexts/data/test4.jsonl.gz": "c0ce4ba464c32be5d8ee0644bea83876ca8a94fedd3f38edd690b169d6649889",
+    "results/contexts/data/train3.jsonl.gz": "af735d02a470be6010f5a0fc16fb331901fdabca9db609e6d8e9303976dc8f21",
+    "results/contexts/data/train4.jsonl.gz": "00ad39b25078f8feef2411f537abd32dc3dfcfcc7ee751a351ed2a0bc6230fa1",
+    "results/datasets/adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "results/datasets/circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "results/datasets/homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "results/datasets/matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "results/datasets/optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "results/datasets/phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "results/datasets/raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "results/datasets/raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "results/datasets/repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "results/datasets/reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "results/datasets/rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "results/datasets/stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "results/datasets/stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "results/datasets/unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "results/datasets/validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "results/datasets/wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+    "results/incentives/data/fresh.jsonl.gz": "0d4782f6531fbdd96d5e730b52f6b585b85a4f91f331af5cc38cd5f65ad0a70d",
+    "results/incentives/data/homometric.jsonl.gz": "216bd3daa172c9dfbceea55a47f8cfadf97a32ff5f53ceb35f9db16820986d10"
+  },
+  "panels": {
+    "aperture": {
+      "archive": "b661ccff53d173b9874bff8b79acf4ecd4cfdab6796ba69fa47d8dcf30ae01b4",
+      "bits": 138240,
+      "data": "506e51be91b2100853e6875615ab488c4a2e136c5d00e559bebb289551e09e47",
+      "last": 71000319,
+      "rows": 320
+    },
+    "signed": {
+      "archive": "01dea0597480a3e3fd1a63050c4e00428c188a0f12d23904268fc0561d0c4516",
+      "bits": 55296,
+      "data": "305edbe447fc9e8fb16037b16d310d4ac4f22dfbbdefdf096cf47e1edd78fb46",
+      "last": 72000127,
+      "rows": 128
+    }
+  },
+  "protocol": "512c4521e805fdc0d73e8c1f7894b3de3adbf5ac23625e8423d5c35167803a50"
+}

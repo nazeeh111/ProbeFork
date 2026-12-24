@@ -1,4 +1,5 @@
 """Combinational circuit diagnosis with single-site or single-pin faults."""
+
 from __future__ import annotations
 
 import random
@@ -84,7 +85,7 @@ def bank(rng: random.Random, n: int, mode: str = "train") -> dict | None:
     for site, (_, a, b) in enumerate(chip["gates"], width):
         if mode == "mechanism":
             for pin in (0, 1):
-                for source in rng.sample([w for w in range(site) if w not in (a,b)], 4):
+                for source in rng.sample([w for w in range(site) if w not in (a, b)], 4):
                     faults.append({"site": site, "pin": pin, "source": source})
         else:
             faults.extend({"site": site, "stuck": bit} for bit in (0, 1))
@@ -111,7 +112,7 @@ def bank(rng: random.Random, n: int, mode: str = "train") -> dict | None:
     full = (1 << n) - 1
     taps = list(range(width, chip["out"]))
     rng.shuffle(taps)
-    taps = list(dict.fromkeys([chip["out"]-1, chip["out"]-2] + taps[:6]))
+    taps = list(dict.fromkeys([chip["out"] - 1, chip["out"] - 2] + taps[:6]))
     for dest, wires, num in [(base, [chip["out"]], 96), (extra, taps, 32)]:
         seen = set()
         for wire in wires:
@@ -124,8 +125,14 @@ def bank(rng: random.Random, n: int, mode: str = "train") -> dict | None:
                 dest.append({"wire": wire, "vector": vector})
                 bits.append(col)
                 seen.add(key)
-    return {"domain": "circuit", "apparatus": chip, "hypotheses": rows,
-            "base": base, "extra": extra, "bits": bits}
+    return {
+        "domain": "circuit",
+        "apparatus": chip,
+        "hypotheses": rows,
+        "base": base,
+        "extra": extra,
+        "bits": bits,
+    }
 
 
 def describe(apparatus: dict, hypothesis: dict) -> str:

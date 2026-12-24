@@ -1,0 +1,56 @@
+{
+  "data": {
+    "adder": "551a46fd4c351fd15da0fa89129eb8aab690825bb8430a1549eb94c3e6949e0e",
+    "aperture": "537bfa80ca66184572f3d37c412ac8f8e89a796ccd38e491ca3429f710d3e3fd",
+    "phase": "0d33ca99a1323e39a8fc91656747fbbcbd3578353985c3d49d07c28a746fd1cd"
+  },
+  "exclusions": {
+    "data/adder.jsonl.gz": "ff5b14fbe1d9bc8d196d403eb43a299512d28e2dd8c8e9718fbf29f99987c505",
+    "data/aperture.jsonl.gz": "c64058b90be4156fc8773ae609ea45ff284fca7a539d7204811946a25b314de3",
+    "data/phase.jsonl.gz": "ddfbfb840c48cc1a9b5f31827ce15f38ea3d2fbf2c629027829361174bc6bd41",
+    "datasets/adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "datasets/circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "datasets/homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "datasets/matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "datasets/optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "datasets/phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "datasets/raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "datasets/raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "datasets/repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "datasets/reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "datasets/rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "datasets/stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "datasets/stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "datasets/unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "datasets/validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "datasets/wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2"
+  },
+  "protocol": "53b10675de0afc7305609fdff2b67eef9e075d63c658564daa6607181577eb84",
+  "results": {
+    "adder-3.npz": "dcfdf800750f6539d604232edd2b30a0137a91af722e076755b63cd7ef9b9906",
+    "adder-4.npz": "a07cc19047cf577307b88e12b01d68cef175fbf3434a3aea06d45a6e03a11f97",
+    "aperture-3.npz": "4aec11ea60423f975af1b341e2f5ac0b64c48abd1dc05725c9a5f671a56044f6",
+    "aperture-4.npz": "8374e726c12c1ca902fb4a305fe1a582b3e1ca021574b53465e9871ea1099afe",
+    "phase-3.npz": "8cd5049074d3568fbe9bd1685182dfd36d129170b9f0e25527531b9f1ec12157",
+    "phase-4.npz": "63b46e3d113513b10712b8864663dbdd6e202b588f3c12510a988e75f45dcd32"
+  },
+  "seeds": [
+    18101,
+    18102,
+    18103,
+    18104,
+    18105,
+    18106,
+    18107,
+    18108,
+    18109,
+    18110,
+    18111,
+    18112,
+    18113,
+    18114,
+    18115,
+    18116
+  ],
+  "training": "71e4acd4768578bdadf4124cb39128a70bf4321da899aa955f86c9553905e4d3"
+}

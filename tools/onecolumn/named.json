@@ -1,0 +1,80 @@
+{
+  "bounds": [
+    {
+      "blocks": 128,
+      "prime": 8209,
+      "order": 82486340512303595810104789332484,
+      "budget": 1389654658030328889405165627632016543938,
+      "width": 2779298757809072203950067597035370610947,
+      "A_lower_parts_per_trillion": 999999940395,
+      "B_upper_parts_per_trillion": 750590651109,
+      "gap_lower_parts_per_trillion": 249409289286
+    },
+    {
+      "blocks": 512,
+      "prime": 65537,
+      "order": 1361295630057051974483962284536160583684,
+      "budget": 1461725544938377365222357420817679259630188518442,
+      "width": 2923450392893392141234103905846713872742431856211,
+      "A_lower_parts_per_trillion": 999999999068,
+      "B_upper_parts_per_trillion": 500061056114,
+      "gap_lower_parts_per_trillion": 499938942954
+    },
+    {
+      "blocks": 1024,
+      "prime": 65537,
+      "order": 1361295630057051974483962284536160583684,
+      "budget": 1461726417528876231792673065037503647309122684974,
+      "width": 2923451441091027285164124258499213196658642005083,
+      "A_lower_parts_per_trillion": 999999999883,
+      "B_upper_parts_per_trillion": 500000004192,
+      "gap_lower_parts_per_trillion": 499999995692
+    },
+    {
+      "blocks": 2048,
+      "prime": 131101,
+      "order": 349066383338669832716555502598196715715204,
+      "budget": 1499893087782987276592089250325775013583094965366042,
+      "width": 2999785460678021475588361097145936046291537274458675,
+      "A_lower_parts_per_trillion": 999999999985,
+      "B_upper_parts_per_trillion": 500000000495,
+      "gap_lower_parts_per_trillion": 499999999490
+    }
+  ],
+  "pivots": [
+    {
+      "blocks": 1,
+      "prime": 67,
+      "positions_per_group": 5
+    },
+    {
+      "blocks": 3,
+      "prime": 193,
+      "positions_per_group": 9
+    },
+    {
+      "blocks": 7,
+      "prime": 449,
+      "positions_per_group": 17
+    },
+    {
+      "blocks": 32,
+      "prime": 2053,
+      "positions_per_group": 67
+    }
+  ],
+  "mini": {
+    "width": 18,
+    "budget": 9,
+    "rows": 576,
+    "old_ties": 192,
+    "clean_certified_A": 192,
+    "fixed_subsets": 262144,
+    "matched_names_and_profiles": 262144,
+    "changed_laws": 7680,
+    "first_changed_law": 6,
+    "needed_cell_permutation": 2442,
+    "solved_A": 464,
+    "solved_B": 464
+  }
+}

@@ -1,0 +1,4 @@
+# The study reads the byte digests of its protocol and saved evidence.
+/*.md text eol=lf
+/*.py text eol=lf
+/evidence/* -text

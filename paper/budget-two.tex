@@ -1,0 +1,97 @@
+\subsection{Why the third-order profile matters at two purchases}
+\label{app:two}
+
+Consider a one-column replacement $e$ on distinct complete binary words.
+\begin{proposition}
+\label{prop:two}
+At budget two, matching the named fixed successes through pairs and
+the unordered profiles through triples determines the optimum, the
+count for every prescribed opening and every inclusion price.
+No labeled-count match is needed. With only first- and second-order
+profile agreement, even if the named successes agree on \emph{all}
+batches, an optimal-count gap is possible. The least population and
+width for such a gap are 16 and 6, attained together with just one
+exceptional profile.
+\end{proposition}
+
+\paragraph{The upper bound.}
+An ordinary opening partitions the names identically. Within its two
+children, the reward of every second action is known from the named
+successes of pairs. Consider opening with $e$ instead. Call a cell
+$C=\{q=i\}$ of an ordinary test \emph{active} if adding $e$ isolates
+a row there. The whole cell is monochromatic. Indeed a row isolated
+in both arms must read oppositely to every other member of $C$ in
+both, so all members have the same change bit $e_A\oplus e_B$.
+
+A matched split can be aligned by keeping or exchanging its answer
+labels. When the two sizes differ the alignment is unique. In any
+active cell the split aligns by its color. Cancel its two counts in
+the common profile on $\{q,e\}$. The complementary split then matches
+too. If the active cell's split is unequal, its alignment must work
+for the total split. Otherwise the complement would have to use the
+opposite alignment to the cell and subtraction from the total would
+align the cell in both ways.
+
+Suppose two active cells $C,D$ of unequal splits have opposite colors.
+They are disjoint, and the total split must be balanced since it aligns
+both ways. The split in $C^c$ is unequal and has $C$'s alignment. Thus
+$D$ cannot be all of $C^c$. For a different defining test of $D$,
+cancel the contributions within $C$ from the common triple profile.
+They match by monochromaticity. Within $C^c$ we now have exactly the
+previous pair argument, which forces $D$'s alignment for $C^c$, a
+contradiction.
+
+Consequently a single alignment of $e$ matches every singleton count
+after each second test. Balanced active cells contribute one on each
+answer and inactive cells contribute zero. This proves equality of
+the forced counts, including early stops. A target reachable after
+any specified opening can be included in an optimum for that opening.
+In its child, a separating test solves a pair fully, and on more than
+two rows a test isolating the target achieves the maximum of one.
+This proves the assertion about inclusion prices.
+
+\paragraph{Sharp population and width.}
+Retain all named matches but assume profile agreement only through
+pairs. If B's optimum exceeds A's, the preceding argument still
+requires opposite active cells $C,D$ of unequal splits. The total
+split is balanced and the two colors each have equally many zeros
+and ones in A. The latter follows by comparing its marginal to B's.
+If either half of the total split has at most two cases, opening with
+$e$ solves everyone. Otherwise B's improvement comes from opening
+with $e$ and certifying at most one per side, so A can earn at most one.
+
+Let $q$ define $C$. If $C$ were a singleton, open with the test
+defining $D$, then use $e$ inside $D$ and $q$ outside, earning two
+in A. Hence $|C|\ge3$. Outside $C$, among rows of its color, the
+imbalance opposite to $C$ supplies an ordinary singleton $x$, since
+ordinary doubletons cancel. There is also an ordinary doubleton of
+that color outside $C$ by the mixed-cell criterion applied to $x$
+and any member of $D$. If these were the only three rows of that color
+outside $C$, separate $x$ from this doubleton by one ordinary test.
+No row of the other color could join $x$ on that side, since this
+would be a mixed cell with no doubleton of $x$'s color. Opening with
+$q$, then using that test outside $C$ and $e$ inside, would again
+earn two. Thus this color has at least $3+4$ members, hence at least
+eight by balance. The other color has the same lower bound.
+The two outside singletons of opposite colors agree on both
+defining tests and differ on at least three others. Including $e$
+requires six columns.
+
+\paragraph{Witness.}
+Use ordinary masks $(194,49664,62412,3888,65280)$ and final mask
+43690 in A or 43605 in B. All 64 named success sets match. The only
+exceptional profile, on $\{0,1,5\}$, is $(1,1,2,2,4,6)$ versus
+$(1,1,2,2,5,5)$. The only differing labeled pair is $\{0,5\}$.
+Both fixed optima are one. The forced counts are $(1,1,1,1,0,1)$
+and $(1,1,1,1,0,2)$ respectively. Rows 1 and 9 cost zero to include
+in A and one in B.
+
+After $d$ parity extensions, the sole exceptional profile corresponds
+to tests 0 and 1 together with all $d+1$ shares. With fewer shares
+the split depends only on common ordinary responses. With all shares,
+each base cell size repeats $2^d$ times. Thus for $k=d+1$ all named
+flags match, labeled laws match through $k$, and the sole exceptional
+profile has order $k+2$, beyond the budget $k+1$. The adaptive rates
+are $1/16$ and $2/16$, with best fixed rate $1/16$ in both.
+This pair can pass the benchmark's strict pairwise filter only
+after at least one extension.

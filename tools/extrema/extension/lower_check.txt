@@ -1,0 +1,7 @@
+d 1 cases 192 bound tight 23 different 44
+d 2 cases 16384 bound tight 372 different 4136
+d 3 cases 132 bound tight 46 different 12
+d 4 cases 156 bound tight 93 different 7
+d 5 cases 180 bound tight 175 different 0
+d 6 cases 68 bound tight 68 different 0
+d 7 cases 76 bound tight 76 different 0

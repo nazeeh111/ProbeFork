@@ -60,7 +60,7 @@ This is a limit on the indicated summaries. The benchmark itself supplies full p
 
 ## Reproduction
 
-The finite pairs were selected by searching for response tables with four rows on which the added test changes from one parity to its complement. Other rows include duplicated ordinary signatures split by the added probe. Permuting these duplicate rows within one arm changes no decision value. Both finite pairs are realized by explicitly constructed stuck-wire circuits and by equal-area aperture masks. The reference phase controls the last reading. The high-order extension is a mathematical family of response tables. No physical scaling claim is made.
+The finite pairs were selected by searching for response tables with four rows on which the added test changes from one parity to its complement. Other rows include duplicated ordinary signatures split by the added probe. Permuting these duplicate rows within one arm changes no decision value. Both finite pairs are realized by explicitly constructed stuck-wire circuits and by equal-area aperture masks. The reference phase controls the last reading. The [scalable construction](realizations.md) also implements the lift with ideal phase gratings and parity circuits. It makes no laboratory validation claim.
 
 Run the exhaustive check from the repository root.
 

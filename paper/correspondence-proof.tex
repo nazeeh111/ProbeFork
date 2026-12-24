@@ -1,0 +1,107 @@
+\section{When paired training observations convey information}
+\label{app:coupling}
+
+The aim here is success on the \emph{same} physical case under
+two alternative instruments. Each local policy must acquire its
+own evidence. A training example may link the same case across
+instruments. We ask what can be learned if these links are missing.
+
+\begin{proposition}\label{prop:coupling}
+There are two possible correspondences of eight equally likely
+cases, both preserving the fixed identifying sets of every case.
+Even unlimited independent single-instrument observations cannot
+distinguish them. With $n$ independent paired training draws,
+the optimal worst-world probability of certifying the same fresh
+case on both instruments equals
+\[
+                \frac34-\frac{2^{-n}}{16}.
+\]
+The same value holds for an equal prior on the two worlds.
+At deployment each instrument has three purchases. In training
+three purchases in total per paired draw suffice. Two in total
+provide no information. The upper bound allows even complete
+response words at training time.
+\end{proposition}
+
+\begin{proof}
+Each instrument exposes its own table of anonymous predictions,
+in the same canonical local order. A world specifies which two
+local rows describe one physical case. No names or apparatus
+metadata reveal the correspondence. The local column masks are
+$(63,64,3,243,234)$. All rows are distinct. Physical row $i$
+has local index $i$ on the first instrument and $\pi(i)$ on the
+second, where $\pi_P=(0\ 1)$ or $\pi_Q=(2\ 3)$ in cycle notation.
+The four old readings agree within each exchanged pair. In common
+physical order the final mask on the second instrument is 233
+or 230. These exchanges preserve the named successes of each
+of the 32 fixed batches, verified by grouping identical projections.
+Consequently any two fixed batches also have the same joint
+certificates in either world. Unpaired draws have the same law
+even for full words because a uniform index stays uniform.
+This covers adaptive single-instrument observations by conditioning
+on the past.
+
+Let $S,T$ be the success sets of two local policies. They may
+differ across instruments. Joint success counts are
+$|S\cap\pi^{-1}(T)|$. For each set of survivors and positive
+budget enumerate the unions of the two child success sets for
+each splitting test at one less purchase. Include stopping.
+A singleton certifies itself and other stops have empty success
+set. At the root this gives 49 sets, of which just four are
+maximal by inclusion. In bit-mask order $31,79,215,221$ the two
+joint count matrices are
+\[
+ C_P=
+ \begin{pmatrix}5&4&4&4\\4&5&4&4\\4&4&6&5\\4&4&5&5\end{pmatrix},
+ \qquad
+ C_Q=
+ \begin{pmatrix}5&4&4&4\\4&5&4&4\\4&4&5&5\\4&4&5&6\end{pmatrix}.
+\]
+The calculation, including all smaller sets, is in
+\file{tools/check_correspondence.py}. The best count in either
+world is six. Without informative training the largest sum of
+counts is eleven. This bounds equal-prior performance by $11/16$,
+also for randomized policies since conditioning on all their
+coins gives deterministic trees. A fair coin at design time
+selecting either 215 on both arms or 221 on both attains $11/16$
+in each world. This needs only one shared rule at deployment.
+
+On a paired draw, physical rows four through seven have identical
+paired words across worlds. On rows zero through three, tests
+2 and 3 distinguish the two exchanged groups from one another
+and from the remaining rows. Within either group, agreement or
+disagreement on test 4 reveals the world. Thus the probability
+that no informative draw occurs is $2^{-n}$. In that event even
+complete paired words leave the prior unchanged. Otherwise the
+learner can use the six-case policy. Combining the two values
+gives the formula, attained in both worlds.
+
+For the sharper training cost, buy test 4 on both instruments.
+Write $D$ for the exclusive-or of the two answers. Before the
+first draw use a fair coin to choose either test 2 or test 3
+on the second instrument for \emph{all} draws. For choice 2,
+its answer equals $D$ on every row under P and on four under Q.
+Select P if they always agree and Q otherwise. For choice 3,
+its answer differs from $D$ on every row under Q and on four
+under P. Select Q if they always differ and P otherwise.
+In either world one coin outcome never errs and the other errs
+with probability $2^{-n}$. Each error costs $1/8$ in deployment
+success, attaining the bound.
+
+A single-instrument pair of readings gives no information.
+Two readings across the instruments also have a common law.
+Any ordinary test has the same result within each swapped pair,
+and the two test-4 readings have the same joint counts in both
+worlds. The probability of a particular adaptive transcript of
+length at most two is a fixed-batch probability, conditional on
+the learner's past and coins. Thus no number of such draws helps.
+The enumeration in \file{tools/pairaudit/theorem.py} checks all
+56 subsets of at most two instrument--test choices.
+\end{proof}
+
+The anonymity assumption is essential. A planner receiving both
+public tables in common physical order has the correspondence
+before any purchases. Our implementation of the two-tree upper
+bound makes exactly that information available. The exploratory
+policy-gradient study uses new, physically matched populations
+that exclude these pure exchanges.

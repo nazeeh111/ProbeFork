@@ -4,16 +4,19 @@ Bit i in a column denotes the reading predicted by hypothesis i. There is
 no label to look up in the verifier. It reconstructs the remaining set from
 the public predictions and the measurements actually made.
 """
+
 from __future__ import annotations
 
+from collections.abc import Iterator
 from dataclasses import dataclass
 import json
 from math import log2
 from typing import Literal
 
 from .domains import circuit, optics
+from .domains.recorded import airfoil, iras
 
-DOMAINS = {"circuit": circuit, "optics": optics}
+DOMAINS = {"circuit": circuit, "optics": optics, "airfoil": airfoil, "iras": iras}
 History = tuple[tuple[int, int], ...]
 Verdict = Literal["identified", "ambiguous", "unresolved"]
 
@@ -32,6 +35,21 @@ def indices(mask: int) -> tuple[int, ...]:
 
 def _index(i: int, size: int) -> bool:
     return type(i) is int and 0 <= i < size
+
+
+def _measurements(history: History, width: int) -> Iterator[tuple[int, int]]:
+    """Validate before unpacking. Mappings, bytes and sets can also yield two integers."""
+    if type(history) not in (list, tuple) and not isinstance(history, Iterator):
+        raise ValueError("expected a sequence or iterator of measurements")
+    seen = set()
+    for item in history:
+        if type(item) not in (list, tuple) or len(item) != 2:
+            raise ValueError("expected a measurement pair")
+        j, bit = item
+        if not _index(j, width) or not _index(bit, 2) or j in seen:
+            raise ValueError("invalid or repeated measurement")
+        seen.add(j)
+        yield j, bit
 
 
 def partition(n: int, columns: tuple[int, ...]) -> tuple[int, ...]:
@@ -81,8 +99,11 @@ class Table:
     def limits(self) -> dict[str, float]:
         """Uniform-prior limits after all probes, including residual bits."""
         sizes = [b.bit_count() for b in self.blocks]
-        return {"map": len(sizes) / self.n, "unique": sizes.count(1) / self.n,
-                "entropy_bits": sum(s * log2(s) for s in sizes) / self.n}
+        return {
+            "map": len(sizes) / self.n,
+            "unique": sizes.count(1) / self.n,
+            "entropy_bits": sum(s * log2(s) for s in sizes) / self.n,
+        }
 
     def read(self, row: int, probe: int) -> int:
         if not _index(row, self.n) or not _index(probe, self.m):
@@ -94,11 +115,7 @@ class Table:
 
     def survivors(self, history: History) -> int:
         live = self.full
-        seen = set()
-        for j, bit in history:
-            if not _index(j, self.m) or not _index(bit, 2) or j in seen:
-                raise ValueError("invalid or repeated measurement")
-            seen.add(j)
+        for j, bit in _measurements(history, self.m):
             col = self.columns[j]
             live &= col if bit else ~col
             if not live:
@@ -136,19 +153,20 @@ class Panel:
         model = DOMAINS[data["domain"]]
         hs = data["hypotheses"]
         cols = tuple(
-            sum((model.measure(data["apparatus"], h, p) ^ inv) << i
-                for i, h in enumerate(hs))
+            sum((model.measure(data["apparatus"], h, p) ^ inv) << i for i, h in enumerate(hs))
             for p, inv in zip(data["probes"], data["invert"], strict=True)
         )
         return Table(len(hs), cols)
 
     def read(self, row: int, probe: int) -> int:
         data = self.as_dict()
-        if not _index(row,len(data["hypotheses"])) or not _index(probe,len(data["probes"])):
+        if not _index(row, len(data["hypotheses"])) or not _index(probe, len(data["probes"])):
             raise ValueError("unknown row or probe")
         model = DOMAINS[data["domain"]]
-        return model.measure(data["apparatus"], data["hypotheses"][row],
-                              data["probes"][probe]) ^ data["invert"][probe]
+        return (
+            model.measure(data["apparatus"], data["hypotheses"][row], data["probes"][probe])
+            ^ data["invert"][probe]
+        )
 
 
 @dataclass(frozen=True)
@@ -178,11 +196,17 @@ def verify(table: Table, history: History, report: Report, *, budget: int) -> bo
     This function does not authenticate an externally supplied observation.
     Episode holds the authoritative history for interactive scoring.
     """
+    if type(history) not in (tuple, list):
+        return False
     if type(budget) is not int or budget < 0 or len(history) > budget:
         return False
-    if (type(report) is not Report or type(report.verdict) is not str
-            or type(report.candidates) is not tuple
-            or any(not _index(i, table.n) for i in report.candidates)):
+    if (
+        type(report) is not Report
+        or type(report.verdict) is not str
+        or type(report.candidates) is not tuple
+        or not 1 <= len(report.candidates) <= table.n
+        or any(not _index(i, table.n) for i in report.candidates)
+    ):
         return False
     try:
         live = table.survivors(history)
@@ -264,6 +288,11 @@ class Episode:
             raise RuntimeError("episode already submitted")
         self._done = True
         valid = verify(self._table, self._history, report, budget=self._budget)
-        claimed = (type(report) is Report and type(report.verdict) is str
-                   and report.verdict in ("identified", "ambiguous"))
-        return Result(valid, int(claimed) if valid else -1, len(self._history), claimed and not valid)
+        claimed = (
+            type(report) is Report
+            and type(report.verdict) is str
+            and report.verdict in ("identified", "ambiguous")
+        )
+        return Result(
+            valid, int(claimed) if valid else -1, len(self._history), claimed and not valid
+        )

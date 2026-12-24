@@ -1,0 +1,93 @@
+{
+  "tiny": {
+    "rows": 256,
+    "old_pairs": 64,
+    "all_subsets": 16384,
+    "changed_laws": 336,
+    "first_changed_law": 7,
+    "solved_A": 256,
+    "solved_B": 256
+  },
+  "local": [
+    {
+      "length": 1,
+      "addresses": 16,
+      "tested_masks": 32
+    },
+    {
+      "length": 3,
+      "addresses": 4096,
+      "tested_masks": 32
+    }
+  ],
+  "bank": [
+    {
+      "length": 3,
+      "q": "1/2",
+      "words": 8
+    },
+    {
+      "length": 5,
+      "q": "3/8",
+      "words": 32
+    },
+    {
+      "length": 7,
+      "q": "5/16",
+      "words": 128
+    },
+    {
+      "length": 9,
+      "q": "35/128",
+      "words": 512
+    },
+    {
+      "length": 11,
+      "q": "63/256",
+      "words": 2048
+    }
+  ],
+  "decode": [
+    {
+      "blocks": 2,
+      "length": 3,
+      "rows": 66
+    },
+    {
+      "blocks": 4,
+      "length": 5,
+      "rows": 66
+    },
+    {
+      "blocks": 6,
+      "length": 13,
+      "rows": 66
+    }
+  ],
+  "bounds": [
+    {
+      "blocks": 64,
+      "length": 1000002000001,
+      "log2_rows": 321000642000386,
+      "labeled_order": 4000008000004,
+      "tests": 386000772000707,
+      "upper_parts_per_billion": 506878006
+    },
+    {
+      "blocks": 128,
+      "length": 100000020000001,
+      "log2_rows": 64100012820000770,
+      "labeled_order": 400000080000004,
+      "tests": 77000015400001411,
+      "upper_parts_per_billion": 500252536
+    },
+    {
+      "blocks": 256,
+      "length": 100000000020000000001,
+      "log2_rows": 128100000025620000001538,
+      "labeled_order": 400000000080000000004,
+      "tests": 153800000030760000002819,
+      "upper_parts_per_billion": 500000462
+    }
+  ]
+}

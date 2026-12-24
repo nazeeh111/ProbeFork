@@ -1,0 +1,76 @@
+\subsection{How many cases are needed to change an inclusion price?}
+\label{app:swap}
+Consider two tables of distinct complete words with uniform weights.
+Allow any number of tests to differ. Match labeled counts through
+the available budget $b$. Suppose every affordable fixed subset
+isolating a target $x$ in A also isolates a designated $y$ in B.
+If the inclusion price of $y$ is strictly larger, there are at least
+nine rows, five tests and three purchases. The control in
+Appendix~\ref{app:individual} attains all three bounds while changing
+just one test and preserving all named successes and the full law.
+
+We use three facts about a target that can be isolated in a table of
+distinct words. In each case some count optimum certifies it.
+\begin{enumerate}
+\setlength\itemsep{1pt}
+\item At most one purchase remains, or one test can already isolate it.
+For the second case replace the last split on a missed target's path
+by that isolating test. A final split on three or more rows certifies
+at most one, and a pair can be resolved entirely. If a purchase remains
+at the leaf, use it there.
+\item There are at most five rows. If every split removes one row, a
+target with no one-test certificate must eliminate each rival separately.
+Then the budget suffices for all rows. Otherwise a split with at least
+two on each side permits full resolution within three purchases.
+At depth two a balanced split solves four. On five rows, a two-test
+certificate without a one-test shortcut must include a two-against-three
+split. Start there and isolate the target in its child. Optimizing the
+other child gives three, the leaf bound.
+\item There are at most three available tests. It remains to consider
+six to eight rows with budget two. Each first measurement leaves two
+to four distinct two-bit words per side. On a side with $s$ words one
+test certifies $4-s$ rows optimally. The total is independent of the
+opening. Start with a certificate test and finish it in its branch.
+\end{enumerate}
+
+Take a best tree required to certify $x$. Run the same probes
+in B. Every given tree has the same overall score in both tables
+by labeled-count matching through $b$. Thus the targets must
+answer differently at some first split. At the shared history
+just before divergence, either child's unconstrained continuation
+value still agrees between tables.
+
+In the B child containing $y$, the remaining budget suffices for
+$y$. Buy the fixed list on the successful $x$ path, which contains
+the entire shared prefix including the splitting test. But no
+optimal continuation in that child can include $y$. Otherwise we
+could replace the two continuations in B, including $y$ at no
+greater price. The three facts now imply at least six rows, four
+available tests and two remaining purchases in this child.
+The opposite child has at least three rows. With fewer, one test
+or none could isolate $x$ there in A, transferring the same short
+certificate to $y$ in B and again permitting optimal inclusion.
+Counting also the divergent split gives all three bounds.
+
+\paragraph{A single changed column.}
+With named matches on all subsets and one changed test, labeled
+\emph{pairs} suffice for these same bounds at any budget. With
+one color of ordinary singletons, a global bit complement if
+needed aligns the full laws and preserves all prices. Otherwise
+the mixed-cell argument in Section~\ref{sec:named} forces at
+least six tests. There are at least four changed singletons,
+one unchanged singleton and a doubleton of each color. To see
+the first count more generally, at matching order $k$ there
+must be at least $2^k$ changed singletons when any exist.
+Their signed sum, with sign according to their first version of
+$e$, vanishes in every ordinary cell specified by at most $k-1$
+bits. A nonempty such sum has both signs. Split two distinct
+terms by a new coordinate and repeat until $k$ splits, always
+producing two nonempty children. This gives $2^k$ terms.
+Consequently $2^k+5$ is also a population lower bound for a
+change in any unconstrained or opening-constrained optimum
+under the named and labeled matches. For budgets at most two
+the first argument using affordable labeled counts still applies.
+
+Separate bounds for changes involving optional rows are given in
+\file{tools/rowcheck/swaps.md}.

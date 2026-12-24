@@ -1,0 +1,31 @@
+{
+  "seeds": [
+    101,
+    113,
+    127,
+    139,
+    151,
+    163,
+    179,
+    191,
+    211,
+    223,
+    239,
+    251
+  ],
+  "all_panels": true,
+  "first_batches": 72,
+  "gradients": 216,
+  "scalars_per_gradient": 28033,
+  "max_component_error": {
+    "lora_a.weight": 3.452099717193846e-16,
+    "lora_b.weight": 2.6237692574149207e-17,
+    "readout.weight": 2.5049406993105094e-15,
+    "scorer.0.weight": 2.8102520310824275e-16,
+    "scorer.0.bias": 3.729655473350135e-17,
+    "scorer.2.weight": 5.551115123125783e-16,
+    "scorer.2.bias": 6.201636426617085e-17
+  },
+  "max_relative_vector_error": 1.5028536320364777e-14,
+  "max_relative_norm_gap_to_float32": 1.1601511372066084e-05
+}

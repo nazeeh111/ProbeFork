@@ -1,0 +1,91 @@
+{
+  "sixteen_rows": {
+    "5": {
+      "vectors": 1274,
+      "menus": 903,
+      "max_logit_error": 8.996629139801371e-05,
+      "changed_eligibility": 0
+    },
+    "6": {
+      "vectors": 2097,
+      "menus": 2162,
+      "max_logit_error": 9.081935886001702e-05,
+      "changed_eligibility": 0
+    },
+    "7": {
+      "vectors": 5090,
+      "menus": 8080,
+      "max_logit_error": 9.354786380377789e-05,
+      "changed_eligibility": 0
+    },
+    "8": {
+      "vectors": 5090,
+      "menus": 8080,
+      "max_logit_error": 9.103791989362175e-05,
+      "changed_eligibility": 0
+    }
+  },
+  "trained_max_forced": 8,
+  "min_forced_clearance": 0.39629364013671875,
+  "direct_optimal": 0,
+  "optimistic_optimal": 11,
+  "rollout_optimal": 7,
+  "padding_gap_grid179": [
+    0.5022449493408203,
+    -0.16786277294158936,
+    1.0317384004592896
+  ],
+  "max_handoff_error": 0.0001148281529914641,
+  "archived_trajectories": 2728448,
+  "primary": {
+    "trials": 245760,
+    "before": [
+      98893,
+      74177
+    ],
+    "after": [
+      98110,
+      76721
+    ],
+    "keep_ids": [
+      99117,
+      74336
+    ],
+    "keep_all": [
+      99117,
+      74245
+    ]
+  },
+  "matched_direct": {
+    "three": [
+      3,
+      5
+    ],
+    "three_clone": [
+      5,
+      4
+    ],
+    "four_clone": [
+      13,
+      11
+    ]
+  },
+  "reduction": {
+    "anchored_assignments": {
+      "triples": 67080,
+      "distinct": 65399,
+      "other": 16940
+    },
+    "buckets": 80,
+    "representatives": 8081,
+    "portable_features": 3102
+  },
+  "control": {
+    "grid": 0.042438507080078125,
+    "smol": 0.04243898391723633,
+    "grid_bounded": 0.041656494140625,
+    "smol_bounded": 0.041656494140625,
+    "grid_universal": 1.895427703857422e-05,
+    "smol_universal": 1.8894672393798828e-05
+  }
+}

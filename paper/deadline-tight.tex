@@ -1,0 +1,632 @@
+\subsection{The additive gap has supremum one sixth}
+\label{app:deadline-tight}
+
+\begin{proposition}[A finite refinement]\label{prop:deadline-extra}
+Under the assumptions of Proposition~\ref{prop:first-deadline},
+\[
+                         N\ge 8g-K .
+\]
+Consequently any sequence with $g/N\to1/6$ satisfies
+$g/K\to1/2$ and $N/K\to3$.
+\end{proposition}
+
+\begin{proof}
+Keep the notation and reversed B policy of that proposition. At a
+maximal nonlosing subtree with $h=2^{k-d}$ prefixes, use the set of
+$k+1$ tests from the adjacent losing path. Buy all but one of its
+remaining tests. If $e$ has already been read, leave an ordinary
+test for last. Otherwise leave $e$. We may replace the last test
+separately in each of the $h$ resulting cells.
+
+Each cell contains a changed row at an ordinary singleton site.
+Indeed each cell admits a surplus A word on the selected tests.
+With $e$ known, the two completions of the last ordinary bit have
+opposite discrepancies. With $e$ unknown, the two readings of $e$
+do. Changed doubletons contribute no discrepancy. A changed
+singleton witnessing the surplus reaches the corresponding B cell
+under reversal. The changed rows in these cells are exactly those
+in the corresponding A cells.
+
+Suppose a cell contains at most two changed rows. If there is no
+changed doubleton site, its ordinary cell contains no unchanged
+rows by the mixed-cell criterion of Appendix~\ref{app:named-proof}.
+The last purchase can earn at least one success by distinctness.
+Otherwise $e$ is already known, since a doubleton and a singleton
+would contribute three changed rows before reading $e$. There is
+one changed singleton site $p$ and one changed doubleton site $z$.
+Even after forgetting $e$ there is only one changed doubleton
+site, since each such site contributes one row at either reading.
+For each unchanged site $y$ in the ordinary cell, fixing every
+coordinate on which $p,y$ agree defines a mixed subcell. It must
+contain $z$. Thus any ordinary test separating $p,z$ puts every
+unchanged site with $z$ and certifies $p$.
+
+A cell earning zero therefore costs at least three changed rows,
+and every cell costs at least one. With $f$ changed rows, at most
+$(f-h)/2$ cells can earn zero. The best B continuation earns
+$c\ge(3h-f)/2$, while A earns $a\le2h$. Summing gives
+$g\le(H+F)/2$. Using the earlier bounds,
+\[
+ N\ge4L+F+U\ge4L+3g-H=5L+3g-K\ge8g-K .
+\]
+Together with $N>K+4g$ this puts $K/g$ between $8-N/g$ and
+$N/g-4$, proving the limits.
+\end{proof}
+
+\begin{theorem}[Sharpness at the first unmatched order]
+\label{thm:deadline-tight}
+Consider uniform distinct binary words, one replaced test $e$,
+equal labeled counts through order $k$, and equal sets of named
+successes for every fixed batch. At budget $k+1$ the supremum
+of the absolute difference of optimal certification probabilities
+over all such instances and orders is $1/6$. This remains true
+with equal cell-size profiles for every batch. For each function
+$r(k)$ tending to infinity, the supremum at order $k$ with width
+at most $k+r(k)$ tends to $1/6$.
+\end{theorem}
+
+\paragraph{Proof plan.}
+Proposition~\ref{prop:first-deadline} gives the strict finite upper
+bound. We construct pairs with $N/K\to3$ and optimal counts
+$V_A/K\to3/2$, $V_B/K\to1$. There are two copies of a binary
+address. At half the addresses, up to a vanishing fraction,
+a single coordinate determines which copy B needs. We arrange
+that a policy cannot usually locate that coordinate while many
+address bits remain unread. At the other addresses, reading too
+many bits from the wrong copy prevents certification of a second
+family of rows. We compare B successes in the first family to
+these misses, including paths that delay or omit $e$.
+
+\subsubsection{Labels on an address cube}
+
+Let $s$ tend to infinity through odd primes and put $n=s^3$,
+$d=sn=s^4$. Index addresses $x\in\{0,1\}^d$ from bit zero.
+Let $M_t(x)$ be the majority bit on positions $tn$ through
+$(t+1)n-1$, for $0\le t<s$. In the field of $s$ elements put
+\[
+ U_\nu=\sum_{t=0}^{s-1}M_t(x)t^\nu\pmod{s}
+ \quad(1\le\nu\le5).
+\]
+Taking residues in $\{0,\ldots,s-1\}$, define the labels
+\[
+ j(x)=U_1+sU_2+s^2U_3+s^3U_4,\qquad
+ \lambda(x)=\ind\{U_5<(s-1)/2\}.
+\]
+Thus $0\le j<d$. Total variation distance on a finite set is
+half the sum of the absolute probability differences.
+
+\begin{lemma}\label{lem:deadline-hidden}
+For uniform $x$, expose at most $T=\lfloor(1-\delta)d\rfloor$
+distinct coordinates, where $0<\delta<1$ is fixed. Choices
+and stopping may depend on previous answers and independent
+side information. Given that information and the transcript,
+the conditional law of $(\lambda,j)$ has expected total
+variation distance $o(1)$ from uniform on
+$\{0,1\}\times\{0,\ldots,d-1\}$, uniformly over the procedures.
+\end{lemma}
+
+\begin{proof}
+Encode the bits as fair signs. For each block pre-sample an
+independent sequence of $n$ signs and supply them in the order
+new coordinates are requested in that block. For each block the
+probability that any partial sum exceeds $C\sqrt n$ in absolute
+value is at most $1/C^2$. In fact the square of the sum minus
+the number of steps is a martingale. Stopping at the first
+crossing or at $n$ bounds the expected stopped square by $n$.
+Choose $1/C^2<\delta/8$. By independence and Chebyshev's
+inequality, with probability $1-o(1)$ fewer than $\delta s/4$
+blocks ever cross the threshold.
+
+At the stop at least $\delta sn$ bits are unexposed, so at
+least $\delta s/2$ blocks have at least $\delta n/2$ unexposed
+bits. With probability $1-o(1)$ the transcript therefore has
+at least $\delta s/4$ blocks with this many remaining bits and
+observed sum at most $C\sqrt n$ in absolute value.
+
+Condition only on the side information and transcript. Since
+the rule uses just these data, the unexposed bits remain
+independent and fair. The block majorities are conditionally
+independent. On each of the indicated blocks both outcomes of
+the majority have probability at least some $\eta=\eta(\delta)>0$.
+Indeed for $\delta n/2\le l\le n$, a sum of $l$ fair signs has
+probability bounded below in each of the intervals
+$[(C+1)\sqrt n,(C+2)\sqrt n]$ and its negative. Each contains
+order $\sqrt n$ values of the correct parity. The central mass
+is of order $1/\sqrt l$ by Stirling's formula, and moving
+$O(\sqrt n)$ steps away multiplies it by a product of
+$O(\sqrt n)$ adjacent binomial ratios each at least
+$1-O_\delta(1/\sqrt n)$.
+
+For a nonzero vector $w$ of five residues, the polynomial
+$F_w(t)=\sum_{\nu=1}^5 w_\nu t^\nu$ is nonconstant of degree
+at most five. Each residue has at most five preimages.
+For $\epsilon=\delta/200$, at most $5(2\epsilon s+1)$ arguments
+have $F_w(t)$ within $\epsilon s$ of zero modulo $s$.
+For all sufficiently large $s$, at least $\delta s/8$ of the
+indicated blocks therefore satisfy
+$\sin^2(\pi F_w(t)/s)\ge\sin^2(\pi\epsilon)$.
+Write $\zeta=\exp(2\pi\mathrm i/s)$ and $p_t$ for the conditional
+probability that $M_t=1$. By conditional independence,
+\[
+ \left|\E\big[\zeta^{w\cdot U}\mid\text{data}\big]\right|^2
+ =\prod_{t=0}^{s-1}
+ \left(1-4p_t(1-p_t)\sin^2(\pi F_w(t)/s)\right)
+ \le \left(1-4\eta(1-\eta)\sin^2(\pi\epsilon)\right)^{\delta s/8}.
+\]
+Here the data are the side information and transcript. Each
+nonconstant character thus has conditional mean of modulus at
+most $\exp(-c_\delta s)$ for some $c_\delta>0$. The identity
+$\ind\{U=z\}=s^{-5}\sum_w\zeta^{w\cdot(U-z)}$ bounds the
+conditional total variation distance of $U$ from uniform by
+$s^5\exp(-c_\delta s)/2$. Under uniform $U$, $j$ is uniform
+and independent of $\lambda$, whose probability of one is
+$1/2-1/(2s)$. Applying the label map cannot increase total
+variation. Adding $1/(2s)$ and the $o(1)$ probability of an
+exceptional transcript proves the lemma. All estimates are
+independent of the exposure rule.
+\end{proof}
+
+Call an address regular if every block has absolute sign sum
+greater than eight. A uniform address is irregular with probability
+$O(s/\sqrt n)=o(1)$ by the central binomial bound. Any four bit
+flips at a regular address preserve the majorities.
+Write $x'=x\oplus\mathbf e_{j(x)}$, where $\mathbf e_j$ is a
+unit vector. Let $\mathcal L$ consist of addresses with
+$\lambda(x)=1$ and $(\lambda(x'),j(x'))=(1,j(x))$.
+This set is a union of disjoint edges $\{x,x'\}$.
+Let $\mathcal H$ be its complement. At a regular address,
+membership in $\mathcal L$ is equivalent to $\lambda=1$.
+Up to three flips there preserve membership and $j$, since
+checking the neighbor uses at most one further flip.
+Lemma~\ref{lem:deadline-hidden} with no exposures gives
+\[
+             |\mathcal L|,|\mathcal H|=(1/2+o(1))2^d .
+\]
+
+\subsubsection{Population and fixed observations}
+
+Set $q=d$, $k=d+q$, $K=2^k$ and $u=2^{q-1}$. Write $\pi$ for
+binary parity. The ordinary tests are the individual bits of
+two addresses $a,b$ of length $d$, a payload $p$ of length $q$
+with last bit $v$, one bit $h$, and $d$ groups each containing
+three marker bits and $q-2$ auxiliary bits. The width including
+$e$ is $2d+q+2+d(q+1)$. For a label $i$ call $a$ the own
+address for $i=0$ and $b$ the own address for $i=1$. The
+other address means the remaining one.
+
+A site specifies all ordinary bits. At a doubleton site put two
+row names with opposite readings of $e$. For each name at a
+changed site use $e_A=1-e_B$, and at an unchanged site use
+$e_A=e_B$. Start with the following three families.
+
+\paragraph{Family P.}
+For every $x,p$ put one changed row at $a=b=x$, $h=0$, all
+marker and auxiliary bits zero. Give it
+$e_B=\pi(x)\oplus\pi(p)$.
+
+\paragraph{Family D.}
+For $x\in\mathcal L$ set
+\[
+ j=j(x),\qquad c=x_j,\qquad
+ f=\pi(x)\oplus c\oplus\pi(p).
+\]
+For each $x,p$ use every applicable line of the table, putting
+a changed doubleton at each listed site. All marker and auxiliary
+bits are zero. For fixed $p$ the bit $f$ is constant on the
+matched edge $\{x,x'\}$.
+\begin{center}\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$a$ & $b$ & $h$ & Condition\\
+\midrule
+$x$ & $x$  & 1 & $f=0$\\
+$x$ & $x'$ & 0 & $f=0$\\
+$x$ & $x'$ & 1 & $f=c$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\paragraph{Family R.}
+We need a function $Z$ of $q-2$ bits $y$ giving $d+q-1$ fair
+three-wise independent bits under uniform $y$, with image of
+size $O(d+q)$. Put $r=1+\lceil\log_2(d+q-1)\rceil$. Take
+$r$ independent majorities on consecutive disjoint blocks,
+each of length the largest odd integer at most $(q-2)/r$.
+This is positive for sufficiently large $s$. Ignore leftover
+bits in this calculation. For $0\le t<d+q-1$, bit $t$ of
+$Z(y)$ is the binary inner product of the majority vector with
+the $r$-bit expansion of $2t+1$, least significant bit first.
+Any three coefficient vectors are independent over $\mathbb F_2$.
+They are distinct, and every sum of an odd number of them has
+first bit one. This gives the desired law and at most
+$2^r=O(d+q)$ possible outputs. Call $y$ regular if every
+block has absolute sign sum greater than one. The central
+binomial bound gives irregular probability
+$O(r\sqrt{r/q})=o(1)$. At a regular $y$ any one flip
+preserves $Z$.
+
+For every $x\in\mathcal H$, every $y\in\{0,1\}^{q-2}$,
+bit $v$, and $i=0,1$, add an unchanged row $\mathrm R_i$
+with $e=i$, $h=0$. Set its own address to $x$. Fill the other
+address and the first $q-1$ payload bits, in that order, with
+$Z(y)$. Give group $j(x)$ the markers $111$ and auxiliary
+bits $y$, with every other group zero.
+
+All complete words are distinct within each menu. In particular
+P and D use disjoint sites, and within $\mathrm R_i$ the own
+address determines which group records $y$. A site common to
+$\mathrm R_0,\mathrm R_1$ is an unchanged doubleton. There
+are $2u$ P rows per address, $3u$ D sites per address in
+$\mathcal L$, and $2u$ R rows per address in $\mathcal H$.
+The base population therefore has size
+\[
+                N_0=K+6u|\mathcal L|+2u|\mathcal H|
+                   =(3+o(1))K .
+\]
+
+\paragraph{Additional doubletons.}
+Let $\mathcal C$ be the possible first $q-1$ payload bits on R.
+For every D site whose prefix belongs to $\mathcal C$, include
+its copy with $v$ toggled if absent, again as a changed doubleton.
+Also, for each distinct $(a,b,p,j(x))$ occurring on R, add two
+doubletons with those addresses and payload, $h=0$ and every
+marker and auxiliary bit zero except the markers of group
+$j(x)$. The one with markers $100$ is changed and the one with
+$110$ is unchanged.
+
+These new sites are disjoint from the base sites. There are
+$O(2^d|\mathcal C|)$ possible D copies. The number of R tuples
+used for the marker additions is at most
+$4\cdot 2^d|\operatorname{im} Z|$, by choosing $x,i,v,Z(y)$.
+Thus the number of added rows is $O(2^d(d+q))=o(K)$.
+Adding $t$ rows changes either optimal count by at most $t$.
+For the lower bound use the old tree, with at most one old
+singleton spoiled per added row. For the upper bound use the
+new tree on the old rows, retaining all its old-row successes.
+We may extend policies arbitrarily on unused paths. Hence we
+can analyze both values on the base population.
+
+\paragraph{Named matches.}
+Consider opposite colors in an ordinary cell. For a P or D site
+paired with an R site, both marker doubletons indexed by that
+R site agree on every coordinate the endpoints share. This
+also holds for a D copy. For a changed $100$ site paired with
+an R site, the $110$ site indexed by R supplies the unchanged
+doubleton. This works even for different group indices, since
+the $110$ markers lie coordinatewise between the zero and
+$111$ markers in the R group in that case. For an unchanged
+$110$ site paired with a P or D site or a D copy, the
+corresponding $100$ site supplies a changed doubleton. Two
+opposite doubletons already suffice. Thus every mixed ordinary
+cell contains both colors of doubleton. By the criterion in
+Appendix~\ref{app:named-proof}, every fixed batch certifies the
+same named rows.
+
+\paragraph{Labeled counts and profiles.}
+A batch omitting $e$ agrees by row. With $e$ included, only
+P can affect the labeled counts, since doubletons contribute
+one at each reading and R is unchanged. On P, ordinary tests
+are constants or copies of the $d+q$ independent bits $x,p$.
+Missing even one of these bits balances $e$ by parity, which
+proves all labeled matches through order $k$.
+
+It remains to check profiles when all $d+q$ bits are determined
+on P. In particular every payload bit was purchased.
+If the observed first $q-1$ payload bits lie outside $\mathcal C$,
+there are no R rows in the cell of ordinary answers. Swapping
+its two $e$ counts therefore preserves the profile. Inside
+$\mathcal C$, pair ordinary answer words by toggling the
+observed $v$. This is a bijection on answer words in this case.
+For each $e$ the non-P counts are invariant under the toggle.
+The D sites have been completed in pairs, the R construction
+uses both $v$ with the same $x,y,i$, and the marker additions
+also occur in pairs. On P the toggle exchanges the A and B
+readings. Consequently the paired answer words have identical
+counts across menus, establishing the full profile match.
+
+\subsubsection{Local certification with the remaining purchases}
+
+Fix a matched edge in $\mathcal L$. The inactive address bits
+are the $d-1$ positions outside $j$ where the two endpoints
+agree. Write $\alpha=a_j$ and $\beta=b_j$. For a given payload
+the B possibilities are the triples $(\alpha,\beta,h)$ on the
+corresponding line of the table. Each triple in the last
+column represents a doubleton.
+\begin{center}\small
+\begin{tabular}{@{}cccl@{}}
+\toprule
+$f$ & Only $e=0$ & Only $e=1$ & Both readings\\
+\midrule
+0 & $000$ & $110$ & $001,\ 111,\ 010,\ 100,\ 011$\\
+1 & $110$ & $000$ & $101$\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $f=0$, the two P rows have $e_B=c$ and all three D
+conditions hold at $c=0$, the first two at $c=1$. For $f=1$,
+the P labels are exchanged and only the last D condition at
+$c=1$ holds. In A the P labels are reversed on each line.
+
+\paragraph{A strategy.}
+Read $e=i$ and the own address for $i$. If this address $x$ lies
+in $\mathcal H$, the first marker in group $j(x)$ separates P
+from $\mathrm R_i$. Use the remaining $q-1$ tests on P to read
+the first $q-1$ payload bits, recovering the last by parity.
+On R read the auxiliary bits $y$ in that group and the payload
+bit $v$. This solves every row there. For $x\in\mathcal L$ read
+all $p$. With the P labels reversed, $f=1$ gives a singleton
+at each own address for each $i$, and $f=0$ gives none.
+There are $u$ payloads of either parity. The A count on the base
+population is therefore at least
+\[
+                       4u|\mathcal H|+2u|\mathcal L|
+                         =(3/2+o(1))K .
+\]
+
+\paragraph{Necessary local readings in B.}
+For the upper bound, set aside all B successes on matched edges
+incident to an irregular address. Since the edges are disjoint
+and each has $16u$ rows, these contribute $o(K)$.
+For a success on any remaining edge every inactive index must
+be read in at least one of its two copies, and every payload
+bit must be read.
+
+Indeed if two such indices or payload bits are missing, flipping
+both preserves $f$ and supplies a different compatible row.
+If just one is missing, flipping it makes both values of $f$
+available while keeping the other inactive and payload bits fixed.
+These alternatives are genuine rows since membership and $j$
+persist under the changes, including the choice of endpoint of
+the resulting matched edge. In the latter case the budget
+leaves at most three tests from $\alpha,\beta,h,e$. In the
+union of the two lines of the table every assignment of these
+four bits occurs exactly once, so no three can certify a row.
+The markers and auxiliary bits are zero throughout.
+
+After the $d-1+q=k-1$ necessary readings, there are at most
+two local tests, in any order relative to those readings.
+For $f=0$ no pair of $\alpha,\beta,h,e$ isolates a row.
+For $f=1$ the possibilities are as follows, directly from the
+four rows on the second line.
+\begin{itemize}
+\item With $e=i$, the test $h$ or the other address bit
+($\beta$ for 0, $\alpha$ for 1) distinguishes both rows for
+this $i$. The own address bit is constant on this pair.
+\item Without $e$, any two of $\alpha,\beta,h$ identify both
+P rows. Neither member of the doubleton can be identified.
+\item A single local test isolates only the P row with
+$\alpha=0$ or the P row with $\beta=1$, using $\alpha$ or
+$\beta$ respectively. These are the rows with $e=1$ and
+$e=0$, respectively. Each uses the other address bit for its
+own $e$ label.
+\end{itemize}
+The last case permits one purchase of a marker, an auxiliary
+bit or a second copy of an inactive index. Accounting for this
+possibility is essential when $e$ is omitted.
+
+\subsubsection{A comparison of successes and misses in B}
+
+Fix any deterministic B policy of budget $k+1$. Randomization
+cannot improve the optimum, by conditioning on all random
+choices. Repeating the same test is unnecessary. Extend the
+policy arbitrarily to infeasible transcripts, retaining the
+budget and the rule against repeats.
+
+\paragraph{A stopped simulation.}
+For $i=0,1$, simulate the policy with the answers
+\[
+ a=b=x,\qquad p,\qquad h=0,\qquad e=i,\qquad
+ \text{all marker and auxiliary bits zero}.
+\]
+Call this the diagonal simulation and use independent uniform
+$x,p$ for its probabilities. An \emph{address index} means a
+position counted once across both copies. For this simulation
+classify purchases as follows.
+\begin{itemize}
+\item Charge a purchase if it reads the other address for $i$
+or one of the first $q-1$ bits of $p$.
+\item Count a purchase as extra if it reads a marker, an
+auxiliary bit or a second copy of an address index. Reading a
+second copy can both be extra and incur a charge.
+\end{itemize}
+Fix $0<\delta<1$ and the cap $T$ of
+Lemma~\ref{lem:deadline-hidden}. Stop before a second extra
+purchase or when the policy stops. Also stop immediately after
+the third charge or after reading $T$ distinct address indices,
+whichever comes first. Count the event of reaching the third
+charge, including a tie with the cap. Let $E_{i\ell}$ be this
+event with exactly $\ell$ address indices read in both copies
+at the stop, $\ell=0,1$. Put
+$\rho_{i\ell}=\Pr(E_{i\ell})$.
+
+\paragraph{Successes on $\mathcal L$.}
+For $x\in\mathcal L$, $p$ with $f=1$, and $i=0,1$, use a
+position $(i,x,p)$ with $x$ specifying the other address
+for $i$. For a fixed edge and such a payload, the four
+positions index the four rows of the second line of the table,
+since the other address bit distinguishes the two rows for
+each $i$.
+
+First set aside successes using $\{h,e\}$ as their local tests.
+Assign every other success using $e=i$ its own position,
+since it must read the other address at $j$. A success omitting
+$e$ is a P row with both addresses $x$. Assign it the position
+whose $i$ makes the \emph{first} copy measured at $j$ the
+other address. This includes a path measuring both copies.
+
+The assignment is injective. At most one P row has both
+addresses $x$ and the given $p$. Its assignment when omitting
+$e$ could coincide with that of a different row using $e=i$
+only at a doubleton member whose other address is $x$.
+If this member succeeds via $e=i$ and the other address,
+every reading on its path except $e$ agrees with the P row.
+Indeed all inactive bits and the payload are shared, and the
+two local tests exhaust the budget beyond these readings.
+The P row would have to read $e$ as well.
+
+For every assigned position the diagonal simulation agrees
+with the path through the first request for index $j$. For a
+path using $e$ the label $i$ agrees and $h$ is never read.
+For a path omitting $e$ the P row has $h=0$. There is at most
+one extra purchase through that request, which itself incurs
+a charge. Thus the simulation reaches the third charge
+\emph{strictly before} that request, apart from two cases.
+Either the first $T$ distinct address indices miss $j$, or
+the first request for $j$ is among the first three charges.
+
+Bound these exceptions under unconditional uniform $x,p$,
+which only enlarges the counts by dropping the restrictions
+$x\in\mathcal L$ and $f=1$. In the first check simulate until
+$T$ distinct address indices have been exposed, disregarding
+the third-charge stop and padding by arbitrary fresh coordinates
+if needed. The probability that $j$ is still unexposed is at
+most $(d-T)/d+o(1)=\delta+o(1)$. In the second check stop at
+the earlier of the cap and the third charge. The probability
+that $j$ is among the at most three charged address indices
+is at most $3/d+o(1)$. Both estimates use
+Lemma~\ref{lem:deadline-hidden} with $p$ as independent side
+information. For a set of indices selected by the transcript,
+its conditional probability of containing $j$ is bounded by
+its uniform measure plus the conditional total variation error.
+
+The set-aside successes using $\{h,e\}$ contribute at most
+$O(\delta K)+o(K)$ too. Use their own positions. They never
+read $j$ and expose all $d-1$ inactive indices. For each
+choice of $i$ and $h=0,1$ repeat the first check with this
+constant $h$. Their readings match this simulation, so $j$
+lies outside the first $T$ indices, for large enough $d$.
+There are only four simulations here and $K$ possible $x,p$
+per simulation.
+
+For the remaining assigned positions in $E_{i1}$ a doubled
+index strictly before $j$ already takes up the possible extra
+purchase. Only a single local test remains. Hence the success
+is a P row with $x_j=1-i$. Such positions number at most
+half of all inputs with $x\in\mathcal L$, $f=1$ and $E_{i1}$.
+Indeed $x'$ changes $x_j$ and preserves the labels, $f$, and
+the simulation through the event, since $j$ is still unread.
+This pairs each assigned position of this kind with a distinct
+input failing the required bit condition.
+
+On either event $E_{i\ell}$ at most three of the first $q-1$
+payload bits have been read. Given $x$ and the stopped transcript,
+$f$ remains fair by an unread payload bit. Membership in
+$\mathcal L$ can be replaced by $\lambda=1$ at cost $o(1)$.
+Applying Lemma~\ref{lem:deadline-hidden} to the event with
+$p$ as side information gives
+\[
+ \Pr\{x\in\mathcal L,\ f=1,\ E_{i\ell}\}
+       =\tfrac12\Pr\{x\in\mathcal L,\ E_{i\ell}\}
+       =\tfrac14\rho_{i\ell}+o(1).
+\]
+Combining these counts, B successes from $\mathcal L$ are at most
+\begin{equation}\label{eq:deadline-gains}
+ \frac K4\sum_{i=0}^1
+ \left(\rho_{i0}+\tfrac12\rho_{i1}\right)
+            +O(\delta K)+o(K).
+\end{equation}
+
+\paragraph{Misses on $\mathcal H$.}
+For each $i$, now apply the same stopped procedure to the
+$\mathrm R_i$ construction with independent uniform $x,y,v$,
+temporarily allowing every $x$. Answer any marker or auxiliary
+test with zero in this simulation. If two copies of any
+address index disagree, stop without counting the event.
+Check agreement even if the second copy is the third charge.
+Write $F_{i\ell}$ for the events corresponding to $E_{i\ell}$
+in this simulation.
+
+Each diagonal transcript reaching $E_{i\ell}$ now has probability
+$2^{-\ell}$ times its diagonal probability. To verify this for
+any fixed transcript, the own address queries specify distinct
+bits of $x$. The charged queries specify at most three distinct
+positions of $Z(y)$, independent fair bits independent of $x,v$.
+The remaining replies have the same laws as in the diagonal
+simulation. Thus each index read in both copies specifies two
+independent bits instead of one, requiring one extra agreement.
+Adaptivity does not change this computation, because the
+prescribed answers force the prescribed tests along the
+transcript. All transcripts reaching $F_{i\ell}$ are consistent
+with the diagonal simulation. Consequently
+\[
+ \Pr(F_{i\ell})=2^{-\ell}\rho_{i\ell},\qquad
+ \Pr\{x\in\mathcal H,\ F_{i\ell}\}
+      =\tfrac12\,2^{-\ell}\rho_{i\ell}+o(1).
+\]
+For the second identity use Lemma~\ref{lem:deadline-hidden}
+on the own address readings with $y,v$ as side information
+and replace membership in $\mathcal H$ by $\lambda=0$.
+
+On $F_{i\ell}$ at most one marker or auxiliary bit is read.
+Let $G$ consist of its group index if such a test is read
+and $F_{i\ell}$ occurs. Otherwise take $G=\varnothing$.
+The simulated transcript determines $G$ since the group
+test receives an artificial zero. Applying the same lemma to
+this random set of size at most one gives the joint bound
+\[
+ \Pr\{F_{i\ell}\ \text{and a test of group }j(x)
+                      \text{ is read}\}
+       =\Pr\{j(x)\in G\}
+       \le \E[|G|]/d+o(1) \le 1/d+o(1).
+\]
+Indeed we average the conditional total variation error over
+all transcripts. Thus except for probability $o(1)$, every
+counted event with $x\in\mathcal H$ also occurs on the actual
+$\mathrm R_i$ row. This is the reason for placing the nonzero
+markers and auxiliary bits in a group selected by the address.
+
+For regular $x\in\mathcal H$ and regular $y$, any success on
+this $\mathrm R_i$ row needs all $d$ own bits, all $q-2$
+auxiliary bits in group $j(x)$ and the last payload bit $v$.
+Each has a competitor differing only there. Flipping one own
+bit preserves $\mathcal H$ and $j$, flipping one auxiliary
+bit preserves $Z$, and $v$ is free. These $k-1$ necessary
+tests include no charged test. Three charges thus preclude
+certification even if $e$ is omitted. There are $K/2$ possible
+$x,y,v$ before restriction to $\mathcal H$, and irregular
+choices have probability $o(1)$. The missed $\mathrm R_i$
+count is therefore at least
+\begin{equation}\label{eq:deadline-misses}
+                  \frac K4\left(\rho_{i0}+\tfrac12\rho_{i1}\right)-o(K).
+\end{equation}
+
+\begin{proof}[Conclusion of the proof of Theorem~\ref{thm:deadline-tight}]
+There are $4u|\mathcal H|$ base rows on $\mathcal H$. Subtract
+\eqref{eq:deadline-misses} for both labels and add
+\eqref{eq:deadline-gains}. The resulting upper bound
+$4u|\mathcal H|+O(\delta K)+o(K)$ is uniform in the B policy.
+The constant on $\delta K$ is absolute, since it comes from a
+fixed number of simulations. First take the upper limit in $s$
+for fixed $\delta$, then let $\delta$ decrease to zero. Allowing
+also the $o(K)$ additional rows gives $V_B\le(1+o(1))K$.
+The A strategy gives $V_A\ge(3/2-o(1))K$. Since $N/K\to3$,
+Proposition~\ref{prop:first-deadline} forces both normalized
+counts to have the stated limits. The resulting certification
+probabilities tend to $1/2$ and $1/3$.
+
+For any positive tolerance, fix one member of this family
+whose gap is within that tolerance of $1/6$. The parity lift
+of Lemma~\ref{lem:lift} increases the order and width by the
+same amount while preserving both success probabilities, the
+labeled matches at the increased order, and all fixed profiles.
+For the named match, omitting at least two shares never isolates
+a row. Omitting one leaves one extension per compatible seed
+name on the ordinary tests. With all shares present, isolation
+is exactly seed isolation including $e$. Thus the lifted pair
+satisfies all requirements. Its fixed difference of width and
+order fits any allowance $r(k)\to\infty$ for all sufficiently
+large $k$. Taking the tolerance arbitrarily small proves the
+width assertion.
+\end{proof}
+
+\paragraph{Finite checks.}
+The verifier in \file{tools/tightdeadline} tests the label and
+majority maps, the local projections, the assignment of successes,
+and the transcript comparison. It also checks fixed observations
+on small tables with prescribed address labels. On the larger
+instances with $s=3,5,7$, \file{tools/limitfamily} generates
+individual rows on demand. A separate calculation in
+\file{tools/limitcheck} verifies the population and the counts
+on the prescribed strategy for both instruments by summing
+the leaves. Neither calculation establishes finite optimality.
+The estimates for growing order use the proof above.

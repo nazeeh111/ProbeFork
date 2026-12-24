@@ -1,0 +1,10 @@
+{
+  "evidence": "78ed2693755dd5a67b68754585cbe37accc1c27d2c8d78644b919f46f569d922",
+  "mode": "count",
+  "parameters": "d1500cfd1ee476f62a078a5406bb46a15311aa0d373243bcb6a425cd588bd982",
+  "seconds": {
+    "cpu": 2.7571399999999926,
+    "wall": 107.029635666986
+  },
+  "seed": 223
+}

@@ -1,0 +1,367 @@
+{
+  "cohorts": {
+    "optics": {
+      "0": {
+        "gap_pp": 0.0146484375,
+        "no_opportunity_probability": 0.04908749243074168,
+        "positive_systems": 3,
+        "resamples": {
+          "1": {
+            "interval_95_pp": [
+              0.0,
+              0.0341796875
+            ],
+            "zeros": 509
+          },
+          "12": {
+            "interval_95_pp": [
+              0.0,
+              0.0341796875
+            ],
+            "zeros": 511
+          }
+        }
+      },
+      "3": {
+        "common_gap": {
+          "gap_pp": 0.01953125,
+          "no_opportunity_probability": 0.13448855663365078,
+          "positive_systems": 2,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                0.0,
+                0.048828125
+              ],
+              "zeros": 1366
+            },
+            "12": {
+              "interval_95_pp": [
+                0.0,
+                0.048828125
+              ],
+              "zeros": 1375
+            }
+          }
+        },
+        "disjoint_ids": [
+          "optics-00155",
+          "optics-00293"
+        ],
+        "full": {
+          "can_reach_pair_optimum": 320,
+          "can_win": 2,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.01953125
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 318,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 284,
+          "can_win": 1,
+          "cannot_reach_common": 35,
+          "optimistic_advantage_pp": -0.60546875
+        },
+        "short": {
+          "can_reach_pair_optimum": 264,
+          "can_win": 0,
+          "cannot_reach_common": 54,
+          "optimistic_advantage_pp": -1.2109375
+        }
+      },
+      "4": {
+        "common_gap": {
+          "gap_pp": 0.009765625,
+          "no_opportunity_probability": 0.36730387992045377,
+          "positive_systems": 1,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                0.0,
+                0.029296875
+              ],
+              "zeros": 3687
+            },
+            "12": {
+              "interval_95_pp": [
+                0.0,
+                0.029296875
+              ],
+              "zeros": 3678
+            }
+          }
+        },
+        "disjoint_ids": [
+          "optics-00070"
+        ],
+        "full": {
+          "can_reach_pair_optimum": 320,
+          "can_win": 1,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.009765625
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 319,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 313,
+          "can_win": 0,
+          "cannot_reach_common": 6,
+          "optimistic_advantage_pp": -0.17578125
+        },
+        "short": {
+          "can_reach_pair_optimum": 304,
+          "can_win": 0,
+          "cannot_reach_common": 15,
+          "optimistic_advantage_pp": -0.458984375
+        }
+      }
+    },
+    "stress-circuit": {
+      "0": {
+        "gap_pp": 1.611328125,
+        "no_opportunity_probability": 0.0,
+        "positive_systems": 128,
+        "resamples": {
+          "1": {
+            "interval_95_pp": [
+              1.57470703125,
+              1.66015625
+            ],
+            "zeros": 0
+          },
+          "12": {
+            "interval_95_pp": [
+              1.57470703125,
+              1.66015625
+            ],
+            "zeros": 0
+          }
+        }
+      },
+      "3": {
+        "common_gap": {
+          "gap_pp": 3.22265625,
+          "no_opportunity_probability": 0.0,
+          "positive_systems": 128,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                3.1494140625,
+                3.3203125
+              ],
+              "zeros": 0
+            },
+            "12": {
+              "interval_95_pp": [
+                3.1494140625,
+                3.3203125
+              ],
+              "zeros": 0
+            }
+          }
+        },
+        "disjoint_ids": null,
+        "full": {
+          "can_reach_pair_optimum": 127,
+          "can_win": 127,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 3.1982421875
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 0,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 37,
+          "can_win": 37,
+          "cannot_reach_common": 7,
+          "optimistic_advantage_pp": 0.7568359375
+        },
+        "short": {
+          "can_reach_pair_optimum": 0,
+          "can_win": 0,
+          "cannot_reach_common": 22,
+          "optimistic_advantage_pp": -0.634765625
+        }
+      },
+      "4": {
+        "common_gap": {
+          "gap_pp": 0.0,
+          "no_opportunity_probability": 1.0,
+          "positive_systems": 0,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                0.0,
+                0.0
+              ],
+              "zeros": 10000
+            },
+            "12": {
+              "interval_95_pp": [
+                0.0,
+                0.0
+              ],
+              "zeros": 10000
+            }
+          }
+        },
+        "disjoint_ids": null,
+        "full": {
+          "can_reach_pair_optimum": 128,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 128,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 118,
+          "can_win": 0,
+          "cannot_reach_common": 10,
+          "optimistic_advantage_pp": -0.68359375
+        },
+        "short": {
+          "can_reach_pair_optimum": 110,
+          "can_win": 0,
+          "cannot_reach_common": 18,
+          "optimistic_advantage_pp": -1.416015625
+        }
+      }
+    },
+    "stress-optics": {
+      "0": {
+        "gap_pp": 2.03125,
+        "no_opportunity_probability": 0.0,
+        "positive_systems": 80,
+        "resamples": {
+          "1": {
+            "interval_95_pp": [
+              1.875,
+              2.1875
+            ],
+            "zeros": 0
+          },
+          "12": {
+            "interval_95_pp": [
+              1.875,
+              2.1875
+            ],
+            "zeros": 0
+          }
+        }
+      },
+      "3": {
+        "common_gap": {
+          "gap_pp": 0.0,
+          "no_opportunity_probability": 1.0,
+          "positive_systems": 0,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                0.0,
+                0.0
+              ],
+              "zeros": 10000
+            },
+            "12": {
+              "interval_95_pp": [
+                0.0,
+                0.0
+              ],
+              "zeros": 10000
+            }
+          }
+        },
+        "disjoint_ids": null,
+        "full": {
+          "can_reach_pair_optimum": 80,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 80,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 75,
+          "can_win": 0,
+          "cannot_reach_common": 5,
+          "optimistic_advantage_pp": -0.3125
+        },
+        "short": {
+          "can_reach_pair_optimum": 71,
+          "can_win": 0,
+          "cannot_reach_common": 9,
+          "optimistic_advantage_pp": -0.546875
+        }
+      },
+      "4": {
+        "common_gap": {
+          "gap_pp": 4.0625,
+          "no_opportunity_probability": 0.0,
+          "positive_systems": 80,
+          "resamples": {
+            "1": {
+              "interval_95_pp": [
+                3.75,
+                4.375
+              ],
+              "zeros": 0
+            },
+            "12": {
+              "interval_95_pp": [
+                3.75,
+                4.375
+              ],
+              "zeros": 0
+            }
+          }
+        },
+        "disjoint_ids": null,
+        "full": {
+          "can_reach_pair_optimum": 80,
+          "can_win": 80,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 4.0625
+        },
+        "restricted": {
+          "can_reach_pair_optimum": 0,
+          "can_win": 0,
+          "cannot_reach_common": 0,
+          "optimistic_advantage_pp": 0.0
+        },
+        "rich": {
+          "can_reach_pair_optimum": 20,
+          "can_win": 20,
+          "cannot_reach_common": 3,
+          "optimistic_advantage_pp": 0.8593750000000001
+        },
+        "short": {
+          "can_reach_pair_optimum": 0,
+          "can_win": 0,
+          "cannot_reach_common": 3,
+          "optimistic_advantage_pp": -0.1171875
+        }
+      }
+    }
+  },
+  "feasibility_checks": 729
+}

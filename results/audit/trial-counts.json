@@ -1,0 +1,30 @@
+{
+  "units": {
+    "optics": {
+      "systems": 320,
+      "apparatuses": 1
+    },
+    "matched": {
+      "systems": 1536,
+      "apparatuses": 1536
+    },
+    "unconditioned": {
+      "systems": 3072,
+      "apparatuses": 3072
+    }
+  },
+  "paired": {
+    "successful_trials": 173070,
+    "identification_trials": 98893,
+    "ambiguity_trials": 74177,
+    "ambiguous_leaves": 34152,
+    "leaf_sizes": {
+      "2": 29723,
+      "3": 3256,
+      "4": 957,
+      "5": 161,
+      "6": 55
+    },
+    "purchases": 817982
+  }
+}

@@ -1,0 +1,16 @@
+cff-version: 1.2.0
+message: "Cite this software version and give the experiment configuration. For measured archives also cite the original datasets listed in NOTICE."
+type: software
+title: "ProbeFork"
+abstract: "Adaptive measurement selection, fault diagnosis and verifiable ambiguity in finite mechanism libraries."
+version: 0.1.0
+authors:
+  - given-names: Nazeeh
+    family-names: Abdul-Hadi
+keywords:
+  - adaptive experimental design
+  - reinforcement learning
+  - identifiability
+  - active diagnosis
+  - diffraction
+license: Apache-2.0

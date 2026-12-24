@@ -1,0 +1,635 @@
+{
+  "tables": {
+    "policies": 342,
+    "seedwise": 2844,
+    "groups": 2166,
+    "contrasts": 30
+  },
+  "max_abs_difference": 4.848621504294215e-13,
+  "restricted_policy_roots": {
+    "contexts": 3648,
+    "differences": 0
+  },
+  "mean_certification_order": {
+    "airfoil-absolute": [
+      [
+        "oracle",
+        0.8578125
+      ],
+      [
+        "rollout",
+        0.846875
+      ],
+      [
+        "grid",
+        0.80794271
+      ],
+      [
+        "smol_ordinary",
+        0.80429688
+      ],
+      [
+        "smol_summary",
+        0.79739583
+      ],
+      [
+        "smol_frozen",
+        0.79674479
+      ],
+      [
+        "smol",
+        0.79492188
+      ],
+      [
+        "smol_shuffled",
+        0.79492188
+      ],
+      [
+        "random_bank",
+        0.79270833
+      ],
+      [
+        "paired",
+        0.78984375
+      ],
+      [
+        "smol_standard",
+        0.78958333
+      ],
+      [
+        "ec2",
+        0.7765625
+      ],
+      [
+        "entropy",
+        0.771875
+      ],
+      [
+        "standard",
+        0.7609375
+      ],
+      [
+        "classes",
+        0.73125
+      ],
+      [
+        "init",
+        0.58671875
+      ],
+      [
+        "fixed",
+        0.5859375
+      ],
+      [
+        "random",
+        0.55898437
+      ],
+      [
+        "smol_init",
+        0.54752604
+      ]
+    ],
+    "airfoil-difference": [
+      [
+        "oracle",
+        0.8421875
+      ],
+      [
+        "rollout",
+        0.8171875
+      ],
+      [
+        "paired",
+        0.79166667
+      ],
+      [
+        "grid",
+        0.78763021
+      ],
+      [
+        "smol_frozen",
+        0.78359375
+      ],
+      [
+        "smol_ordinary",
+        0.78085938
+      ],
+      [
+        "smol",
+        0.77578125
+      ],
+      [
+        "smol_summary",
+        0.77513021
+      ],
+      [
+        "ec2",
+        0.775
+      ],
+      [
+        "smol_shuffled",
+        0.77460938
+      ],
+      [
+        "smol_standard",
+        0.77317708
+      ],
+      [
+        "random_bank",
+        0.76614583
+      ],
+      [
+        "entropy",
+        0.7640625
+      ],
+      [
+        "standard",
+        0.75507813
+      ],
+      [
+        "classes",
+        0.7359375
+      ],
+      [
+        "fixed",
+        0.59375
+      ],
+      [
+        "init",
+        0.578125
+      ],
+      [
+        "random",
+        0.55546875
+      ],
+      [
+        "smol_init",
+        0.50911458
+      ]
+    ],
+    "airfoil-paired": [
+      [
+        "oracle",
+        0.7671875
+      ],
+      [
+        "rollout",
+        0.74140625
+      ],
+      [
+        "grid",
+        0.71842448
+      ],
+      [
+        "smol_frozen",
+        0.71542969
+      ],
+      [
+        "smol_ordinary",
+        0.71438802
+      ],
+      [
+        "smol_summary",
+        0.71204427
+      ],
+      [
+        "smol_standard",
+        0.7077474
+      ],
+      [
+        "smol",
+        0.70748698
+      ],
+      [
+        "random_bank",
+        0.70611979
+      ],
+      [
+        "smol_shuffled",
+        0.69759115
+      ],
+      [
+        "paired",
+        0.64199219
+      ],
+      [
+        "ec2",
+        0.63671875
+      ],
+      [
+        "entropy",
+        0.634375
+      ],
+      [
+        "classes",
+        0.6265625
+      ],
+      [
+        "standard",
+        0.61933594
+      ],
+      [
+        "fixed",
+        0.5125
+      ],
+      [
+        "init",
+        0.47916667
+      ],
+      [
+        "random",
+        0.45087891
+      ],
+      [
+        "smol_init",
+        0.44192708
+      ]
+    ],
+    "iras-absolute": [
+      [
+        "oracle",
+        0.78764205
+      ],
+      [
+        "rollout",
+        0.76444129
+      ],
+      [
+        "grid",
+        0.73812342
+      ],
+      [
+        "smol_ordinary",
+        0.73250079
+      ],
+      [
+        "smol_frozen",
+        0.7278054
+      ],
+      [
+        "random_bank",
+        0.72743056
+      ],
+      [
+        "smol_summary",
+        0.72715436
+      ],
+      [
+        "smol",
+        0.72482639
+      ],
+      [
+        "smol_standard",
+        0.72157118
+      ],
+      [
+        "smol_shuffled",
+        0.71845407
+      ],
+      [
+        "paired",
+        0.69174164
+      ],
+      [
+        "ec2",
+        0.68536932
+      ],
+      [
+        "entropy",
+        0.67755682
+      ],
+      [
+        "standard",
+        0.66715988
+      ],
+      [
+        "classes",
+        0.64962121
+      ],
+      [
+        "fixed",
+        0.52698864
+      ],
+      [
+        "init",
+        0.51408617
+      ],
+      [
+        "random",
+        0.48801491
+      ],
+      [
+        "smol_init",
+        0.47654277
+      ]
+    ],
+    "iras-difference": [
+      [
+        "oracle",
+        0.72679924
+      ],
+      [
+        "rollout",
+        0.7014678
+      ],
+      [
+        "grid",
+        0.68540878
+      ],
+      [
+        "smol_ordinary",
+        0.68209438
+      ],
+      [
+        "smol_frozen",
+        0.68168008
+      ],
+      [
+        "smol",
+        0.67883917
+      ],
+      [
+        "smol_summary",
+        0.67714252
+      ],
+      [
+        "random_bank",
+        0.67290088
+      ],
+      [
+        "smol_standard",
+        0.67264441
+      ],
+      [
+        "smol_shuffled",
+        0.66692314
+      ],
+      [
+        "paired",
+        0.61113084
+      ],
+      [
+        "ec2",
+        0.61008523
+      ],
+      [
+        "entropy",
+        0.60842803
+      ],
+      [
+        "standard",
+        0.58948864
+      ],
+      [
+        "classes",
+        0.58025568
+      ],
+      [
+        "fixed",
+        0.50284091
+      ],
+      [
+        "init",
+        0.46075994
+      ],
+      [
+        "random",
+        0.43309067
+      ],
+      [
+        "smol_init",
+        0.42680713
+      ]
+    ],
+    "iras-paired": [
+      [
+        "oracle",
+        0.67471591
+      ],
+      [
+        "rollout",
+        0.64962121
+      ],
+      [
+        "grid",
+        0.63963857
+      ],
+      [
+        "smol_frozen",
+        0.63821812
+      ],
+      [
+        "smol",
+        0.63659051
+      ],
+      [
+        "smol_ordinary",
+        0.63621567
+      ],
+      [
+        "smol_summary",
+        0.63421323
+      ],
+      [
+        "smol_standard",
+        0.63020833
+      ],
+      [
+        "random_bank",
+        0.62824534
+      ],
+      [
+        "smol_shuffled",
+        0.62321457
+      ],
+      [
+        "paired",
+        0.54269255
+      ],
+      [
+        "ec2",
+        0.54261364
+      ],
+      [
+        "entropy",
+        0.54024621
+      ],
+      [
+        "standard",
+        0.52456203
+      ],
+      [
+        "classes",
+        0.5217803
+      ],
+      [
+        "fixed",
+        0.46484375
+      ],
+      [
+        "init",
+        0.42096749
+      ],
+      [
+        "random",
+        0.39862985
+      ],
+      [
+        "smol_init",
+        0.39162129
+      ]
+    ]
+  },
+  "contrast_estimates": {
+    "airfoil-absolute smol - smol_init": {
+      "diff": 0.24739583333333334,
+      "lo": 0.19778645833333333,
+      "hi": 0.2970084635416666
+    },
+    "airfoil-absolute smol - smol_standard": {
+      "diff": 0.005338541666666667,
+      "lo": -0.013411458333333333,
+      "hi": 0.028125
+    },
+    "airfoil-absolute smol - smol_ordinary": {
+      "diff": -0.009375,
+      "lo": -0.03216145833333333,
+      "hi": 0.010286458333333333
+    },
+    "airfoil-absolute smol - entropy": {
+      "diff": 0.023046875,
+      "lo": -0.002734375,
+      "hi": 0.049088541666666666
+    },
+    "airfoil-absolute smol - rollout": {
+      "diff": -0.051953125,
+      "lo": -0.083984375,
+      "hi": -0.023307291666666667
+    },
+    "airfoil-difference smol - smol_init": {
+      "diff": 0.26666666666666666,
+      "lo": 0.21315104166666668,
+      "hi": 0.3190104166666667
+    },
+    "airfoil-difference smol - smol_standard": {
+      "diff": 0.0026041666666666665,
+      "lo": -0.017057291666666665,
+      "hi": 0.025520833333333333
+    },
+    "airfoil-difference smol - smol_ordinary": {
+      "diff": -0.005078125,
+      "lo": -0.022399088541666664,
+      "hi": 0.01015625
+    },
+    "airfoil-difference smol - entropy": {
+      "diff": 0.01171875,
+      "lo": -0.010416666666666666,
+      "hi": 0.032555338541666624
+    },
+    "airfoil-difference smol - rollout": {
+      "diff": -0.04140625,
+      "lo": -0.060286458333333334,
+      "hi": -0.022916666666666665
+    },
+    "airfoil-paired smol - smol_init": {
+      "diff": 0.26555989583333334,
+      "lo": 0.22734049479166668,
+      "hi": 0.3014322916666667
+    },
+    "airfoil-paired smol - smol_standard": {
+      "diff": -0.00026041666666666666,
+      "lo": -0.020834960937499997,
+      "hi": 0.016796875
+    },
+    "airfoil-paired smol - smol_ordinary": {
+      "diff": -0.0069010416666666664,
+      "lo": -0.0212890625,
+      "hi": 0.007683919270833309
+    },
+    "airfoil-paired smol - entropy": {
+      "diff": 0.07311197916666666,
+      "lo": 0.04993489583333333,
+      "hi": 0.09544270833333333
+    },
+    "airfoil-paired smol - rollout": {
+      "diff": -0.033919270833333334,
+      "lo": -0.05559895833333333,
+      "hi": -0.0166015625
+    },
+    "iras-absolute smol - smol_init": {
+      "diff": 0.24828361742424243,
+      "lo": 0.2123367463699495,
+      "hi": 0.2828085542929293
+    },
+    "iras-absolute smol - smol_standard": {
+      "diff": 0.0032552083333333335,
+      "lo": -0.005939275568181817,
+      "hi": 0.013691603535353536
+    },
+    "iras-absolute smol - smol_ordinary": {
+      "diff": -0.007674400252525253,
+      "lo": -0.017085404829545455,
+      "hi": 0.002288510101010101
+    },
+    "iras-absolute smol - entropy": {
+      "diff": 0.047269570707070704,
+      "lo": 0.032098327020202023,
+      "hi": 0.0618292297979798
+    },
+    "iras-absolute smol - rollout": {
+      "diff": -0.03961489898989899,
+      "lo": -0.05216274068813131,
+      "hi": -0.027738320707070708
+    },
+    "iras-difference smol - smol_init": {
+      "diff": 0.25203203914141414,
+      "lo": 0.22237955729166667,
+      "hi": 0.28004655934343436
+    },
+    "iras-difference smol - smol_standard": {
+      "diff": 0.006194760101010101,
+      "lo": -0.0032157512626262625,
+      "hi": 0.016335227272727272
+    },
+    "iras-difference smol - smol_ordinary": {
+      "diff": -0.0032552083333333335,
+      "lo": -0.010456123737373738,
+      "hi": 0.005228061868686869
+    },
+    "iras-difference smol - entropy": {
+      "diff": 0.07041114267676768,
+      "lo": 0.058849727746212124,
+      "hi": 0.08175505050505051
+    },
+    "iras-difference smol - rollout": {
+      "diff": -0.022628630050505052,
+      "lo": -0.031585385101010104,
+      "hi": -0.013770517676767676
+    },
+    "iras-paired smol - smol_init": {
+      "diff": 0.24496922348484848,
+      "lo": 0.22303109217171718,
+      "hi": 0.2676094440498737
+    },
+    "iras-paired smol - smol_standard": {
+      "diff": 0.006382181186868687,
+      "lo": -0.0020322857481060606,
+      "hi": 0.016177398989898988
+    },
+    "iras-paired smol - smol_ordinary": {
+      "diff": 0.0003748421717171717,
+      "lo": -0.00696417297979798,
+      "hi": 0.008769827178030295
+    },
+    "iras-paired smol - entropy": {
+      "diff": 0.0963443023989899,
+      "lo": 0.08709137271148991,
+      "hi": 0.10520315459280302
+    },
+    "iras-paired smol - rollout": {
+      "diff": -0.013030697601010102,
+      "lo": -0.019807696101641414,
+      "hi": -0.006431009311868694
+    }
+  }
+}

@@ -1,0 +1,106 @@
+\subsection{Giving experimental choices credit for the record}
+\label{sec:priority}
+
+A correct checker gives no guarantee about which records a bounded
+agent chooses to collect. This is related to reward gaming
+\citep{skalsegaming}. A direct response is to make evidence acquisition
+the first objective and signed return the second. Lexicographic
+reinforcement learning and scalar representations of such optima have
+prior theory \citep{skalselex,rodriguez2023weights}. Here one can price
+the exact risk of switching their order.
+
+Let $A$ indicate that the final record permits certification under
+an ideal reader and $R$ be the signed reward of the actual report.
+For terminal training utility $R+\lambda(A-1)$, \emph{every} exact
+optimizer on a fixed uniform $N$-row panel maximizes conclusive records
+and then signed return if $\lambda>2N-3$. This strict threshold is
+sharp over arbitrary fixed deterministic readers. Even for a reader
+who fails on all and only conclusive ties, a weight greater than
+$2^{b+1}-1$ can be necessary at budget $b$ if the library is large.
+This is the sharp budget bound (Appendix~\ref{app:priority}).
+
+In a second construction with $M=2^b$ and $b\ge3$, changing a single
+detector preserves the optimal fixed utility at \emph{every} nonnegative
+weight. The maximum adaptive evidence count $M$ and maximum adaptive
+signed total $M-1$ also agree. Yet the two critical weights for
+adaptation are $2M-1$ and $M-1$ (Appendix~\ref{app:matched-priority}).
+At three purchases, requiring as many conclusive records as possible
+can leave the frozen reporter with zero verified diagnoses in one
+setting and four in the other, down from seven under the signed objective.
+
+We tested the practical distinction in a separate study with a new
+sample of 320 optical systems and a structural test on 128 more.
+We excluded system and table fingerprints from 9,680 earlier systems.
+This design was fixed after observing the joint-actor failures.
+The verifier supplies one extra bit $A$ after the episode.
+For twelve seeds in each of the two verdict parameterizations, use
+$\lambda=2N$. Multiply the measurement score gradient by
+$A+(R+1)/(2N)$ and the report score gradient by $R+1$.
+Under ideal categorical and Bernoulli sampling and before clipping,
+these are blockwise rescalings of the utility gradient
+in expectation, using a report baseline conditional on the record.
+Test-time actors see no extra bit. Grading always uses the original signed rule.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Changing the credit for choosing a measurement.}
+Fresh diffraction systems. Entries are percentages of \emph{all} trials.
+Available means a conclusive record, verified requires a correct certificate,
+and unsupported counts unjustified positive claims. All ten final policy
+groups named the surviving set correctly on this sample. A verdict or
+separator could still be wrong.}
+\label{tab:priority}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Original coordinates} & \multicolumn{3}{c}{Changed basis}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Measurement signal & Available & Verified & Unsupported & Available & Verified & Unsupported\\
+\midrule
+\readrows{generated/credit}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Table~\ref{tab:priority} compares 120 fits of the 22-parameter actor.
+The signed control exactly repeated 24 previous runs.
+Let $A'$ denote availability for the same fault in the other arm,
+using independent action noise. The partner-bit control substitutes
+$A'$ for $A$. The baseline control subtracts $A'$ from the priority
+multiplier. The evidence-only arm uses $A$ alone for measurements.
+All controls still train reporting with the signed score. The circuit
+draws, noise and number of updates are fixed within seed.
+
+Averaging the two verdict parameterizations, priority versus signed
+credit increased conclusive records from $37.91\pct$ to $66.67\pct$
+and verified diagnoses from $34.68\pct$ to $62.41\pct$. The differences
+were \hi{28.75 and 27.74 points}, with $97.5\pct$ crossed intervals
+$[19.88,36.86]$ and $[16.37,38.37]$ for these two planned comparisons
+on the fresh sample. The latter gain decomposes into 142,478 certificates
+on newly conclusive records, 18,151 lost on newly inconclusive records,
+and 12,016 net gains where both records were conclusive, out of
+491,520 paired observations. Every seed gained evidence (Figure~\ref{fig:credit}). At seed 239
+evidence increased 27.57 points but verified diagnoses fell 4.43.
+The corresponding average gain in verified diagnoses on the separate
+homometric cohort was 27.88 points ($95\pct$ interval $[17.94,37.53]$).
+
+\paragraph{Which part helped?}
+Substituting the partner bit gave only $21.71\pct$ verified. Using it
+as a baseline changed certification by $-0.029$ points relative to priority
+($[-0.143,0.076]$). Priority minus evidence alone gave $-0.008$ points
+($[-0.042,0.015]$). The benefit concerns training on the agent's own
+terminal evidence. These comparisons give little support for the specific
+weight or for a partner baseline. Under evidence-only acquisition the
+two reporter parameterizations chose identical measurements throughout
+training and evaluation. On those records the changed basis gained
+20,898 fresh certificates.
+
+Unsupported positive claims changed by $-1.03$ points
+($[-3.42,2.70]$). Despite the large gain over signed credit, priority
+achieved essentially the same available resolution as greedy entropy
+with index tie breaking, $66.67\pct$ versus $66.58\pct$ (post hoc difference
+$+0.084$ points, $[-0.068,0.257]$). Exact planning gave $76.21\pct$.
+These secondary intervals are pointwise $95\pct$. An independent
+implementation recovered all 4,423,680 training episodes, with maximum
+coefficient discrepancy below $6.30\times10^{-12}$, and checked
+3,784,704 greedy evaluation trials including the initial policy.

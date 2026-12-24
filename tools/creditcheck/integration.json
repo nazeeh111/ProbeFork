@@ -1,0 +1,129 @@
+{
+  "api": {
+    "ambiguous": 367,
+    "histories": 3091,
+    "identified": 2076,
+    "impossible": 2153,
+    "invalid": 547244,
+    "overspent": 2977,
+    "panels": 114,
+    "repeated": 2977,
+    "reports": 550578,
+    "unresolved": 891
+  },
+  "devices": [
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "circuit",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "optics",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "grating",
+      "rows": 16
+    },
+    {
+      "b": 4,
+      "bits": 992,
+      "device": "circuit",
+      "rows": 32
+    },
+    {
+      "b": 4,
+      "bits": 992,
+      "device": "grating",
+      "rows": 32
+    }
+  ],
+  "generation": {
+    "fresh": {
+      "additional_banks": 194,
+      "admitted": 320,
+      "banks": 514,
+      "rows_without_archive_metadata": "8342906b67745bd11f65c1c352d56a4b611978794ce08a565568ff6d833cb6c0"
+    },
+    "homometric": {
+      "additional_banks": 71,
+      "admitted": 128,
+      "banks": 199,
+      "rows_without_archive_metadata": "c5d8f0d95a5e9b1d1d62f961463b5ec9d0369b24fb0109fe0d3ff957f9321945"
+    },
+    "source": {
+      "experiments/catalog.py": "2760948746c1f435842b97cffb5f1c27a788f4b5d62176bfee50fac58dc3e1e8",
+      "probefork/domains/optics.py": "27ce76fc180a6cd7227b75e7ea09225cb0b5be86f353cbcd8ceee4424d0d31b2",
+      "probefork/generate.py": "ec150654e917c8131704d27a91c7b3d99d0243fee21ccae52c64e891aef24eef"
+    }
+  },
+  "profiled_devices": [
+    {
+      "b": 3,
+      "bits": 304,
+      "device": "circuit",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 304,
+      "device": "optics",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 304,
+      "device": "grating",
+      "rows": 16
+    },
+    {
+      "b": 4,
+      "bits": 736,
+      "device": "circuit",
+      "rows": 32
+    },
+    {
+      "b": 4,
+      "bits": 736,
+      "device": "grating",
+      "rows": 32
+    }
+  ],
+  "wide_devices": [
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "circuit",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "optics",
+      "rows": 16
+    },
+    {
+      "b": 3,
+      "bits": 432,
+      "device": "grating",
+      "rows": 16
+    },
+    {
+      "b": 4,
+      "bits": 992,
+      "device": "circuit",
+      "rows": 32
+    },
+    {
+      "b": 4,
+      "bits": 992,
+      "device": "grating",
+      "rows": 32
+    }
+  ]
+}

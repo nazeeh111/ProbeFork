@@ -1,0 +1,39 @@
+all 256 three-bit suffix supports checked, eight unbalanced four-point exceptions
+single guesses in the optional k=2 pair, adaptive 8/8 and fixed 6/8 in each arm
+conditional c,d mask 0 matching (common base, copy count) multiset [((1, 1), 2), ((2, 1), 2)]
+conditional c,d mask 4 matching (common base, copy count) multiset [((0, 0), 1), ((1, 1), 3)]
+conditional c,d mask 8 matching (common base, copy count) multiset [((0, 0), 2), ((0, 1), 1), ((1, 1), 1)]
+conditional c,d mask 12 matching (common base, copy count) multiset [((0, 0), 3), ((0, 1), 1)]
+all B root, child and off-diagonal imbalance intercepts and slopes verified
+A balanced splits and fixed subset counts verified separately on base and each copy
+direct law, profiles, refinement, adaptive and fixed optima verified r 2 k 2 m 5
+direct law, profiles, refinement, adaptive and fixed optima verified r 3 k 2 m 6
+direct law, profiles, refinement, adaptive and fixed optima verified r 4 k 2 m 7
+direct law, profiles, refinement, adaptive and fixed optima verified r 5 k 2 m 7
+direct law, profiles, refinement, adaptive and fixed optima verified r 6 k 2 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 7 k 2 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 8 k 2 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 9 k 2 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 10 k 2 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 11 k 2 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 16 k 2 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 17 k 2 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 18 k 2 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 23 k 2 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 32 k 2 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 33 k 2 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 34 k 2 m 11
+direct law, profiles, refinement, adaptive and fixed optima verified r 2 k 3 m 6
+direct law, profiles, refinement, adaptive and fixed optima verified r 3 k 3 m 7
+direct law, profiles, refinement, adaptive and fixed optima verified r 4 k 3 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 5 k 3 m 8
+direct law, profiles, refinement, adaptive and fixed optima verified r 6 k 3 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 7 k 3 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 9 k 3 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 10 k 3 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 2 k 4 m 7
+direct law, profiles, refinement, adaptive and fixed optima verified r 4 k 4 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 6 k 4 m 10
+direct law, profiles, refinement, adaptive and fixed optima verified r 10 k 4 m 11
+direct law, profiles, refinement, adaptive and fixed optima verified r 3 k 5 m 9
+direct law, profiles, refinement, adaptive and fixed optima verified r 6 k 5 m 11

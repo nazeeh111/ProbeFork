@@ -1,0 +1,32 @@
+{
+  "add8u_0FP": {
+    "forces": 86,
+    "inputs": 600,
+    "stream": "5660bd89539f484be09ecf951fad0567eec1870ca01d979f9dcae5cb28bc06e2",
+    "testbench": "f851338dd1ab435cdc7461ac955bfd6dcdf16f9eee64afd75f22de5b198a0c73"
+  },
+  "add8u_5HQ": {
+    "forces": 38,
+    "inputs": 569,
+    "stream": "cd4e7f3bd5ae717ff3097acc84dd538229a95b53e4eca110fe69cb4fbc3d56a9",
+    "testbench": "8cab8f4487949069103b45616dd5b651bb98f520be3d5a45f504550a7ee081a6"
+  },
+  "mul8u_1JFF": {
+    "forces": 352,
+    "inputs": 673,
+    "stream": "f41257eefadd4e1bee8f0acff15f90be07a8997bde8161ad01d8b0823a4add5b",
+    "testbench": "599b5425b2df30580584956d2024f6f15d773ffe949438b932a25b9c6502becc"
+  },
+  "mul8u_2AC": {
+    "forces": 488,
+    "inputs": 666,
+    "stream": "2e274e26d0ca29c341905448946ef930500501879ae6686a19525ffe99fdddc9",
+    "testbench": "129f1d1d9e5bc98c2e1df967e9531d60b1efd3cba98c2bc351b5d49fa2e0d603"
+  },
+  "priority_encoder": {
+    "forces": 82,
+    "inputs": 210,
+    "stream": "d1ee09572167e50b4e6a179769996de3832105aa493f55b3ca24c70c88437d41",
+    "testbench": "adc8978cb2db7af12e1eecaa7a0612e1487789739b36cf304c567c146fee7714"
+  }
+}

@@ -1,0 +1,188 @@
+{
+  "paired_execution": [
+    "circuit",
+    "Icarus",
+    "grating",
+    "independent optics"
+  ],
+  "sparse": [
+    {
+      "best_preserving": [
+        49,
+        85
+      ],
+      "budget": 7,
+      "changed": [
+        15,
+        66
+      ],
+      "difference": 36,
+      "kept_at_maximum": [
+        2,
+        2
+      ],
+      "matched_projections": 16384,
+      "maximum": 86,
+      "required": [
+        0,
+        15,
+        78
+      ],
+      "rows": 89,
+      "tests": 14
+    },
+    {
+      "best_preserving": [
+        58,
+        153
+      ],
+      "budget": 8,
+      "changed": [
+        15,
+        130
+      ],
+      "difference": 95,
+      "kept_at_maximum": [
+        2,
+        2
+      ],
+      "matched_projections": null,
+      "maximum": 154,
+      "required": [
+        0,
+        15,
+        144
+      ],
+      "rows": 157,
+      "tests": 16
+    }
+  ],
+  "sparse_execution": [
+    "circuit",
+    "Icarus",
+    "grating",
+    "independent optics"
+  ],
+  "symmetric": [
+    {
+      "best_preserving": [
+        88,
+        120
+      ],
+      "budget": 7,
+      "changed": [
+        0,
+        61,
+        64,
+        125
+      ],
+      "difference": 32,
+      "free_through": 1,
+      "kept_at_maximum": [
+        2,
+        4
+      ],
+      "matched_projections": 16384,
+      "maximum": 120,
+      "required": [
+        0,
+        51,
+        78,
+        125
+      ],
+      "rows": 128,
+      "tests": 14
+    },
+    {
+      "best_preserving": [
+        116,
+        248
+      ],
+      "budget": 8,
+      "changed": [
+        0,
+        61,
+        128,
+        189
+      ],
+      "difference": 132,
+      "free_through": 1,
+      "kept_at_maximum": [
+        2,
+        4
+      ],
+      "matched_projections": null,
+      "maximum": 248,
+      "required": [
+        0,
+        51,
+        142,
+        189
+      ],
+      "rows": 256,
+      "tests": 16
+    },
+    {
+      "best_preserving": [
+        132,
+        248
+      ],
+      "budget": 8,
+      "changed": [
+        0,
+        105,
+        128,
+        233
+      ],
+      "difference": 116,
+      "free_through": 3,
+      "kept_at_maximum": [
+        6,
+        8
+      ],
+      "matched_projections": null,
+      "maximum": 248,
+      "required": [
+        0,
+        50,
+        84,
+        103,
+        142,
+        188,
+        218,
+        233
+      ],
+      "rows": 256,
+      "tests": 18
+    },
+    {
+      "best_preserving": [
+        136,
+        504
+      ],
+      "budget": 9,
+      "changed": [
+        0,
+        61,
+        256,
+        317
+      ],
+      "difference": 368,
+      "free_through": 1,
+      "kept_at_maximum": [
+        2,
+        4
+      ],
+      "matched_projections": null,
+      "maximum": 504,
+      "required": [
+        0,
+        51,
+        270,
+        317
+      ],
+      "rows": 512,
+      "tests": 18
+    }
+  ]
+}

@@ -1,0 +1,137 @@
+\section{Learning and evaluation}
+\label{sec:learning}
+
+\subsection{Study design}
+
+The main comparison uses 1,536 matched circuit systems, each with 16 possible
+single-site faults, six old tests and one optional tap. A separate pool of 3,072
+ordinary circuit menus supplies an unconditioned baseline. Twelve optimization
+seeds use the same training pool. A development run on smaller libraries with a
+different seed motivated the model choice. The written protocol and main software
+were locally frozen before the full runs. There was no external registration.
+Table~\ref{tab:splits} distinguishes the test populations.
+
+Observe one instrument per episode. Test ordinary holdouts, unseen
+fault mechanisms, new circuit and mask structures, larger systems
+and two stress cohorts selected for disjoint optimal openings.
+
+We exclude duplicate systems, keyed by the apparatus together with its
+unordered hypothesis library. The 320 optical systems share the same
+apparatus specification but have different libraries. We also reject
+collisions of a conservative table invariant between systems. For each row, sort its
+Hamming distances to every row. Sort these lists and retain the test count.
+Row and column permutations and individual bit complements preserve the result.
+This screens for whole-table reuse. Smaller conditional problems can recur.
+No selector input includes the source domain, latent label, system identity, arm,
+changed slot, sibling table or oracle values.
+
+\subsection{Policies and training contrast}
+
+\paragraph{Numerical selector.}
+A shared scorer assigns one logit to each informative test. Its 34 coordinates
+describe the two possible branches, remaining budget and menu width.
+These include row and class counts, multiplicities, balance of possible future
+splits, and distances between complete response words. The branches are sorted,
+removing dependence on bit polarity. Twelve coordinates can use structure beyond
+the matched statistics. A width-preserving ablation zeros these coordinates.
+Its \emph{initial} features agree on paired arms, but after an actual observation
+its conditional features may differ.
+
+The primary model adapts the last feed-forward projection of
+SmolLM2-135M-Instruct \citep{smollm2} with a rank-eight update \citep{lora}.
+The source model encodes 17 scalar prompts. The frozen transformer prefix is cached.
+A trained linear projection gives a four-dimensional code at each grid point.
+Interpolate the codes for each normalized feature and apply a shared multilayer
+perceptron. This parameterization has 28,033 trainable scalars. At deployment the
+encoder reduces to a $17\times4$ array. This use of open weights tests a numerical
+representation. It cannot demonstrate natural-language reasoning about circuits
+or optical apparatuses.
+
+\paragraph{Intervention on the estimator.}
+Sample 48 matched pairs per update, with a shared uniformly drawn truth within
+each pair and independent action noise. The policy samples among tests splitting
+current survivors. It stops at resolution or budget exhaustion. The exact reader
+supplies the report, so $R_i\in\{0,1\}$. Let $Z_i$ be the sum of action log
+probabilities and $H_i$ the sum of local policy entropies. The loss per episode is
+\begin{equation}\label{eq:pg}
+ -Z_i\big[(R_i-b_B)-\alpha(R_{j(i)}-b_B)\big] - 0.005 H_i .
+\end{equation}
+The per-budget baseline starts at $0.5$ and moves $5\pct$ toward each batch
+mean after the update. We compare conventional REINFORCE $(\alpha=0)$
+\citep{williams1992}, paired training $(\alpha=0.5)$, and a nonzero cyclic
+shift of opposite-arm partners $(\alpha=0.5)$. Sampling with replacement permits
+accidental matches after shifting. An ordinary comparator uses conventional
+updates on unconditioned menus grouped into arbitrary pairs.
+
+Given the tasks, hidden rows, current parameters and past training state, the
+partner's actions are independent of the focal trajectory. Hence the conditional
+expectation of the partner term times $\nabla Z_i$ is zero. This is an
+action-independent baseline \citep{greensmith,ahmadian}. Pairing can change the
+variance, with either sign. The statement concerns the score gradient before
+clipping and optimizer transformations. The entropy term is the same local
+regularizer throughout. The comparison does not isolate a change in the objective.
+In fact, even the distribution of each individual gradient contribution
+can fail to determine the sign of a variance change in the average
+(Appendix~\ref{app:quartet}). This use of a partner
+differs from regret-based environment design \citep{dennis2020paired}.
+
+Each main run uses 384 Adam steps, learning rate 0.005, gradient norm cap one,
+and alternating three- and four-test horizons. This gives 36,864 episodes and
+129,024 padded decisions. Completed rows have zero additional log probability
+and entropy. Identical random streams couple system indices, truths, Gumbel
+noise and shuffle offsets within seed across methods. Comparisons within the
+same architecture match tensor shapes, optimizer steps and nominal exposure.
+Realized measurements and elapsed times can differ. We retain the final
+checkpoint on every seed. Controls replace pretrained activations with
+RMS-matched Gaussian features, freeze the adapter, learn free grid entries,
+or use a direct feed-forward scorer. We evaluate both untrained initializations.
+
+\paragraph{Classical comparisons.}
+Greedy entropy balances row mass. Class balance gives each distinct signature
+one vote. The equivalence-class edge criterion EC$^2$
+\citep{golovin2010equivalence} minimizes the expected remaining mass of edges
+joining different full signatures. One-step rollout simulates both answers to
+each first test and follows a greedy entropy policy thereafter, replanning on
+actual observations \citep{rollout1997}. We also use eight random informative
+policies, an exactly optimized batch and the exact adaptive planner. A predetermined
+batch can skip tests made constant by earlier readings, preserving its success.
+It does not reallocate those tests.
+
+\subsection{Estimands and safeguards}
+\label{sec:estimands}
+
+Evaluate each greedy policy at every possible truth. For each system, average
+uniformly over the two refined arms and the two budgets. The primary population
+is the 320 positive-mask diffraction systems. The two primary differences are
+paired training minus its initialization and paired minus conventional training
+of the same architecture on the same matched inputs. We report two-sided
+$97.5\pct$ percentile intervals for these two comparisons, a Bonferroni choice
+for an approximate familywise $95\pct$ analysis. Independently resample whole
+training seeds and whole systems with replacement and average their Cartesian
+product \citep{owen2007}. Use 10,000 draws with seed 81281 and the paired
+difference matrix, retaining all arms, rows and budgets within each block.
+Intervals are conditional on the training pool. Twelve optimization seeds
+give limited tail resolution \citep{agarwal2021}. Other intervals in the main analysis are
+pointwise and descriptive. Subsequent experiments specify their own families.
+
+For the policies' actual roots $a_A,a_B$ report the margin
+\begin{equation}\label{eq:margin}
+ M=\frac{Q_A(a_A)+Q_B(a_B)-\max_j[Q_A(j)+Q_B(j)]}{2N}.
+\end{equation}
+Compare to the best shared root separately on \emph{each pair}, giving optimal
+continuation to both sides of the comparison. A positive value requires taking
+different actions. A negative value cannot establish that only low-order
+information was used. Switching alone is insufficient. We also measure the
+frequency with which both choices are optimal, allowing all count ties.
+Replay rejects private-information shortcuts by checking that every collection
+of rows with the same observable history makes exactly the same next choice,
+including stopping. This tests behavioral consistency on the supplied traces.
+It cannot establish the absence of every possible exploit by untrusted code.
+
+\paragraph{Further studies.}
+The separate learning replication uses six new optimization seeds, 1,536 new
+training systems and 192 new optical systems. Sampling, optimization, evaluation
+and resampling were independently implemented within the project. The forward
+models, numerical policy architecture and feature kernel are shared. The studies on planning, text prompts, learned reports, corrupted evidence,
+recorded data and census training are exploratory. We distinguish direct choices from additional computation
+on the public mechanism model.

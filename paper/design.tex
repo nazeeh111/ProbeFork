@@ -1,0 +1,122 @@
+\section{A benchmark for changes in experimental capability}
+\label{sec:generate}
+
+The theorems hold for deliberately constructed tables. To study behavior beyond these
+witnesses, \PF\ also generates families from independently executable mechanisms.
+In the learning experiments an agent faces one menu at a time. It knows the response
+model but receives neither the latent row nor the paired menu. An experiment reads
+one bit from the hidden mechanism. No policy is asked to infer the forward model from
+scratch.
+
+\subsection{Changing one action can also change the question}
+
+Each matched system contains an old menu $O$, two alternatives $O+e_A$ and $O+e_B$,
+and a control $O+e_0$. The alternatives split at least one old block and induce the
+\emph{same} new partition of row identities. The control has the same positive count as
+the alternatives and preserves the old partition. It may still be useful. For example,
+one control test can replace two base measurements needed to distinguish existing groups.
+
+The generated alternatives match all labeled one- and two-test histograms separately
+within strata of the \emph{new} block size. This also matches the two-test statistics
+when giving every distinct signature one vote, since a row in a block of size $s$ then
+has weight proportional to $1/s$. Matching only raw rows permits a shortcut through
+signature counts. The generator checks both conditions. It does not impose the
+large-subset equality of~\eqref{eq:match}. The analytical and random families serve
+different purposes.
+
+We propose a finite library and sensor bank, remove constant tests and duplicate cuts
+up to polarity, then consider two possible additions with equal marginal counts.
+An old test is eligible if its intersections with the two new positive sets have the
+same size. These conditions fix every cell of the respective $2\times2$ tables.
+After sampling the old probes, check the full partitions, stratum counts and control.
+Reject mere relabelings within old blocks. Randomize arm order, orientation and
+the insertion index. A matched sample takes the first accepted design. Ordinary
+samples require neither pairability nor ambiguity. Within the main study only the separate stress cohorts
+use the optimal planner to require disjoint best first tests. The distribution depends
+on proposal order and caps. Search rates describe this generator.
+
+\paragraph{How strong was matching in practice?}
+The 1,536 circuit training pairs, 320 primary optical pairs and
+208 stress pairs all passed the labeled checks. None matched the
+profiles of \emph{all} indexed batches. The first profile difference
+occurred at a triple in 316 optical pairs and at a quadruple in four.
+On 308 pairs, even the count certified by some fixed triple
+differed. Only five had distinct complete rows. This retrospective
+audit uses every fixed subset up to the first mismatch
+(\file{tools/studychecks/strata.py}). Sections~\ref{sec:census}
+and~\ref{sec:strict} test policies under full profile matching.
+
+\subsection{Mechanisms and ground truth}
+\label{sec:mechanisms}
+
+\paragraph{Logic circuits.}
+Ordinary chips have eight inputs, a random shared logic network, two-gate
+combinational cells and a parity output. A candidate forces one internal signal
+permanently low or high. A probe fixes one input vector and reads one wire.
+The base reads only the output. The extra experiment reads an internal tap at
+one stimulus. For mechanism shift, replace one gate input by a different available
+upstream wire. For structural shift, use a five-bit ripple-carry adder feeding
+a parity checker. Generation evaluates complete external truth functions in bit
+slices, excluding undetectable, redundant and extremely imbalanced responses.
+Interactive execution evaluates wires in topological order for the requested stimulus.
+A third path emits gate-level Verilog and compiles a separate defective netlist for
+each hypothesis. Scope is combinational logic with one modeled fault per row.
+
+\paragraph{Coherent diffraction.}
+The hidden candidate is a mounted mask with sites $(x,y)$ of unit amplitude
+$w_{xy}=1$ or, for a phase plate, $w_{xy}\in\{-1,1\}$ at active positions.
+For spatial frequency $(u,v)/4$, reference $R$ and nonnegative integer $c$,
+\begin{equation}\label{eq:light}
+  A=\sum_{x,y}w_{xy}(-i)^{ux+vy},\qquad
+  Y=\ind\{|A+R|^2>c+\tfrac12\}.
+\end{equation}
+Polarities may be complemented. The two quadratures are integers, so no
+threshold decision uses a floating-point approximation. With $R=0$, central
+inversion conjugates the field and preserves intensity. A reference can expose
+the difference \citep{yamaguchi1997phase,barmherzig2019holographic}.
+Ordinary plates have six to eight open sites on a $5\times5$ grid. The structural
+shift includes direct-sum pairs $X+Y$ and $X-Y$ without repeated sums. Their
+Fourier amplitudes factor, replacing one factor by its conjugate between
+the two masks. This is the standard homometry construction
+\citep{grimm2008homometric,averkov2016homometry}.
+These are ideal point-aperture predictions, without a calibration or hardware claim.
+
+\paragraph{Realizing the mathematical pairs.}
+The binary examples can also be compiled into stuck-low parity circuits
+or optical masks. With a fixed five-by-five device, \emph{all} $2^{11}$
+joint patterns of eight ordinary tests and three alternative reference settings
+are witnessed by eleven-hole masks. A larger stripe construction handles arbitrary
+width by finite Fourier orthogonality (Appendix~\ref{app:device}). These constructions
+establish realizability. The main training and optical transfer cohorts come from
+the random generators. The finite census uses constructed tables.
+
+\subsection{Exact planning and replay}
+
+For any target partition $\mathcal G$, augment the earlier count with
+a cost criterion. Let $V(S,b)$ now be an ordered pair
+(number of rows certified, negative sum of tests) optimized lexicographically.
+If $S$ lies within a target block, stop with $(|S|,0)$. Otherwise $V(S,0)=(0,0)$.
+For $b>0$ use
+\[
+ V(S,b)=\max\left\{(0,0),\ \max_{j:\,S_0,S_1\ne\varnothing}
+       [V(S_0,b-1)+V(S_1,b-1)-(0,|S|)]\right\},
+ \qquad S_y=\{i\in S:T_{ij}=y\}.
+\]
+This follows by conditioning on the next reading and optimizing each branch.
+A previously queried test is constant on $S$. Its index need not enter the key.
+The allowed stop gives a zero-cost optimum on a branch where no certificate is
+possible. The environment also allows an unused test that is constant on survivors.
+In the noiseless selection track such tests can be skipped. A checkable Bellman
+certificate lists the values of all required states, including the alternatives
+at every internal node. A separate verifier reconstructs transitions and checks
+the optimum and the exact dependency set.
+
+The planner can enumerate fixed subsets, minimize worst-case depth, compute
+forced-first values and maximize correct row guesses. With unlimited budget
+the best guessing probability is $|\cP|/N$, and residual row entropy is
+$\sum_{C\in\cP}|C|\log_2|C|/N$. Exponential worst-case cost motivates keeping
+the published instances small. A standard-library solver, a batched C++ solver
+and a separate class-based implementation provide overlapping checks.
+The Gymnasium interfaces \citep{towers2024gymnasium} include experiment selection,
+verdicts, structured reports, shared deadlines and different levels of access
+to forecasts.\par

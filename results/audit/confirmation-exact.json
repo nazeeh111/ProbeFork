@@ -1,0 +1,50 @@
+{
+  "heldout": 195072,
+  "methods": {
+    "paired": {
+      "exact_mean": "6603091/40965120",
+      "percentage": 16.11881278512061,
+      "tests": 7065577
+    },
+    "rotated": {
+      "exact_mean": "324707/2048256",
+      "percentage": 15.852852377827771,
+      "tests": 7066293
+    },
+    "together": {
+      "exact_mean": "833009/5120640",
+      "percentage": 16.267673572053493,
+      "tests": 7065753
+    }
+  },
+  "paired_minus": {
+    "rotated": {
+      "exact_mean": "36317/13655040",
+      "exact_median": "19/10668",
+      "leave_one_seed_out_range_pp": [
+        0.16677230822337685,
+        0.30536113541362886
+      ],
+      "percentage_points": 0.2659604072928384,
+      "signs": [
+        34,
+        0,
+        30
+      ]
+    },
+    "together": {
+      "exact_mean": "-20327/13655040",
+      "exact_median": "-359/142240",
+      "leave_one_seed_out_range_pp": [
+        -0.19467060665035918,
+        -0.11663224636602965
+      ],
+      "percentage_points": -0.14886078693288338,
+      "signs": [
+        26,
+        0,
+        38
+      ]
+    }
+  }
+}

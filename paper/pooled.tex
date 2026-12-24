@@ -1,0 +1,81 @@
+\subsection{Even the entire curve of single-device optima can agree}
+\label{sec:pooled}
+
+Suppose a repair bench needs to clear several devices before a deadline.
+Run the same finite task on $n$ independent devices. Each purchase
+specifies a device and a test. Success requires certification on
+\emph{all} devices within a shared budget. The agent may interleave
+their measurements. A serial agent has to finish one before starting
+the next, but can adapt to the results on completed devices.
+This comparison changes the same detector on \emph{each} device.
+
+\begin{theorem}[Shared deadline]\label{thm:pooled}
+For any $k\ge2$, there are two single-device menus with $k+4$ tests
+satisfying~\eqref{eq:match} and agreeing on every named fixed success.
+Their optimal counts agree at \emph{every} single-device
+budget, even if any initial batch is prescribed before seeing
+its answers and the remaining purchases are adaptive. Under a shared deadline
+the optimal probabilities of success can tend exponentially to one
+and zero respectively. At the slower menu's minimum mean depth $\mu$,
+interleaving strictly improves the limiting success probability
+over all serial strategies at every deadline
+$\lfloor n\mu+s\sqrt n\rfloor$ with fixed real $s$.
+\end{theorem}
+
+\paragraph{A 24-case instance.}
+With six available tests the two instruments have the same
+single-device optimal counts, $(0,1,5,12,22,24)$ for budgets
+one through six. They agree even when the experimenter fixes
+an initial subset and optimizes the continuation after seeing
+its answers. Appendix~\ref{app:pooled} checks all 256 such
+batch and budget combinations.
+Agreement is on totals before those answers are known. With five
+purchases and first test 5, for example, the two answers contribute
+$9+13$ in A and $11+11$ in B. Prescribe test 0 after zero and
+test 4 after one, then optimize the last three purchases. This gives
+22 versus 20. Reversing those prescriptions reverses the advantage.
+
+With just two devices and nine purchases the optima are already
+$390/576$ and $384/576$. What the individual optima miss is
+the time to \emph{finish}. For a complete tree let $D$ be its
+depth on a uniform row, stopping at resolution. The smallest
+possible $\E D$ is $113/24$ in A and $114/24$ in B. Thus $n$ times
+any intermediate cost, rounded down, separates these tasks.
+With $n=9{,}600$ and 45,400 purchases the certified difference
+exceeds 98.15 percentage points (Figure~\ref{fig:deadline}).
+This calculation uses exact finite laws.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/deadline.pdf}
+\caption{\textbf{What changes when time is shared.}
+Left, the bars optimize separately at every budget. The markers
+follow one minimum-mean tree on each instrument, taking the
+higher-variance choice for B. Right, the budget is
+$\lfloor227n/48\rfloor$ readings for $n$ devices. Each circle
+gives the success probability of repeating the A tree. Each
+square bounds every B policy by discounting at $24/25$.
+The horizontal scale doubles at each step.}
+\label{fig:deadline}
+\end{figure}
+
+The difference appears even in the choice of schedule at a fixed
+instrument. On B, at budget $\lfloor19n/4\rfloor$, the limiting
+success probability is $52.18\pct$ for optimal serial testing
+and $53.66\pct$ if interleaving is allowed. An interleaved policy
+can first measure test 5 on every device. It then finishes the
+devices that returned one. The others permit a choice between two
+equally fast strategies in expectation. Choose between them
+according to the remaining budget, taking more risk if behind.
+
+Direct product results and amortization in query complexity
+\citep{drucker2010,benblais2025,suruga2026} and exponential query
+costs \citep{bellala2010} inform the analysis. In particular,
+discounted scores already have a product rule. Preemption for expected
+reward \citep{gupta2011} and variance control with feedback
+\citep{wagner2019} also have precedents. Our application
+asks which matched experimental designs remain equivalent under
+composition and whether partial work on several devices can help.
+Appendix~\ref{app:pooled} proves the result, with a general
+deadline exponent and a reduction of the critical comparison
+to a controlled sum \citep{chen2023clt}.

@@ -1,0 +1,22 @@
+{
+  "train3": {
+    "budget": 3,
+    "start": 51000000,
+    "count": 512
+  },
+  "train4": {
+    "budget": 4,
+    "start": 52000000,
+    "count": 512
+  },
+  "test3": {
+    "budget": 3,
+    "start": 53000000,
+    "count": 96
+  },
+  "test4": {
+    "budget": 4,
+    "start": 54000000,
+    "count": 96
+  }
+}

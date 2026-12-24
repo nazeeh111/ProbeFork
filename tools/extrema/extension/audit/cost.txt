@@ -1,0 +1,11 @@
+d=1 extras=-1,-1 checked=64 tight=9 gaps=14 first gap at H=3
+d=1 extras=-1,0 checked=64 tight=7 gaps=16 first gap at H=3
+d=1 extras=0,0 checked=64 tight=7 gaps=14 first gap at H=3
+d=2 extras=-1,-1 checked=4096 tight=125 gaps=918 first gap at H=4
+d=2 extras=-1,0 checked=4096 tight=85 gaps=1112 first gap at H=4
+d=2 extras=0,0 checked=4096 tight=83 gaps=1098 first gap at H=4
+d=2 extras=0,1 checked=4096 tight=79 gaps=1008 first gap at H=4
+d=3 extras=-1,-1 checked=16777216 tight=27605 gaps=4591686 first gap at H=5
+d=3 extras=-1,0 checked=16777216 tight=14337 gaps=5598400 first gap at H=5
+d=3 extras=0,0 checked=16777216 tight=13627 gaps=5707514 first gap at H=5
+d=3 extras=0,1 checked=16777216 tight=11889 gaps=5126288 first gap at H=5

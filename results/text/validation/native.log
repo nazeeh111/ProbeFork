@@ -1,0 +1,26 @@
+..........smol paired seed 101 61ee588bf4a4c9a4edbd36cdc9af34cc42a2246df231354132bb6f4a89de01b3
+smol all prompts, max merged update error 3.9100647e-05
+smol frozen max absolute logit error 2.4791699217985297e-05
+smol frozen max absolute margin error 1.4281311035091449e-05
+smol trained max absolute logit error 0.00022507941894467365
+smol trained max absolute margin error 0.0004053256347642531
+.qwen paired seed 101 06c6f57951ec580b7a4c5f61dd333e79dd0c27ea4891ef271cf26b0cf56f071f
+qwen all prompts, max merged update error 2.861023e-05
+qwen frozen max absolute logit error 4.5765820313903305e-05
+qwen frozen max absolute margin error 5.15529785154456e-05
+qwen trained max absolute logit error 0.0010623938891605178
+qwen trained max absolute margin error 0.0019092344165052566
+.smol-rich paired seed 101 4a0b7f577a8a3fc791ff70b7d78483aeaa0fb47abc733378fa3bb533a9195a35
+smol-rich all prompts, max merged update error 4.529953e-05
+smol-rich frozen max absolute logit error 2.2925341795598797e-05
+smol-rich frozen max absolute margin error 9.539306638828293e-06
+smol-rich trained max absolute logit error 0.0004425037060542536
+smol-rich trained max absolute margin error 0.0007629692822277434
+.qwen-rich paired seed 101 97d9e136a12b67212a2675c6e9fe1c35ab43e6b29c3a5f51d54957e12715cc16
+qwen-rich all prompts, max merged update error 6.198883e-05
+qwen-rich frozen max absolute logit error 5.53298339838193e-05
+qwen-rich frozen max absolute margin error 3.24310546879758e-05
+qwen-rich trained max absolute logit error 0.0007696198217779227
+qwen-rich trained max absolute margin error 0.0012617024389633968
+.
+14 passed in 1215.34s (0:20:15)

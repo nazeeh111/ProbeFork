@@ -1,0 +1,65 @@
+{
+  "weighted_records": 3338,
+  "ordered_pairs": 356352,
+  "labeled_pairs_checked": 33380,
+  "profiles_checked": 106816,
+  "posthoc_pointwise": {
+    "full": "586609/2338560",
+    "restricted": "435613/2004480"
+  },
+  "ceilings": {
+    "random_fraction": "2385067/11692800",
+    "restricted_fraction": "437371/2004480",
+    "full_fraction": "587329/2338560",
+    "shared_fraction": "24397/111360",
+    "oracle_fraction": "168611/668160"
+  },
+  "posthoc_last_purchase": {
+    "states_with_unequal_choices": 82012,
+    "policies_with_any_suboptimal_maximizer": {
+      "entropy": 82012,
+      "smol_init:101": 632,
+      "smol_init:113": 28910,
+      "smol_init:139": 26960,
+      "smol_init:151": 4074,
+      "smol_init:163": 82012,
+      "smol_init:179": 77586,
+      "smol_init:211": 55404,
+      "smol_init:239": 26792,
+      "smol_init:251": 82012
+    }
+  },
+  "layers": [
+    {
+      "rows": 12,
+      "states": 9104,
+      "arm_policy_orders": 923520
+    },
+    {
+      "rows": 14,
+      "states": 62360,
+      "arm_policy_orders": 5328000
+    },
+    {
+      "rows": 16,
+      "states": 346618,
+      "arm_policy_orders": 27705600
+    },
+    {
+      "rows": 18,
+      "states": 226562,
+      "arm_policy_orders": 16872000
+    },
+    {
+      "rows": 20,
+      "states": 120124,
+      "arm_policy_orders": 8453760
+    }
+  ],
+  "feature_vectors": 1846,
+  "policies": 74,
+  "parameter_replay": true,
+  "reconstructed_orders": 59282880,
+  "seed_rows": 888,
+  "policy_rows": 96
+}

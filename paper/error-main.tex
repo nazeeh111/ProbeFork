@@ -1,0 +1,13 @@
+\subsection{What if one reading could be wrong?}
+\label{sec:tolerance}
+
+Require every row within one bit of the observed answers to have
+the same complete clean signature. Even on a perfectly clean run the
+certificate must allow for one mistake. At width $m=k+2$ and
+budget $k+1$, where the noiseless optima must agree, the difference
+in optimal clean coverage under this stricter rule can approach one
+as $k$ grows (Theorem~\ref{thm:error}). The matches in~\eqref{eq:match}
+still fix the \emph{mean} number of compatible rows on every fixed
+batch. They need not fix the fraction with just one. Here even a fixed
+error-aware design can reveal the difference. The matching condition
+describes the original noiseless batches.

@@ -1,0 +1,24 @@
+enumeration.tsv verified witnessed rows 27 smallest per label {'gap': 10, 'benefit': 10, 'disjoint': 12, 'unique_disjoint': 12, 'gap_disjoint': 14}
+six.tsv verified witnessed rows 1 smallest per label {'gap': 16}
+eighteen.tsv verified witnessed rows 4 smallest per label {'gap': 16, 'benefit': 18, 'disjoint': 18}
+verified information 12 (2399570953, 2399767558) (256, 432) (20, 22)
+verified information 14 (3271995145, 3272191750) (4096, 6912) (26, 28)
+verified information 14 (3894318976, 3784220176) (4096, 6912) (26, 28)
+verified information 16 (3960923529, 3961120134) (65536, 110592) (32, 34)
+verified information 16 (3442068294, 3441871689) (65536, 186624) (32, 36)
+verified information 18 (3989237001, 3989433606) (2985984, 5038848) (42, 44)
+verified information 18 (4022789385, 4022985990) (2985984, 5038848) (42, 44)
+verified information 20 (4022791945, 4022988550) (136048896, 229582512) (52, 54)
+verified information 20 (4087067365, 4087853785) (136048896, 229582512) (52, 54)
+negative control 10 both arms (16, 14)
+negative control 16 both arms (186624, 36)
+exact adaptive and fixed information costs verified through k=5 (2399570953, 2399767558)
+exact adaptive and fixed information costs verified through k=5 (3894318976, 3784220176)
+exact adaptive and fixed information costs verified through k=5 (3442068294, 3441871689)
+repository seed 10 ((6, 6, 5, 6, 7), (6, 6, 5, 6, 6), 6, 1, 0)
+repository seed 16 ((4, 4, 4, 5, 3), (3, 4, 4, 3, 3), 3, 1, 1)
+lift through k=5 (2249810405, 2250596825) seed forced scores (5, 4, 4, 4, 3) (3, 4, 4, 4, 5) seed penalty 2
+lift through k=5 (3458189184, 3348090384) seed forced scores (4, 5, 3, 3, 5) (3, 3, 3, 3, 3) seed penalty 0
+lift through k=5 (3894318976, 3784220176) seed forced scores (5, 5, 4, 4, 4) (3, 3, 4, 4, 4) seed penalty 1
+six-test lift through k=5 (2452219244218237078, 2452219437491765353)
+six-test lift through k=5 (4629713155826723945, 4629712962553195670)

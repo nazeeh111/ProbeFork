@@ -1,0 +1,3 @@
+{"masks": 2048, "openings": 11, "readings": 22528, "unique_words": 2048}
+{"circuit": 5320, "aperture": 5320, "grating": 5320}
+Rebuilt all 2048 masks exactly

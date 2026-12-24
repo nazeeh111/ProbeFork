@@ -1,0 +1,314 @@
+\section{One changed test can cost half the diagnoses}\label{app:half}
+We prove the lower bound in Theorem~\ref{thm:half}. Its upper bound is
+given in Section~\ref{sec:halfgap}.
+
+\paragraph{Idea of the construction.}
+A single bit, interpreted with the aid of local measurements, tells
+the experimenter which of two banks reads data correctly. In A this
+interpretation is inexpensive. In B many bits that determine the bank
+are still uncertain at the point where enough purchases must have been
+committed to one bank. We first give the response rules, then verify
+the fixed matches and bound the probability of predicting the bank.
+
+\subsection{The rows and tests}
+
+Take $L\ge32$ blocks, an odd prime $p\ge64L$ and parameters
+\[
+ R=p^8,\quad r=4\lceil\log_2(L+1)\rceil,\quad S=L+r+p^2,\quad
+ M=RS,\quad T=4LR,\quad Q=2L+3.
+\]
+Start with all assignments to $b=1+T+L+Lr+M$ independent fair bits.
+The budget is $b$. There is one selector $u$. Each block has four
+address strings of length $R$, one bit $y_i$ and an $r$-bit payload
+$v_i$. The bank data $w$ consist of $S$ strings of length $R$. Use their
+majorities in order as $L$ bits $z_i$, a common $r$-bit index $K$, then
+$p^2$ auxiliary bits $t_{aj}$ for $a,j\in\mathbb F_p$.
+
+\paragraph{Bank readings.}
+For each position $j=0,\dots,M-1$ and label $s=0,1$, one test returns
+$w_j$ if $s=u$ and $F_j(w)$ otherwise. To define $F$, use the base-$p$
+digits of $j$ as coefficients of a polynomial $P_j$ over $\mathbb F_p$,
+constant term first, and put
+\[
+                F_j(w)=\bigoplus_{a\in\mathbb F_p} t_{a,P_j(a)} .
+\]
+The polynomials are distinct of degree at most ten since $M<p^{11}$.
+Under the original independent bits, any at most $Q$ distinct coordinates
+of $F(w)$ are independent fair bits. For each of their polynomials, at most
+$10(Q-1)<p$ evaluation points collide with any of the others. Thus each
+XOR contains a private bit. Condition on all other bits of $t$.
+
+Remove assignments with $F(F(w))=w$. There are at most $2^{p^2}$ such
+$w$, since they belong to the image of $F$. Now the ordered pair of banks
+determines $u,w$. An opposite selector would have to use $F(w)$ as its
+true string and have $F(F(w))=w$.
+
+\paragraph{Local readings.}
+Each of the $T$ address bits is individually purchasable. Within a block,
+suppress the index $i$. The four address majorities specify
+$a\in\mathbb Z/4$, $\ell\in\{1,2\}$ and $c\in\{0,1\}$ in that order,
+using two bits for $a$. Let $h$ be the parity of the $4R$ raw address
+bits. Define sets modulo four,
+\[
+ D_0=\{a,a+1\},\qquad
+ D_1=
+ \begin{cases}
+ \{a+2\}&c=0,\ \ell=1,\\
+ \{a,a+1\}&c=0,\ \ell=2,\\
+ \{a+1,\dots,a+\ell\}&c=1 .
+ \end{cases}
+\]
+Use five local tests, $y\oplus z$ and the four membership readings
+$y\,\ind[j\in D_z]\ind[v\ne0]$, $j\in\mathbb Z/4$.
+In addition, for each payload position $j$, index $k'\in\{0,1\}^r$ and
+bit $s$, offer the test $v_j\ind[k'=K,\ s=y]$. Call it active if both
+labels match.
+
+\paragraph{Guards and the changed test.}
+Duplicate each assignment with any $v_i=0$ exactly once. Call these
+pairs guards. The ordinary tests just listed are identical within
+each pair and distinguish all other assignments. Indeed the two banks
+give $u,w$, then the local parities give every $y_i$ and the active
+payload tests recover each $v_i$. Set $d=1$ on the additional copy
+and zero elsewhere. Offer one further test in two alternative versions,
+\[
+\begin{aligned}
+ f_i&=h_i\oplus c_i y_i,&
+ e_A&=d\oplus u\oplus\bigoplus_i f_i,\\
+ g_i&=h_i\oplus1\oplus(1-c_i)y_i,&
+ e_B&=d\oplus u\oplus\bigoplus_i g_i.
+\end{aligned}
+\]
+Both versions split every guard. The color $e_A\oplus e_B$ of an ordinary
+word is $\bigoplus_i(1\oplus y_i)$.
+
+\subsection{Verification of the matches}
+
+\paragraph{Names.}
+In any ordinary cell with two colors, take a pair of oppositely colored
+rows. Choose a block where their $y$ bits differ. Replace that block's
+payload by zero in both rows. They remain in the cell. Only membership
+and payload tests in that block could change, and any such test having
+equal readings on both rows must have read zero since their $y$ bits
+differ. The two resulting ordinary words are guard pairs of opposite
+colors. Adding $e$ therefore leaves both sides nonsingleton in both arms.
+In a cell with only one color the two splits agree up to reversal. This
+proves equality of all named isolation sets.
+
+\paragraph{Counts.}
+Fix any ordinary subset. In each response cell its count and signed
+sum $\sum(-1)^e$ determine its extension counts by $e$. We give a
+bijection on response cells preserving the count and preserving the
+signed sum up to sign. First hold $u,w,y,v$ fixed. This determines
+the bank and payload readings. Counts factor over address blocks,
+times two for a guard. Signed sums factor similarly using $f$ or $g$
+and the factor $(-1)^u$, with zero total for a guard. It suffices
+to give a matching on address and local responses in each block
+with a sign factor independent of all the held variables. We can then
+sum over those variables.
+
+If an address bit in the block is missing, keep the identity matching.
+At $y=1$ we have $f=g$. At $y=0$ the selected local tests are independent
+of the address, so both signed sums vanish by flipping a missing bit.
+With all address bits selected also keep the identity whenever any selected
+membership test reads one, since this forces $y=1$.
+
+For all addresses selected and all selected membership tests zero, let
+$J$ be their positions. The pair of indicators
+$(\ind[J\cap D_0=\varnothing],\ind[J\cap D_1=\varnothing])$
+has the same distribution at $c=0$ and $c=1$. Indeed $D_0$, $D_1$
+and $D_0\cup D_1$ each have the same separate distributions. The union
+is an interval with uniform start and lengths two and three equally likely.
+Every majority specification represents equally many raw addresses.
+Thus exchange $c=0$ and $c=1$ by a bijection on addresses preserving the
+indicator pair. The zero membership event is unchanged at each fixed
+$y,z,v$, and $y\oplus z$ is unchanged. The sign of $f$ at the original
+address and that of $g$ at the matched address differ by the common factor
+$(-1)^{1+h+h'}$, where $h'$ is the matched parity. This completes the
+profile proof. In a batch containing $e$ of size at most $4R$, every
+block misses an address bit. Even the labeled counts agree.
+
+\subsection{Performance bounds}
+
+\paragraph{A certifies every unpaired row.}
+Buy $e_A$ and all raw address bits. In each $c=1$ block purchase membership
+at $a+1$, obtaining $y$ on unpaired rows. In each $c=0$ block buy
+$y\oplus z$. Since $f=h$ there, all $f_i$ are known on unpaired rows.
+Infer $u$ and buy every bit of that bank. Then the $z_i$ give the
+remaining $y_i$, so buy all active payload tests. This costs $b$.
+On an unpaired row at least one payload test in every block is positive,
+excluding all guards. The decoding determines every remaining bit.
+
+\paragraph{B must predict the bank.}
+Count successes in units of the original $2^b$ assignments. Write
+$\rho=p^{-4}$, $\gamma=L2^{-r}$ and $D=\lfloor L/32\rfloor$.
+The excluded fraction $\delta$ of strings $w$ satisfies
+$(M+1)\delta\le(M+1)2^{p^2-M}\le\rho$ since $M\ge p^{10}$
+and $M\ge2p^2$. The fraction $\delta_0$ of assignments with a zero
+payload is at most $\gamma$. The population in our units is
+$(1-\delta)(1+\delta_0)$. In particular $V_A/N\ge1-2\gamma$.
+
+Declare an assignment exceptional if its bank is excluded or one bit
+from exclusion, an address string has margin less than five, a bank
+string has margin less than three, or any payload has at most one
+positive bit. Margin means absolute difference between the two bit
+counts. The exceptional probability is at most
+\[
+             \rho+(16L+2S)\rho+L(r+1)2^{-r}.
+\]
+Indeed each atom of a fair binomial of length $R$ has mass at most
+$1/\sqrt R=\rho$. For length $2n$ square the product of
+$(2j-1)/(2j)$ for $1\le j\le n$ and bound each squared factor by
+$(2j-1)/(2j+1)$, obtaining $1/(2n+1)$. Adding a trial cannot increase
+the largest mass.
+
+On a nonexceptional successful path all $M$ true bank bits must be
+bought from the correct bank. Flipping any missing one preserves all
+majorities and the incorrect bank, and leaves a valid row. Similarly
+all $Lr$ payload bits must be bought under their active labels because
+flipping a missing one preserves nonzero status. The policy must also
+buy all $T$ address bits, or all but one and $e_B$. A single missing bit
+can be flipped if $e_B$ is absent. Two missing bits can be flipped
+together even with $e_B$, preserving all majorities and total parity.
+Thus at most $L+1$ other purchases are possible, including incorrect
+bank tests and inactive payload tests. The majority label of the first
+$Q=2L+3$ bank purchases must equal $u$. Read that guess just before
+the $Q$th bank answer.
+
+\paragraph{Many extra local purchases.}
+Fix the policy's coins. Consider nonexceptional successes with at
+least $D$ local purchases in excess of one per visited block. Hold
+the addresses, $w$ and $u$ fixed. Restrict the tree to these paths
+and contract nodes with only one child. Address and bank tests cannot
+branch. In each block at most one of the five local tests can branch
+along a path. The payload is nonzero and $z$ fixed, so each such test
+is constant or gives $y$ up to complementation. Thus at least
+$T-1+M+D$ purchases do not branch. The contracted depth is at most
+$L+Lr+2-D$. Each successful leaf represents one row. Dividing the leaf
+bound by $2^{L+Lr}$ and averaging over the fixed bits bounds this
+contribution by $2^{2-D}$.
+
+\paragraph{Comparison with fair answers.}
+Return to the original independent bits without conditioning on
+nonexceptional events. Extend the response rules to these assignments
+using $d=0$ and unsuppressed membership $y\ind[j\in D_z]$ everywhere.
+They agree on all relevant unpaired rows. Continue the policy on
+impossible histories by any legal rule, allowing stopping. Compare with
+a process replacing the first $Q-1$ bank answers by independent fair bits.
+Consider observations up to the decision to buy bank test $Q$.
+Fix all hidden variables except the raw bank, retaining $z_i,K$ but
+leaving the auxiliary majorities free. For each transcript its real
+likelihood under the extension is at most $(1+2\rho)^Q$ times its
+comparison likelihood.
+
+To see this, condition additionally on all auxiliary majorities.
+For $j$ purchased positions within one true string the ratio for a
+specified pattern against fair answers is at most
+$1+j/\sqrt{R-Q}\le 1+2j\rho$. Indeed the ratio is twice the
+probability of the prescribed majority given this pattern, largest
+when all $j$ agree with it. By symmetry its excess over one is then
+the probability that the sum of the remaining $R-j$ fair signs has
+absolute value below $j$, at most $j$ binomial atoms. Different
+strings are independent under the conditioning. Multiply the bounds
+using $1+2j\rho\le(1+2\rho)^j$. Incorrect bank answers are now
+deterministic. Integrating over the auxiliary majorities gives their
+joint fair probability by the polynomial construction. All purchased
+indices were fixed by the transcript, so the comparison allows
+adaptive interleaving.
+
+\paragraph{Early active payloads.}
+If any active payload test precedes the guess on a nonexceptional
+success, the first such test is among the first $L+2$ payload attempts.
+For the two prefix bounds we drop the success and nonexceptionality
+conditions after using their implications. Thus the likelihood
+comparison applies without conditioning on a property of the bank.
+In an auxiliary run give fair bank answers and answer every payload
+query by zero, without checking for hits. Record up to the first $L+2$
+payload indices before the guess or termination. This entire list
+is independent of $K$. Couple the fair comparison to this run through
+the decision to make the first active attempt. Until that decision
+every payload answer is zero. A hit among the first $L+2$ attempts before
+the guess requires $K$ to be on the list. Its probability is at most
+$(L+2)2^{-r}$, even ignoring the label $y$.
+
+\paragraph{The remaining guess.}
+On paths with no earlier hit and fewer than $D$ excess local tests,
+a correct guess is also correct in the all-zero comparison. Bound
+the latter event with the same test allowance, dropping the no-hit
+condition. Give the
+analyst all addresses and $e_B$ initially. The pairs $(y_i,z_i)$
+remain independent and uniform since $u$ was an independent fair bit.
+Conditional on a fixed transcript they still factor across blocks.
+Each observation constrains only one block, is known, or supplies
+independent noise. The selector is a known offset XOR the $y_i$
+with $c_i=0$.
+
+In a block with $c=0,\ell=1$ the two position sets are disjoint.
+With at most one local purchase the absolute conditional bias
+$|\E[(-1)^y\mid\text{transcript}]|$ is at most $1/3$ whenever
+$y=0$ is compatible. The parity alone gives zero bias. A membership
+reading is constant or, on zero, excludes exactly one pair with $y=1$
+from the four possibilities. Let $X$ count blocks with $c=0,\ell=1,y=0$.
+With fewer than $D$ extra local purchases, at most $D$ of these blocks
+received more than one local test. Multiplying biases bounds the
+absolute bias of $u$ by $3^{D-X}$. This holds for each hidden assignment
+giving the transcript, so we can average even though $X$ is unobserved.
+Under the original bits $X$ is binomial with parameters $L,1/8$.
+The probability of reaching the guess with this allowance and guessing
+correctly is at most $1/2+3^D(11/12)^L/2$ in the all-zero comparison.
+
+Combining the bounds and counting both copies of every guard gives
+\[
+\begin{aligned}
+ (1-\rho)V_B/N
+ &\le 2\gamma + (1+16L+2S)\rho + L(r+1)2^{-r}+2^{2-D}\\
+ &\quad +(1+2\rho)^Q\left((L+2)2^{-r}
+                   +\tfrac12+\tfrac12\,3^D(11/12)^L\right).
+\end{aligned}
+\]
+Every error tends to zero since $3^{1/32}(11/12)<1$.
+The labeled order $4R$ tends to infinity. This proves the single-test
+case of Theorem~\ref{thm:half}. Numerical evaluations of the bound, including
+finite checks of the matching argument, are in \file{tools/onecolumn}.
+The budget here exceeds $4R$ by a growing amount. A parity lift
+can move the ratio of matched order to budget arbitrarily close to one
+while preserving the gap and the named match, but it preserves that
+additive difference. This construction does not attain the half-gap at
+the horizon $k+1$.
+
+\subsection{Any fixed number of replacements}
+
+First, the upper bound on B success of $1/2+o(1)$ survives allowing
+$t=o(L)$ extra purchases, $t\ge0$. In the argument above increase the
+allowance for other purchases to $L+1+t$, use $Q=2L+3+2t$, allow
+$L+2+t$ early payload attempts and replace the contracted tree
+bound by $2^{2+t-D}$. The same polynomials work, since eventually
+$10(Q-1)<p$. All error terms still vanish.
+
+Take the Cartesian product of $d$ independent copies with a shared
+budget $db$. A purchase acts on one copy. The changed tests now
+number precisely $d$. Profile, named and labeled matches pass to
+products by multiplying cell sizes and taking products of singleton
+cells. A certifies all $d$ with probability tending to one.
+
+Put $s=\lfloor\sqrt L\rfloor$. Fix the policy coins and all other
+true rows. Contract the queries on the other devices, whose answers
+are determined at each node. On any joint success the projected
+path must identify its own row, or a second row paired with the
+same other rows would give the same transcript. Thus at most $2^{b-s}$
+of the $N$ local rows can contribute successes with fewer than $b-s$
+local purchases. Summing over devices, the probability of any such
+joint success is at most $d\,2^{b-s}/N=o(1)$.
+
+On every remaining successful path each device uses at most $b+(d-1)s$
+queries. Stop on attempted violation of any such cap, retaining all
+these successes. Evaluate the stopped policy under the original
+product prior and relax the total budget. With separate caps the
+optimal joint probability factors exactly, even under interleaving.
+Conditionally on any history the surviving set is a Cartesian product.
+A purchase changes the local continuation probability and remaining
+allowance on only one factor. Its conditional expected new optimum
+is at most its previous optimum, by local optimality. The product
+therefore upper bounds joint success, and separate optimal trees
+attain it. Applying the first paragraph with $t=(d-1)s$ bounds B's
+joint success by $2^{-d}+o(1)$. This proves Theorem~\ref{thm:half}.

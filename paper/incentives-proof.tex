@@ -1,0 +1,131 @@
+\section{How much should a conclusive experiment count?}
+\label{app:priority}
+
+A strict verifier can induce a poor choice of what to measure when the reader
+is fallible. Keep the original report score $R\in\{-1,0,1\}$ and let $A$ be
+one if the record suffices for a class certificate, zero otherwise. The
+additional bit is computable from public predictions and the actual transcript.
+Consider terminal training utility
+\[
+                 U_\lambda=R+\lambda(A-1),\qquad \lambda\ge0.
+\]
+The signed score remains the evaluation rule. Holding the record fixed,
+the ordering of reports is unchanged, and a false report never has positive
+utility. Across records this changes the objective deliberately. For example,
+an invalid report on conclusive evidence can have higher utility than a
+valid unresolved report on inconclusive evidence.
+
+We ask for weights such that every exact maximizer on a single uniform
+panel maximizes the number of conclusive rows, breaking ties by total
+signed score. A fixed deterministic reader sees the transcript, including
+the test order. The acquisition tree is unconstrained apart from the
+budget and the prohibition on repeated purchases. Early stopping is
+allowed. The conclusions on exact maximizers include random mixtures of
+trees because both objectives are linear in the mixture.
+
+\begin{theorem}[Critical weight]\label{thm:utility}
+For any fixed reader on $N\ge2$ rows, $\lambda>2N-3$ suffices.
+No smaller strict threshold works uniformly, already with at most two
+purchases. Now suppose the reader handles all inconclusive records and
+singletons correctly and fails on every conclusive tie. At budget $b\ge2$,
+\[
+     \lambda>\min\{N,2^{b+1}-1\}
+\]
+suffices. The least population attaining the budget term is eight for $b=2$
+and $2^{b+1}-1$ for $b\ge3$. Every larger population also permits
+attainment.
+\end{theorem}
+
+\begin{proof}
+Let $c_H>c_L$ count the conclusive rows in two trees, $\delta=c_H-c_L$,
+and let $r_H,r_L$ be their signed totals. The higher count wins strictly
+for $\lambda>(r_L-r_H)/\delta$. We have $r_L\le c_L$ and $r_H\ge-N$.
+If $\delta\ge2$ the ratio is at most $N-1$. Otherwise $c_L\le N-3$,
+since an inconclusive leaf contains at least two rows and $c_H$ cannot
+equal $N-1$. This proves the first upper bound.
+
+For $N\ge5$ use the four bits of integers $0,1,2,5,9$ with multiplicity
+$N-4$ on zero and one elsewhere. Number bits from the least significant.
+With two purchases, the optimal conclusive counts after forcing bits
+$0,1,2,3$ are $N-2,N-3,2,2$. For instance bit zero gives a side
+$\{0,2\}$ separable in one more purchase and a side $\{1,5,9\}$ with
+at most one singleton. Bit one isolates 2 and allows the copies of 0
+to be isolated next. Either higher bit isolates one word and allows
+only one further singleton. Let the reader report correctly when bit
+one is bought first and submit an invalid empty set otherwise. The
+ratio between the best lower-count strategy and any count maximizer
+is $2N-3$. At $N=4$ use $0,0,1,3$ with one purchase and the same
+rule. At $N=2,3$ use respectively $0,1$ and $0,1,2$ with just the
+necessary bits and one purchase. Let the reader report correctly only
+on an immediate stop. The ratios are one and three.
+
+\paragraph{An error confined to ties.}
+The signed contribution of a singleton row is now zero or one, and
+that of any other row is zero or minus one. This bounds $r_L-r_H$
+by $N$. If $p$ is the number of verified singleton rows, $r=2p-c$.
+Write $M=2^b$. Tree L has at least one inconclusive leaf, so $p_L\le M-1$.
+Hence the ratio is also bounded by $1+2(p_L-p_H)/\delta\le 2M-1$.
+
+We first construct a sharp example at each budget. Use three blocks
+of $b$ binary columns each. Write $0$ and $1$ for the all-zero and
+all-one blocks, and $e_i$ for a unit vector. Include
+\begin{itemize}\setlength\itemsep{1pt}
+\item $M$ copies of $(0,0,0)$,
+\item one copy of $(e_i,0,z)$ for every $i$ and every $b$-bit word $z$,
+\item one copy of $(1,y,0)$ for each nonzero word $y$.
+\end{itemize}
+No row in the middle group can be certified. Its full $z$ is required
+and even then there are multiple choices of $i$. The first group needs
+all first-block tests, by comparison with its neighbors having $z=0$.
+Every last-group success needs all middle-block tests. If two are missed
+there is another nonzero $y$ consistent with the recorded bits. If one is
+missed, the same is true except when $y$ is a unit vector on that bit.
+Then the one remaining purchase outside this block cannot exclude the
+middle group. In particular a first-block test at $i$ agrees with
+$(e_i,0,0)$. Thus the first action prevents one type of success.
+The first block attains $(c,r)=(M,-M)$, the middle block $(M-1,M-1)$.
+These give ratio $2M-1$.
+
+\paragraph{Attainment with fewer rows.}
+For $b\ge5$ use only two blocks, indexed by $(x,y)$. Take
+\begin{itemize}\setlength\itemsep{1pt}
+\item $M-b(b+1)\ge2$ copies of $(0,0)$ and two copies of every
+$(x,0)$ of Hamming weight one or two in $x$,
+\item one $(1,y)$ for each nonzero $y$, and optionally any number
+of copies of $(1,0)$.
+\end{itemize}
+There are $M$ rows in the first group and at least $M-1$ in the second.
+Any copies of $(1,0)$ need all $y$ bits to exclude the nonzero words
+and cannot then exclude the first group. A nonzero $y$ still needs every
+$y$ bit by the preceding argument. Buying all $x$ bits certifies exactly
+the $M$ rows in ties, while buying all $y$ bits certifies $M-1$ singletons.
+
+To check the upper bound on \emph{mixed} trees, a tree starting with $x$
+cannot certify a nonzero $y$. Consider one starting with $y$. On the
+all-zero $y$ path, let $t$ be the number of $y$ tests before the first
+$x$ purchase and $h=b-t$. If no $x$ is bought there, at most $M-1$
+rows succeed. Otherwise $1\le h<b$. At most $M-2^h$ nonzero words can
+have departed, and no remaining one can succeed. Neither $x=0$ nor a
+unit vector can be isolated, since each has every one-bit neighbor
+present in the first group. The only possible successes have weight
+two. Each must reveal both ones to exclude its unit neighbors.
+There are at most $\binom h2$ such paths, indexed by the two times a one
+was seen. All $y$ readings in this group are zero. Thus the total is at most
+\[
+                  M-2^h+2\binom h2\le M-1.
+\]
+All count maximizers therefore have signed total $-M$.
+At equality in the critical bound a lower-count strategy ties the optimum
+in each construction. Below it a count maximizer cannot be optimal.
+The minimum-population argument, including the remaining small budgets,
+is completed in Section~\ref{app:matched-priority}.
+\end{proof}
+
+\paragraph{Interpretation.}
+The three-block example is directly testable on the frozen count reporter
+at seed 101 for $b=2,3,4$. The stated error pattern above four
+measurements is a premise on the reader. The checks in
+\file{experiments/incentives/threshold.py} enumerate attainable values
+by dynamic programming. Neither bound implies monotone progress of an
+optimizer, alignment for every pair of stochastic policies, or a guarantee
+when one network must share parameters across panels.

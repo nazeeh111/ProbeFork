@@ -1,0 +1,67 @@
+\section{Further evidence on reporting and model errors}
+\label{app:otherreports}
+
+\subsection{Calibration of the general reader}
+We use the original selection trajectories in all cohorts. A verified
+resolution requires the correct surviving set and a warranted verdict.
+The confidence measures assess the predicted verdict before submission.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Report transfer.} Correct set, verdict, complete valid report
+and verified resolution are percentages. Invalid counts unsupported positive
+claims. The last two columns give Brier scores using raw and temperature-scaled
+probabilities. Each row averages both refined arms, both budgets and twelve seeds.}
+\label{tab:reader}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Cohort & Set & Verdict & Valid & Resolved & Invalid & Raw & Scaled\\
+\midrule
+\readrows{generated/reporting}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{joint}
+\input{incentives}
+
+\subsection{How model failures change the meaning of a certificate}
+
+Suppose a policy chooses only tests that split the nominal survivors. Every
+binary outcome then leaves nonempty nominal support. The policy can never
+detect a violation by observing that all rows were eliminated. In particular,
+deliberately flipping the first reading removes the truth permanently.
+Consider also removing \emph{all} rows equivalent to the truth before the first
+decision and answering the reduced model's questions from the real row.
+The verifier remains internally correct in both experiments.
+All positive certificates are false as diagnoses of the originating class.
+
+\begin{table}[ht]
+\centering\small
+\caption{Sensitivity to model failure. Entries are percentages. The two stress
+columns count false positive certificates per trial for entropy rollout under
+separate interventions. The two right columns give optimal sound certification
+under a separate stochastic one-error model, at the indicated and full budgets.
+All rows and both upgraded arms enter each mean.}
+\label{tab:error}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Domain & $B$ & First bit flipped & Class omitted & One error & Full menu\\
+\midrule
+\readrows{generated/sensitivity}
+\bottomrule
+\end{tabular}
+\end{table}
+
+The problem persists even if the nominal record is clean. Require a proof valid
+with at most one flipped measurement. On a nontrivial menu a policy restricted to
+nominal splitters cannot earn any such certificate. Immediately before its last
+purchase both answers were possible. The opposite branch contains a different
+signature still consistent with one error. The unrestricted planner can buy
+measurements that appear redundant to the nominal policy. Table~\ref{tab:error}
+shows what it recovers. Each of the 960 instrument menus admits a pair of
+distinct signatures with intersecting one-error neighborhoods, ruling out
+guaranteed identification even at full budget (Appendix~\ref{app:error}).
+
+\input{hardware}

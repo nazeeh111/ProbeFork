@@ -1,0 +1,331 @@
+\section{Widths, posterior costs and restricted choices}
+\label{app:width}
+
+Throughout this section both tables have distinct full response words. Label the cells
+of the decision tree by their cardinalities $s_\ell$ and allow zero-size leaves. A
+certificate now requires a singleton. For a function $F$ on nonnegative integers with
+$F(0)=0$, define
+\[
+ C_F(\pi,T)=\frac{1}{N}\sum_{\ell} F(s_\ell),\qquad
+ \diff F(r)=F(r-1)+F(r+1)-2F(r).
+\]
+We minimize $C_F$. Convexity means $\diff F(r)\ge0$ at every integer $r\ge1$.
+For a randomized tree we average over independent policy coins.
+The loss on a realized nonempty cell is $F(s)/s$. Thus $F(s)=s\log_2s$ gives
+expected posterior entropy and $F(s)=s^2$ gives expected posterior size. A list of
+$q$ guesses can cover at most $\min(s,q)$ rows at a leaf, so $F(s)=(s-q)_+$ gives
+its optimal miss rate. The certificate reward is a separate objective.
+
+\begin{theorem}[Sharp width for convex posterior costs]\label{thm:convex}
+Fix $k\ge2$, width $m\ge k+1$, budget $k+1$ and convex $F$ with $F(0)=0$. Put $L=2^{m-k-1}$.
+The optimal adaptive cost can differ across two tables satisfying \eqref{eq:match}
+if and only if
+\begin{equation}\label{eq:interior}
+ \diff F(r)>0\quad\text{for some integer } 2\le r\le L-2.
+\end{equation}
+For each such index $r$, a pair with $N=2^{k+1}r$ rows attains, simultaneously
+for all convex $F$ with $F(0)=0$,
+\begin{equation}\label{eq:curvature}
+ C^{\ad}_{F,A}=\frac{F(r)}r,\qquad
+ C^{\ad}_{F,B}=C^{\fix}_{F,A}=C^{\fix}_{F,B}
+    =\frac{F(r)}r+\frac{\diff F(r)}{4r}.
+\end{equation}
+Only one column changes. Either version makes a strict refinement and resolves all
+previous ties. If there is no interior curvature, the equality of adaptive values
+holds even with any common first choice forced, without matching the larger profiles.
+\end{theorem}
+
+\noindent
+Write $r_*$ for the first strictly positive second difference at an index at least two, if one exists.
+The minimum width is $k+1+\lceil\log_2(r_*+2)\rceil$. Across unrestricted finite widths,
+the optimal adaptive cost is determined precisely for functions affine on the
+positive integers. In particular, optimal single-guess success agrees between arms
+at this horizon. Both arms can still benefit equally from adaptation.
+For lists of length $q\ge2$, choosing $r=q$ gives an adaptive difference of $1/(4q)$.
+The same pair witnesses an expected survivor-count difference of $1/(2q)$.
+At $r=2$ the information gain differs by $\tfrac18\log_2(27/16)$ bits for every $k$.
+
+\paragraph{Two invisible endpoints.}
+It suffices to use all $k+1$ purchases. Splitting cannot increase a convex cost with
+$F(0)=0$. Complete early stops with unused tests and fill in impossible branches.
+If $m\le k+1$, read the full menu. Otherwise, fix any common adaptive depth-$k$
+prefix. A leaf of the prefix specifies at most $k$ outcomes. Its size $s$ agrees
+between tables by \eqref{eq:match}. Distinct surviving words have distinct suffixes
+in the remaining cube of size $2L$. Each final child has capacity $L$.
+
+If \eqref{eq:interior} fails, $F$ agrees with a line on $1,\ldots,L-1$.
+At $L=2$ use a supporting line at one. Relative to that line the endpoint costs
+at zero and $L$ have nonnegative surcharges. One test can minimize both the number
+of empty and the number of full children. For $s\le L$, split any two surviving
+suffixes if possible. For $L<s\le2L-2$, split any two \emph{absent} suffixes.
+For $s\in\{2L-1,2L\}$ every test gives the same unordered sizes.
+Thus each prefix has a completion cost depending only on its cell sizes.
+Optimize over prefixes, possibly restricting the first purchase.
+For single guesses this reduces to maximizing $\sum_{\ell}\min(s_\ell,2)$ over
+prefix leaves, since a decoder can guess one row correctly per nonempty final cell.
+
+\subsection{A pair that measures a discrete second difference}
+\label{sec:seed}
+
+Start at $k=2$. Figure~\ref{fig:pair} specifies the base group. For an exact transcription,
+the first entry of each word below belongs to row zero. Each row in this display is a
+\emph{column} of predictions.
+\begin{center}\small
+\begin{tabular}{@{}cl@{\qquad}cl@{\qquad}cl@{}}
+\toprule
+$a$ & \texttt{0101100010110011} & $c$ & \texttt{0000110000001111}
+ & $e_A$ & \texttt{1001100101010101}\\
+$b$ & \texttt{0011010001111111} & $d$ & \texttt{0000001111111111}
+ & $e_B$ & \texttt{0110100101010101}\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use $a,b,c,d$ and exactly one of $e_A,e_B$. The old menu contains four doubletons,
+each resolved by either version of $e$. To prove the full width claim, first take $k=2$ and $m=5+p$, so $L=4\cdot2^p$.
+Give the sixteen words tag $0^p$ and append the $p$ tag bits as ordinary tests.
+We need three starting sizes $r_0$.
+At two, keep just the sixteen words. At three, add the following eight common
+words in order $a,b,c,d,e$ at tag $1^p$.
+\[
+ \texttt{00000}\quad\texttt{01100}\quad\texttt{00011}\quad\texttt{01011}
+ \quad\texttt{10010}\quad\texttt{11010}\quad\texttt{11001}\quad\texttt{10101}.
+\]
+At four, instead add two common words for every triple $(a,b,e)$, one with
+$(c,d)=(0,0)$ at $1^p$ and one with $(c,d)=(1,1)$ at tag $b^p$.
+Each starting design consists of $8r_0$ distinct words. The latter two require $p\ge1$.
+
+When $r=r_0+4w$, add all 32 possible words at each of $w$ unused tags.
+These fit because $r\le L-2$. For the remaining case $r\equiv1\bmod4$,
+construct the pair at $L-r\equiv3\bmod4$ and take the complement of each
+support within the entire $(5+p)$-cube.
+
+\paragraph{Matching.}
+Only the first four original rows change. On them $c=d=0$ and $(a,b,e)$ changes
+from one parity to the other. Any projection omitting one of $a,b,e$ agrees even
+with word labels. On a projection containing all three, only cells with all selected
+tag bits and selected $c,d$ bits zero can differ. For a triple word let $h$ be the
+smaller count in the original two groups and $g$ its count among the eight added
+words for $r_0=3$ at those selected $c,d$ bits. Direct counting gives the following
+multiset of $(h,g)$ on \emph{either} parity of the triple.
+\begin{center}\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Neither & $c=0$ & $d=0$ & $c=d=0$\\
+\midrule
+$(1,1)$ twice & $(0,0)$ once & $(0,0)$ twice & $(0,0)$ three times\\
+$(2,1)$ twice & $(1,1)$ three times & $(0,1),(1,1)$ once each & $(0,1)$ once\\
+\bottomrule
+\end{tabular}
+\end{center}
+The common part of a count is $h$ or $h+g$ depending on the inclusion of the
+eight words. Each arm adds one on a different parity, proving profile equality.
+For $r_0=4$, if no tag bit is measured, the additions are constant over the
+triple, conditioned on the selected $c,d$ bits. With a tag bit measured, the only
+possible addition to affected cells is for $b=0$ with neither $c$ nor $d$ measured.
+At all four such triples $h=1$, twice on each parity. The profiles again match.
+
+A full tag contributes a constant across any projected ordinary word within a
+given projected tag pattern. Complementation replaces each count $x$ on $J$
+by $2^{m-|J|}-x$, including zeros. Both operations preserve all required matches.
+In particular, align the rows by the old projection omitting $e$, which agrees
+with labels. There are old ties in each starting design. In the complement case
+at least 24 words remain at $1^p$ with only sixteen possible old responses there.
+
+\paragraph{Optimal trees.}
+In A, measuring $a,e$ then $c$ on agreement or $b$ otherwise gives eight cells
+of size $r$, attaining the convex lower bound. In either arm the fixed batch $a,b,e$
+gives two cells of size $r-1$, four of size $r$ and two of size $r+1$.
+These assertions follow directly on the starting designs. Full tags add four words
+per leaf, and complementation sends each leaf size $s$ to $L-s$.
+
+In B every complete depth-three tree has total positive deviation
+$D=\sum_\ell(s_\ell-r)_+\ge2$. The table below lists the counts of ones on
+$(b,c,d,\text{any tag bit})$ in the starting designs.
+\begin{center}\small
+\begin{tabular}{@{}rlll@{}}
+\toprule
+$r_0$ & Root & Either answer to $a$ or $e$ & Given $a,e$ with $a\ne e$\\
+\midrule
+2 & $(10,6,10,0)$ & $(5,3,5,0)$ & $(3,1,3,0)$\\
+3 & $(14,8,14,8)$ & $(7,4,7,4)$ & $(4,1,5,2)$\\
+4 & $(18,14,18,12)$ & $(9,7,9,6)$ & $(5,3,5,3)$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Full tags leave deviations from a balanced count unchanged for $b,c,d$.
+For tag tests they shift them by multiples of $16,8,4$ respectively, so none
+becomes balanced. Only $a,e$ are balanced at the root. Any other first test has
+a side with at least $4r+2$ rows and just four leaves. Starting with $a$ or $e$,
+both sides have $4r$ rows. Only the other of $a,e$ splits each evenly. Then in each
+side one cell has $a\ne e$ and cannot split evenly. Each side contributes at least
+one positive deviation. Complementation preserves the bound because each leaf
+deviation changes sign and total excess equals total deficit.
+
+Each unit above $r$ costs at least $F(r+1)-F(r)$. Each unit below saves at
+most $F(r)-F(r-1)$. The sum is therefore at least $8F(r)+2\diff F(r)$ in B.
+The displayed fixed batch attains this bound. Both fixed optima agree by matching.
+
+\subsection{Raising the order without shrinking the separation}
+
+\begin{lemma}[Parity lift]\label{lem:lift}
+Given a matched pair at order $k_0$ with distinct rows, suppose the two menus agree
+on every column except $e$ after row alignment. Form the product with $d$ independent fair bits $z_1,\ldots,z_d$. Allow each bit as a test and
+replace $e$ by $e\oplus z_1\oplus\cdots\oplus z_d$. The lifted tables match at
+order $k_0+d$. For a seed budget $b$ and lifted budget $b+d$, the optimal fixed and
+adaptive costs per row are preserved for each convex $F$. So are the optimal fixed
+and adaptive probabilities of singleton certification.
+\end{lemma}
+
+\begin{proof}
+Call the bit tests and the masked test the $d+1$ shares. Any proper subset of shares
+is uniform independent of the seed row. Its joint counts with any ordinary tests
+therefore agree, since the ordinary subtable is identical. All shares together amount to $(z,e)$ by
+a bijection. A subset containing every share and at most $k_0+d$ tests contains
+at most $k_0-1$ ordinary tests. Its labeled law agrees. On larger subsets containing
+all shares, the corresponding seed profile repeats $2^d$ times.
+
+Reading $z$ first and simulating a seed tree gives achievability. Conversely, complete a
+deterministic lifted tree to its budget using distinct tests on each path. Generate the first
+$d$ requested shares from a tape of independent fair bits, in request order. Ordinary
+tests require a paid seed query. The final share, if requested, costs one seed query
+to $e$, after which its value follows from parity. Stop the simulation immediately
+after $b$ paid queries. With $j$ tape bits unused and $s$ compatible seed rows, the
+prefix has $s2^j$ lifted rows. Each seed row has exactly $2^j$ extensions. There
+are only $j$ remaining steps, hence at most $2^j$ leaves. By convexity their cost
+is at least $2^j F(s)$. This is exactly the prefix contribution summed over its
+$2^j$ compatible complete tapes. Each complete tape induces a legal seed tree.
+Summing proves the convex bound. We use $b\ge1$ within the menu width. The same
+argument with an empty prefix gives the zero-budget case.
+
+For certification, a successful path needs at least $d$ distinct shares, even given the
+seed row. Simulate through the first $d$ shares for free and truncate only if another
+paid choice would exceed $b$. No successful path is lost. A successful simulated path
+determines its seed row, since any seed row consistent with the paid answers extends
+to a lifted row. Averaging over tapes proves the bound. For fixed batches use a fixed
+order throughout, so the charged seed subset is independent of the tape. Randomization
+is handled by conditioning on the policy's coins.
+\end{proof}
+
+\noindent
+Applying Lemma~\ref{lem:lift} with $d=k-2$ proves \eqref{eq:curvature}.
+Since both $k$ and $m$ increase by $d$, $L$ is unchanged. This completes
+the proof of Theorem~\ref{thm:convex}.
+
+\subsection{Sharp width, proof reward and a decision loss}
+
+\begin{proposition}[Few remaining tests]\label{prop:width}
+At $m\le k+2$ and budget $k+1$, the labeled counts through order $k$ determine
+both optimal certification and every optimal convex cost, including after forcing
+any first probe. At $m=k+3$ only size-four or size-five cells of a depth-$k$ prefix can
+change its best final certification count.
+\end{proposition}
+
+\begin{proof}
+If the entire menu is affordable the statement is immediate. At $m=k+2$
+fix an adaptive depth-$k$ prefix. A cell of size $s$ has distinct suffixes on its two
+remaining bits. The best number certified with one more test is
+$\min(s,4-s)$ for $s=0,\ldots,4$. A pair separates, three words split one
+against two, and four words split evenly. These are also the most balanced possible
+splits, hence optimal for a convex sum. The prefix score depends only on its cell
+sizes. Optimize over prefixes, possibly subject to a prescribed first action.
+
+At $m=k+3$ there are three remaining bits. For at most three words one
+can split any nonsingleton set and the best count is fixed. For at least six
+words neither side can be a singleton, since its opposite side holds at most four.
+\end{proof}
+
+\begin{theorem}[Certificate separation]\label{thm:cert}
+For every $k\ge2$, $k+3$ tests suffice for a matched pair in which adaptation improves
+certification in only one arm. That many tests are necessary for any adaptive noiseless certification
+difference at budget $k+1$. There also exist matched pairs at this width on which
+the best rule seeing the restricted summaries below has mean regret exactly $1/14$.
+\end{theorem}
+
+\begin{proof}
+Take $r=2$ in the construction. The fixed optimum is $3/16$. With the first probe
+forced in order $a,b,c,d,e$, optimal numbers of certified rows are
+$(4,3,2,3,4)$ in A and $(3,3,2,3,3)$ in B. Appendix~\ref{app:finite} verifies the
+values by final splits. Lemma~\ref{lem:lift} preserves them as fractions when
+the budget increases. Proposition~\ref{prop:width} gives minimality.
+
+For the decision claim use a different fourteen-row pair specified in
+Appendix~\ref{app:finite}. Its forced counts are $(5,4,4,4,3)$ and $(3,4,4,4,5)$.
+In general, writing $Q_i(j)$ for such a count and $V_i=\max_j Q_i(j)$, the
+loss from a common initial distribution followed by unrestricted optimal continuation,
+averaged over equally likely arms, is at least
+the expression in~\eqref{eq:shared}.
+The bound is attained by a maximizing common action, since the average is linear in
+the common probabilities. Here it is $(10-8)/28=1/14$.
+
+For the lift, the \emph{same} rule starts each episode. It may know the initial labeled
+laws through order $k$, the common target partition, and at every \emph{realized} history
+all conditional batch profiles and the labeled conditional laws of singles and pairs.
+It has no arm label, survivor identities, row predictions or access to conditional
+summaries on hypothetical branches. Before the first paid seed query only a proper
+subset of shares can have been seen. Conditioning on them leaves another parity lift
+with fewer free bits and a known parity offset. All supplied summaries still match.
+Couple the free answers and the rule's random coins. The rule must select the same
+first paid seed action in both worlds. An early stop cannot earn a certificate.
+Even revealing the entire table immediately \emph{after} that choice cannot remove
+the lower bound, by the simulation in Lemma~\ref{lem:lift}. Conversely, ask the
+auxiliary bits first, remove their parity, then choose a maximizing common seed root.
+At most two paid choices remain. The conditional pair counts determine which of
+the remaining depth-two trees certifies the most rows. This attains the bound.
+\end{proof}
+
+\paragraph{Scope of the restriction.}
+The lower bound concerns planning from summaries. Terminal row decoding may be supplied
+after the tree has been chosen. At higher orders the literal optimal root sets can intersect,
+since free shares can be bought first. The irreversible choice in the proof is the first
+\emph{paid seed} query. A controller with public row predictions, as in our benchmark,
+can inspect both hypothetical branches. It lies outside the restriction. In particular,
+a restricted scorer that is unable to switch roots on its own can still be part of a
+planner that does so.
+
+\paragraph{Minimum row counts.}
+Profile matching gives an additional restriction beyond the usual $2^k$ lower bound
+on the uncanceled volume of a trade \citep{ghorbani2020trades}. A certificate value
+difference or disjoint optimal certification roots requires even $N\ge2^k+6$
+(Appendix~\ref{app:rows}). A ten-row pair attains this bound for a value difference at
+order two. Exhaustive and independently implemented enumerations quantify smaller-case
+extrema in Table~\ref{tab:extrema}.
+
+\subsection{How much can the very first purchase matter?}
+\label{sec:first}
+
+Let $R$ be the quantity in~\eqref{eq:shared}. Two menus can have the same
+optimal value and still require different first purchases. The loss from
+sharing this one decision has a different scale from the $1/14$ result.
+
+\begin{theorem}[A common opening]\label{thm:opening}
+Under~\eqref{eq:match} with $k\ge 2$, $m=k+3$ and budget $q=k+1$,
+the maximum $R$ over pairs of distinct-word tables satisfies
+\[
+ \frac{1}{44k}\ \le\ \max R\ \le\ \frac{2}{k+3}.
+\]
+The lower bound holds with just one changed test. In each arm that
+test splits all old ties, the optimal adaptive scores agree, and there is
+a unique optimal opening. These openings differ. Both arms have a strict
+adaptive advantage over every fixed batch.
+\end{theorem}
+
+\begin{proof}
+Pad an optimal adaptive tree with unused measurements to depth $q$.
+To force purchase $j$ first, buy it, follow the old tree using its answer
+for free when needed, and truncate at the budget. Every formerly successful
+row on which $j$ was used still succeeds. Each successful row can thus be
+lost for at most $m-q$ choices of $j$. Averaging over a common uniform
+opening gives
+\[
+ R \le \frac{m-q}{m}\frac{V_A+V_B}{2N} \le \frac{m-q}{m}.
+\]
+This needs no matching. For a lower bound one must simultaneously obstruct
+\emph{all} possible alternative openings. Appendix~\ref{app:opening}
+packs local examples into a parity construction. Additional pairs of rows
+penalize every otherwise competitive coordinate through a loss of matchings
+on disjoint four-vertex paths. For $k\ge7$ the construction gives
+\[
+ R=\frac{1}{20\cdot 2^{\lceil\log_2 k\rceil}+4k+8}.
+\]
+The appendix includes direct witnesses for $2\le k\le6$.
+\end{proof}

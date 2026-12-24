@@ -1,0 +1,3 @@
+# Preserve upstream line endings and publication notices byte for byte.
+*.v -text whitespace=-trailing-space,-space-before-tab
+LICENSE.md -text whitespace=-trailing-space,-space-before-tab

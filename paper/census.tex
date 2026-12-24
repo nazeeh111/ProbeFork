@@ -1,0 +1,73 @@
+\subsection{An exhaustive test of what the selector can see}
+\label{sec:census}
+
+We now replace the sampled pairs by a population satisfying
+\emph{all} the matching conditions of~\eqref{eq:match}. This changes
+the population considerably. Among 19,590,876 ordered support pairs in
+the five-test enumeration of Appendix~\ref{app:rows}, exactly 356,352
+have disjoint optimal openings for three purchases. We used every such
+pair. Give each pair equal mass, randomize arm and truth uniformly, and
+average over all $5!$ common test orderings. This is a finite population,
+including previously inspected examples, with 12, 14, 16, 18 or 20
+distinct complete words per arm. No pair preserves every named fixed
+success. There is no apparatus sampling error
+for this particular estimand.
+
+\paragraph{A limit on the inputs.}
+Consider the best rule allowed to inspect the \emph{whole array} of
+34-dimensional test features before choosing its opening. Give it optimal
+continuation from the public table afterward. The first choice can
+certify at most $25.115\pct$ this way, compared with $25.235\pct$ with
+the complete table from the start. Even an unlimited classifier cannot
+recover all distinctions. A twelve-row example in Appendix~\ref{app:feature}
+even retains this ambiguity after lifting to arbitrary order. A separate score function applied to each
+test has a slightly lower ceiling of $25.084\pct$. The restricted
+features give a whole-array ceiling of $21.820\pct$. These are exact
+weighted optimizations, rounded for display (Appendix~\ref{app:census}).
+The ceilings for pointwise scorers and the terminal guarantee below
+arose during review of the census.
+
+\paragraph{A limit on the trained rule.}
+With the full features and ideal continuation, the paired numerical
+selector achieved just $19.94\pct$, below even a uniformly random
+opening ($20.40\pct$). Most of its shortfall from $25.235\pct$ thus
+remains after accounting for the limits above. Its own continuations
+further reduced success to $17.80\pct$. Rollout with this same
+base certified $22.71\pct$. It exceeded the $21.91\pct$ common-opening
+reference in nine of twelve seed averages. A grid learned from scratch
+gave $23.09\pct$ with rollout (Table~\ref{tab:census}).
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{All five-test disagreements.} Percentages after direct
+selection and one-step rollout with the indicated base. First gives
+the score with optimal continuation from the chosen first purchase.
+Final gives deployed certification. Both measures use the same priority
+order at every tie. Switch counts pairs with different starts.}
+\label{tab:census}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{Direct} & \multicolumn{3}{c}{With rollout}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Base & First & Final & Switch & First & Final & Switch\\
+\midrule
+\readrows{generated/census}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Why the last two decisions are exact.}
+For all 60 trained selectors in Table~\ref{tab:census}, the two rollout
+scores agree exactly. This has a stronger explanation. After two distinct readings in a three-purchase run on any
+set of distinct five-bit words at the five tested sizes, all 60
+maximize the attainable singleton count on the remaining purchase
+under the archived score convention. Only three of twelve initializations pass this test.
+With two steps left, simulating any of the trained selectors for one
+step therefore prices every candidate action exactly. The same guarantee
+does not cover the opening decision, other widths or budgets or duplicate
+response words. The proof checks 50 distinct inputs after reduction to
+a three-bit cube. Appendix~\ref{app:suffix} tests this property at
+wider menus and with repeated words. On the main optical panels a
+count-optimal last step added 1,761 certificates while losing 783
+individual identifications.

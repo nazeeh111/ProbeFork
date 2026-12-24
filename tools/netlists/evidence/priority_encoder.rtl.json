@@ -1,0 +1,32 @@
+{
+  "healthy_bits": 1376256,
+  "injected_bits": 90636,
+  "injected_words": 4316,
+  "module": "priority_encoder",
+  "named_faults": 82,
+  "nominal_classes": 76,
+  "nominal_inputs": 65536,
+  "panel_bits": 20992,
+  "source_sha256": "df28220d95b47df349a72803a9751aad331eb8e1435416e8686d00572a974dd5",
+  "stream_sha256": "403b0efb5baa8bfa9e178c733ba4fe696980270fbfbed6c2c50492232161a847",
+  "testbench_sha256": "9fb2f118ff8502ffff5094793cd6e3e09156fe9951442cdfb8844d073a869727",
+  "witnesses": [
+    1,
+    0,
+    2,
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256,
+    512,
+    1024,
+    2048,
+    4096,
+    8192,
+    16384,
+    32768
+  ]
+}

@@ -1,0 +1,146 @@
+{
+  "alias_checks": [
+    {
+      "blocks": 5,
+      "checks": 175,
+      "image": 16,
+      "outputs": 7
+    },
+    {
+      "blocks": 5,
+      "checks": 280,
+      "image": 16,
+      "outputs": 8
+    },
+    {
+      "blocks": 6,
+      "checks": 720,
+      "image": 32,
+      "outputs": 10
+    },
+    {
+      "blocks": 6,
+      "checks": 2730,
+      "image": 32,
+      "outputs": 15
+    },
+    {
+      "blocks": 6,
+      "checks": 3360,
+      "image": 32,
+      "outputs": 16
+    },
+    {
+      "blocks": 7,
+      "checks": 4760,
+      "image": 64,
+      "outputs": 17
+    }
+  ],
+  "base_rows": 160,
+  "base_strategy": [
+    [
+      8,
+      8,
+      12,
+      12
+    ],
+    [
+      0,
+      0,
+      12,
+      12
+    ]
+  ],
+  "corrected_rows": 320,
+  "corrected_scores": [
+    {
+      "forced": [
+        52,
+        48,
+        52,
+        48,
+        48,
+        42,
+        56,
+        34,
+        40,
+        36,
+        44,
+        52,
+        40,
+        44,
+        52,
+        40,
+        56
+      ],
+      "optimum": 56,
+      "strategy": [
+        4,
+        4,
+        12,
+        12
+      ]
+    },
+    {
+      "forced": [
+        52,
+        48,
+        52,
+        48,
+        48,
+        42,
+        56,
+        34,
+        40,
+        36,
+        44,
+        52,
+        40,
+        44,
+        52,
+        40,
+        56
+      ],
+      "optimum": 56,
+      "strategy": [
+        0,
+        0,
+        12,
+        12
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "collisions": 12,
+      "paths": 22,
+      "reversed": 0,
+      "swapped": 0
+    },
+    {
+      "collisions": 12,
+      "paths": 22,
+      "reversed": 1,
+      "swapped": 0
+    },
+    {
+      "collisions": 12,
+      "paths": 22,
+      "reversed": 0,
+      "swapped": 1
+    },
+    {
+      "collisions": 12,
+      "paths": 22,
+      "reversed": 1,
+      "swapped": 1
+    }
+  ],
+  "matches": {
+    "batches_including_e": 65536,
+    "distinct_old_partitions": 28416,
+    "identical_by_row_without_e": 65536
+  },
+  "order": 5
+}

@@ -41,10 +41,10 @@ python3 -I -B -S tools/replicate.py path/to/catalog.jsonl.gz > replica.jsonl
 
 Use `--id` repeatedly to select specific records. Use `--summary-only` to suppress individual results while still solving every selected record and hashing the same output. Optional pins apply once per input, in argument order. The input digest covers the original file bytes including gzip headers. The record count includes unselected IDs. The output digest covers the selected compact JSON lines with sorted keys and a final newline after each record.
 
-The following check uses the original local development archive when available.
+The following check uses the included development archive.
 
 ```sh
-python3 -I -B -S tools/replicate.py work/dev/pilot.jsonl.gz --summary-only \
+python3 -I -B -S tools/replicate.py results/development/pilot.jsonl.gz --summary-only \
   --count 128 \
   --sha256 ff47712dfad15c3d52a68cc8ce1199323db2bbabca44585c10da1f42b0d8f7db \
   --results-sha256 421171ba5ae9bd6fbd975e95c7f87ed50fada7484e3289409c59300a832623c5

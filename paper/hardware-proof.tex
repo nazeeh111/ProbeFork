@@ -1,0 +1,92 @@
+\section{An implementation outside the declared library}
+\label{app:hardware}
+
+The \textsf{verilog-axis} priority encoder has sixteen inputs.
+The four arithmetic modules use two unsigned eight-bit inputs.
+For every implementation, the comparator at each observable output
+is ideal. A stuck driver affects all of its fanout. We enumerate
+faults on 41, 43, 19, 176 and 244 internal signals respectively in
+the encoder, exact and approximate adders, and exact and approximate
+multipliers. Collapsing indistinguishable functions gives 76, 66, 29,
+353 and 414 classes. Pinned source versions, the precise list of
+drivers and full regeneration instructions appear in
+\file{tools/netlists}. The digital checks include Icarus force and
+release simulation and a Yosys equivalence test with all modeled
+drivers cut, comparing both the internal defining equations and the
+external outputs for arbitrary common interventions. The three
+mechanism families use ideal combinational logic throughout. We make
+no claims about fabricated faults, timing or power.
+
+Take distinct detectable function classes uniformly without replacement
+and a representative stuck signal uniformly in each. Reject system
+repeats within a design and collisions of table fingerprints against
+earlier main populations and accepted hardware draws. For ordinary
+tests consider individual outputs on zero, one-hot, all-one and 96
+further sampled inputs. Draw seven distinct cuts after removing
+constants and repeats up to polarity. For matched tests choose twelve
+nonempty output masks, the structured inputs and 32 further random
+stimuli. The seventh measurement uses a common parity mask with
+alternative inputs, including a partition-preserving control.
+The selection follows Section~\ref{sec:generate}. This sampling
+can overrepresent rare output changes.
+A separate scorer recovered the aggregates from 3,420,160 archived
+policy trajectories. Only one of the 320 matched system--budget
+combinations required different optimal opening tests.
+
+\paragraph{Scoring on a subset while requiring wider evidence.}
+Let $I$ be the original sixteen functions and $U$ all distinct
+functions on that implementation. Let $S_L$ denote responses in
+library $L$ consistent with purchased tests and $T_L$ those agreeing
+on the entire installed menu. Then $S_U=T_U$ implies $S_I=T_I$ by
+intersection with $I$. The reverse can fail. In the expanded optimization,
+an entire menu class at a leaf earns its number of rows in $I$.
+All other leaves earn zero. Splits constant on the scored rows must
+remain available because they can remove rivals in $U\setminus I$.
+This is a change to proof obligations for the same evaluated rows.
+No frequency of unknown hardware faults is assumed.
+
+\paragraph{Detecting a specific rival while avoiding false alarms.}
+Write $z$ for the other healthy implementation and $O=U\setminus I$.
+The goal here is to identify $z$ whenever present, with nominal
+certification judged against $I\cup\{z\}$. Let $I_T$ and $O_T$
+consist of the corresponding rows agreeing with $z$ on a test subset
+$T$. Only one path can remain compatible with $z$. A declaration
+of $z$ at the end of that path requires $I_T=\varnothing$ and
+necessarily includes every row in $O_T$. A controller need never
+declare $z$ elsewhere. We allow further purchases after $z$ becomes the
+last live hypothesis. An observation outside all declared possibilities
+may be rejected.
+
+Let $V(S,h)$ denote the ordinary optimal nominal count on the branch
+of survivors $S$ after $z$ is ruled out. Put $V(\varnothing,h)=0$.
+For each prefix set $T$ on the rival path retain the greatest accumulated
+nominal count $F(T)$ from branches that have already diverged. Starting
+at $F(\varnothing)=0$, take the maximum over all possible last tests
+using
+\[
+ F(T\cup\{j\})\ \gets\
+ \max\{F(T\cup\{j\}),\,F(T)+V(I_T\setminus I_{T\cup\{j\}},B-|T|-1)\}.
+\]
+Every earlier test is constant on the newly diverging branch, and the
+remaining response of the special detector there is constant too.
+Induction proves attainability as well as the upper bound. Inspect
+the frontier of $(|O_T|,F(T))$ with $I_T=\varnothing$ and $|T|\le B$.
+In 182 of 1,018 menu--budget cases, a policy attaining optimal nominal
+coverage and always detecting $z$ must falsely declare $z$ for at least
+one omitted function on the single-output instrument.
+
+For the two-pin detector zero false rival declarations are always
+compatible with that same optimal coverage in this study. By exhaustive
+evaluation, the detector returns the nominal bit on all 964 arithmetic
+stuck cases across the four respective devices, and the opposite on
+each designated rival. Take a tree attaining the optimal nominal count.
+Find the first measurement on the rival path after which no declared
+nominal survives. Every remaining nominal must answer that measurement
+oppositely to the rival. At this node substitute the detector, sending
+its nominal answer to the old nominal child and declaring $z$ on its
+other answer. A previous detector purchase on this path would already
+have isolated $z$. Later detector queries on nominal branches have
+known outcomes and can be removed. No other branch needs to declare
+$z$. This preserves all nominal verdicts and the hard budget. It
+protects the one rival declaration. Errors among other nominal labels
+remain possible.

@@ -1,0 +1,5 @@
+{
+  "aperture": {"domain":"optics","mode":"train","kind":"paired","n":16,"m":6,"budget":3,"count":320,"start":94000000},
+  "phase": {"domain":"optics","mode":"mechanism","kind":"paired","n":16,"m":6,"budget":3,"count":160,"start":94100000},
+  "adder": {"domain":"circuit","mode":"structure","kind":"paired","n":16,"m":6,"budget":3,"count":160,"start":94200000}
+}

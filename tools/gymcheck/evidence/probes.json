@@ -1,0 +1,60 @@
+{
+  "optics-clean": {
+    "unresolved": 125,
+    "rejected_reports": 3107,
+    "valid_reports": 331,
+    "separator_checks": 1854,
+    "identified": 81,
+    "impossible": 37,
+    "lucky_rejected": 16,
+    "observations": 96,
+    "unique_public_prefixes": 42
+  },
+  "optics-one-error": {
+    "unresolved": 241,
+    "rejected_reports": 4556,
+    "valid_reports": 484,
+    "separator_checks": 2187,
+    "separator_must_be_spent": 31,
+    "identified": 2,
+    "lucky_rejected": 96,
+    "observations": 576,
+    "unique_public_prefixes": 63
+  },
+  "mux-clean": {
+    "unresolved": 333,
+    "rejected_reports": 8935,
+    "valid_reports": 935,
+    "separator_checks": 7748,
+    "identified": 257,
+    "impossible": 751,
+    "ambiguous": 6,
+    "lucky_rejected": 12,
+    "observations": 120,
+    "unique_public_prefixes": 64
+  },
+  "mux-one-error": {
+    "unresolved": 817,
+    "rejected_reports": 16477,
+    "valid_reports": 1742,
+    "separator_checks": 11895,
+    "identified": 88,
+    "impossible": 432,
+    "ambiguous": 10,
+    "separator_must_be_spent": 15,
+    "lucky_rejected": 120,
+    "observations": 1200,
+    "unique_public_prefixes": 303
+  },
+  "protocol_denied": 30,
+  "gym": {
+    "masks_and_steps": 808,
+    "legitimate": 144,
+    "illegal": 54,
+    "repeated": 6,
+    "unsupported_positive": 8,
+    "honest_unresolved": 4,
+    "forged_unresolved": 4,
+    "shaped_versus_original": 3
+  }
+}

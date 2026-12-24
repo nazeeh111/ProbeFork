@@ -1,0 +1,176 @@
+{
+  "cohorts": {
+    "adder": {
+      "after": 1899,
+      "banks": 128,
+      "before": 1726,
+      "bits": 55296,
+      "matched": 128,
+      "panels": 512,
+      "sha256": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+      "skipped": 0,
+      "systems": 128
+    },
+    "circuit": {
+      "after": 2315,
+      "banks": 168,
+      "before": 2112,
+      "bits": 69120,
+      "matched": 160,
+      "panels": 640,
+      "sha256": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+      "skipped": 0,
+      "systems": 160
+    },
+    "homometry": {
+      "after": 1557,
+      "banks": 176,
+      "before": 1369,
+      "bits": 55296,
+      "matched": 128,
+      "panels": 512,
+      "sha256": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+      "skipped": 0,
+      "systems": 128
+    },
+    "matched": {
+      "after": 22443,
+      "banks": 1589,
+      "before": 20392,
+      "bits": 663552,
+      "matched": 1536,
+      "panels": 6144,
+      "sha256": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+      "skipped": 0,
+      "systems": 1536
+    },
+    "optics": {
+      "after": 3944,
+      "banks": 456,
+      "before": 3422,
+      "bits": 138240,
+      "matched": 320,
+      "panels": 1280,
+      "sha256": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+      "skipped": 0,
+      "systems": 320
+    },
+    "phase": {
+      "after": 1542,
+      "banks": 179,
+      "before": 1342,
+      "bits": 55296,
+      "matched": 128,
+      "panels": 512,
+      "sha256": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+      "skipped": 0,
+      "systems": 128
+    },
+    "raw-circuit": {
+      "bits": 21504,
+      "panels": 192,
+      "sha256": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+      "skipped": 0,
+      "systems": 192
+    },
+    "raw-optics": {
+      "bits": 28672,
+      "panels": 256,
+      "sha256": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+      "skipped": 0,
+      "systems": 256
+    },
+    "repoptics": {
+      "after": 2360,
+      "banks": 291,
+      "before": 2062,
+      "bits": 82944,
+      "matched": 192,
+      "panels": 768,
+      "sha256": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+      "skipped": 0,
+      "systems": 192
+    },
+    "reptrain": {
+      "after": 22473,
+      "banks": 1628,
+      "before": 20448,
+      "bits": 663552,
+      "matched": 1536,
+      "panels": 6144,
+      "sha256": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+      "skipped": 0,
+      "systems": 1536
+    },
+    "rewire": {
+      "after": 1687,
+      "banks": 137,
+      "before": 1537,
+      "bits": 55296,
+      "matched": 128,
+      "panels": 512,
+      "sha256": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+      "skipped": 0,
+      "systems": 128
+    },
+    "stress-circuit": {
+      "after": 1843,
+      "banks": 656,
+      "before": 1688,
+      "bits": 55296,
+      "matched": 14182,
+      "panels": 512,
+      "sha256": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+      "skipped": 0,
+      "systems": 128
+    },
+    "stress-optics": {
+      "after": 1148,
+      "banks": 4744,
+      "before": 964,
+      "bits": 39680,
+      "matched": 18679,
+      "panels": 320,
+      "sha256": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+      "skipped": 0,
+      "systems": 80
+    },
+    "unconditioned": {
+      "bits": 344064,
+      "panels": 3072,
+      "sha256": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+      "skipped": 0,
+      "systems": 3072
+    },
+    "validation": {
+      "after": 1887,
+      "banks": 135,
+      "before": 1723,
+      "bits": 55296,
+      "matched": 128,
+      "panels": 512,
+      "sha256": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+      "skipped": 0,
+      "systems": 128
+    },
+    "wide": {
+      "after": 1986,
+      "banks": 97,
+      "before": 1861,
+      "bits": 82368,
+      "matched": 96,
+      "panels": 384,
+      "sha256": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+      "skipped": 0,
+      "systems": 96
+    }
+  },
+  "cross_study_collisions": [],
+  "totals": {
+    "bits": 2465472,
+    "panels": 22272,
+    "systems": 8208,
+    "unique_invariants": 22225,
+    "unique_systems": 8208
+  }
+}

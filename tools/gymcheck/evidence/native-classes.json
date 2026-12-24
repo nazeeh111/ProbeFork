@@ -1,0 +1,22 @@
+{
+  "serial/A": {
+    "raw": 5184,
+    "classes": 1927,
+    "steps": 16552
+  },
+  "serial/B": {
+    "raw": 5184,
+    "classes": 1952,
+    "steps": 16782
+  },
+  "switching/A": {
+    "raw": 5184,
+    "classes": 2161,
+    "steps": 18648
+  },
+  "switching/B": {
+    "raw": 5184,
+    "classes": 2101,
+    "steps": 18109
+  }
+}

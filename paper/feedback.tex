@@ -1,0 +1,378 @@
+\subsection{The value of a single forecast on the target}
+\label{app:feedback}
+
+Consider only the target, with no preliminary specimens.
+The setting is a fair hidden bit. Both response tables are
+public and each has $N$ distinct complete words with a uniform
+prior. A trusted reader knows the setting. At the controller's
+stop or deadline it checks whether the readings identify one
+name in the actual table. The reader gives no earlier signals.
+This isolates selection from the separate problem of issuing
+a certificate valid under both models.
+
+The distinction between prediction and observation matters
+here. Predictive state representations use action-conditional
+forecasts to represent what an agent knows
+\citep{littman2001psr}. An expert may have information a
+trainee lacks \citep{warrington2021asymmetric,cai2024privileged}.
+Our intervention changes what is available during deployment.
+Raw control sees the purchased indices and bits. Forecast
+control also receives, at every actual history, the two
+answer counts for each unused test, calculated under the
+\emph{true setting}. Averaging over the agent's uncertainty
+about that setting would supply no new information.
+Known control gets the setting before acting.
+
+\begin{proposition}[A disclosure at the deadline]\label{prop:feedback}
+Suppose the labeled counts match through order $k$ and the
+budget is $k+1$. One bit immediately before the final choice
+suffices to reproduce the optimal forecast count and its
+minimum measurement cost. The bit says whether a particular
+test, chosen using only public information, can isolate
+at least one survivor.
+
+Suppose instead that, after $k$ purchases, the controller
+receives a finite signal independent of the target conditional
+on the setting and the history. Whenever the two settings
+need incompatible final tests, let the signal laws have
+total variation $\lambda$ between them. Then the optimal
+expected number of successes out of $2N$ is
+\[
+             W(\lambda)=\max_T (R_T+\lambda D_T).
+\]
+Here $T$ ranges over common adaptive prefixes of depth $k$.
+$R_T$ is the best raw count with that prefix, and $D_T$ the
+extra successes obtained if the setting is revealed just
+before the last choice. In particular $W(0)$ and $W(1)$ are
+the raw and forecast optima.
+\end{proposition}
+
+\begin{proof}
+There is nothing to prove if all tests fit in $k$ purchases.
+Otherwise pad early stops for the count calculation. Each
+forecast at depth $d<k$ involves at most $k$ readings, so
+a raw policy can reproduce it. At depth $k$ the two
+compatible sets have equal size $n$ at each history, and
+the posterior on settings is still fair. These facts hold
+for adaptive choices since the path fixes a labeled batch.
+
+If $n\le1$ stop. For $n\ge2$ call a test productive when
+it isolates a survivor. Every productive test earns exactly
+$d_n=2$ successes at $n=2$ and $d_n=1$ otherwise.
+Each of the two sets of productive tests is computable from
+the history and the corresponding public table. If both
+sets are empty, stop. If they intersect, take any common
+member. In the remaining cases ask about a member of the
+first nonempty set. A yes certifies that it is productive.
+A no reveals the opposite setting. This matches the best
+count and stops precisely when no purchase can help.
+No earlier choice or stop in a forecast policy needs this
+bit. The same reasoning therefore preserves minimum cost.
+
+A signal affects the optimal count only if both sets are
+nonempty and disjoint. In that case the final choice amounts
+to guessing the setting. If the two conditional laws are
+$p,q$, the optimal pooled count is
+$d_n\sum_z\max(p_z,q_z)=d_n(1+\lambda)$.
+The raw and revealed counts are $d_n$ and $2d_n$.
+Sum over the leaves and optimize the prefix. The result is
+nondecreasing, convex and piecewise linear. In particular it
+can lie strictly below the line joining the endpoint optima.
+\end{proof}
+
+\paragraph{Two ways to corrupt the bit.}
+Flip the bit independently with probability $(1-\lambda)/2$
+or erase it with probability $1-\lambda$. At a conflict
+the two laws have total variation $\lambda$ in both models.
+Their success optima coincide. Their costs may differ.
+If just one setting allows a productive final choice, a
+partly reliable unerased bit with full support cannot justify
+giving up under a count-first objective. An erasure channel
+can sometimes establish that the purchase is useless.
+
+\begin{theorem}[Sharp value of a forecast]\label{thm:forecast}
+Suppose one test changes and every fixed diagnosis agrees
+by name. Write $F$ for the number of names whose reading
+changes. At any budget the gain in success probability
+from forecasts over raw control is at most $F/(2N)$.
+More precisely, writing $a,b$ for the two separate optimal
+counts, the gain even from knowing the setting is at most
+$(F-|a-b|)/(2N)$.
+At budget $k+1$, even with all fixed profiles and the labeled
+laws through order $k$ matched, the gain can equal $1/2$.
+If we require that no permutation and independent polarity
+flips of the tests can match the full response multisets,
+the supremum over growing $k$ is still $1/2$, already at
+width $k+4$, with no finite attainment.
+\end{theorem}
+
+\begin{proof}
+Let $a,b$ be the optimal counts on the separate arms and let
+$a_0,b_0$ count their successes on unchanged names, using
+one selected optimal policy per arm. Deploy the first policy
+blindly on both. Its $a_0$ unchanged successes follow the
+same paths on the second arm, and the named match preserves
+their certificates. Interchange the roles of the arms.
+The pooled raw optimum is at least
+$\max(a+a_0,b+b_0)\ge2\max(a,b)-F$. Knowledge of the
+setting gives $a+b$, proving the claim. Equality in the
+probability bound of one half requires all names to change,
+a global polarity flip.
+
+Without agreement by name the same argument gives $2F$ in
+place of $F$. A moved row can remove its old success and
+destroy a singleton at its destination. This factor is
+necessary even with all fixed profiles matched. In the core
+construction below reverse $e$ on $u=1$ only. This exchanges
+two row names on B at each $u=0$ site compared with the
+global reversal, preserving all four optimal counts with a
+trusted reader. Now exactly half the readings change.
+The named match fails already on the four-name seed.
+
+For sharpness take $k\ge3$, $L=2^{k-1}$, a context
+$c\in\{0,1\}^{k-1}$ and two bits $p,u$. Include all
+$4L$ choices. Ordinary readings are the bits of $c$ and
+\[
+          x=(1-p)u,\qquad y=pu.
+\]
+The last detector gives $e_A=p\oplus\operatorname{parity}(c)$
+or $e_B=1-e_A$. Both full words are injective in the name.
+The two menus preserve every fixed profile and diagnosis.
+A batch with unequal labeled counts must include $e$, every
+context bit and at least one of $x,y$, by cancellation over
+omitted bits. Read $c,e$. The forecast says whether $x$ or
+$y$ separates the last two names. Thus every case succeeds.
+
+For the converse fix $c$ and the displayed value of $e$
+whether or not bought. Across the two settings the four
+choices of $p,u$ occur once each. Follow the raw policy on
+$x=y=0$. If it omits one of $x,y$, the value of $p$ selecting
+that test gives identical transcripts for both values of
+$u$, so both fail. If both tests are bought, a context bit
+or $e$ is missing. Neither $u=0$ case can be certified.
+If $e$ is missing change $p$, and if a context bit is missing
+change both that bit and $p$. These alternatives preserve
+the readings in the same setting. Thus at most two of four
+cases succeed. Buying $c,x,y$ certifies exactly the cases
+with $u=1$. The prefix $c,e$ also reaches the raw bound,
+so here $W(\lambda)=4L(1+\lambda)$.
+
+\paragraph{Breaking the global relabeling.}
+Append two ordinary bits $z,w$ set to zero on the core.
+Use the following eight additional names, with $c$ written
+in binary, least significant bit first. A doubleton has one
+name at each $e_A$ reading. Reverse its two bits on B only
+when marked changed.
+\begin{center}
+\begin{tabular}{ccl}
+\toprule
+$c$ & $(x,y,z,w)$ & Assignment\\
+\midrule
+$0,1$ & $(0,0,1,0)$ & Unchanged doubleton at each context\\
+$0,1$ & $(0,0,1,1)$ & Unchanged singleton with $e=0$ at each context\\
+$2$ & $(1,0,1,0)$ & Changed doubleton\\
+\bottomrule
+\end{tabular}
+\end{center}
+Only the original changed singletons can contribute to a
+labeled discrepancy, so the order-$k$ match survives.
+For the named match, the ordinary interval from a core site
+to an unchanged site contains the core doubleton with
+$x=y=0$ at the first context. The interval from any changed
+site to an unchanged singleton also contains the unchanged
+doubleton at the singleton's context. This proves the mixed-cell
+criterion of Appendix~\ref{app:named-proof}.
+
+At any discrepant batch all context bits are present. If a
+flag $z$ or $w$ is bought, the two kinds of singletons have
+disjoint ordinary projections. Interchanging $e$ counts in the
+changed cells preserves profiles. With neither flag, the counts
+at contexts zero and one exchange between A and B because
+the core parity reverses and the extra names there agree
+across contexts. In all other contexts the occupied cells
+are unchanged up to complementation. This proves the profiles.
+
+Write $N=4L+8$. The one-counts are $2L+3,2L+2$ on the first
+two context bits, $2L$ on the others, $L+2,L,8,2$ on $x,y,z,w$,
+and $2L+3$ on $e$. All are below $N/2$ and $x$ has a unique
+count. No polarity flip is possible and $x$ must be fixed.
+But the word whose only one is $x$ occurs solely on A.
+
+On restricting a raw tree to the core, the two flags are
+constant and each retained success stays correct. Raw control
+therefore gets at most $4L+16$ successes in the enlarged
+problem. The original forecast strategy still succeeds
+at all but three contexts. Taking $L$ to infinity gives
+the strict-family supremum. The width is minimal under
+the no-relabeling condition, by the ordinary-site argument
+in Appendix~\ref{app:named-proof}.
+\end{proof}
+
+\subsubsection{How reliability changes the optimal prefix}
+\label{app:response-curve}
+
+In the eight-extra-name family, for all $k\ge5$ the exact
+curve is
+\[
+  W(\lambda)=\max_{(r,s)\in\mathcal H_N} (r+\lambda s),
+\]
+where
+\[
+ \mathcal H_N=\{(N+8,N-56),(N+6,N-44),
+              (N+2,N-28),(N,N-22)\}.
+\]
+The successive changes in slope are at $1/6,1/4,1/3$.
+The raw optimum $N+8$ and the forecast optimum $2N-22$
+give the gap $1/2-15/N$. The latter is also the known optimum.
+The two separate settings each permit $N-11$ successes.
+For $k=6$, forecasts certify 250 of 272 arm--name pairs
+versus 144 from raw observations. A signal of strength
+one quarter gives 165, below the endpoint interpolation
+of 170.5. No single prefix tree is optimal for all strengths.
+
+\paragraph{Finite certificate and reduction.}
+For a reproducible calculation, keep both sets of surviving
+names. With one purchase left, enumerate the productive tests
+in each table. Store $(r,s)$ with $r$ the best pooled count
+over common choices including stopping and $s$ the difference
+between the sum of the two separate optima and $r$. With more
+purchases, for each possible measurement add every pair of
+child vectors, one per outcome, and take the union over
+measurements. Discard lines that are never maximal on a
+nonempty open interval in $[0,1]$. This preserves the value
+everywhere by continuity. The operation for a fixed measurement
+is valid because the maximum of sums over independent child
+choices is the sum of maxima. A common singleton needs only
+$(2,0)$. Here the singletons may have different names.
+A constant test can be skipped. If a prefix spends a
+measurement on one, the remaining informative constraints
+before the final decision number at most $k-1$, so no
+last-test forecasts can differ. Skipping that measurement
+and ignoring any additional information cannot lower the score.
+
+For $k=3,4$ the nonredundant lists ordered by slope are
+$(24,2)$ and $(44,4),(42,12),(40,18)$. At $k=5,6$
+this calculation in \file{probefork/signal.py} gives
+$\mathcal H_{72},\mathcal H_{136}$, respectively.
+Ordinary optimization without the hidden setting gives
+$13,29,61,125$ per arm for $k=3,4,5,6$.
+
+For $k>6$ take the $k-3$ context bits outside the first
+two as tags. Permuting them preserves both laws.
+Apply the argument of Proposition~\ref{prop:common-prefix}
+to front-load $k-6$ tags. There is a timing point here.
+With a signal only the last purchase may depend on anything
+beyond the raw history. If a padded path still needs a tag
+to complete this common prefix at the last purchase, every
+remaining test is a tag. All are equivalent under either
+arm, so the last test can then be fixed regardless of the
+signal. Otherwise the common prefix was already used before
+disclosure. Relabeling the tags preserves both arms' counts
+and the last conflict. This justifies prepayment without
+any earlier disclosure.
+
+The all-zero prefix leaves the guarded problem of order six.
+Each other prefix leaves the core of that order with two
+constant flags and a known parity correction. Its contribution
+is $128(1+\lambda)$. Thus every additional arm population
+beyond 136 contributes one to both coefficients of every
+line. This proves the formula at all larger orders, and the
+ordinary prefix argument gives the known counts. This
+calculation concerns success. At zero strength, prescribing
+the prefix can increase costs. At \emph{every positive}
+strength the prescription preserves minimum costs as well,
+as we show next.
+
+\paragraph{A discontinuity in expenditure.}
+Write $D=2N(k+1)$ for full expenditure. On the core, the
+minimum cost is $D$ at any positive strength. Indeed fix an
+optimal prefix and examine its affine count as a function
+of $\lambda$. It attains the upper line $N(1+\lambda)$ at
+a positive argument and lies at or below it at both endpoints.
+It must attain perfection at one. In each setting a binary
+tree of depth $k+1$ has just enough slots for its
+$N=2^{k+1}$ names. Every branch must be used at full depth.
+At the final decision both settings can succeed, so no reply
+of positive probability permits skipping the last reading.
+At zero strength the unrestricted minimum is
+$2^k(2k+5)$, by the four-case calculation in
+\file{tools/forecastcheck/COSTS.md}. Thus a gain of
+$\lambda/2$ in probability, however small, costs
+$(2k-1)/4$ more readings per trial. This uses strict
+priority for success. With a penalty exceeding
+$2\lambda/(2k-1)$ per reading the cheaper raw rule
+already beats every count maximizer.
+
+For the guarded family at $k\ge5$ the savings relative
+to full expenditure depend on strength as follows.
+\[
+\begin{array}{c|ccccc}
+\lambda &(0,1/6] &(1/6,1/4] &(1/4,1/3] &(1/3,1)&1\\\hline
+D-\text{minimum cost}&100&44&20&0&2
+\end{array}
+\]
+The finite check at orders five and six minimizes the cost
+on each winning line, including point ties at each boundary.
+For larger orders let $p=k-6$. In a padded virtual tree use
+the seven non-tag tests before further tags whenever padding
+an early stop. Preload $p$ tags as above, in order of request.
+Every nonzero prefix must now attain the core optimum on
+128 names per arm. The normalized tree must therefore be
+perfect at strength one. If any preloaded answer is still
+pending at virtual depth $k$, all seven non-tag tests have
+been used and exactly $p-1$ tags. Supply the same $p-1$
+answers and set the last preloaded tag to one. This gives
+a core tree with a path using both constant flags. Its actual
+last purchase was a virtual pre-message choice independent
+of the signal. A constant purchase, or an impossible branch,
+leaves an empty slot at strength one, a contradiction.
+An early stop missing a compulsory tag would yield such a
+path by the padding order. Hence preloading preserves actual
+stopping depths. All savings come from the order-six guarded
+part. See \file{tools/signalcheck/COSTS.md} for the smaller
+cases and the computation.
+
+\paragraph{Costs can separate equal-strength signals.}
+On Figure~\ref{fig:starts} under a hidden fair setting,
+$W(\lambda)=6$ out of 76 for every $\lambda$. At either
+endpoint the common prefix can earn at most six by the
+incompatible openings, and a raw policy attains six.
+The minimum total measurements among policies attaining six are
+\[
+ \begin{array}{c|cc}
+ &0\le\lambda<1 & \lambda=1\\ \hline
+ \text{flips} &228 &188\\
+ \text{erasures} &228-17\lambda &188 .
+ \end{array}
+\]
+For an interior strength any optimal prefix must attain
+the same primary score at both endpoints, since each line
+is bounded by six at both. Under raw observations every
+such prefix spends the full 228. A flip with full support
+cannot save a purchase at any one-sided productive decision.
+Under erasure, each such decision can save one purchase on
+the unproductive arm whenever the bit arrives.
+The coefficient can be read directly. Enumerate the
+$1+7\cdot7^2=344$ prefixes allowing stops. The sole
+raw-optimal prefix buys 6 then 5 or 3 according to its bit.
+The four cells have sizes $11,9,8,10$ per arm. The outside
+cells share test 1 and the middle two can use test 4 only
+on B, giving $9+8=17$. At $\lambda=1$ an optimal prefix
+buys 4 then 1 or 6 and stops in a size-20 cell on both arms.
+
+More generally use any fixed finite channel with reply laws
+$P$ for yes and $Q$ for no on the nominated question.
+Retain early stops without padding for costs. In addition to
+$\lambda=\tfrac12\sum_z |P(z)-Q(z)|$ only
+$\eta=\sum_{z:P(z)=0}Q(z)$ matters. At a one-sided
+decision, a saving without sacrifice is possible exactly
+when the productive setting is impossible. The expected
+saving in pooled purchases is $n\eta$ there. For every
+prefix attaining $W(\lambda)$ the cost is thus affine
+and nonincreasing in $\eta$. Minimize over such prefixes.
+When $\lambda<1$ the sharp range is $0\le\eta\le\lambda$,
+realized by $P=(1-\lambda,\lambda,0)$ and
+$Q=(1-\eta,0,\eta)$. At one the laws are disjoint and
+$\eta=1$. The flip and erasure results bound all these
+channels at each strength. On the 38-name example the cost
+is $228-17\eta$ below strength one and 188 at one.\par

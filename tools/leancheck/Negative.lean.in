@@ -1,0 +1,37 @@
+import RowsControls
+import RowsChoices
+import RowsOpening
+import RowsRoute
+
+open ProbeFork ProbeFork.Rows
+
+-- False equality at exactly the first nonmatching order.
+example : law (twentyTwo.read true) (List.range 22) [5,0,1] =
+    law (twentyTwo.read false) (List.range 22) [5,0,1] := by decide +kernel
+
+-- The edited reading can evade a check limited to affordable fixed designs.
+example : 12 ∈ flags (Controls.edited.read false) (List.range 22) [5,0,1,3] := by decide +kernel
+
+-- An incorrect sensor price on the nine-row witness.
+example : checkPrice (Swap.nine.read true) Swap.nine.rows Swap.nine.menu 3 0 true
+    (some 0) = true := by decide +kernel
+
+-- A changed denominator in the 22-row adaptive witness.
+example : Meets twentyTwo.pair 2 21 4 3 3 := named22
+
+-- A hypothetical common optimal opening on the 26-row instance.
+example : ∃ q ∈ six, forced (twentySix.read true) (List.range 26) six 2 q = 4 ∧
+    forced (twentySix.read false) (List.range 26) six 2 q = 4 := by decide +kernel
+
+-- A false claim that both base arms have the same number of reachable sets.
+example : NamedMasks.armsA.length = NamedMasks.armsB.length := by decide +kernel
+
+-- A weakened version of the full-set uniqueness theorem with no optimum hypothesis.
+example (d : Nat) (t u : Tree (NamedMasks.p.stage d).Query)
+    (w : (NamedMasks.p.stage d).Row) (hw : w ∈ (NamedMasks.p.stage d).rows) :
+    hit (NamedMasks.p.stage d).left (NamedMasks.p.stage d).rows w t =
+    hit (NamedMasks.p.stage d).left (NamedMasks.p.stage d).rows w u :=
+  NamedMasks.unique_A w hw
+
+-- Falsely pricing a miss on a seed singleton at two.
+example : checkPrice Controls.single [0] [0] 0 0 false (some 2) = true := by decide +kernel

@@ -1,0 +1,17 @@
+{
+  "iras-absolute": {
+    "total": 132,
+    "both_in_overlap": 51,
+    "at_least_one_in_overlap": 51
+  },
+  "iras-difference": {
+    "total": 132,
+    "both_in_overlap": 28,
+    "at_least_one_in_overlap": 31
+  },
+  "iras-paired": {
+    "total": 264,
+    "both_in_overlap": 31,
+    "at_least_one_in_overlap": 35
+  }
+}

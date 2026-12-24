@@ -1,0 +1,170 @@
+\section{Reported controls and execution details}
+\label{app:checks}
+
+\begin{table}[ht]
+\centering\small
+\caption{Numerical controls on the primary optical systems. The difference is
+the main paired method minus the control, in percentage points. The last column
+counts seeds with a strictly positive difference, out of twelve. Each interval
+is a descriptive pointwise $95\pct$ comparison.}
+\label{tab:controls}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Control & Certified (\%) & Difference & Interval & Positive\\
+\midrule
+\readrows{generated/controls}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{Certification on recorded measurements. The first three values are
+the paired selector's percentages. Rank is one plus the number of higher
+mean scores among 19 methods, including the exact solver. Standard,
+entropy rollout and optimal are separate methods. The grouping is as in
+Appendix~\ref{app:recordings}.}
+\label{tab:archives}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Design & ID & Tie & Paired & Rank & Standard & Rollout & Optimal\\
+\midrule
+\readrows{generated/archive}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+In 541 of 608 evaluated archive menus at least two candidates shared a
+complete response word. Only two of 304 matched archive pair--budget cases
+required different optimal first tests. Thus these data mainly assess
+transfer to new response patterns, with little power to test the need for
+different opening purchases. The airfoil subset is also selective. Nineteen
+of 26 excluded configurations came from the two smallest chord sizes.
+
+\begin{table}[ht]
+\centering\small
+\caption{Training exposure for the principal numerical and next-token studies.
+Padded counts nominal decision slots.
+Tests are actual purchases. Times are summed CPU and elapsed seconds for
+individual optimization loops under concurrent local load, excluding building
+the frozen representations, compiling code, generation and evaluation.
+Neither aggregate is total project duration.}
+\label{tab:compute}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+Study & Runs & Episodes & Padded & Tests & CPU (s) & Elapsed (s)\\
+\midrule
+\readrows{generated/compute}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Evaluation integrity.}
+We constructed a second implementation using an independent representation
+of equivalence classes. It replayed the 1,936 held-out systems of the main
+and replication studies, checking 739,008 predicted bits and 89,568 forced
+root scores. The gate-level cross-check covered 832 circuits and 338,880
+responses. An early audit found a mismatch between the stated fixed batch
+and a shortest batch attaining the same score. The archive records each
+subset with its own cost. No optimum count changed.
+The numerical evaluation was regenerated from all 120 trained checkpoints,
+24 initialization policies and 14 reference or random policies. It reproduced
+all 29,203,456 paths on the recorded CPU stack. In a separate run
+from initialization we repeated the 120 optimizations (4,423,680 training
+episodes) and obtained the same tensors, evaluation arrays and scores.
+We likewise reproduced the 24 reader fits and 96 prompt-policy fits.
+These checks reuse the implementation and fixed data. The six-seed
+replication changes the learner implementation and draws fresh data.
+
+\paragraph{Ties and execution layout.}
+The published decisions are greedy in batches of reachable states, with the
+first maximizing numerical output selected. Floating-point kernels can give
+slightly different scores even to equal feature vectors in different layouts.
+For seed 101 on all left optical menus at both budgets, testing the paired
+and restricted policies one state at a time changed 333 of 20,480 paths.
+There were 23 gains and 23 losses in certification. No system total or first
+action changed in this diagnostic. Replacing each chosen test by the first
+legal test with exactly the same features restored all 20,480 paths in this
+check. We retain the original batched convention throughout the main study.
+Per-truth equivalence across all libraries and hardware is unestablished.
+
+\paragraph{Counterfactual planning.}
+The rollout implementation builds a graph of reachable survivor sets indexed
+by menu and remaining horizon. It evaluates fixed bases in batches, propagates
+their values along their own choices and then scores each candidate with
+these continuation values. Replacing them with optimized child values
+would solve the exact problem. Full graph construction here facilitates
+checking and batching. It offers no computational speed advantage over an
+optimal dynamic program by design.
+
+We verified the policy improvement inequalities on every evaluated menu and
+checked all 2,162,688 comparable paths against the original evaluation.
+These comparisons include deterministic classical selectors, neural
+base policies including initializations, and entropy rollout.
+We also checked each forced value against feasible continuations and
+a bound from the number of leaves. With $h$ tests left and more than $2^h$
+classes, at least one leaf must mix classes, so the total certifiable mass is
+at most the sum of the $2^h-1$ largest class sizes. This bound alone was
+too loose to certify any positive opening margin on either stress cohort.
+
+\begin{table}[ht]
+\centering\small
+\caption{Planning on both optical samples. Values are certification in percent,
+mean purchases, and percentage of optimal openings. All runs here use the
+main training weights, including the runs on the extra 192 systems. The
+six-seed replication in Section~\ref{sec:findings} has its own weights.}
+\label{tab:plan-optics}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{320 primary systems}&\multicolumn{3}{c}{192 new systems}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Policy & Certified & Tests & Best & Certified & Tests & Best\\
+\midrule
+\readrows{generated/planning_optics}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Across 16 panels of systems, arms and budgets, the implementation evaluated
+298,512 nonterminal states. The 141-policy joint runs took 253 CPU seconds
+including planning, reference scoring, replay and serialization on the host.
+Per-policy latencies cannot be inferred by dividing these totals.
+
+\subsection{A checkable comparison to every common opening}
+\label{app:packing}
+
+The gain of a deployed pair can be verified from the columns and paths
+without trusting a stored optimum. Give a lower witness consisting of two
+feasible trees with a common first purchase. For an upper bound list
+survivor states to expand, indexed by arm and remaining budget. For every
+common first index, sum four child bounds and take the largest sum.
+At a listed state take the maximum sum of child bounds over all different
+nontrivial splits. At terminal states return the actual score. At unlisted
+states use leaf capacity and the following refinement. This combines the
+standard packing bound for hitting sets \citep{blaesius} with bounded tree
+search \citep[cf.][]{murtree}.
+
+For a surviving signature $w$, form its sets of differing positions from
+each rival. Select pairwise disjoint sets greedily by increasing cardinality,
+then by rival word. On $w$'s path, one measurement can separate at most
+one selected rival from $w$. With $h$ remaining tests a packing larger than
+$h$ precludes success for $w$ and allows success for at most $h$ of those
+rivals. At least one leaf mixes classes. Exclude all such impossible
+centers. For each packing in turn retain at most the $h$ heaviest eligible
+rivals in it, add eligible outsiders, and bound the total by the heaviest
+$2^h-1$ entries of the resulting list. Take the minimum of these bounds
+and the original capacity bound. Induction gives a valid upper limit.
+The proof may stop when the deployed score is above the upper limit or
+no greater than the lower witness. Otherwise its conclusion is unknown.
+
+A separate checker verified all 208 stress ceilings and 29,328 policy pairs.
+For the hybrid portfolio, 1,146 of 1,536 circuit and 830 of 960 optical
+comparisons strictly won. With packing alone before expansions, 29 and 195
+of those wins were certifiable. The complete upper proofs expanded 1,391
+states against 49,103 for full memoized optimization, excluding the initial
+joint choice. Their compact JSON averaged 284 bytes excluding public inputs
+and deployments. Fewer expansions did not give a speed win. A single local
+Python timing gave 0.60 CPU seconds for checking and 0.41 for optimization.

@@ -1,0 +1,119 @@
+\subsection{When does a learned choice help?}
+\label{app:handoff}
+
+\paragraph{Switching to optimal continuation.}
+On the original numerical traces, let $H_t$ count the rows certified
+if a policy makes the first $t$ choices and the exact planner
+takes over. Honor any stop already made. The losses
+$L_t=H_{t-1}-H_t$ are nonnegative and sum to the gap from the
+optimum. This is finite-tree performance-difference accounting
+as in the discounted identity of \citet[Lemma 6.1]{kakade2002}.
+Each visited node contributes its optimal count less the sum
+of its two optimal child counts. A stop retains the mass already
+certified. Count the node once since its value includes all its rows.
+A separate computation projecting onto all affordable sets of tests
+reproduces all 8,008,704 switch counts over 29,203,456 trajectories.
+
+\begin{table}[ht]
+\centering\footnotesize
+\caption{Retrospective attribution on the original optical systems.
+Each entry gives the comparator's loss minus that of paired RL,
+in percentage points. Middle aggregates all interior purchases.
+Intervals are pointwise $95\pct$ with 10,000 crossed resamples.
+Separate $97.5\pct$ intervals apply to the two original primary
+comparisons.}
+\label{tab:decision-losses}
+\setlength{\tabcolsep}{2.3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparator & First & Middle & Last & Total\\
+\midrule
+\readrows{generated/prefix}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Against initialization the three contributions in
+Table~\ref{tab:decision-losses} correspond to
+21,751, 33,686 and 10,181 additional certificates out of 245,760.
+Against entropy the total reverses from $+10.74$ points at budget
+three to $-2.31$ at four. The opening term alone changes from
+$+0.64$ to $-2.48$. Each loss is computed at the histories its
+policy actually visits. It cannot tell us what happens when
+one rule is inserted into a different tree.
+
+\paragraph{An intervention on fresh systems.}
+We fixed the contrasts after seeing the earlier results and before
+generating three additional cohorts. Take the first qualifying
+512 positive-aperture systems, 256 phase systems and 256 adder
+systems in disjoint seed ranges. Apply the original collision
+screen against all 16 primary catalogs and earlier new cohorts.
+Evaluate every candidate on both upgrades and budgets three and
+four with an exact reader. Reuse the original twelve seeds and
+final checkpoints. We charge measurements and allow unequal
+computation. No rule sees the hidden row, sibling or optimal labels.
+
+For the first and interior stages, E maximizes binary response
+entropy and L uses the learned paired rule. X optimizes the final
+split for certified mass. D replaces the last two decisions with
+exact count optimization. Both break ties by balance then index.
+The other learned middle choices are initialization I, conventional
+C and ordinary O. Thus ELX at four purchases runs E,L,L,X, whereas
+ELD runs E,L,D,X. With three purchases ELD and EED both run
+E,D,X. The fully adaptive reference breaks count ties by minimum
+total readings then index. The fixed controller follows the
+lexicographically first optimal subset, skipping constant tests.
+
+The design crosses both opening and middle rules with all three
+endings E, L and X, then adds the D variants, three learned
+controls and classical comparisons. Across 176 policies per panel
+there are 11,534,336 complete trajectories. We index all informative
+34-component float32 vectors on all reachable public states by
+their little-endian bytes within each cohort, arm and budget.
+This gives 348,855 entries across the twelve banks. Each of
+48 selectors scores each vector once in blocks of 2,048 on CPU.
+A numerical tie uses the lowest test index.
+
+\begin{table}[ht]
+\centering\small
+\caption{New systems, averaging both arms, budgets and available
+training seeds. ID, Tie and Tests give identification, certified
+ambiguity and actual purchases for the aperture cohort. The three
+cohort columns give total certification. All rates are percentages.
+The full factorial results are in \file{results/handoff/tables}.}
+\label{tab:handoff}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrrr@{}}
+\toprule
+Policy & Code & ID & Tie & Aperture & Tests & Phase & Adder\\
+\midrule
+\readrows{generated/handoff}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+The planned aperture comparisons were ELX against EEX and LLL,
+averaged across budgets, and ELD against EED at budget four only.
+All three used 20,000 common crossed bootstrap draws with separate
+resampling of twelve optimization seeds and 512 systems. We used
+the 0.00833 and 0.99167 quantiles (exact tail mass $0.05/6$).
+All twelve seeds favored ELX in the two averaged comparisons.
+Nine favored ELD and three favored EED at budget four.
+
+\paragraph{What accounts for the gain?}
+Against EEX the increase in unique identifications of 4.05 points
+outweighed a decrease of 1.78 in ambiguity certificates. ELX bought
+0.046 more readings on average. Compared with LLL the direction
+reverses for both components. ELX identifies fewer unique masks but
+certifies more ambiguity. The aggregate gain over LLL masks a
+$0.43$-point loss at budget three and a $3.20$-point gain at budget
+four. The controllers reach different later histories.
+
+ELX exceeded EEX by $2.65$ and $4.56$ points on phase systems and
+adders, respectively. Compared with LLL the differences were
+$+1.35$ and $-0.10$. These are descriptive checks. In every cohort
+entropy rollout beat ELX and ELD. With a fixed opening and two
+purchases to go, exact planning already optimizes the remainder.
+The conventional and ordinary middle policies gave similar scores
+to the paired one. These contrasts cannot attribute the improvement
+to pretraining or a particular credit rule.

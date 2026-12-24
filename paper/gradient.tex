@@ -1,0 +1,110 @@
+\subsection{The joint distribution of the update matters}
+\label{sec:grad}
+
+A matched return can be an unbiased control without being useful. Classical
+baselines can exploit shared exogenous inputs and correlations along a
+trajectory \citep{greensmith,mao2019,cheng2020}. Recent estimators draw
+on rewards from other prompts and consider the error of predicting the
+value \citep{zengshrinkage,gongbasis}. In a particularly close precedent,
+\citet{sakibpaired} shows that sharing environmental randomness can
+reduce reward-contrast variance while increasing gradient variance. We
+ask what can happen \emph{with the entire batch of episodes held fixed}.
+
+Consider four settings of one optical detector. All six pairs have
+matching labeled pair laws and identical profiles on all 32 fixed
+batches. The settings differ only by the reference phase at one pixel.
+Each has the same maximum of five successes out of sixteen at budget
+three. Settings 0 and 1 require test 2 first, and 2 and 3 require
+test 3. Pair them either as $(0,2),(1,3)$ or as $(0,3),(1,2)$.
+Hold the four trajectories fixed and change only which partner
+contributes to the loss.
+
+For an explicit binary policy, even the joint law of its decision,
+its own reward and its partner's reward is the same on every directed
+edge (Proposition~\ref{prop:quartet}). Thus the two assignments agree
+on the \emph{entire distribution} of each individual gradient
+contribution. Each individual variance decreases under either pairing.
+Yet, in units of $1/65536$, the variance of the average goes from 268
+without a partner to \hi{183 or 311} at $\alpha=1/2$. The covariance
+between contributions determines the sign of the effect.
+
+\paragraph{Neural test.}
+We integrated over every stochastic history on this selected quartet
+for all twelve initial, paired and conventionally trained numerical
+policies. In each group both assignments increased the variance trace
+on average. Only one of 36 policies, paired seed 179, exhibited a sign
+reversal, with changes of $-8.67\pct$ and $+29.61\pct$. Its joint
+reward probabilities differed. A subsequent test that randomized
+assignments while retaining each episode's entire gradient law yielded
+a smaller reversal for that same checkpoint, $+0.90\pct$ versus
+$-0.36\pct$ (Appendix~\ref{app:quartet}). The quartet and latter
+comparison were selected retrospectively. These effects concern the
+gradient before clipping and Adam.
+
+
+\paragraph{Back on the training population.}
+We also froze these 36 numerical models and sampled 128 independent
+minibatches per model and budget, sharing trajectories between
+estimators. For each consecutive pair of independent gradients $G,G'$,
+$\|G-G'\|^2/2$ estimates the trace of their common covariance. This
+includes the training entropy term and all 28,033 trainable parameters.
+At initialization the scalar baseline is $1/2$. At each final checkpoint
+a separate 16-batch pilot estimates a fixed mean reward. Thus this
+measures estimator noise at these weights, conditional on the pilot
+and training population. It does not reconstruct the historical baseline.
+
+\begin{table}[ht]
+\centering\small
+\caption{Relative change in gradient variance trace in percent, against
+zero partner coefficient at identical weights. Intervals resample
+optimization seeds and independent pairs of minibatches, with 10,000
+draws and pointwise 95\% coverage targets. The pooled estimate weights
+both budgets equally before taking the ratio.}
+\label{tab:variance}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Frozen model & Budget & Paired & Shuffled & Fitted $\alpha$\\
+\midrule
+\readrows{generated/variance}
+\bottomrule
+\end{tabular}
+\end{table}
+
+At initialization the sign changed with the budget even with shuffled
+partners (Table~\ref{tab:variance}). The matched estimate was smaller
+than the shuffled one in all 72 combinations of seed, model and budget.
+At the paired checkpoints its pooled change from the conventional
+gradient was $-2.39\pct$ and the interval contained zero. The same
+coefficient with shuffled partners increased the variance estimate by
+$24.82\pct$. The fitted coefficient minimizes the sampled quadratic in
+$\alpha$ for true partners. We did not use these post-training estimates
+to choose a learning rate or refit a model.
+
+\paragraph{Changing the assignment during training.}
+In a separate 48-run experiment we sampled each circuit and hidden
+row once, then ran each of its two refinements twice with independent
+action draws. Use 24 such groups per update to keep the original
+96 episodes per step. For trajectories $L_1,R_1,L_2,R_2$, assign
+the centered returns of partners $(2,1,4,3)$ or $(2,3,4,1)$,
+using one-based indices. These are reciprocal and cyclic assignments.
+Conditional on the past training state and selected problem, exchangeable
+replicates imply identical individual gradient laws at fixed weights.
+We also trained with no partner, and with the mean of both partners
+on the opposite arm.
+
+The last estimator is the conditional expectation of either single-partner
+gradient given the unordered draws on each side. Indeed, averaging over
+the two independent relabelings within each side gives this rule exactly.
+By total covariance, the covariance of this average cannot exceed either
+one-partner covariance in positive semidefinite order before clipping
+(cf.\ symmetry averaging in \citet{zhapaorbit}). This does not compare
+it to zero partner coefficient or order final policies.
+
+At twelve seeds apiece the optical certificate rates were
+$70.50\pct$ (conventional), $70.05\pct$ (reciprocal), $70.47\pct$
+(cyclic) and $70.13\pct$ (average). The focal cyclic minus reciprocal
+contrast was $+0.42$ points ($95\pct$ interval $[-0.57,1.46]$).
+Averaging minus reciprocal gave $+0.08$ points ($[-1.05,1.19]$).
+None of the six pairwise intervals excluded zero. These are
+exploratory, paired comparisons on the original optical systems,
+with fewer independent circuit draws per step than in the main study.

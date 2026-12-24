@@ -1,0 +1,9 @@
+k 4 rows 30 policy replay passed and Oracle matched
+k 5 rows 48 policy replay passed and Oracle matched
+k 6 rows 82 policy replay passed and Oracle matched
+k 7 rows 148 policy replay passed and Oracle matched
+k 8 rows 278 policy replay passed
+k 9 rows 536 policy replay passed
+k 10 rows 1050 policy replay passed
+k 11 rows 2076 policy replay passed
+k 12 rows 4126 policy replay passed

@@ -1,0 +1,14 @@
+{
+  "fresh": {
+    "decisions": 137902,
+    "episodes": 225280,
+    "reports": 110614,
+    "sha256": "2c539449b4411295f93d6704225f9ad67be90adf3e1073036f580f8b1f0636f3"
+  },
+  "homometric": {
+    "decisions": 55386,
+    "episodes": 90112,
+    "reports": 44323,
+    "sha256": "baeba977f830ee8c2a6216fcf44111878d1e9a5ad90852620fc5ad03334312ba"
+  }
+}

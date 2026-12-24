@@ -1,0 +1,116 @@
+{
+  "labels_and_forms": {
+    "Z": {
+      "address_bits": 81,
+      "block_length": 7,
+      "image_size": 512,
+      "majority_bits": 9,
+      "margin_one_change_detected": true,
+      "payload_bits": 81,
+      "regular_single_flips": 79
+    },
+    "labels": [
+      {
+        "address_bits": 81,
+        "different_labels": 4,
+        "first_nonconstant_block": [
+          0,
+          40
+        ],
+        "lambda_one_vectors": 4,
+        "majority_vectors": 8,
+        "prime": 3
+      },
+      {
+        "address_bits": 625,
+        "different_labels": 16,
+        "first_nonconstant_block": [
+          1,
+          156
+        ],
+        "lambda_one_vectors": 14,
+        "majority_vectors": 32,
+        "prime": 5
+      },
+      {
+        "address_bits": 2401,
+        "different_labels": 63,
+        "first_nonconstant_block": [
+          1,
+          400
+        ],
+        "lambda_one_vectors": 56,
+        "majority_vectors": 128,
+        "prime": 7
+      }
+    ],
+    "polynomials": {
+      "constant_control_preimages": 7,
+      "max_preimage_histogram": {
+        "1": 720,
+        "2": 8820,
+        "3": 6090,
+        "4": 1050,
+        "5": 126
+      },
+      "nonzero_characters": 16806,
+      "prime": 7,
+      "weighted_convolutions": 3
+    }
+  },
+  "local": {
+    "edge": {
+      "incompatible_collisions": 12,
+      "line_counts": [
+        12,
+        4
+      ],
+      "possible_ordered_paths": 22,
+      "single_test_counts": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    "finite_refinement": {
+      "compatible_unchanged_sites": 1216,
+      "separating_tests": 512
+    },
+    "third_charge": {
+      "one_repeat": 255,
+      "one_repeat_agreement_fraction": "1/2",
+      "without_repeat": 377
+    }
+  },
+  "prescribed_example": {
+    "base_A_strategy": {
+      "per_address": [
+        8,
+        8,
+        16,
+        16
+      ],
+      "total": 48
+    },
+    "k": 5,
+    "matches": {
+      "batches_including_e": 65536,
+      "distinct_old_partitions": 35136,
+      "identical_by_row_without_e": 65536
+    },
+    "negative_batch_masks": {
+      "labeled_one_P_bit_corrupted": 65536,
+      "named_without_unchanged_doubletons": 129535,
+      "profile_without_parity_completion": 65651
+    },
+    "row_groups": {
+      "base": 96,
+      "changed": 32,
+      "completion": 24,
+      "unchanged": 32
+    },
+    "rows": 184,
+    "width": 17
+  }
+}

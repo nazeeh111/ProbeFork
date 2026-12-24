@@ -1,0 +1,30 @@
+import RowsVerify
+import RowsFlags
+import RowsRaw
+import RowsSeed
+
+open ProbeFork ProbeFork.Rows
+
+-- Test the literal inputs independently of the final user's theorem names.
+def data : Input := ⟨16,[194,49664,62412,3888,65280],43690,43605⟩
+
+-- False all-profile claim at the unique exceptional design.
+example : (law (data.read true) (List.range 16) [5,0,1]).Perm
+    (law (data.read false) (List.range 16) [5,0,1]) := by decide +kernel
+
+-- False all-pair labeled-law claim.
+example : law (data.read true) (List.range 16) [5,0] =
+    law (data.read false) (List.range 16) [5,0] := by decide +kernel
+
+-- A false one-count upper bound.
+example : bellman (data.read false) (List.range 16) six 2 ≤ 1 := by decide +kernel
+
+-- False positive inclusion at the larger optimum.
+example : checkPrice (data.read false) (List.range 16) six 2 1 true (some 0) = true :=
+  by decide +kernel
+
+-- Bitwise error in the second replacement makes a fixed success set unequal.
+def changed : Input := {data with right := 43601}
+
+example : (flags (data.read true) (List.range 16) six).Perm
+    (flags (changed.read false) (List.range 16) six) := by decide +kernel

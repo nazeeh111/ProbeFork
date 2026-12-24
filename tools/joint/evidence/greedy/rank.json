@@ -1,0 +1,269 @@
+{
+  "101": {
+    "limit": 22,
+    "through": 7,
+    "witness": {
+      "action": 1,
+      "better_entropy": 2,
+      "buckets": [
+        6,
+        2
+      ],
+      "columns": [
+        192,
+        67,
+        7
+      ],
+      "history": [
+        [
+          0,
+          0
+        ]
+      ],
+      "minority": [
+        2,
+        3
+      ],
+      "n": 8,
+      "remaining": 1
+    }
+  },
+  "113": {
+    "limit": 22,
+    "through": 1,
+    "witness": {
+      "action": 0,
+      "better_entropy": 1,
+      "buckets": [
+        2
+      ],
+      "columns": [
+        0,
+        1
+      ],
+      "history": [],
+      "minority": [
+        0,
+        1
+      ],
+      "n": 2,
+      "remaining": 1
+    }
+  },
+  "127": {
+    "limit": 22,
+    "through": 9,
+    "witness": {
+      "action": 3,
+      "better_entropy": 4,
+      "buckets": [
+        6,
+        0,
+        0,
+        4
+      ],
+      "columns": [
+        960,
+        960,
+        960,
+        3,
+        199
+      ],
+      "history": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "minority": [
+        2,
+        3
+      ],
+      "n": 10,
+      "remaining": 1
+    }
+  },
+  "139": {
+    "limit": 22,
+    "through": 5,
+    "witness": {
+      "action": 1,
+      "better_entropy": 2,
+      "buckets": [
+        4,
+        2
+      ],
+      "columns": [
+        48,
+        1,
+        19
+      ],
+      "history": [
+        [
+          0,
+          0
+        ]
+      ],
+      "minority": [
+        1,
+        2
+      ],
+      "n": 6,
+      "remaining": 2
+    }
+  },
+  "151": {
+    "limit": 22,
+    "through": 1,
+    "witness": {
+      "action": 0,
+      "better_entropy": 1,
+      "buckets": [
+        2
+      ],
+      "columns": [
+        0,
+        1
+      ],
+      "history": [],
+      "minority": [
+        0,
+        1
+      ],
+      "n": 2,
+      "remaining": 1
+    }
+  },
+  "163": {
+    "limit": 22,
+    "through": 22,
+    "witness": null
+  },
+  "179": {
+    "limit": 22,
+    "through": 22,
+    "witness": null
+  },
+  "191": {
+    "limit": 22,
+    "through": 1,
+    "witness": {
+      "action": 0,
+      "better_entropy": 1,
+      "buckets": [
+        2
+      ],
+      "columns": [
+        0,
+        1
+      ],
+      "history": [],
+      "minority": [
+        0,
+        1
+      ],
+      "n": 2,
+      "remaining": 1
+    }
+  },
+  "211": {
+    "limit": 22,
+    "through": 17,
+    "witness": {
+      "action": 2,
+      "better_entropy": 3,
+      "buckets": [
+        8,
+        4,
+        6
+      ],
+      "columns": [
+        261888,
+        258048,
+        16135,
+        15
+      ],
+      "history": [
+        [
+          0,
+          0
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "minority": [
+        3,
+        4
+      ],
+      "n": 18,
+      "remaining": 2
+    }
+  },
+  "223": {
+    "limit": 22,
+    "through": 1,
+    "witness": {
+      "action": 0,
+      "better_entropy": 1,
+      "buckets": [
+        2
+      ],
+      "columns": [
+        0,
+        1
+      ],
+      "history": [],
+      "minority": [
+        0,
+        1
+      ],
+      "n": 2,
+      "remaining": 1
+    }
+  },
+  "239": {
+    "limit": 22,
+    "through": 22,
+    "witness": null
+  },
+  "251": {
+    "limit": 22,
+    "through": 7,
+    "witness": {
+      "action": 1,
+      "better_entropy": 2,
+      "buckets": [
+        4,
+        4
+      ],
+      "columns": [
+        240,
+        1,
+        51,
+        1
+      ],
+      "history": [
+        [
+          0,
+          0
+        ]
+      ],
+      "minority": [
+        1,
+        2
+      ],
+      "n": 8,
+      "remaining": 3
+    }
+  }
+}

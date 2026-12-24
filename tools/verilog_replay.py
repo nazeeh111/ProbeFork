@@ -50,7 +50,7 @@ def _validate(panel):
     chip = panel["apparatus"]
     _fields(chip, "inputs", "gates", "out")
     width, gates = chip["inputs"], chip["gates"]
-    _index(width, 33, "input count", 1)
+    _index(width, 131, "input count", 1)
     _array(gates, 1, 256, "gates")
     size = width + len(gates)
     _index(chip["out"], size, "output wire", width)
@@ -61,7 +61,7 @@ def _validate(panel):
         for wire in gate[1:]:
             _index(wire, site, "gate input")
 
-    _array(panel["hypotheses"], 1, 64, "hypotheses")
+    _array(panel["hypotheses"], 1, 128, "hypotheses")
     for fault in panel["hypotheses"]:
         if type(fault) is dict and "stuck" in fault:
             _fields(fault, "site", "stuck")
@@ -139,7 +139,7 @@ def to_verilog(panel: dict) -> str:
 def _run(command, cwd):
     try:
         result = subprocess.run(
-            command, cwd=cwd, text=True, capture_output=True, timeout=90, check=False
+            command, cwd=cwd, text=True, capture_output=True, timeout=300, check=False
         )
     except subprocess.TimeoutExpired as exc:
         raise RuntimeError(f"{command[0]} timed out") from exc
@@ -149,6 +149,20 @@ def _run(command, cwd):
 
 
 def _simulate(panels):
+    # Each independent fault expands to a separate gate network. Limit
+    # simultaneous elaboration for the larger parity-lift examples.
+    for panel in panels:
+        _validate(panel)
+    if any(len(p["hypotheses"])*len(p["apparatus"]["gates"])>4096 for p in panels):
+        results=[]
+        for p in panels:
+            chunk=max(1,4096//len(p["apparatus"]["gates"]))
+            rows=[]
+            for i in range(0,len(p["hypotheses"]),chunk):
+                sub=dict(p,hypotheses=p["hypotheses"][i:i+chunk])
+                rows.extend(_simulate([sub])[0])
+            results.append(rows)
+        return results
     source = _bench(panels)
     compiler, runtime = shutil.which("iverilog"), shutil.which("vvp")
     if not compiler or not runtime:

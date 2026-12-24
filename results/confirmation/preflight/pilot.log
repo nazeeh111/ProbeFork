@@ -1,0 +1,10 @@
+together-907 8 fitted 0.148 CPU s 1.7 wall s
+paired-907 8 fitted 0.126 CPU s 2.2 wall s
+rotated-907 8 fitted 0.139 CPU s 3.2 wall s
+together-907 8 refit 0.077 CPU s 0.7 wall s
+paired-907 8 refit 0.067 CPU s 0.6 wall s
+rotated-907 8 refit 0.052 CPU s 0.4 wall s
+together-1009 384 fitted 4.176 CPU s 80.8 wall s
+together 1009 historical optimization, traces and final tensors agree
+paired-1009 384 fitted 5.51 CPU s 128.2 wall s
+paired 1009 historical optimization, traces and final tensors agree

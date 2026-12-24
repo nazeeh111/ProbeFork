@@ -1,0 +1,12 @@
+q=3 flags=1 matched=70 strict=51 gap_pairs=0 max=0/1 records=3264 unique_clean=8 unique_wrong=8
+q=3 flags=2 matched=70 strict=51 gap_pairs=0 max=0/1 records=3264 unique_clean=16 unique_wrong=0
+q=4 flags=1 matched=12870 strict=11763 gap_pairs=1648 max=2/12 records=1882080 unique_clean=3664 unique_wrong=2448
+q=4 flags=2 matched=12870 strict=11763 gap_pairs=0 max=0/1 records=1882080 unique_clean=7328 unique_wrong=0
+q=3 E_orbits=5 checked=16 represented=51 maximum=0/1 E=0 O=0
+q=4 E_orbits=21 checked=853 represented=11763 maximum=2/12 E=36 O=6
+q=4 maximum_with_B_zero=2/12 E=36 O=6
+q=5 E_orbits=401 checked=3310641 represented=595883763 maximum=4/22 E=6160 O=22
+q=5 maximum_with_B_zero=4/24 E=1680 O=23
+q=4 E=129 O=9 direct_A=2 direct_B=0 rows=12
+q=5 E=6160 O=22 direct_A=5 direct_B=1 rows=22
+q=5 E=1680 O=23 direct_A=4 direct_B=0 rows=24

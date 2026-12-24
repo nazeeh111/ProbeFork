@@ -1,0 +1,13 @@
+k 4 N 28 forced [[23, 22, 23, 23, 23, 22, 22], [22, 22, 22, 22, 22, 22, 22]] fixed 22
+Oracle and alignment passed
+k 5 N 46 forced [[41, 40, 41, 41, 41, 41, 40, 40], [40, 40, 40, 40, 40, 40, 40, 40]] fixed 40
+Oracle and alignment passed
+k 6 N 80 forced [[75, 74, 75, 75, 75, 75, 75, 74, 74], [74, 74, 74, 74, 74, 74, 74, 74, 74]] fixed 74
+Oracle and alignment passed
+k 7 N 146 forced [[141, 140, 141, 141, 141, 141, 141, 141, 140, 140], [140, 140, 140, 140, 140, 140, 140, 140, 140, 140]] fixed 140
+Oracle and alignment passed
+k 8 N 276 forced [[271, 270, 271, 271, 271, 271, 271, 271, 271, 270, 270], [270, 270, 270, 270, 270, 270, 270, 270, 270, 270, 270]] fixed 270
+k 9 N 534 policy and fixed subset replayed
+k 10 N 1048 policy and fixed subset replayed
+k 11 N 2074 policy and fixed subset replayed
+k 12 N 4124 policy and fixed subset replayed

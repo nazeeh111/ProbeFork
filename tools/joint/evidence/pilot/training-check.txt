@@ -1,0 +1,5 @@
+107 count {-1: 754, 0: 13, 1: 1}
+107 pattern {-1: 768}
+107 row {-1: 768}
+107 frozen {-1: 754, 0: 13, 1: 1}
+3072 training reports checked

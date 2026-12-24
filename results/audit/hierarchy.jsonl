@@ -1,0 +1,8 @@
+{"budget": 3, "conditional_histories": 0, "fixed": 3, "left": 5, "order": 2, "right": 4, "root_subsets": 32, "rows": 16, "seed_rows": 16}
+{"budget": 4, "conditional_histories": 4, "fixed": 6, "left": 10, "order": 3, "right": 8, "root_subsets": 64, "rows": 32, "seed_rows": 16}
+{"budget": 5, "conditional_histories": 18, "fixed": 12, "left": 20, "order": 4, "right": 16, "root_subsets": 128, "rows": 64, "seed_rows": 16}
+{"budget": 6, "conditional_histories": 64, "fixed": 24, "left": 40, "order": 5, "right": 32, "root_subsets": 256, "rows": 128, "seed_rows": 16}
+{"budget": 3, "conditional_histories": 0, "fixed": 6, "left": 7, "order": 2, "right": 6, "root_subsets": 32, "rows": 10, "seed_rows": 10}
+{"budget": 4, "conditional_histories": 4, "fixed": 12, "left": 14, "order": 3, "right": 12, "root_subsets": 64, "rows": 20, "seed_rows": 10}
+{"budget": 5, "conditional_histories": 18, "fixed": 24, "left": 28, "order": 4, "right": 24, "root_subsets": 128, "rows": 40, "seed_rows": 10}
+{"budget": 6, "conditional_histories": 64, "fixed": 48, "left": 56, "order": 5, "right": 48, "root_subsets": 256, "rows": 80, "seed_rows": 10}

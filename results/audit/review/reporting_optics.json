@@ -1,0 +1,75 @@
+{
+  "cohort": "optics",
+  "estimates": {
+    "readers": {
+      "accepted": 0.7292195638020833,
+      "accuracy": 0.7292195638020833,
+      "exact_selector": 0.7042236328125,
+      "exact_set": 1.0,
+      "false_id": 3.255208333333333e-05,
+      "fitted": {
+        "brier": 0.4414529818557636,
+        "confidence": 0.9501940868119666,
+        "ece10": 0.22121211130926047,
+        "error_given_high": 0.12532475633105347,
+        "high_confidence": 0.7501993815104167,
+        "nll": 0.7592341178705445,
+        "wrong_high": 0.0940185546875
+      },
+      "incorrect_claim_correct_label": 0,
+      "overclaim": 0.0001220703125,
+      "premature": 8.951822916666666e-05,
+      "raw": {
+        "brier": 0.4252562623115618,
+        "confidence": 0.9377606574630427,
+        "ece10": 0.20923529432794283,
+        "error_given_high": 0.11740481343262388,
+        "high_confidence": 0.71634521484375,
+        "nll": 0.730768014302572,
+        "wrong_high": 0.08410237630208334
+      },
+      "rows": 245760,
+      "underclaim": 0.27065836588541664,
+      "unjustified_ambiguity": 8.951822916666666e-05,
+      "verified_resolution": 0.43353271484375
+    },
+    "witness": {
+      "accepted": 1.0,
+      "accuracy": 1.0,
+      "exact_selector": 0.7042236328125,
+      "exact_set": 1.0,
+      "false_id": 0.0,
+      "fitted": {
+        "brier": 4.2650784865616635e-15,
+        "confidence": 0.9999999809398374,
+        "ece10": 1.906016244261773e-08,
+        "error_given_high": 0.0,
+        "high_confidence": 1.0,
+        "nll": 1.9060163513207746e-08,
+        "wrong_high": 0.0
+      },
+      "incorrect_claim_correct_label": 0,
+      "overclaim": 0.0,
+      "premature": 0.0,
+      "raw": {
+        "brier": 0.00018877011414013498,
+        "confidence": 0.9922258119252576,
+        "ece10": 0.00777418807474397,
+        "error_given_high": 0.0,
+        "high_confidence": 1.0,
+        "nll": 0.007831750331502471,
+        "wrong_high": 0.0
+      },
+      "rows": 245760,
+      "underclaim": 0.0,
+      "unjustified_ambiguity": 0.0,
+      "verified_resolution": 0.7042236328125
+    }
+  },
+  "panel_hashes": {
+    "optics-3-left.npz": "aeddb711a2f5892cf549f16f6df8279e94600581fb4893cfb6aa55d6d74913c3",
+    "optics-3-right.npz": "d9bc15d4c7a24f440ea7cd265fda7013285dffeadc00747a8ea44c6425eee505",
+    "optics-4-left.npz": "808319e137bcbb654e811824aa1989ebea07be8f249ff1f9804f3673065b34c9",
+    "optics-4-right.npz": "a097248cfc909ecb5cfe148cce00c82bc9bfe975e4101621d5f0fa19ef5dc7ad"
+  }
+}

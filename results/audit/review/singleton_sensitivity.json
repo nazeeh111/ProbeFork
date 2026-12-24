@@ -1,0 +1,754 @@
+{
+  "smol-3": {
+    "counts": {
+      "changed_forced_count": 0,
+      "decision_calls": 2176,
+      "different_cost": 6,
+      "different_diagnosis": 20,
+      "different_success": 20,
+      "different_survivors": 53,
+      "different_trace": 75,
+      "differing_cuts": 11,
+      "differing_inputs": 0,
+      "first_divergent_states": 13,
+      "root_divergences": 0,
+      "trajectories": 5120
+    },
+    "witnesses": [
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00007",
+        "live": 45083,
+        "singleton_choice": 6,
+        "solo_scores": [
+          19.29668426513672,
+          19.296682357788086
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          2,
+          2
+        ],
+        "h": 2,
+        "id": "optics-00009",
+        "live": 51273,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -10.19679069519043,
+          -10.196791648864746
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00013",
+        "live": 43017,
+        "singleton_choice": 6,
+        "solo_scores": [
+          18.9175968170166,
+          18.91759490966797
+        ]
+      },
+      {
+        "batch_choice": 0,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 2,
+        "id": "optics-00035",
+        "live": 61311,
+        "singleton_choice": 6,
+        "solo_scores": [
+          12.425750732421875,
+          12.425749778747559
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00058",
+        "live": 16419,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00067",
+        "live": 4134,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 3,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00074",
+        "live": 34710,
+        "singleton_choice": 6,
+        "solo_scores": [
+          14.726770401000977,
+          14.72676944732666
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 2,
+        "id": "optics-00099",
+        "live": 33189,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -6.590779781341553,
+          -6.590780258178711
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00162",
+        "live": 20744,
+        "singleton_choice": 6,
+        "solo_scores": [
+          14.925887107849121,
+          14.925886154174805
+        ]
+      },
+      {
+        "batch_choice": 4,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00172",
+        "live": 5056,
+        "singleton_choice": 6,
+        "solo_scores": [
+          18.93682861328125,
+          18.936826705932617
+        ]
+      }
+    ]
+  },
+  "smol-4": {
+    "counts": {
+      "changed_forced_count": 0,
+      "decision_calls": 3395,
+      "different_cost": 10,
+      "different_diagnosis": 18,
+      "different_success": 18,
+      "different_survivors": 34,
+      "different_trace": 67,
+      "differing_cuts": 11,
+      "differing_inputs": 0,
+      "first_divergent_states": 14,
+      "root_divergences": 0,
+      "trajectories": 5120
+    },
+    "witnesses": [
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00013",
+        "live": 34889,
+        "singleton_choice": 6,
+        "solo_scores": [
+          18.9175968170166,
+          18.91759490966797
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00044",
+        "live": 34834,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00058",
+        "live": 16419,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 2,
+        "id": "optics-00063",
+        "live": 61472,
+        "singleton_choice": 6,
+        "solo_scores": [
+          6.973826885223389,
+          6.9738264083862305
+        ]
+      },
+      {
+        "batch_choice": 3,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 2,
+        "id": "optics-00089",
+        "live": 9257,
+        "singleton_choice": 6,
+        "solo_scores": [
+          7.867959976196289,
+          7.867959499359131
+        ]
+      },
+      {
+        "batch_choice": 3,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00102",
+        "live": 2768,
+        "singleton_choice": 6,
+        "solo_scores": [
+          18.9175968170166,
+          18.91759490966797
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00126",
+        "live": 24864,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 2,
+        "id": "optics-00137",
+        "live": 61476,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -6.590779781341553,
+          -6.590780258178711
+        ]
+      },
+      {
+        "batch_choice": 4,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00142",
+        "live": 51202,
+        "singleton_choice": 6,
+        "solo_scores": [
+          16.701520919799805,
+          16.701519012451172
+        ]
+      },
+      {
+        "batch_choice": 4,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 2,
+        "id": "optics-00163",
+        "live": 9539,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -6.590779781341553,
+          -6.590780258178711
+        ]
+      }
+    ]
+  },
+  "smol_summary-3": {
+    "counts": {
+      "changed_forced_count": 0,
+      "decision_calls": 2185,
+      "different_cost": 2,
+      "different_diagnosis": 4,
+      "different_success": 4,
+      "different_survivors": 8,
+      "different_trace": 64,
+      "differing_cuts": 3,
+      "differing_inputs": 0,
+      "first_divergent_states": 11,
+      "root_divergences": 0,
+      "trajectories": 5120
+    },
+    "witnesses": [
+      {
+        "batch_choice": 3,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 1,
+        "id": "optics-00001",
+        "live": 42048,
+        "singleton_choice": 6,
+        "solo_scores": [
+          22.50596809387207,
+          22.505966186523438
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          2,
+          2
+        ],
+        "h": 2,
+        "id": "optics-00009",
+        "live": 51273,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -0.6997073888778687,
+          -0.6997075080871582
+        ]
+      },
+      {
+        "batch_choice": 4,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 1,
+        "id": "optics-00014",
+        "live": 28736,
+        "singleton_choice": 6,
+        "solo_scores": [
+          22.50596809387207,
+          22.505966186523438
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 1,
+        "id": "optics-00024",
+        "live": 11008,
+        "singleton_choice": 6,
+        "solo_scores": [
+          22.50596809387207,
+          22.505966186523438
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00130",
+        "live": 9767,
+        "singleton_choice": 6,
+        "solo_scores": [
+          21.49452018737793,
+          21.494518280029297
+        ]
+      },
+      {
+        "batch_choice": 0,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          5,
+          5
+        ],
+        "h": 2,
+        "id": "optics-00135",
+        "live": 3512,
+        "singleton_choice": 6,
+        "solo_scores": [
+          21.8353328704834,
+          21.835330963134766
+        ]
+      },
+      {
+        "batch_choice": 3,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 1,
+        "id": "optics-00189",
+        "live": 6149,
+        "singleton_choice": 6,
+        "solo_scores": [
+          22.50596809387207,
+          22.505966186523438
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          6,
+          6
+        ],
+        "h": 2,
+        "id": "optics-00241",
+        "live": 63406,
+        "singleton_choice": 6,
+        "solo_scores": [
+          14.801071166992188,
+          14.801069259643555
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          2,
+          2
+        ],
+        "h": 1,
+        "id": "optics-00292",
+        "live": 405,
+        "singleton_choice": 6,
+        "solo_scores": [
+          24.056928634643555,
+          24.056926727294922
+        ]
+      },
+      {
+        "batch_choice": 0,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 2,
+        "id": "optics-00301",
+        "live": 26500,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -0.3313172161579132,
+          -0.331317275762558
+        ]
+      }
+    ]
+  },
+  "smol_summary-4": {
+    "counts": {
+      "changed_forced_count": 0,
+      "decision_calls": 3398,
+      "different_cost": 28,
+      "different_diagnosis": 4,
+      "different_success": 4,
+      "different_survivors": 11,
+      "different_trace": 127,
+      "differing_cuts": 15,
+      "differing_inputs": 0,
+      "first_divergent_states": 30,
+      "root_divergences": 0,
+      "trajectories": 5120
+    },
+    "witnesses": [
+      {
+        "batch_choice": 4,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          4,
+          4
+        ],
+        "h": 1,
+        "id": "optics-00009",
+        "live": 18441,
+        "singleton_choice": 6,
+        "solo_scores": [
+          22.50596809387207,
+          22.505966186523438
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          5,
+          5
+        ],
+        "h": 2,
+        "id": "optics-00013",
+        "live": 34889,
+        "singleton_choice": 6,
+        "solo_scores": [
+          3.1639673709869385,
+          3.1639671325683594
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          6,
+          6
+        ],
+        "h": 2,
+        "id": "optics-00015",
+        "live": 11013,
+        "singleton_choice": 6,
+        "solo_scores": [
+          7.346162796020508,
+          7.34616231918335
+        ]
+      },
+      {
+        "batch_choice": 3,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00015",
+        "live": 4162,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      },
+      {
+        "batch_choice": 5,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00048",
+        "live": 16576,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": false,
+        "equal_inputs": true,
+        "forced": [
+          1,
+          1
+        ],
+        "h": 1,
+        "id": "optics-00051",
+        "live": 4476,
+        "singleton_choice": 6,
+        "solo_scores": [
+          21.733867645263672,
+          21.73386573791504
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00064",
+        "live": 1664,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00077",
+        "live": 67,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      },
+      {
+        "batch_choice": 1,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00080",
+        "live": 17409,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      },
+      {
+        "batch_choice": 2,
+        "equal_bipartition": true,
+        "equal_inputs": true,
+        "forced": [
+          3,
+          3
+        ],
+        "h": 3,
+        "id": "optics-00082",
+        "live": 1600,
+        "singleton_choice": 6,
+        "solo_scores": [
+          -2.3182389736175537,
+          -2.318239212036133
+        ]
+      }
+    ]
+  }
+}

@@ -1,0 +1,17 @@
+k 5 lower and upper n, upper b (42, 44, 46)
+k 6 lower and upper n, upper b (74, 78, 80)
+k 7 lower and upper n, upper b (140, 144, 146)
+k 8 lower and upper n, upper b (268, 274, 276)
+Last k with displayed n-bound width > 8 53
+k, lower offset, upper offset, difference
+53 86 96 10
+54 88 96 8
+55 90 98 8
+56 92 100 8
+63 106 114 8
+64 108 116 8
+65 110 116 6
+66 112 118 6
+100 174 182 8
+1000 1912 1920 8
+100000 199108 199116 8

@@ -1,0 +1,15 @@
+# What if the row was in the library, but some alternatives were missing?
+
+This is a second exploratory sensitivity analysis. It was specified after the 16-row libraries and reference optima were available and the first encoder runs had started, before computing expanded-library outcomes. It does not change any system, mechanism draw, learned action or training run in the transfer analysis.
+
+Keep **all 16 original truths and their equal weights**. Give each report a tougher soundness requirement. It must now account for all possible externally distinct responses of the healthy circuit and every named single-signal stuck fault of that same design. These hypotheses are represented by equivalence classes over all single-pin measurements on all 65,536 inputs. Multiple physical names within such a class are aliases. A claimed full-function class still need not identify a unique wire. The seven affordable tests may leave several distinct full functions equivalent.
+
+For each stored trajectory let $I$ be the sampled candidates, $U$ the enlarged library, $J$ the probes the policy bought, and $g\in I$ its hidden truth. Denote by $S_L$ the rows from $L$ consistent on $J$, and by $T_L$ the rows agreeing on the full installed menu. Evaluate the same transcript twice.
+
+- If $S_U=T_U$, then $S_I=T_I$ by intersection with $I$. A formerly valid resolution can become unresolved when a rival agrees on $J$ but disagrees on an unpurchased test.
+- Even if $S_U=T_U$, a unique diagnosis can turn into a provable tie. The correct certificate might now have to name extra rows. The original report remains valid only if $S_U=S_I$, with IDs translated to their full-library classes.
+- Report both the fraction still resolvable with an updated interpreter and the smaller fraction where an original positive report remains valid without supplying missing candidates.
+
+Compute the optimal count at the same hard budget using the enlarged support and the same 16 scoring rows. A leaf with one distinct installed word earns the number of scored truths that reach it. All other leaves earn zero. Optimize recursively over all probes splitting the full support, including probes constant on the 16 positive-weight rows which might rule out additional alternatives. A completion sampled from outside $I$ has zero scoring weight but must be considered for soundness. This deliberately asymmetric oracle quantifies sensitivity to proof requirements. It is not a refitted learner and does not correspond to assigning zero posterior plausibility to all other rows.
+
+Evaluate all original policies and preserve per-design means. Compare to the original optimum and to the optimum after expanding the proof support. Also compute the expanded success of directly following the original optimum, which need not be optimal for the revised task. The estimated units, horizons and averaging conventions are the same as in the [transfer plan](PROTOCOL.md). Keep this calculation separate from answering questions with a *different physical implementation*, where even the original truth can be absent.

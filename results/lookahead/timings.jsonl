@@ -1,0 +1,16 @@
+{"file": "optics-3-left.npz", "policies": 141, "states": [320, 4175, 15298], "cpu": 17.084818, "wall": 611.2621696670103}
+{"file": "optics-3-right.npz", "policies": 141, "states": [320, 4175, 15305], "cpu": 16.124185999999998, "wall": 440.8016066660057}
+{"file": "optics-4-left.npz", "policies": 141, "states": [320, 4175, 15298, 21189], "cpu": 34.29589599999999, "wall": 988.6194844160054}
+{"file": "optics-4-right.npz", "policies": 141, "states": [320, 4175, 15305, 21279], "cpu": 33.43091, "wall": 919.5077206669957}
+{"file": "stress-circuit-3-left.npz", "policies": 141, "states": [128, 1791, 8441], "cpu": 7.466425000000001, "wall": 199.58108258299762}
+{"file": "stress-circuit-3-right.npz", "policies": 141, "states": [128, 1791, 8455], "cpu": 7.951678000000001, "wall": 227.5128867920139}
+{"file": "stress-circuit-4-left.npz", "policies": 141, "states": [128, 1791, 8441, 10543], "cpu": 17.390754000000015, "wall": 591.9939004580083}
+{"file": "stress-circuit-4-right.npz", "policies": 141, "states": [128, 1791, 8455, 10576], "cpu": 18.499560000000002, "wall": 669.4331672909902}
+{"file": "stress-optics-3-left.npz", "policies": 141, "states": [80, 1181, 4928], "cpu": 6.216498999999999, "wall": 204.35601337499975}
+{"file": "stress-optics-3-right.npz", "policies": 141, "states": [80, 1181, 4937], "cpu": 6.115788999999978, "wall": 203.95577470801072}
+{"file": "stress-optics-4-left.npz", "policies": 141, "states": [80, 1181, 4928, 8204], "cpu": 13.351947999999993, "wall": 427.78717816699645}
+{"file": "stress-optics-4-right.npz", "policies": 141, "states": [80, 1181, 4937, 8194], "cpu": 14.668644999999998, "wall": 527.0258598750079}
+{"file": "repoptics-3-left.npz", "policies": 141, "states": [192, 2533, 9221], "cpu": 9.131264, "wall": 141.60218966699904}
+{"file": "repoptics-3-right.npz", "policies": 141, "states": [192, 2533, 9226], "cpu": 8.412407000000002, "wall": 131.35937975000707}
+{"file": "repoptics-4-left.npz", "policies": 141, "states": [192, 2533, 9221, 12647], "cpu": 19.107342999999997, "wall": 428.0845176659932}
+{"file": "repoptics-4-right.npz", "policies": 141, "states": [192, 2533, 9226, 12658], "cpu": 23.537180999999997, "wall": 820.0843350409996}

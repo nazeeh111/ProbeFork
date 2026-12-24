@@ -1,9 +1,10 @@
-"""Exact deterministic design under a uniform prior.
+"""Exact deterministic design under a uniform or integer-weighted prior.
 
 All dynamic programs return integer counts or costs. One bit mask denotes
 a set of live rows. Repeating a deterministic test cannot split such a set,
 so no used-action set is needed for optimal continuation.
 """
+
 from __future__ import annotations
 
 from dataclasses import dataclass
@@ -12,11 +13,12 @@ from functools import cache
 from itertools import combinations
 
 from .core import Table, indices, partition
+from .encoding import encode, node
 
 
 @dataclass(frozen=True, order=True)
 class Value:
-    """Maximize certified rows, then minimize total tests over all rows."""
+    """Maximize certified mass, then minimize the weighted number of tests."""
 
     solved: int
     neg_cost: int
@@ -31,10 +33,24 @@ class Oracle:
     The default target is the finest resolution supported by the menu.
     Supplying an external partition separates the effect of an instrument
     from the effect of changing what the investigator must establish.
+    Optional positive integer row weights represent an exact rational prior.
+    Value and cost totals are unnormalized. A weight never changes evidence.
     """
 
-    def __init__(self, table: Table, target: tuple[int, ...] | None = None):
+    def __init__(
+        self,
+        table: Table,
+        target: tuple[int, ...] | None = None,
+        *,
+        weights: tuple[int, ...] | None = None,
+    ):
         self.table = table
+        self.weights = None if weights is None else tuple(weights)
+        if self.weights is not None and (
+            len(self.weights) != table.n or any(type(x) is not int or x < 1 for x in self.weights)
+        ):
+            raise ValueError("supply one positive integer weight per hypothesis")
+        self._mass = int.bit_count if self.weights is None else cache(self._weighted)
         self.target = table.blocks if target is None else tuple(target)
         self._block = [0] * table.n
         rem = table.full
@@ -50,23 +66,26 @@ class Oracle:
         self._best = cache(self._solve)
         self._minimum = cache(self._min_depth)
 
+    def _weighted(self, live):
+        return sum(self.weights[i] for i in indices(live))
+
     def certified(self, live: int) -> bool:
-        return live & ~self._block[(live & -live).bit_length()-1] == 0
+        return live & ~self._block[(live & -live).bit_length() - 1] == 0
 
     def _solve(self, live: int, b: int) -> Value:
         if self.certified(live):
-            return Value(live.bit_count(), 0)
+            return Value(self._mass(live), 0)
         best = Value(0, 0)
         if b:
-            size = live.bit_count()
+            size = self._mass(live)
             for col in self.table.columns:
                 a = col & live
                 if not a or a == live:
                     continue
-                x,y = self._best(a,b-1),self._best(live^a,b-1)
-                solved = x.solved+y.solved
+                x, y = self._best(a, b - 1), self._best(live ^ a, b - 1)
+                solved = x.solved + y.solved
                 if solved >= best.solved:
-                    best = max(best, Value(solved,x.neg_cost+y.neg_cost-size))
+                    best = max(best, Value(solved, x.neg_cost + y.neg_cost - size))
         return best
 
     def _min_depth(self, live: int) -> int | None:
@@ -105,7 +124,7 @@ class Oracle:
         values = []
         for col in self.table.columns:
             a = s & col
-            v = Value(0, -s.bit_count())
+            v = Value(0, -self._mass(s))
             for x in (a, s ^ a):
                 if x:
                     v += self._best(x, budget - 1)
@@ -125,48 +144,67 @@ class Oracle:
             raise ValueError("bad budget")
         best = -1
         # All subsets of smaller size admit a superset which does no worse.
-        for js in combinations(range(self.table.m), min(budget,self.table.m)):
+        for js in combinations(range(self.table.m), min(budget, self.table.m)):
             blocks = partition(self.table.n, tuple(self.table.columns[j] for j in js))
-            score = sum(s.bit_count() for s in blocks if self.certified(s))
+            score = sum(self._mass(s) for s in blocks if self.certified(s))
             if score > best:
                 best, answer = score, js
-                if best == self.table.n:
+                if best == self._mass(self.table.full):
                     break
         return best, answer
 
     def best_guesses(self, budget: int) -> int:
-        """Ceiling on correct labels if lucky guesses were rewarded."""
+        """Maximum correctly guessed row mass if lucky guesses were rewarded."""
+
         @cache
-        def leaves(s,b):
+        def leaves(s, b):
+            leaf = 1 if self.weights is None else max(self.weights[i] for i in indices(s))
             if not b:
-                return 1
-            return max((leaves(a,b-1)+leaves(s^a,b-1)
-                        for c in self.table.columns if 0 < (a:=c&s) < s),default=1)
+                return leaf
+            return max(
+                (
+                    leaves(a, b - 1) + leaves(s ^ a, b - 1)
+                    for c in self.table.columns
+                    if 0 < (a := c & s) < s
+                ),
+                default=leaf,
+            )
+
         if type(budget) is not int or budget < 0:
             raise ValueError("bad budget")
-        return leaves(self.table.full,budget)
+        return leaves(self.table.full, budget)
 
     def proof(self, budget: int) -> dict:
         """Export a Bellman DAG. Cover every splitting action at every node."""
         nodes = {}
+
         def walk(s, b):
-            key = f"{s}/{b}"
+            key = node(s, b)
             if key in nodes:
                 return
-            v = self.value(b,s)
-            nodes[key] = [v.solved, -v.neg_cost]
+            v = self.value(b, s)
+            nodes[key] = [encode(v.solved), encode(-v.neg_cost)]
             if b and not self.certified(s):
                 for c in self.table.columns:
                     a = s & c
                     if 0 < a < s:
-                        walk(a,b-1)
-                        walk(s^a,b-1)
-        walk(self.table.full,budget)
-        return {"n":self.table.n,"columns":list(self.table.columns),
-                "target":list(self.target),"budget":budget,"nodes":nodes}
+                        walk(a, b - 1)
+                        walk(s ^ a, b - 1)
+
+        if type(budget) is not int or budget < 0:
+            raise ValueError("bad budget")
+        walk(self.table.full, budget)
+        return {
+            "n": self.table.n,
+            "columns": [encode(x) for x in self.table.columns],
+            "target": [encode(x) for x in self.target],
+            "budget": encode(budget),
+            **({} if self.weights is None else {"weights": [encode(x) for x in self.weights]}),
+            "nodes": nodes,
+        }
 
 
-def upgrade(table: Table, slot: int, budget: int) -> dict[str,int]:
+def upgrade(table: Table, slot: int, budget: int) -> dict[str, int]:
     """Decompose native value into increased ambition, immediate use and timing.
 
     Counts are in units of candidate rows. F and U force the probe at the
@@ -174,28 +212,36 @@ def upgrade(table: Table, slot: int, budget: int) -> dict[str,int]:
     """
     if type(slot) is not int or not 0 <= slot < table.m:
         raise ValueError("unknown upgrade")
-    old = Table(table.n,table.columns[:slot]+table.columns[slot+1:])
+    old = Table(table.n, table.columns[:slot] + table.columns[slot + 1 :])
     before = Oracle(old).value(budget).solved
     planner = Oracle(table)
     after = planner.value(budget).solved
-    never = Oracle(old,table.blocks).value(budget).solved
+    never = Oracle(old, table.blocks).value(budget).solved
     first = planner.q(budget)[slot].solved
     split = sum(b.bit_count() for b in old.blocks if 0 < b & table.columns[slot] < b)
-    return {"old":before,"new":after,"first":first,"never":never,
-            "split":split,"burden":before-never,"immediate":max(first-never,0),
-            "timing":after-max(first,never)}
+    return {
+        "old": before,
+        "new": after,
+        "first": first,
+        "never": never,
+        "split": split,
+        "burden": before - never,
+        "immediate": max(first - never, 0),
+        "timing": after - max(first, never),
+    }
 
 
 def joint_histogram(table: Table) -> tuple[int, ...]:
     """Upper triangle of the binary Gram matrix, including marginals."""
-    return tuple((x & y).bit_count() for j,x in enumerate(table.columns) for y in table.columns[j:])
+    return tuple(
+        (x & y).bit_count() for j, x in enumerate(table.columns) for y in table.columns[j:]
+    )
 
 
 def blind_regret(left: Table, right: Table, budget: int) -> Fraction:
     """Minimum mean root regret among policies sharing one action distribution."""
-    if (left.n,left.m) != (right.n,right.m) or not left.m:
+    if (left.n, left.m) != (right.n, right.m) or not left.m:
         raise ValueError("incompatible action spaces")
-    qa,qb = ([q.solved for q in Oracle(t).q(budget)] for t in (left,right))
-    gap = max(qa)+max(qb)-max(a+b for a,b in zip(qa,qb))
-    return Fraction(gap, 2*left.n)
-
+    qa, qb = ([q.solved for q in Oracle(t).q(budget)] for t in (left, right))
+    gap = max(qa) + max(qb) - max(a + b for a, b in zip(qa, qb))
+    return Fraction(gap, 2 * left.n)

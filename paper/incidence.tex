@@ -1,0 +1,252 @@
+\subsection{What a score for one test can miss}
+\label{app:incidence}
+
+A model can be sensitive to the instrument and still be unable
+to make the right comparison. On the pair of Figure~\ref{fig:starts}
+some inputs to the following rule change. Those of the two tests
+competing for first place do not. This distinction motivates an
+experiment on learning directly from the binary response table.
+
+\paragraph{Inputs.}
+Use the current surviving rows. A literal $u$ is one possible
+outcome of a test, identified with its set of rows. Write $r\in v$
+for a row giving outcome $v$. Retain multiplicities, so a row
+belongs to exactly $m$ literals, one per test. With double braces
+denoting multisets, the local record of $u$ is
+\[
+     D_u=\left\{\!\left\{
+        \left\{\!\left\{(|v|,|u\cap v|):r\in v\right\}\!\right\}
+         : r\in u\right\}\!\right\}.
+\]
+The inner multiset has no test identities and the outer one
+has no row identities. Write $H_c(r,u)$ for the number of
+tokens with second entry $c$ in the inner multiset.
+
+A pointwise rule orders tests by scores computed separately
+from the two records of each proposed test. It can also use
+the test index, every current indexed one- and two-test law,
+the live population size, the history of purchased tests and
+answers, and all local records at strictly earlier decisions.
+Tie priorities and score randomness may depend on common random
+bits independent of the instance. The rule has no other access
+to the current menu, instrument identity or labels of surviving
+rows. It acts on one episode at a time. This restriction concerns
+a particular policy input. The environment provides a full table.
+
+\begin{proposition}[One bit of context]\label{prop:incidence}
+On the two 38-mask menus and their order-$k$ parity lifts,
+let $t=k-2\ge0$. Allow $k+1$ readings. Adding the two counts,
+a common pointwise rule can certify at most $6\cdot2^t$
+cases in expectation, and this is attainable. Sharing one
+bit computed from the current records once suffices to reach
+the unrestricted optimum of $7\cdot2^t$.
+\end{proposition}
+
+\begin{proof}
+For $t=0$ the two vectors of forced scores, with ideal continuation,
+are
+\[
+              (2,2,2,2,3,2,2),\qquad (2,2,2,2,3,2,4).
+\]
+A direct comparison of $D_u$ gives differences precisely on
+tests $0,1,2,3,5$. If the first token entry is discarded, only
+tests 3 and 5 change. The records of 4 and 6 thus agree
+individually across menus. With the same random bits, the
+relative ranking of 4 and 6 must agree. Ranking 4 higher
+bounds B by three. Ranking 6 higher bounds A by two. In
+either case the sum is at most six, regardless of the other
+scores. This coupling also bounds the sum of expectations
+for independent deployments.
+
+For $t>0$, call the $t$ extra bits and the masked version of
+test 6 the shares. Use the simulation in Lemma~\ref{lem:lift}
+with a common uniform tape for the first $t$ requested shares.
+Before the first ordinary purchase, suppose at least two shares
+remain. Conditional on the observed shares, every seed row
+has the same number of extensions. The remaining shares have
+fixed parity given the seed row, up to the known parity of
+the tape used. The current one- and two-test laws agree.
+
+The full local records also agree at this point. In an ordinary
+outcome, every unpurchased share splits the rows of that outcome
+in half, so all these tokens are constant. The ordinary tests
+themselves agree by seed row. In a share outcome with at least
+three free shares before the purchase, every other free share
+likewise splits the outcome in half. When there are exactly two
+free shares, each seed row occurs once in the chosen share
+outcome. Its remaining share token depends on the seed reading
+of 6. For this last case, let $v_j(r)$ denote the seed outcome
+of test $j$ containing row $r$. The two seed menus have the
+same histogram of
+\[
+        \left(\operatorname{sort}(|v_0(r)|,\ldots,|v_5(r)|),
+                     \ \text{reading of test 6 at }r\right).
+\]
+It contains 31 distinct entries. An ordinary token in this
+share outcome is $(2|v_j(r)|,|v_j(r)|)$. The last free share
+has marginal size 38 and its intersection size is determined
+by the displayed reading. The token for the proposed share
+itself and those for already observed shares are constant.
+This proves the required equality also in this case.
+
+Consequently the two policies make identical purchases until
+the first ordinary test or until $t$ shares have been read.
+An ordinary test bought earlier is the common first test of
+the two simulated seed trees and gives a sum at most six on
+this tape. Otherwise the remaining share is test 6 up to
+a common reversal. The prior records agree and the observed
+columns add only common constant tokens to each record,
+one per such column. The same comparison between 4 and the
+last share applies. Sum over tapes as in the lifting lemma.
+
+For attainment, while more than three measurements remain
+buy any perfectly balanced test. The only such tests are free
+shares, since the six ordinary one-counts on the seed are
+$20,30,14,21,10,17$. At three remaining, the local rule chooses
+the unique test with smaller side of size ten, namely 4.
+The contextual rule finds the unique outcome $u$ of size 21
+with a positive $H_{18}$ somewhere. It computes
+\[
+   Z=\sum_{r\in u}H_{10}(r,u)H_{14}(r,u),\qquad
+   Z_A=13,\quad Z_B=12 .
+\]
+It sends $\ind\{Z<13\}$ to the scorers. On zero choose as
+before. On one choose the unique test with a side of size 18
+containing a positive $H_{15}$. This picks the remaining share.
+Previously measured columns contribute at index $|u|$ only,
+so these criteria are unaffected.
+
+With two purchases left, a side of size at most two contributes
+its size to the best continuation count. Any larger side
+contributes one exactly when $H_1$ is positive somewhere on
+that side. Sum these contributions and maximize. With one
+purchase left maximize singleton sides. This achieves the
+advertised counts solely by scoring the available tests.
+The finite identities above are checked by
+\file{tools/incidencescope} on the forward models and the
+small lifts. The rules are explicit, with no fitting.
+\end{proof}
+
+\subsubsection{Learning from row messages}
+
+Question selection by policy gradient has precedents in games of
+twenty questions \citep{hu2018questions}. Learning an algorithm
+for decision trees \citep{zhuang2024metatree} and learning to
+acquire features across tasks \citep{kobayashi2025} also address
+transfer. Here we ask whether two kinds of aggregation can be
+separated using physically matched episodes. Symmetry with respect
+to row and column permutations \citep{hartford2018} and the use
+of multiple neighborhood statistics \citep{corso2020} are
+established principles.
+
+Our controller maps each integer count $c$ to a learned vector
+$w_c\in\mathbb R^{12}$. For each nonempty literal $u$ it uses
+the mean and coordinatewise second moment, over $r\in u$, of
+\[
+            z(r,u)=\frac1m\sum_c H_c(r,u)w_c .
+\]
+Append the sizes of $u$ and the surviving population divided by
+16, and the remaining budget divided by four. A shared 32-unit
+affine layer and SiLU process each side. Add the two outputs
+of a test and score this sum with a 16-unit SiLU layer and
+linear readout. Mask tests with an empty side. The network has
+1,645 trainable parameters and uses no pretrained weights.
+
+The mean depends only on one- and two-test laws. For the second
+moment, before applying the embeddings,
+\[
+ \sum_{r\in u}H_c(r,u)H_d(r,u)=
+ \sum_{\substack{v,w:\ |u\cap v|=c\\ |u\cap w|=d}} |u\cap v\cap w|.
+\]
+Thus triple counts suffice. In particular, after $s$ common
+readings, equality through order $s+3$ forces identical scores.
+The cross term in the contextual rule can be obtained from
+three second moments by squaring two counts and their sum.
+A pointwise score still lacks the channel to share this term
+with other actions. The 38-row calculation concerns a family
+of score functions extended to arbitrary population sizes.
+The fitted vocabulary covers counts zero through 16.
+
+
+\subsubsection{Transfer with learned row messages}
+\label{app:incidence-results}
+
+We fixed this comparison locally before the fits and collection
+of the new test systems (\file{experiments/incidence/PROTOCOL.md}).
+The original circuit training library and sampling scheme are
+unchanged. For each seed 18101 through 18116, run the same 384
+Adam updates of 48 pairs with identical external draws for
+three conditions. Each uses 589,824 episodes and 2,064,384
+padded action calls across seeds. Paired uses half the partner's
+centered return in addition to the historical baseline, Own
+uses the historical baseline alone, and Pooled uses paired
+credit with the square of the mean replacing the mean of
+squares. Both moment tensors are computed in every run.
+The three conditions used 2,003,290, 2,003,110 and 2,003,505
+measurements, respectively. CPU times were 176, 176 and 170
+seconds. The initial control uses the same full network before
+updating any weights.
+
+Exclude the sixteen earlier primary catalogs and three handoff
+catalogs, checking system and distance signatures. Use 320
+positive-aperture systems for the planned comparisons, plus
+160 phase and 160 adder systems for descriptive checks.
+At deployment promote the float32 moment inputs and weights to
+float64, round action scores to the nearest millionth, and
+use a common random test priority within each system. A
+deterministic reader checks every outcome, both arms and
+both budgets. For the three planned comparisons use the
+crossed bootstrap with 30,000 shared draws, independently
+resampling seeds and aperture systems. Give each contrast
+the two-sided $98\frac13\pct$ interval.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Policies using the response table.}
+The first five numbers are for positive apertures. Total,
+unique and tied certification are percentages of all trials.
+Tests is the mean number bought. Switch is the percentage
+of paired menus on which the opening changes. Phase and
+Adder give overall percentages on the other two populations.
+The last column isolates the shorter deadline on adders.
+All other columns average budgets three and four equally.}
+\label{tab:incidence}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Policy & Total & Unique & Tied & Tests & Switch & Phase & Adder & Adder 3\\
+\midrule
+\readrows{generated/incidence}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Paired minus initialization was $+21.14$ percentage points
+$[15.61,26.56]$ with all 16 seeds positive. Paired minus
+Own was $-0.10$ points $[-0.67,0.41]$ with six positive
+seeds. Paired minus Pooled was $-0.04$ points
+$[-0.51,0.36]$ with ten positive seeds. Only the first
+contrast passes its directional criterion. Paired also
+trailed greedy entropy and entropy rollout
+(Table~\ref{tab:incidence}).
+
+Of 69,267 additional certifications over initialization,
+15,407 were net gains in unique diagnoses and 53,860
+in ties. These counts sum over 327,680 trials with repeated
+use of the same systems. At three purchases the rate of
+unique diagnoses actually fell from $16.85\pct$ to
+$11.96\pct$. On three-purchase adders even total
+certification fell by 6.79 points. A fourth purchase
+reverses the sign on adders. The new optimization runs
+support transfer in the specified aggregate, with clear
+limits by budget and by the type of evidence required.
+
+The second moment inputs differed at the opening on 318 of
+320 positive-aperture systems. Yet only four of the 640
+system--budget pairs required different optimal first
+actions. A common opening with exact continuations would
+lose just $0.0244$ percentage points on average. Pooled
+never switched its opening, as required by its input map.
+The comparison concerns its entire trained policy, including
+later decisions where new evidence may break the initial
+agreement. It cannot isolate the value of opening information.

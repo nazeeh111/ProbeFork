@@ -68,6 +68,18 @@ def circuit(apparatus, candidates, measurements):
 
 def optics(apparatus, candidates, measurements):
     """Collect aperture weights per phase, then cancel opposite phases."""
+    if apparatus.get("geometry")=="grating":
+        from cmath import rect,pi
+        # A separate direct sum of phasors over explicit hole coordinates.
+        for mask in candidates:
+            row=[]
+            for p in measurements:
+                z=complex(*p["ref"])
+                for x,y,w in mask["sites"]:
+                    z+=rect(w,-2*pi*(x*p["u"]+y*p["v"])/apparatus["period"])
+                row.append(int(abs(z)**2>p["cut"]+.5))
+            yield row
+        return
     require(apparatus["period"] == 4, "expected four samples per pitch")
     for mask in candidates:
         response = []

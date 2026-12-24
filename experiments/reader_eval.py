@@ -12,6 +12,7 @@ import torch
 from probefork.core import Table, Report, indices, verify
 from .merge import load, write_npz
 from .reader import Reader, assess, LABELS
+from .witness import WitnessReader
 
 
 def first_separator(cols, proposal):
@@ -22,9 +23,11 @@ def first_separator(cols, proposal):
 
 def restore(folder, seed):
     name = folder / f"reader-{seed}.safetensors"
-    model = Reader()
-    model.load_state_dict(load_file(str(name)), strict=True)
     config = json.loads(name.with_suffix(".json").read_text())
+    model = WitnessReader() if "certificate" in config else Reader()
+    model.load_state_dict(load_file(str(name)), strict=True)
+    if "certificate" in config and config["certificate"] != model.certificate():
+        raise ValueError("incorrect certificate for witness model")
     if config["seed"] != seed or config["temperature"] <= 0:
         raise ValueError("reader configuration mismatch")
     return model.eval(), config["temperature"]

@@ -1,0 +1,185 @@
+{
+  "checks": {
+    "adder": {
+      "certified_ambiguity": 3814,
+      "decisions": 15734,
+      "identified": 18491,
+      "pairs": 256,
+      "paths": 32768,
+      "physical_readings": 28672,
+      "purchases": 110332,
+      "systems": 128
+    },
+    "circuit": {
+      "certified_ambiguity": 5977,
+      "decisions": 19648,
+      "identified": 22706,
+      "pairs": 320,
+      "paths": 40960,
+      "physical_readings": 35840,
+      "purchases": 137922,
+      "systems": 160
+    },
+    "five": {
+      "certified_ambiguity": 0,
+      "decisions": 127269,
+      "identified": 100732,
+      "pairs": 3338,
+      "paths": 451232,
+      "purchases": 1219872,
+      "signed_orbits": 290,
+      "systems": 3338
+    },
+    "homometry": {
+      "certified_ambiguity": 11749,
+      "decisions": 15757,
+      "identified": 12897,
+      "pairs": 256,
+      "paths": 32768,
+      "physical_readings": 28672,
+      "purchases": 107267,
+      "systems": 128
+    },
+    "new-adder": {
+      "certified_ambiguity": 4647,
+      "decisions": 19749,
+      "identified": 22914,
+      "pairs": 320,
+      "paths": 40960,
+      "physical_readings": 35840,
+      "purchases": 138521,
+      "systems": 160
+    },
+    "new-aperture": {
+      "certified_ambiguity": 30544,
+      "decisions": 39156,
+      "identified": 31384,
+      "pairs": 640,
+      "paths": 81920,
+      "physical_readings": 71680,
+      "purchases": 267304,
+      "systems": 320
+    },
+    "new-phase": {
+      "certified_ambiguity": 15800,
+      "decisions": 19579,
+      "identified": 15476,
+      "pairs": 320,
+      "paths": 40960,
+      "physical_readings": 35840,
+      "purchases": 133138,
+      "systems": 160
+    },
+    "optics": {
+      "certified_ambiguity": 29482,
+      "decisions": 39298,
+      "identified": 32511,
+      "pairs": 640,
+      "paths": 81920,
+      "physical_readings": 71680,
+      "purchases": 268441,
+      "systems": 320
+    },
+    "phase": {
+      "certified_ambiguity": 12714,
+      "decisions": 15650,
+      "identified": 12524,
+      "pairs": 256,
+      "paths": 32768,
+      "physical_readings": 28672,
+      "purchases": 106899,
+      "systems": 128
+    },
+    "rewire": {
+      "certified_ambiguity": 6270,
+      "decisions": 15592,
+      "identified": 16682,
+      "pairs": 256,
+      "paths": 32768,
+      "physical_readings": 28672,
+      "purchases": 108531,
+      "systems": 128
+    },
+    "six": {
+      "certified_ambiguity": 0,
+      "decisions": 5586,
+      "identified": 3294,
+      "pairs": 150,
+      "paths": 34960,
+      "purchases": 91551,
+      "signed_orbits": 150,
+      "systems": 150
+    },
+    "stress-circuit": {
+      "certified_ambiguity": 4604,
+      "decisions": 16198,
+      "identified": 18149,
+      "pairs": 256,
+      "paths": 32768,
+      "physical_readings": 28672,
+      "purchases": 110293,
+      "systems": 128
+    },
+    "stress-optics": {
+      "certified_ambiguity": 3046,
+      "decisions": 10223,
+      "identified": 10499,
+      "pairs": 160,
+      "paths": 20480,
+      "physical_readings": 20480,
+      "purchases": 69067,
+      "systems": 80
+    },
+    "wide": {
+      "certified_ambiguity": 2758,
+      "decisions": 11571,
+      "identified": 14117,
+      "pairs": 192,
+      "paths": 33792,
+      "physical_readings": 42240,
+      "purchases": 115273,
+      "systems": 96
+    }
+  },
+  "protocol": "c3caecc88a5c9ae1e2098f4fc4918525ddb3cd8e9c225e67dba4a6f7db89ea11",
+  "rejected": [
+    "wrong weight",
+    "private ordering",
+    "secret counts",
+    "wrong survivor set",
+    "forged success",
+    "repeat purchase",
+    "late purchase",
+    "legal but suboptimal early stop",
+    "same success at higher cost"
+  ],
+  "resampling_indices": "87cd09c246f2ff264a7c52d569150f1849ff8066d8169ede6ddddc7f595b1130",
+  "summary": "242886aa538d2c344a333e6fb5e03dcf6fd713e78bcb3ad811c1671bbb93090c",
+  "table": "c0c09f116e2ffacfb1ff47c7af05025a2cf53aeee71e714ef254ae8d1778d3d9",
+  "timing": {
+    "five": {
+      "after_one_minus_counts": "2911/2338560",
+      "equal_after_one_and_two_weight": 340992,
+      "known_minus_after_one": "22229/668160",
+      "weight": 356352
+    },
+    "six": {
+      "after_one_minus_counts": "0",
+      "equal_after_one_and_two_weight": 1520640,
+      "known_minus_after_one": "5074723/294053760",
+      "weight": 1520640
+    }
+  },
+  "totals": {
+    "certified_ambiguity": 131405,
+    "decisions": 371010,
+    "identified": 332376,
+    "pairs": 7360,
+    "paths": 991024,
+    "physical_readings": 456960,
+    "purchases": 2984411,
+    "signed_orbits": 440,
+    "systems": 5424
+  },
+  "unpruned": 800
+}

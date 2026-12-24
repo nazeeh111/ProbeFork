@@ -1,9 +1,50 @@
 ProbeFork
 Copyright 2026 Nazeeh Abdul-Hadi and ProbeFork contributors
 
-The research distribution contains numerical activations and policy adapters
-derived from Hugging Face's SmolLM2-135M-Instruct (Apache License 2.0),
-using the QuantFactory Q4_1 conversion distributed with Simon Willison's
-llm-smollm2. The frozen activation bank is a derived numerical transform.
-The trainable low-rank updates and action scorers are new. The full language
-model is not redistributed. See docs/smol.md for source revisions and credit.
+Software, generated simulations and new policy code
+    Apache License 2.0. See LICENSE.
+
+Open-weight model derivatives
+    Hugging Face SmolLM2-135M-Instruct, Apache License 2.0
+    https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct
+    QuantFactory Q4_1 conversion distributed with Simon Willison's llm-smollm2
+
+    Qwen team Qwen3-0.6B, Apache License 2.0
+    https://huggingface.co/Qwen/Qwen3-0.6B
+    Q4_K_M conversion as identified by its digest in docs/text-policy.md
+
+    ProbeFork extracts numerical activations and projections, fits low-rank
+    updates and action scorers, and exports a compact numerical policy.
+    The full language models are not distributed. See docs/smol.md and
+    docs/text-policy.md for revisions, file fingerprints and transformations.
+
+Recorded measurements and their derivatives
+    Creative Commons Attribution 4.0 International
+    https://creativecommons.org/licenses/by/4.0/
+
+    T. Brooks, D. Pope and M. Marcolini (1989), Airfoil Self-Noise,
+    UCI Machine Learning Repository. https://doi.org/10.24432/C5VW2C
+
+    Infra-Red Astronomy Satellite project, donated by John Stutz (1988),
+    Low Resolution Spectrometer, UCI Machine Learning Repository.
+    https://doi.org/10.24432/C5B02R
+
+    The original tables in probefork/data/recordings and the derived
+    panels, replays and example records in results/recordings and
+    examples/recorded retain these terms. Changes include selection,
+    rescaling to integers, differences, thresholding and policy evaluation.
+    See probefork/data/recordings/CREDITS.md for citations, source mirrors,
+    changes and integrity checks. No endorsement is implied.
+
+External digital circuit simulations
+    The unmodified RTL in tools/netlists/rtl and derived circuits in
+    tools/netlists/evidence retain their original MIT notices.
+
+    Priority encoder, Copyright (c) 2014-2021 Alex Forencich
+    See tools/netlists/rtl/priority_encoder.v.
+
+    EvoApproxLib adders and multipliers, Copyright 2018 EHW@FIT,
+    Faculty of Information Technology, Brno University of Technology.
+    See tools/netlists/rtl/LICENSE.md.
+
+    Pinned revisions and citations are listed in tools/netlists/SOURCES.md.

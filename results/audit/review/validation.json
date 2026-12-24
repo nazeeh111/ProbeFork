@@ -1,0 +1,206 @@
+{
+  "calibration": {
+    "readers": {
+      "101": {
+        "archived_temperature": 0.8408964152537145,
+        "double_nll": 0.0679365490935995,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.8408964152537145,
+        "raw_nll": 0.0700731588145953,
+        "saved_nll": 0.06793653964996338
+      },
+      "113": {
+        "archived_temperature": 0.5547847360339225,
+        "double_nll": 0.046123480543903875,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.5547847360339225,
+        "raw_nll": 0.05709110222064486,
+        "saved_nll": 0.04612346738576889
+      },
+      "127": {
+        "archived_temperature": 1.0717734625362934,
+        "double_nll": 0.07787083019317688,
+        "excess_nll": 0.0,
+        "grid_minimum": 1.0717734625362934,
+        "raw_nll": 0.07821906061253334,
+        "saved_nll": 0.07787083089351654
+      },
+      "139": {
+        "archived_temperature": 0.6155722066724582,
+        "double_nll": 0.026491859418939934,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.6155722066724582,
+        "raw_nll": 0.03246971169685824,
+        "saved_nll": 0.026491839438676834
+      },
+      "151": {
+        "archived_temperature": 1.2745606273192622,
+        "double_nll": 0.08788857775790979,
+        "excess_nll": 0.0,
+        "grid_minimum": 1.2745606273192622,
+        "raw_nll": 0.0924982473885266,
+        "saved_nll": 0.08788857609033585
+      },
+      "163": {
+        "archived_temperature": 1.2745606273192622,
+        "double_nll": 0.08199913471834722,
+        "excess_nll": 0.0,
+        "grid_minimum": 1.2745606273192622,
+        "raw_nll": 0.08617313313580283,
+        "saved_nll": 0.08199913799762726
+      },
+      "179": {
+        "archived_temperature": 0.9659363289248455,
+        "double_nll": 0.07575913425713535,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.9659363289248455,
+        "raw_nll": 0.07591723624931322,
+        "saved_nll": 0.07575909793376923
+      },
+      "191": {
+        "archived_temperature": 0.7578582832551991,
+        "double_nll": 0.06622268774374063,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.7578582832551991,
+        "raw_nll": 0.0713666908240963,
+        "saved_nll": 0.06622269004583359
+      },
+      "211": {
+        "archived_temperature": 1.0,
+        "double_nll": 0.08043672190276666,
+        "excess_nll": 0.0,
+        "grid_minimum": 1.0,
+        "raw_nll": 0.08043672190276666,
+        "saved_nll": 0.08043670654296875
+      },
+      "223": {
+        "archived_temperature": 0.7578582832551991,
+        "double_nll": 0.04072383765716276,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.7578582832551991,
+        "raw_nll": 0.04296741303226826,
+        "saved_nll": 0.04072381556034088
+      },
+      "239": {
+        "archived_temperature": 0.7845840978967508,
+        "double_nll": 0.08728956965355858,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.7845840978967508,
+        "raw_nll": 0.09292177237591005,
+        "saved_nll": 0.08728952705860138
+      },
+      "251": {
+        "archived_temperature": 0.7320428479728127,
+        "double_nll": 0.06102871373778419,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.7320428479728127,
+        "raw_nll": 0.06639224730751678,
+        "saved_nll": 0.06102870777249336
+      }
+    },
+    "witness": {
+      "101": {
+        "archived_temperature": 0.25,
+        "double_nll": 6.954703369315764e-10,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.002946811459864863,
+        "saved_nll": 0.0
+      },
+      "113": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.2314894995248398e-08,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.004568589822547454,
+        "saved_nll": 1.1804512922708454e-08
+      },
+      "127": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.3778485361800918e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.003798818244248736,
+        "saved_nll": 0.0
+      },
+      "139": {
+        "archived_temperature": 0.25,
+        "double_nll": 2.7692827458255084e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.002966651184899823,
+        "saved_nll": 0.0
+      },
+      "151": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.0097349317692626e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.0028021118861175894,
+        "saved_nll": 0.0
+      },
+      "163": {
+        "archived_temperature": 0.25,
+        "double_nll": 9.932544116595765e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.003821130847436017,
+        "saved_nll": 7.031484727804127e-09
+      },
+      "179": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.5081778947986798e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.0029261620126352235,
+        "saved_nll": 0.0
+      },
+      "191": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.5176586426430677e-10,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.0023031720548575825,
+        "saved_nll": 0.0
+      },
+      "211": {
+        "archived_temperature": 0.25,
+        "double_nll": 8.380255961614973e-10,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.0024228485831802827,
+        "saved_nll": 0.0
+      },
+      "223": {
+        "archived_temperature": 0.25,
+        "double_nll": 5.329550308639751e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.004135629336410751,
+        "saved_nll": 7.031484727804127e-09
+      },
+      "239": {
+        "archived_temperature": 0.25,
+        "double_nll": 3.579088485532806e-09,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.004074540964005438,
+        "saved_nll": 0.0
+      },
+      "251": {
+        "archived_temperature": 0.25,
+        "double_nll": 1.1457089923541804e-08,
+        "excess_nll": 0.0,
+        "grid_minimum": 0.25,
+        "raw_nll": 0.004469656596641988,
+        "saved_nll": 7.031484727804127e-09
+      }
+    }
+  },
+  "table_digest": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+  "validation_counts": {
+    "0": 1198,
+    "1": 302,
+    "2": 3620
+  }
+}

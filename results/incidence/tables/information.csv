@@ -1,0 +1,7 @@
+cohort,budget,systems,different_second_moments,conflicting,shared_penalty,unavoidable_with_same_moments
+aperture,3,320,318,1,9.765625e-05,0.0
+aperture,4,320,318,3,0.000390625,0.0
+phase,3,160,158,1,0.0001953125,0.0
+phase,4,160,158,1,0.000390625,0.0
+adder,3,160,160,1,0.0001953125,0.0
+adder,4,160,160,2,0.0005859375,0.0

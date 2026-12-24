@@ -1,0 +1,614 @@
+{
+  "archives": {
+    "adder-3-base.npz": {
+      "budget": 3,
+      "counts": "2164088abeb91d9ebc71a41dd05f5dda81d5e0850c4ef6d42bdbea1fda091c35",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "63084c968f6960de9192d513db5b2ff5a184dc3e27c6d11bb697fce16f52a9d3",
+      "systems": 128
+    },
+    "adder-3-control.npz": {
+      "budget": 3,
+      "counts": "88d30679e8b44b8286f8973ae5db7334aaed5d35f70e06db6c6106b0f32e3c53",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "1705c962172a94250ea907f02182d9ff217479377a8e3b56ed054dfbef1d8cac",
+      "systems": 128
+    },
+    "adder-3-left.npz": {
+      "budget": 3,
+      "counts": "7d365c4ac391f852f45ff155fe37d37d0f4500b4dfd23243dcfc4692a2bcb9ba",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "ef238b34881056acc10a39de1c4e5a50deb198f5bcb0a9622206bb56d8a5f10d",
+      "systems": 128
+    },
+    "adder-3-right.npz": {
+      "budget": 3,
+      "counts": "c12666dad51d0a53609346e4d6c48789ee9a5085f3737ce55a45fa552e7aa08c",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "28c3d145545426227653f945acd3e8af4a7a3fea8a68f28ac62f067ee349513a",
+      "systems": 128
+    },
+    "adder-4-base.npz": {
+      "budget": 4,
+      "counts": "e4ee5c4e0b939d3c29161eb775ef62ac318009f9b6ed1834f375fcf73c487bb5",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "bd62c0b49afcd00fa54dfb3eccf758064dee9029655fa2e46e41bb0ff0192677",
+      "systems": 128
+    },
+    "adder-4-control.npz": {
+      "budget": 4,
+      "counts": "8c9df2ea6a3924948b3c1144c9201cdf35117c742561e399c6b5718e942d9a3d",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "ae8db2c65d8288bfbe7951b9209dc7c78a9f6cc07dca394e90ebdd47e0bc5db9",
+      "systems": 128
+    },
+    "adder-4-left.npz": {
+      "budget": 4,
+      "counts": "13687ab645e5dccc6f6804024c73f73b9beb2f7c977f7508783fb96fc58e0280",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "c5793cd229b7693f14813fca1ba0ffacd1fac7c8eb0a13b27b5394ba18aa9987",
+      "systems": 128
+    },
+    "adder-4-right.npz": {
+      "budget": 4,
+      "counts": "74966ac6db101932f842f66230ac5bd5e4c16e810199a57b73bdcf6b74321af3",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "23d2ea42ad0378155c6a1e94d78caad4b48667b54dce25c3fd272c4722dd31fb",
+      "systems": 128
+    },
+    "circuit-3-base.npz": {
+      "budget": 3,
+      "counts": "fa8f6aa34ff924bc3a02ac8d0b8cfde2425f2fb42afdb76c4cf2ca38b251301e",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "9d05119b4955f4c24067c047acbce1f996cefd901cfca2796d11c5907bd4cf32",
+      "systems": 160
+    },
+    "circuit-3-control.npz": {
+      "budget": 3,
+      "counts": "2ac92d73df3b3c457ebd05a7cbe32895f181de639efb7b8ae2da3e0f1eee5f25",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "22c4c6bb88f4cf5c5687caebc18f82d5d4db6af6b4d3d7b7f32033305d1f2c30",
+      "systems": 160
+    },
+    "circuit-3-left.npz": {
+      "budget": 3,
+      "counts": "65a02ff6e7316863aebedb27add56d1c2c8b165059cce977e490b001f88926b3",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "62e528efcc7104b5e38035d1143d2824925a432693a2834057d9c15d359158ba",
+      "systems": 160
+    },
+    "circuit-3-right.npz": {
+      "budget": 3,
+      "counts": "ff05a4a9c6cd600087c1bb79217d99433c1a9d3230c1c085b82b5df494c18c0c",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "bd9f9412fc0ba041cb46ab31473b77ece6567869b9b10d2122d5152cb7f14f4d",
+      "systems": 160
+    },
+    "circuit-4-base.npz": {
+      "budget": 4,
+      "counts": "32dbd1d8e9c7e165dc3b7df7e116e4d8fb792e91363279195a32793eef03e222",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "5318db3225e1b09906e516fba74d662a7e228fd85850206246e68ff7ecdf73a1",
+      "systems": 160
+    },
+    "circuit-4-control.npz": {
+      "budget": 4,
+      "counts": "bc49f6c9fc6cd57bbb6660852fde06ecdd8d982ebf522cd7e6e35fa969a179f3",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "4d4a1262c9f6be5af7d362e10f1d97796c4bc7c2e69795ac9232da6d7c541b7a",
+      "systems": 160
+    },
+    "circuit-4-left.npz": {
+      "budget": 4,
+      "counts": "f34a5d31c2fa0458a616136cfc0db1b84b5695f5164e44b7d2664a4b71c2aea3",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "d76a18d7610c2dd386e137941642e6cf3d975d37b4cf4b6c28cfbb833e3defaa",
+      "systems": 160
+    },
+    "circuit-4-right.npz": {
+      "budget": 4,
+      "counts": "ff849d1b26cf4d1bc7062e9c98734b1fb16532e89cdce46bd5f6e3f70f1c58bc",
+      "episodes": 404480,
+      "policies": 158,
+      "source": "43ed3eaed14a2524341706065668b82630d6b4e647ceba9245efa0246a6c030c",
+      "systems": 160
+    },
+    "homometry-3-base.npz": {
+      "budget": 3,
+      "counts": "9d2a4a4d5332d9200c2fb64eae06f00cdf9efa321c6624054f5b7aceeb5063e7",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "0c2e7c0eb8d89c35a2f1b0832e3bc24d120903dd4643aebfcb67a20c5e87bf4a",
+      "systems": 128
+    },
+    "homometry-3-control.npz": {
+      "budget": 3,
+      "counts": "00dfad8b89f4ab8457117f9895cf055add482dd7e94c2fab792bac0cc366581d",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "89bb2b4c32223c45c07aaad44f1983f5d80b3e99a33bf3afb6e430c87bb37eaf",
+      "systems": 128
+    },
+    "homometry-3-left.npz": {
+      "budget": 3,
+      "counts": "c45761ceb2d62b02adc1b5d7b150f792290ff345462114c89e5922eec8ea38f0",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "4d275993c198dcfaaea21231eac84c9b41f4b66f2e0258f20a5fc53cca82c2b0",
+      "systems": 128
+    },
+    "homometry-3-right.npz": {
+      "budget": 3,
+      "counts": "6f29417ab98132d9414d0fca09a004c4393595de76ebfa7d39d92396a13a4369",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "cc5f1f857d1f454f5ae4ab28587174d8ec65488beefcd5d792680b8ba46a9e2f",
+      "systems": 128
+    },
+    "homometry-4-base.npz": {
+      "budget": 4,
+      "counts": "a36c6628dc51e6da788406b60324af785985e6d95d0925fba78e8db8e5c0be24",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "964972439ef05f23f8e453d05f5d5ac0a2ca38226b0acbef894f8c647fa3839c",
+      "systems": 128
+    },
+    "homometry-4-control.npz": {
+      "budget": 4,
+      "counts": "7b44f35535c899505cb0784ed782a69cba4d7bcb9e960eed8f75f12df2f63561",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "9e754ab9b9dba47cb350f08482d01021a44eb02d9dd2ad6a4ff690dd2b4d96cc",
+      "systems": 128
+    },
+    "homometry-4-left.npz": {
+      "budget": 4,
+      "counts": "56361b4e8c8fce3162cd2dcb846994eab9dec4b78231663f2545d1df8bf437db",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "d11852caa25b41a731287e33d7827f4bb4f39dad46d0edc5d60c28a92c12bd30",
+      "systems": 128
+    },
+    "homometry-4-right.npz": {
+      "budget": 4,
+      "counts": "1fad4cea9b639f84a1df400d3bfb34a53661008a651b6f183481bc5a354cabe7",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "5405cc42a62f7db0d3c56b82882847e492886c0069309f9f69a8539ecf93b7f7",
+      "systems": 128
+    },
+    "optics-3-base.npz": {
+      "budget": 3,
+      "counts": "a87c161753eff690d114cdccbc129eb0550f1c0073ed542df663194eccc66be6",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "c434cc441b944cae786671c1772becc4dee419dab1fdb0b59a191c135a115837",
+      "systems": 320
+    },
+    "optics-3-control.npz": {
+      "budget": 3,
+      "counts": "94a07471702fb2823f3327ec57279b590faad9bcbf199fadb1c7a1935d7ba1ef",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "26b6e57539fa04f17462583cc042fba6cd2170a4bbfa887f0eaea3f0bce6abb4",
+      "systems": 320
+    },
+    "optics-3-left.npz": {
+      "budget": 3,
+      "counts": "56cca9317a620e9c7b6015dab9c392b566c1d934dc2eb888bcc9adc13f3d977d",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "aeddb711a2f5892cf549f16f6df8279e94600581fb4893cfb6aa55d6d74913c3",
+      "systems": 320
+    },
+    "optics-3-right.npz": {
+      "budget": 3,
+      "counts": "ec303639c235e9c02b9ebd864a8ef95aae79edeeb98b82d44a46eb1b0b2b5a26",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "d9bc15d4c7a24f440ea7cd265fda7013285dffeadc00747a8ea44c6425eee505",
+      "systems": 320
+    },
+    "optics-4-base.npz": {
+      "budget": 4,
+      "counts": "3b63bbe129de74647ca0e16b25e1827e4776010f0f4357c3fe9d1b42abf04874",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "7a4129fcf2a0f1a14416b703f9c448f97cc85e361018d1ba8057cd3a77d84aa4",
+      "systems": 320
+    },
+    "optics-4-control.npz": {
+      "budget": 4,
+      "counts": "a0e28d6ccc24a91b108cd10dd7dd32e58adb0fb12b526c9247dba957ca081941",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "68af6b2faefa14c8ec5c2d11ae507fd43db8f9360102c1fc1db9bd6dc049986b",
+      "systems": 320
+    },
+    "optics-4-left.npz": {
+      "budget": 4,
+      "counts": "7ec057c8a98bb50e2673affc31502ef60b2d206b9ed8efc807f86c7779e3bd28",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "808319e137bcbb654e811824aa1989ebea07be8f249ff1f9804f3673065b34c9",
+      "systems": 320
+    },
+    "optics-4-right.npz": {
+      "budget": 4,
+      "counts": "84963cb6d59aeb3d60716da6dce3c61988c32ba69774029b0cc8555b264c75cc",
+      "episodes": 808960,
+      "policies": 158,
+      "source": "a097248cfc909ecb5cfe148cce00c82bc9bfe975e4101621d5f0fa19ef5dc7ad",
+      "systems": 320
+    },
+    "phase-3-base.npz": {
+      "budget": 3,
+      "counts": "84e8b54e44ba051f9b2e67be2ba66c818ecb146f7bfca293af355089f4477a61",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "3d1708a42a0b6de7d1cf92ac63015e0ff5f154e85088cca2436d9f5ac763f0f7",
+      "systems": 128
+    },
+    "phase-3-control.npz": {
+      "budget": 3,
+      "counts": "e312e5495ca4ec49b667d8ae87d1b52da5fcb9b534e1408fe9e2b891d8c1d5a0",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "7532912244290831718f80dc2e7cb8aa6491f802bbf135394f42f201b6c5d6f4",
+      "systems": 128
+    },
+    "phase-3-left.npz": {
+      "budget": 3,
+      "counts": "97f8f5759412b128a6fe87edc749b915bb443492632427336d0330282f1ac726",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "92f14615a30e67c5ae61dea3afee5cf6bf06317269ca0f7ba1d26ad05f6c295b",
+      "systems": 128
+    },
+    "phase-3-right.npz": {
+      "budget": 3,
+      "counts": "e6d0305e1d9525d26880670da4772c0b5f8fcae3303db0e84827e03186aa3d8f",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "3d1de6bdbc54f520eefd4fee35a356768a049d9573b2d0966da2e92a267aea3d",
+      "systems": 128
+    },
+    "phase-4-base.npz": {
+      "budget": 4,
+      "counts": "cbc5adac7bb41732855549bba9d1ea26fcff61e2be1a6501b2391aaa35256029",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "972a0de7ca5aa45efb1c2a766ea3ed45b06446b53a3b0dc7d68b71cdff30e822",
+      "systems": 128
+    },
+    "phase-4-control.npz": {
+      "budget": 4,
+      "counts": "c1fba8f508717ebecda98346527beed38e88a5ad9487b98f08ee365b40e9078c",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "53949873e26aea999a46e2152d6ca6ec63908b4921acb5970cea8afa1f499abe",
+      "systems": 128
+    },
+    "phase-4-left.npz": {
+      "budget": 4,
+      "counts": "74c302d21abfc6f589e3fc2563ec4a94521e9ac9f98893a827f18faeaf157309",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "ff88162c57422747f15c3e2673ce510302e1b35b7c6f725ab29123e03ede1e1c",
+      "systems": 128
+    },
+    "phase-4-right.npz": {
+      "budget": 4,
+      "counts": "43113acb9d391a594dd5730feea74c39fb239989cc062f9fc78c12d0cfc5a664",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "5f35aa018684355f88ed3594b7d28991dcdc92a514481adce4f049903ba06c84",
+      "systems": 128
+    },
+    "raw-circuit-3-random.npz": {
+      "budget": 3,
+      "counts": "d7d7a7613e8f30de6d7b6366a09ae7d915275745a85f488a3c3f73496a9ed72e",
+      "episodes": 485376,
+      "policies": 158,
+      "source": "11c9dfc43bacd4755fc6e160d38597ac3c66f8746e7b18d1d34f5037a0b68c66",
+      "systems": 192
+    },
+    "raw-circuit-4-random.npz": {
+      "budget": 4,
+      "counts": "04f40581c0575904ab1c28e2eb0de4ba4bd8300d4ab5a86e56afcfca210d9bcb",
+      "episodes": 485376,
+      "policies": 158,
+      "source": "02f073b2d1313ab68843e9b880ce3126afc4f848b26a6379df34aeedb29b06f6",
+      "systems": 192
+    },
+    "raw-optics-3-random.npz": {
+      "budget": 3,
+      "counts": "3f87aa4b81127ff11ef8e16d67263fb9b73a80f38ba887087090f650ff811e71",
+      "episodes": 647168,
+      "policies": 158,
+      "source": "3dbd9dc4d60d282dcc6b77b93c0554bcf2b11014356fa5255783b2dc2b730191",
+      "systems": 256
+    },
+    "raw-optics-4-random.npz": {
+      "budget": 4,
+      "counts": "f178d3595bf9cd2915df9878d7d330c5541ce3ef868194d7180d7c97fc3b1dae",
+      "episodes": 647168,
+      "policies": 158,
+      "source": "2c576a5f2b816f68291d3b6bf17cac6fdac337596c5d0b4d170a41efe2d91f1b",
+      "systems": 256
+    },
+    "rewire-3-base.npz": {
+      "budget": 3,
+      "counts": "1c4bf72008436caa8305b6c6e279ae9ea08213061f3352987a00ab006dee8e51",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "c440e6089a35c7dc7a28b145e57429dc83e9e11f5f5e2381d318836f8df4e2b9",
+      "systems": 128
+    },
+    "rewire-3-control.npz": {
+      "budget": 3,
+      "counts": "35014757647c32956575a3f9898c328773ebfbe370454eb9e8cd272d54d9ec9f",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "b469217d9567b1c9f57845052fb4a173aed1d0fde22df96f45d8829e5527cfdc",
+      "systems": 128
+    },
+    "rewire-3-left.npz": {
+      "budget": 3,
+      "counts": "b7b33deb78f1e049bb12ccf8874c09aba51093ac5037c3bc472fcc1ebbf12eac",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "dbe7e0163a076ac1db16b221db0919bd343620a3b8cb266119952abb3c56ccfc",
+      "systems": 128
+    },
+    "rewire-3-right.npz": {
+      "budget": 3,
+      "counts": "00856ecb75a3b739ec72821332bd2b4b1761a3d82f66e2c2a058fd83810fc28f",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "95ea343d38933705f11645b64e54b626dd041c8b8685168ae0976b3541aaff97",
+      "systems": 128
+    },
+    "rewire-4-base.npz": {
+      "budget": 4,
+      "counts": "fb53da26a777f769a4de6163932c6cd7136250b5dce4bb378316a30df8a259c5",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "3f0a66c28204ff64afc1c0f5854f33f809530c9866831f5db73d7e781dc9354c",
+      "systems": 128
+    },
+    "rewire-4-control.npz": {
+      "budget": 4,
+      "counts": "7739fb02a83bbf0e04be8923f4ad8023e40a3c6d539cf2a83a4bc37d45e70f60",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "a5438302d1e54bd1155904a1f3c7e8955f04190138086115351463587689b01f",
+      "systems": 128
+    },
+    "rewire-4-left.npz": {
+      "budget": 4,
+      "counts": "9a76dd57d231ef85a18455b37a589f885239a6d31e3dafc6177fcf498d8ceb9d",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "602a6726af8af59811a6df605a1ae4a021889fc02958586ce9211dd1c3abaaba",
+      "systems": 128
+    },
+    "rewire-4-right.npz": {
+      "budget": 4,
+      "counts": "5024276163de5c57228e7399b06b3c17af7f1630f0f55b4c55e6d2f615295a6e",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "ead9c1ec17f8626f1a2ad5578846d1698581083ee8a12790d3afb404639e23ec",
+      "systems": 128
+    },
+    "stress-circuit-3-base.npz": {
+      "budget": 3,
+      "counts": "dca709ba382fe034116163352f967488833978a5965dfea8f41c156cee925a32",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "78db586904193ffcde3ff895040f921ab41337aa5ee094bb117e8571d3f7fe12",
+      "systems": 128
+    },
+    "stress-circuit-3-control.npz": {
+      "budget": 3,
+      "counts": "93409c1f3d774e602403a47ec595e5ce46da0c49386f439bc41edf5250e5b60c",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "acb82b5460ddaf35bf323a098dcc16740f37ea448218996981b5d69d09495935",
+      "systems": 128
+    },
+    "stress-circuit-3-left.npz": {
+      "budget": 3,
+      "counts": "a17841fb63d283e710ae2f46327a73392b0ad72ea2f1f3a6c7f8c743316ab810",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "fb545852b6180e6eea80ae2df403151b52c85f622f2af318d993e7c226a9324e",
+      "systems": 128
+    },
+    "stress-circuit-3-right.npz": {
+      "budget": 3,
+      "counts": "895f6c6d35cbaeecf3a3fee2ec149d90112e0c854ea3d98c3366b8a93dbf5b51",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "83af8e57b6d64567d147d267943a4ba0462eaafa66173ec427209ce53a79d46e",
+      "systems": 128
+    },
+    "stress-circuit-4-base.npz": {
+      "budget": 4,
+      "counts": "7e98495a81fe023688e098970906d1755e93e08dc2385120da5bdeea59d99321",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "560c18dd4ba9192f811195afaa2156396c204d7c5fe6c770676325ab4782ae3d",
+      "systems": 128
+    },
+    "stress-circuit-4-control.npz": {
+      "budget": 4,
+      "counts": "150c52b39890d5d137224bb699a1808f890249a1c98e15fa3d6cf545dc7ab53d",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "bb3ba1a1ba9270735d52a94678c1d4304f16e6d90d8b954d159db76ce15da458",
+      "systems": 128
+    },
+    "stress-circuit-4-left.npz": {
+      "budget": 4,
+      "counts": "34439ed7d0db7d572ece18d0b705017fdd523955a07555cd944ebcd3b7727281",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "b2cdc439c1cbfda14fedb76081807dda60911692248ebcb6b981e59ddf182f89",
+      "systems": 128
+    },
+    "stress-circuit-4-right.npz": {
+      "budget": 4,
+      "counts": "44ea293578a0020b08e87c8d3749862601c21f9ab864b537718a39cedb6c984d",
+      "episodes": 323584,
+      "policies": 158,
+      "source": "2510e638c43bd590b67ac809c9eab4f81ebde0d0a3f23e6d1d3627cd83474922",
+      "systems": 128
+    },
+    "stress-optics-3-base.npz": {
+      "budget": 3,
+      "counts": "06b38434d3d698b1773b62243dcb3bbedc5e13e98106ec05f574a559edeb27f2",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "bc6851ebf5a83d363ed42194ed8dfac813aef9ca2473627822d945050007932f",
+      "systems": 80
+    },
+    "stress-optics-3-control.npz": {
+      "budget": 3,
+      "counts": "5c3d3301680fa9cb3658754eeda358950b6fb51db9407a347122a1c832cdfdb5",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "b32bcff26e35d3b8d5cbe0a08f63653a8ce63ff3ee8f5ae2c4b3778b27743e19",
+      "systems": 80
+    },
+    "stress-optics-3-left.npz": {
+      "budget": 3,
+      "counts": "2c1177aa720883d3b124633c4ba7b9699c52e42221d1b1421dd6ca87133ee1d2",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "69d73c3ef689df7e18086f5b066ae2fda20f404af95b8558b18c3e588ec2e9a9",
+      "systems": 80
+    },
+    "stress-optics-3-right.npz": {
+      "budget": 3,
+      "counts": "db0289513fa14d388ddcd731fea150f31ad287d1f151a489cc29b950cbb55244",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "14b85d053b118765767440b976e1dcbbaedd8e88f5107ab05d4dfde0896a3cf4",
+      "systems": 80
+    },
+    "stress-optics-4-base.npz": {
+      "budget": 4,
+      "counts": "4e4afe9220d10a760752395f25c551883d381eb6fe72e69f85b36be8d021ee64",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "6d6a85ae598520b972cca6e80f2abb01de7890d9fa363280c85e6961d95768d0",
+      "systems": 80
+    },
+    "stress-optics-4-control.npz": {
+      "budget": 4,
+      "counts": "61e8b2bf6dbe98f3539523966bcd719935b2c073619f901c22c33918ff1a72fe",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "4458667034940e5fdf9c24c288df2f2f7310f7375ad26cdeb0acc7c448f7fc00",
+      "systems": 80
+    },
+    "stress-optics-4-left.npz": {
+      "budget": 4,
+      "counts": "9cfe05bc884ed7096013f061e6ae78cba228660ee47754c9c4bbf638cc53c0e3",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "8fc3b8809bc223ebf1f53eff83b9af7c263aba4e3662fdd5c390f5bcb1dc5213",
+      "systems": 80
+    },
+    "stress-optics-4-right.npz": {
+      "budget": 4,
+      "counts": "457fef5ae6f550300928d3fcea265f2f4919aa8f9eff56918bc94c2f0367c64c",
+      "episodes": 202240,
+      "policies": 158,
+      "source": "c1e9c053bb9253672aa79d58b14abbc45185c8a3bd217ef7dc2b47fd959866e5",
+      "systems": 80
+    },
+    "wide-3-base.npz": {
+      "budget": 3,
+      "counts": "663aa0f975a79ca09da51ea7fdc6218969f9eec87cc467d1456752f924270263",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "f16f6737216905c397e51a5bf8c14d49ca6d3a8f528c0d01c0b9f7a93ef42314",
+      "systems": 96
+    },
+    "wide-3-control.npz": {
+      "budget": 3,
+      "counts": "ad678902a79ed1aa44c65b97c5815d23ae404ebc4176194f7906960e4a0893f4",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "2f076d071aada11fe660eaf90d0f1a998074dece9496e2458fded07456ad3254",
+      "systems": 96
+    },
+    "wide-3-left.npz": {
+      "budget": 3,
+      "counts": "85774519017326554f886ad4cd4ba1e97702345f97252bded42aec7b63b07eac",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "8912e2dc50fc15372e9d22c1b3aeeaf4eff6be99e92a3ea61d15123a635db51a",
+      "systems": 96
+    },
+    "wide-3-right.npz": {
+      "budget": 3,
+      "counts": "d1319722d0f64e729ae352ba66ed89ccf565ba8b4563b63893c187b5f489f6cb",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "a1e82a73ce1a04e2ce47db12f495e24c334fda83da4b4d24af38c99ae679069e",
+      "systems": 96
+    },
+    "wide-4-base.npz": {
+      "budget": 4,
+      "counts": "88067b17c002997ee8839b93140896eb272f51183b6f3c6096e1a59626ed75b9",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "d6252d7014a344d707ea85991fc114c6798bfc342a6fca5761edea81074a5ba0",
+      "systems": 96
+    },
+    "wide-4-control.npz": {
+      "budget": 4,
+      "counts": "5fb3524211dbac233069fb9ad3a9ac142245d406a5494c6e7f682e6c48448183",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "eb19c24637fbb0a4f9ed63aa38592435ec6b7cf22570be1d766fd68e8015276b",
+      "systems": 96
+    },
+    "wide-4-left.npz": {
+      "budget": 4,
+      "counts": "ed601b6ec0c12b8fd9325c2a4ca673f62d65587e5562bd52e4b057571cb6530a",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "d435e2b403bd9c40ff02553db74136b682c5408d6aff060cafc515a48038b721",
+      "systems": 96
+    },
+    "wide-4-right.npz": {
+      "budget": 4,
+      "counts": "82f501d178ecd8f83699238b322fd8144aac5ece1b7527b4f1d3437d86105e00",
+      "episodes": 333696,
+      "policies": 158,
+      "source": "c4d6ea036de9590c2ccb0d53182edbfbf5d1ad21a769242f78d5ff0f18e49eaf",
+      "systems": 96
+    }
+  },
+  "plan": "66a855371f34221a2f6aa04030b5a8ef8e0fe500ced39cc383787e90c9084f67",
+  "source": "e32aad0d18a6389ac10b1ba1f1a2a63f507e4c16a11759facc93359da4c6837a"
+}

@@ -1,0 +1,8 @@
+{
+  "inverse_permutation": "step 1 permutations",
+  "registered_credit": "step 1 credit",
+  "registered_gradient": "step 1 first gradient",
+  "wrong_fitted_policy": "wrong policy move",
+  "hidden_row_action": "choice depends on unobserved truth",
+  "wrong_truth_registration": "physical predictions"
+}

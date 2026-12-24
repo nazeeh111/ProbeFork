@@ -1,0 +1,179 @@
+\section{Proof for identical fixed diagnoses}
+\label{app:named-proof}
+
+We prove Theorem~\ref{thm:named}. Here and in the finite computations,
+bit $i$ of a column mask gives its response at row $i$, starting at zero.
+
+\paragraph{A criterion using ordinary tests.}
+Delete the changed test $e$. Each occupied old word has multiplicity one
+or two. On a doubleton both versions of $e$ must give opposite bits to
+the two rows. Thus $e_A\oplus e_B$ colors each old word consistently as
+changed or unchanged. A cell fixing some ordinary bits is \emph{mixed} if
+it meets both colors.
+
+The families $D$ agree exactly when every mixed cell contains a doubleton
+of each color. Sufficiency follows by adding $e$ to that cell. Both sides
+have at least two elements. In a monochromatic cell the split agrees up
+to complementation. For necessity take two closest oppositely colored
+words in a mixed cell, in Hamming distance. Fix all coordinates where
+they agree. The resulting subcell contains just those words, since any
+third word would be strictly closer to the endpoint of the other color.
+If both are singletons, adding $e$ isolates them in just one table. If
+only one is a singleton, the identity of the isolated member of the
+doubleton changes. Both violate equality of the named sets. Hence both
+words must be doubletons.
+
+\paragraph{Lower bounds.}
+In particular oppositely colored singletons have distance at least three.
+Distance one violates the criterion directly. At distance two the other
+two vertices of the square would have to be doubletons of opposite colors.
+Each is adjacent to both singletons, again impossible. If the singletons
+all have one color, the two supports agree up to complementation of $e$,
+which preserves the optimal count. Otherwise choose an unchanged singleton
+$y$ and a closest changed singleton $x$. At width $m\le k+3$ they agree in
+at most $m-1-3\le k-1$ old positions. On fixing these bits, $x$ is the
+only changed singleton in the cell. Every other possible such vertex
+would be closer to $y$. Doubletons contribute one to each side of $e$
+in both tables. Thus observing $e$ as well changes a labeled count of
+order at most $k$, a contradiction. A tree with at most $k$ purchases
+has every leaf size fixed by the labeled counts, proving the budget bound.
+
+\paragraph{Six-test witness.}
+Use ordinary bits $0,\ldots,4$ of the following integers, least
+significant first, then test $5=e$. Sort rows by old integer $x$, then
+by $e_A$, starting at row zero.
+\begin{center}\small
+\begin{tabular}{@{}lrrll@{}}
+\toprule
+Old words $x$ & Multiplicity & $e_A$ & $e_B$ & Color\\
+\midrule
+$0,1,2,3$ & 1 & $x_0\oplus x_1$ & $1-e_A$ & changed\\
+$8,9,18,19,21$ & 2 & $0,1$ & $1,0$ & changed\\
+$26,27,29$ & 2 & $0,1$ & $0,1$ & unchanged\\
+$30,31$ & 1 & $1$ & $1$ & unchanged\\
+\bottomrule
+\end{tabular}
+\end{center}
+Take a mixed pair in any cell. If its changed endpoint $s$ is a singleton,
+the cell contains $s+8$ for $s<2$ or $s+16$ otherwise. Each lies between
+the endpoints coordinatewise, since both high bits of the unchanged word
+are one. If the unchanged endpoint $t$ is a singleton, the cell contains
+$t-4$ when the changed word has bit 2 zero, and contains 29 when that
+word is 21. This supplies both required doubletons.
+
+Labeled counts agree unless tests $0,1,5$ are all included, by cancellation
+on the four changed singletons. If any other test is also included, the
+two groups of singletons occupy disjoint cells before $e$. Complementing
+the split within the cells of the changed group preserves profiles.
+For just $0,1,5$, the counts at $e=0,1$, in order $x\bmod4=0,1,2,3$,
+are $(2,1),(3,4),(2,4),(3,3)$ in A and
+$(1,2),(4,3),(3,3),(2,4)$ in B. These have the same profile.
+
+\paragraph{Finite certificate.}
+For a live set $S$, let $\mathcal W(S,h)$ be the family of sets of rows
+certified by a single tree with $h$ purchases left. Use an exact reader
+and allow voluntary stopping. A singleton has family $\{S\}$. Otherwise
+include $\varnothing$ and, when $h>0$, for every splitting test include
+all unions of one set from each child's family at $h-1$. Induction gives
+both inclusions. For three purchases the maxima in the two children of
+each possible first test are as follows, in answer order $0,1$.
+\begin{center}\small
+\begin{tabular}{@{}lccccccrr@{}}
+\toprule
+ & 0 & 1 & 2 & 3 & 4 & 5 & $|\mathcal W|$ & Maximizers\\
+\midrule
+A & $(2,1)$ & $(1,2)$ & $(0,3)$ & $(2,1)$ & $(2,1)$ & $(2,2)$ & 53 & 1 \\
+B & $(2,1)$ & $(1,2)$ & $(0,3)$ & $(2,1)$ & $(2,1)$ & $(2,1)$ & 50 & 16 \\
+\bottomrule
+\end{tabular}
+\end{center}
+A fixed triple $\{2,3,5\}$ already certifies rows $\{12,13,18\}$ in both,
+so B's adaptive upper bound gives the fixed optimum. The recursion also
+gives Figure~\ref{fig:named}. The unique maximizing \emph{set} in A
+allows multiple trees.
+
+For arbitrary $k$ apply Lemma~\ref{lem:lift} with $d=k-2$. A fixed batch
+missing at least two shares cannot isolate any lifted row. Missing exactly
+one leaves one extension per compatible seed row on the chosen ordinary
+tests. With all shares, isolation is exactly that in the seed with $e$
+included. The named sets still match. This proves Theorem~\ref{thm:named}.
+
+\subsection{Checking individual constraints}
+\label{app:individual}
+Use the price convention of Section~\ref{sec:prices}.
+
+On an informative split to children $S_0,S_1$, assign both edges the loss
+\[
+ V(S,h)-V(S_0,h-1)-V(S_1,h-1).
+\]
+For a path followed by a row, the sum telescopes to the cost of enforcing
+that path with optimal continuation off it and at its end. Thus shortest
+paths to pure cells price certification. To require a miss, stop at a
+nonpure cell and add its remaining value. The argument extends to
+identical words by counting a pure terminal class in full. An independent
+backward check constrains the child containing the row, optimizes the
+sibling freely, and checks the reported path and all Bellman bounds.
+
+\begin{proposition}[Individual prices survive the lift]\label{prop:price}
+On a seed with $N\ge2$ distinct rows and budget $b$, every copy of a row
+has the same two prices, in \emph{counts}, at lifted budget $b+d$.
+Its minimum number of purchases for certification increases by $d$
+when finite.
+\end{proposition}
+
+\begin{proof}
+Simulate with tapes as in Lemma~\ref{lem:lift}. Map every lifted success
+to its seed row and the first $d$ share answers in request order.
+This is injective. The row and tape regenerate the path and the remaining
+share by parity. Each image is a seed success for that tape, although the
+simulation may have extra successes. The total deficit is the sum of seed
+deficits over tapes plus the number of extra successes. Thus forcing a
+particular lifted success costs at least its seed price, and requires at
+least $d$ share readings in addition to its paid seed evidence.
+
+The price of missing any seed row is at most two. If an optimal tree
+certifies it, remove the final split that isolates it and run the sibling
+subtree there. Retain only informative tests in that subtree. The row
+joins some nonempty sibling leaf, spoiling at most one further success.
+If a lifted copy is missed and some tape simulation misses its seed row,
+that simulation already pays the price. Otherwise all tapes certify that
+seed row. The missed path must use $r<d$ shares, since with at least $d$
+there is no truncation and all surviving seed rows extend uniquely.
+Each of the $2^{d-r}\ge2$ tapes agreeing with that share prefix has an
+extra success on this row. Any copy mapping to it would have followed
+the same missed path. These extra successes cover the price.
+
+Conversely, read all auxiliary bits first, then use a constrained seed
+tree only on the branch for the designated copy, optimizing elsewhere.
+The same construction achieves the depth bound.
+\end{proof}
+
+\noindent
+At the threshold A has four mandatory cases per copy. Each of the five
+costly cases costs one to include. B has nine optional cases per copy. There
+are at least $16^{2^d}$ different optimal sets in B, by choosing a seed
+optimum separately on each auxiliary branch, and just one in A.
+
+\paragraph{An individual priority can expose a pure relabeling.}
+Optimal counts do not describe individual obligations.
+Suppose a particular physical failure must be diagnosable. Take
+nine rows, with bit $i$ of each integer giving the answer on row $i$.
+The ordinary masks are $(332,432,192,256)$. The last mask is 42
+in A or 41 in B. Only rows zero and one exchange complete words,
+so even the labeled law of \emph{all} measurements agrees. Each of
+these two rows can be isolated exactly by subsets containing $0,1,4$.
+Every other row is unchanged. Thus the families $D_T(i)$ agree.
+
+At budget three the forced counts are $(5,5,4,3,6)$ in both.
+Reading test 4 first leaves two groups of six and three. The
+three are fully resolvable. In the group of six, read 2 and then
+0 after a one or 3 after a zero, resolving three. In A any tree
+certifying row zero from this group must read 0 and 1 on its path.
+Either order starts with two groups of three, allowing only one
+success on each side. A fixed batch $0,1,4$ attains five overall.
+Thus protecting row zero costs one in A. In B this row is in the
+group of three, so every optimum certifies it. This is a separate
+control. The training generator excludes pure exchanges within old
+classes. The repository verifies it using gates and optical masks.
+Under these full-law and named matches, each of the three dimensions
+is minimal for an inclusion-price change (Appendix~\ref{app:swap}).

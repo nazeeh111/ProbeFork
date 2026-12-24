@@ -1,0 +1,221 @@
+{
+  "counts": {
+    "files": 76,
+    "independent_solver_panels": 4224,
+    "same_history_comparisons": 332918590,
+    "trajectories": 11459584
+  },
+  "design_bounds": {
+    "adder-3": {
+      "attainable": 0.424072265625,
+      "ceiling_gap_pp": 0.0244140625,
+      "common": 0.423828125,
+      "disjoint": 1,
+      "n": 128
+    },
+    "adder-4": {
+      "attainable": 0.940673828125,
+      "ceiling_gap_pp": 0.0244140625,
+      "common": 0.9404296875,
+      "disjoint": 1,
+      "n": 128
+    },
+    "circuit-3": {
+      "attainable": 0.441015625,
+      "ceiling_gap_pp": 0.0390625,
+      "common": 0.440625,
+      "disjoint": 2,
+      "n": 160
+    },
+    "circuit-4": {
+      "attainable": 0.9626953125,
+      "ceiling_gap_pp": 0.0390625,
+      "common": 0.9623046875,
+      "disjoint": 2,
+      "n": 160
+    },
+    "homometry-3": {
+      "attainable": 0.5703125,
+      "ceiling_gap_pp": 0.0244140625,
+      "common": 0.570068359375,
+      "disjoint": 1,
+      "n": 128
+    },
+    "homometry-4": {
+      "attainable": 0.94189453125,
+      "ceiling_gap_pp": 0.0244140625,
+      "common": 0.941650390625,
+      "disjoint": 1,
+      "n": 128
+    },
+    "optics-3": {
+      "attainable": 0.56494140625,
+      "ceiling_gap_pp": 0.01953125,
+      "common": 0.56474609375,
+      "disjoint": 2,
+      "n": 320
+    },
+    "optics-4": {
+      "attainable": 0.954296875,
+      "ceiling_gap_pp": 0.009765625,
+      "common": 0.95419921875,
+      "disjoint": 1,
+      "n": 320
+    },
+    "phase-3": {
+      "attainable": 0.584228515625,
+      "ceiling_gap_pp": 0.0,
+      "common": 0.584228515625,
+      "disjoint": 0,
+      "n": 128
+    },
+    "phase-4": {
+      "attainable": 0.963623046875,
+      "ceiling_gap_pp": 0.0,
+      "common": 0.963623046875,
+      "disjoint": 0,
+      "n": 128
+    },
+    "rewire-3": {
+      "attainable": 0.479248046875,
+      "ceiling_gap_pp": 0.0732421875,
+      "common": 0.478515625,
+      "disjoint": 3,
+      "n": 128
+    },
+    "rewire-4": {
+      "attainable": 0.927001953125,
+      "ceiling_gap_pp": 0.0732421875,
+      "common": 0.92626953125,
+      "disjoint": 2,
+      "n": 128
+    },
+    "stress-circuit-3": {
+      "attainable": 0.443359375,
+      "ceiling_gap_pp": 3.22265625,
+      "common": 0.4111328125,
+      "disjoint": 128,
+      "n": 128
+    },
+    "stress-circuit-4": {
+      "attainable": 0.973388671875,
+      "ceiling_gap_pp": 0.0,
+      "common": 0.973388671875,
+      "disjoint": 0,
+      "n": 128
+    },
+    "stress-optics-3": {
+      "attainable": 0.455859375,
+      "ceiling_gap_pp": 0.0,
+      "common": 0.455859375,
+      "disjoint": 0,
+      "n": 80
+    },
+    "stress-optics-4": {
+      "attainable": 0.901953125,
+      "ceiling_gap_pp": 4.0625,
+      "common": 0.861328125,
+      "disjoint": 80,
+      "n": 80
+    },
+    "wide-3": {
+      "attainable": 0.28764204545454547,
+      "ceiling_gap_pp": 0.023674242424242424,
+      "common": 0.28740530303030304,
+      "disjoint": 1,
+      "n": 96
+    },
+    "wide-4": {
+      "attainable": 0.712121212121212,
+      "ceiling_gap_pp": 0.023674242424242424,
+      "common": 0.7118844696969697,
+      "disjoint": 1,
+      "n": 96
+    }
+  },
+  "hash_by_file": {
+    "adder-3-base.npz": "660235c2db06531fd9479cefc0769a69c5de97c99249c2b21817e704901e32e9",
+    "adder-3-control.npz": "b0904d85acd668f5df917e863b3735fcdc2baedfc583c1ff3c4cfdbf980ece78",
+    "adder-3-left.npz": "98086dd6897e5b59827b1b611ccedda28fe404ff0466c0005afdb65d7f877caa",
+    "adder-3-right.npz": "5ce26cd1883a14f906c08f979b752f6b89586e5c1549e2be6eda22db228cb8e1",
+    "adder-4-base.npz": "c9c9097d305da88954dc7b89cbd35dbb05af04771177ad20881553e0122fd8ec",
+    "adder-4-control.npz": "f19f480470f3db90e4e7b18e0cfa12462b9d0d539ac9ed538f04b9a07c74688c",
+    "adder-4-left.npz": "7437b04740e0cb7b48dcf2afe204bc0a04d9a90387419e11cca757acfab72ed9",
+    "adder-4-right.npz": "0230ae49e83c2d7914915d44fc92b354905dc1089a00a75d109629744af038ce",
+    "circuit-3-base.npz": "cf67ce75e85e179206241e1a70e630bafadcaf7bc00abb85e33f48fcccbaf2bf",
+    "circuit-3-control.npz": "23af126d47ec7b4b1adf0c58e735541c1087226476737b0cf7e661d7b69d7b11",
+    "circuit-3-left.npz": "ecad9f8837d2b128497d0211ce513c36bdcaa26dc53ac7e518ad250ab454fdc6",
+    "circuit-3-right.npz": "da00922cc1c7408cceacbdd6dcd8845f26c98c5b0c6490af53dc3cc2aa624af6",
+    "circuit-4-base.npz": "6e10dafb8e4c81f396dc92ee6f613c9d6743c8a3dfbf4077c4574b6fe43aafc4",
+    "circuit-4-control.npz": "0bba1a03aac0ea3f5fcb6b18818849195f36e0be46529bd0e28ee25c17b5fdb4",
+    "circuit-4-left.npz": "7c4a72e8c3f4a29479db4a523e910cacc32bf07c44ab87a13b8127ba676ed8a2",
+    "circuit-4-right.npz": "0b49d826712a377cd5eae31584e8de1188fa3105d0b38d91daa1ec03b7c99a85",
+    "homometry-3-base.npz": "2f9334910afbbbb654bc123573b9d2e5f356cefcd65b5d0710530434227e1f9f",
+    "homometry-3-control.npz": "24a32fda8c83290e7c456ce155112cfd832a6553cc05c49f6746302783623840",
+    "homometry-3-left.npz": "2ca09f9fa955f76eddf78ec729542b00964343ee451aec1f905624a24de7d135",
+    "homometry-3-right.npz": "c7638b6949ab56e3754a33579662fb93b1bccb5192d686310f9fb8c55c8f5168",
+    "homometry-4-base.npz": "9afc02715e6ed8aa9ccb15642b12c3ff7cd0712488291457c8986471bf7746c9",
+    "homometry-4-control.npz": "d2160f95c7e635509073f050086f5c178059d1ca41e88e1a661a69398fe89245",
+    "homometry-4-left.npz": "e2f77c37a0efc76f614ec5abd06a4c185d2912504d358937bb16b455cceb451d",
+    "homometry-4-right.npz": "461c390848035df5c2c057bf15ec7512a54ac3c5cec22d5fd221d854e219753b",
+    "optics-3-base.npz": "751e84df8d54f570349f6169e189963d4c89206fc4e1c061eee8e7ddd0ed2403",
+    "optics-3-control.npz": "e53a7efc91a9dbe2742b6b287fc0ec4e73791ccc7377730f1885a6a723cf6cd4",
+    "optics-3-left.npz": "6586353720d7b8e1de35bd8d67824fc3e948024655ce431f22180f7d5e144892",
+    "optics-3-right.npz": "a25477a75dd5940daecd81c0c09bb5037fc79a9d33e68a5e81721c233918c26d",
+    "optics-4-base.npz": "b09819065fb0ad76fea1beafdb1e6fc5e112e22e56940e3d260042edb89931ad",
+    "optics-4-control.npz": "d3edebd89456b599fca643c3aa713950459d81f9cb719d6fd9c8fd2516ef4a84",
+    "optics-4-left.npz": "f4d90ee253c0c79f5ee7b2205e0834dc1949dcf6fcd9cb0ffa9b35ca78f34541",
+    "optics-4-right.npz": "44cdb73a7420746426c9740304aa97df379799b1ace6f6a347f926bbf9bb0b2d",
+    "phase-3-base.npz": "4bf4f2e9bf30416ddc59229b6e0521c18e86d597a1a44e494269bf4ce5a8b99b",
+    "phase-3-control.npz": "e0bd835c064968bb6cd5379fe575a431a02541e113a9809cc97dfc26fffb2c68",
+    "phase-3-left.npz": "bafc2cdff1e24fd3fe37442746a4bb33d5d4fb48c3ac057fb74d420548b4178f",
+    "phase-3-right.npz": "6906fe8e27c00ea0829cf4965dfcd510e149f02b569f6ff5ef0aefaf73f46643",
+    "phase-4-base.npz": "5148f40b5fccb0225e669f5476d09569d98c501ed71c8d22209fb5b05c339aa2",
+    "phase-4-control.npz": "0f98c02f5ab005e6f4231c770c968fcb4f43c9778d9ad601045b0d99c1c4a7ef",
+    "phase-4-left.npz": "e6653312830c3a6a73d9ebc0882d2901a994104d2802f6949f1ed63906912801",
+    "phase-4-right.npz": "2885b03241014031bfab600b6db6b5eb5c5a1bc7d3b126f832feda5937ce0245",
+    "raw-circuit-3-random.npz": "3cc74232dbb1d520b4ba7e45e6a9cf6d796a14e1cc100fe10878b088f78726e6",
+    "raw-circuit-4-random.npz": "9e2c45b1ade00179f6a08a96aaf4d1577a420a47fca7f0a75a960fdd9a2fc5c1",
+    "raw-optics-3-random.npz": "f8a431d0ff932bcb4c74fa649e1f076b9daa600625c779e9315e0da779745e50",
+    "raw-optics-4-random.npz": "99837ae76fd3ecec1f0ddbe6d50e4df6c4e162de42fd35fa0cda932b6c72abb0",
+    "rewire-3-base.npz": "db6ff11ba5dc82dee07b95a7427efb5445b73e687eac8d71fd880f7b7d47cb6f",
+    "rewire-3-control.npz": "ff12582ed08b9e8a1bd131567a253fa63638bb148a243f23a468a7a84c6f3819",
+    "rewire-3-left.npz": "6ae3a937e95e68c711587a185a51d17945b3072fd6e03eed4bd22d5032d1acb8",
+    "rewire-3-right.npz": "e974c148a67942c42139b812e453ab3b9b09d7a604f0b9dde435e9c6fcb27f61",
+    "rewire-4-base.npz": "90f10bd910bb9551f778f5fc0cc23489aea363681a4d5642f17996a0d3e4ee2a",
+    "rewire-4-control.npz": "744b5aee1bcce1c7388723cb8c5c05257bf375b6a1ecf9df6246a7a01a175eff",
+    "rewire-4-left.npz": "e057511dc792808cd171f411464b11c2d1fd9f661ddeab2655ac343f6033c6a7",
+    "rewire-4-right.npz": "b0858a4011e27d214e6f12c695143e0d1692a79d9013b01b1ff3e25de10c6f4d",
+    "stress-circuit-3-base.npz": "9cdecf53dfd9870b140fe757e5007f9b38d144651ee1af1e112e2788e73af133",
+    "stress-circuit-3-control.npz": "7f9e684ff7f248eabacb14174342bb76549cfc8dd1f4b3b361b97d7345b14978",
+    "stress-circuit-3-left.npz": "1e548fb00b36f4d87590444a7ee1f2c7b2833decc6c4938399c4e07ce665e142",
+    "stress-circuit-3-right.npz": "02962b92b04e7c6a503958f5277f5339bc06a8a556f89c28f613bf1ee8e069ab",
+    "stress-circuit-4-base.npz": "03274f2b146522c7efb80bf8b27e4ad584a0a10126c04628f41aeef13da86590",
+    "stress-circuit-4-control.npz": "7ea7b12daf718b1f56a722bf728124185a9db4ee2736d95e6cfb6d6dd9149901",
+    "stress-circuit-4-left.npz": "44c56b108f1b23fe2798c2e7f0c68dc0d90b78c3795cd0e7ed848fb1eb515937",
+    "stress-circuit-4-right.npz": "b88431a91739ce55aac4dbd9beb9ed3763b77d174cc35b8d316e72908206ac15",
+    "stress-optics-3-base.npz": "795f1d03ed86e0b52b93dd00f30e9a376c7ef13656f2ad27d2c428c1b294c645",
+    "stress-optics-3-control.npz": "8470610b7435e2a16a712f793ff74b5777a121874aedccf42f3b2cefefc9b2b1",
+    "stress-optics-3-left.npz": "f06f388a2796a392f53523a8f60f38778aec9de9d758b9968fa052f7213622ba",
+    "stress-optics-3-right.npz": "596d00df74f3bcf87e250b0ffa0be71029aa2c9a9e91db03f1683c517205c5aa",
+    "stress-optics-4-base.npz": "7b922b8eb69322511feaf3a8af390ec4ba9469bb0026180f4f164034d8d90bb3",
+    "stress-optics-4-control.npz": "0848fe40c06d6b53a0f21b7ce75bfc1e676369d29301cc6d77fe08ae5498720d",
+    "stress-optics-4-left.npz": "07f6095ef4c7661539c71d5c1a45b8e10533c671c590da9c0add6c7cdcadd965",
+    "stress-optics-4-right.npz": "4020632e3f1e2c0d58a0983a4c4aceba86b75bd3157aaec4d4406983bd94cad5",
+    "wide-3-base.npz": "d58685421861bf853756fbf062f2e6c00b6555cf90525f92583401bd22334f8e",
+    "wide-3-control.npz": "6d53528decbc8f72dbd0b5f28e303aa8094a67fbb14c52f14c892fc86af4acd1",
+    "wide-3-left.npz": "7fabf7e56927e327121bd7d001346676702547069bb30d7da736d1d1093ba045",
+    "wide-3-right.npz": "1e91b03d37c9da60c993a970a34553313705e0dd71b04036204876519901828f",
+    "wide-4-base.npz": "0f895d5f93a7eba76f16251cd778779a160dc89b6d32814d9caf973b0d711e69",
+    "wide-4-control.npz": "c4d6e632dd618f5670a917c1c98a6b37da26a70bd7317207bb4f3166f2131d36",
+    "wide-4-left.npz": "3bae0b90e7ea22c91b3d89ee1ab6dbb9feded2aa05be72cb7c650f1f73aaefac",
+    "wide-4-right.npz": "47a80b0d505cf286a53daa9461a31883721f2016e217d77c40711ecb548b1aab"
+  },
+  "partial": true,
+  "seeds": [
+    101,
+    113,
+    127,
+    139
+  ]
+}

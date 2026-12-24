@@ -1,0 +1,172 @@
+{
+  "deployments": {
+    "adder": {
+      "episodes": 706560,
+      "legal_logits": 1572950,
+      "maximum_ties": 165853,
+      "open_model_states": 390529,
+      "root_logits": 286720,
+      "selected_tests": 2399581
+    },
+    "aperture": {
+      "episodes": 1413120,
+      "legal_logits": 2483115,
+      "maximum_ties": 230832,
+      "open_model_states": 669888,
+      "root_logits": 573440,
+      "selected_tests": 4600410
+    },
+    "phase": {
+      "episodes": 706560,
+      "legal_logits": 1231256,
+      "maximum_ties": 118732,
+      "open_model_states": 329504,
+      "root_logits": 286720,
+      "selected_tests": 2290105
+    }
+  },
+  "evaluation": "bd056a791023aa8058a98b3d318dd50a21eed139f24ccc85d5b0fecd4da047dd",
+  "population": {
+    "adder": {
+      "first": 94200000,
+      "last": 94200159,
+      "skipped": [],
+      "systems": 160
+    },
+    "aperture": {
+      "first": 94000000,
+      "last": 94000320,
+      "skipped": [
+        {
+          "same_signatures": [
+            "base"
+          ],
+          "same_system": false,
+          "seed": 94000145
+        }
+      ],
+      "systems": 320
+    },
+    "phase": {
+      "first": 94100000,
+      "last": 94100159,
+      "skipped": [],
+      "systems": 160
+    },
+    "prior_signatures": 26291,
+    "prior_systems": 9232
+  },
+  "rejected_changes": [
+    "exposure",
+    "tests",
+    "reward",
+    "multiplier",
+    "gradient",
+    "opening logit",
+    "opening on just one truth",
+    "interior action",
+    "last action"
+  ],
+  "reports": {
+    "contrasts": {
+      "initial": {
+        "estimate": 0.2113861083984375,
+        "interval": [
+          0.1560546620686849,
+          0.2655794016520182
+        ],
+        "negative": 0,
+        "positive": 16,
+        "seedwise": [
+          0.16220703125,
+          0.184423828125,
+          0.16611328125,
+          0.1291015625,
+          0.09013671875,
+          0.20615234375,
+          0.326806640625,
+          0.243798828125,
+          0.3021484375,
+          0.158642578125,
+          0.334814453125,
+          0.30546875,
+          0.32490234375,
+          0.295947265625,
+          0.05927734375,
+          0.092236328125
+        ],
+        "ties": 0
+      },
+      "own": {
+        "estimate": -0.0009674072265625,
+        "interval": [
+          -0.006652857462565104,
+          0.0041137949625651045
+        ],
+        "negative": 10,
+        "positive": 6,
+        "seedwise": [
+          -0.00400390625,
+          -0.0037109375,
+          9.765625e-05,
+          0.012939453125,
+          -0.0017578125,
+          0.006396484375,
+          -9.765625e-05,
+          0.006005859375,
+          -0.00380859375,
+          0.001318359375,
+          -0.0123046875,
+          -0.002783203125,
+          -0.02314453125,
+          0.009765625,
+          -0.000341796875,
+          -4.8828125e-05
+        ],
+        "ties": 0
+      },
+      "pooled": {
+        "estimate": -0.0003753662109375,
+        "interval": [
+          -0.005087331136067708,
+          0.003643798828125
+        ],
+        "negative": 6,
+        "positive": 10,
+        "seedwise": [
+          0.011083984375,
+          0.00078125,
+          0.002392578125,
+          0.006689453125,
+          0.000244140625,
+          -0.005029296875,
+          0.003857421875,
+          -0.004541015625,
+          -0.006982421875,
+          0.00380859375,
+          -0.008447265625,
+          0.002685546875,
+          -0.0171875,
+          0.003125,
+          0.002294921875,
+          -0.00078125
+        ],
+        "ties": 0
+      }
+    },
+    "row_counts": {
+      "contrasts": 3,
+      "information": 6,
+      "policies": 81,
+      "seedwise": 621
+    }
+  },
+  "training": {
+    "episodes": 1769472,
+    "files_sha256": "9bc9f486a0c04894d84a281020b6cedc7fa9fcb2c1e501c0b379b5b210cd984d",
+    "fits": 48,
+    "ledger_sha256": "df8476fb1df8079034ebb7ea886ed7fbff7e5329fbcd4339f366a3e6b5c1e6ec",
+    "purchases": 6009905,
+    "updates": 18432
+  }
+}

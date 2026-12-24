@@ -1,0 +1,218 @@
+{
+  "smol-3": {
+    "canonicalize_identical_features": {
+      "changed_costs": 0,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 0,
+      "changed_survivors": 0,
+      "different_outcomes": 0,
+      "different_success": 0,
+      "gained": 0,
+      "lost": 0,
+      "net_certificates": 0,
+      "net_measurements": 0
+    },
+    "single": {
+      "changed_costs": 6,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 75,
+      "changed_survivors": 53,
+      "different_outcomes": 20,
+      "different_success": 20,
+      "example": {
+        "batch_actions": [
+          1,
+          5,
+          2
+        ],
+        "batch_certified": false,
+        "batch_set_mask": 45081,
+        "case": "optics-00007",
+        "columns": [
+          44284,
+          20320,
+          65533,
+          16384,
+          12424,
+          132,
+          48926
+        ],
+        "hidden": 0,
+        "single_actions": [
+          1,
+          5,
+          6
+        ],
+        "solo_certified": true,
+        "solo_set_mask": 1
+      },
+      "gained": 10,
+      "lost": 10,
+      "net_certificates": 0,
+      "net_measurements": 0
+    }
+  },
+  "smol-4": {
+    "canonicalize_identical_features": {
+      "changed_costs": 0,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 0,
+      "changed_survivors": 0,
+      "different_outcomes": 0,
+      "different_success": 0,
+      "gained": 0,
+      "lost": 0,
+      "net_certificates": 0,
+      "net_measurements": 0
+    },
+    "single": {
+      "changed_costs": 10,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 67,
+      "changed_survivors": 34,
+      "different_outcomes": 18,
+      "different_success": 18,
+      "example": {
+        "batch_actions": [
+          5,
+          1,
+          0,
+          2
+        ],
+        "batch_certified": false,
+        "batch_set_mask": 34825,
+        "case": "optics-00013",
+        "columns": [
+          47727,
+          12966,
+          59657,
+          65519,
+          64989,
+          59887,
+          5
+        ],
+        "hidden": 0,
+        "single_actions": [
+          5,
+          1,
+          0,
+          6
+        ],
+        "solo_certified": true,
+        "solo_set_mask": 1
+      },
+      "gained": 9,
+      "lost": 9,
+      "net_certificates": 0,
+      "net_measurements": 0
+    }
+  },
+  "smol_summary-3": {
+    "canonicalize_identical_features": {
+      "changed_costs": 0,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 0,
+      "changed_survivors": 0,
+      "different_outcomes": 0,
+      "different_success": 0,
+      "gained": 0,
+      "lost": 0,
+      "net_certificates": 0,
+      "net_measurements": 0
+    },
+    "single": {
+      "changed_costs": 2,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 64,
+      "changed_survivors": 8,
+      "different_outcomes": 4,
+      "different_success": 4,
+      "example": {
+        "batch_actions": [
+          4,
+          5,
+          1
+        ],
+        "batch_certified": false,
+        "batch_set_mask": 34210,
+        "case": "optics-00241",
+        "columns": [
+          2048,
+          62967,
+          40508,
+          30181,
+          2129,
+          36859,
+          4548
+        ],
+        "hidden": 7,
+        "single_actions": [
+          4,
+          6,
+          2
+        ],
+        "solo_certified": true,
+        "solo_set_mask": 384
+      },
+      "gained": 2,
+      "lost": 2,
+      "net_certificates": 0,
+      "net_measurements": 0
+    }
+  },
+  "smol_summary-4": {
+    "canonicalize_identical_features": {
+      "changed_costs": 0,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 0,
+      "changed_survivors": 0,
+      "different_outcomes": 0,
+      "different_success": 0,
+      "gained": 0,
+      "lost": 0,
+      "net_certificates": 0,
+      "net_measurements": 0
+    },
+    "single": {
+      "changed_costs": 28,
+      "changed_group_scores": 0,
+      "changed_measurement_sequences": 127,
+      "changed_survivors": 11,
+      "different_outcomes": 4,
+      "different_success": 4,
+      "example": {
+        "batch_actions": [
+          5,
+          3,
+          1,
+          2
+        ],
+        "batch_certified": false,
+        "batch_set_mask": 4220,
+        "case": "optics-00051",
+        "columns": [
+          61823,
+          56831,
+          64126,
+          3202,
+          1152,
+          49153,
+          518
+        ],
+        "hidden": 2,
+        "single_actions": [
+          5,
+          3,
+          1,
+          6
+        ],
+        "solo_certified": true,
+        "solo_set_mask": 4
+      },
+      "gained": 2,
+      "lost": 2,
+      "net_certificates": 0,
+      "net_measurements": 0
+    }
+  }
+}

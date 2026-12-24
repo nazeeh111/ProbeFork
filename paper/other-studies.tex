@@ -1,0 +1,180 @@
+\section{Additional results on experimental choices}
+\label{app:additional}
+
+\subsection{Training and evaluation populations}
+\begin{table}[ht]
+\centering\small
+\caption{Evaluation systems. Each paired system has a base, two refinements and one
+control. The main estimand uses the refinements. Both budgets are measured in all
+cohorts. A stress set is selected at the indicated budget only.}
+\label{tab:splits}
+\begin{tabularx}{\linewidth}{@{}lrrrX@{}}
+\toprule
+Cohort & Systems & Rows & Tests & Difference from training\\
+\midrule
+Diffraction & 320 & 16 & 7 & Positive masks and coherent reference\\
+Circuits & 160 & 16 & 7 & New chip and fault libraries\\
+Rewiring & 128 & 16 & 7 & Single substituted gate input\\
+Adder & 128 & 16 & 7 & Carry propagation and parity\\
+Phase plates & 128 & 16 & 7 & Signed aperture amplitudes\\
+Homometry & 128 & 16 & 7 & Direct sums of lattice sets\\
+Larger circuits & 96 & 22 & 10 & More faults and measurements\\
+Ordinary optics & 256 & 16 & 7 & Single unfiltered menus\\
+Ordinary circuits & 192 & 16 & 7 & Single unfiltered menus\\
+Circuit stress & 128 & 16 & 7 & Disjoint optimal first tests at $B=3$\\
+Optical stress & 80 & 16 & 8 & Disjoint optimal first tests at $B=4$\\
+\midrule
+New optical replication & 192 & 16 & 7 & Separate implementation and training pool\\
+\bottomrule
+\end{tabularx}
+\end{table}
+
+\paragraph{Dependence on the numerical architecture.}
+The smaller direct MLP had an apparent paired
+advantage of 3.03 points ($[0.02,8.88]$). At seed 127 the conventional run
+scored just $32.54\pct$ versus $66.67\pct$ for its paired counterpart.
+The median seed difference was 0.17 points and omitting seed 127 would
+reduce the mean difference to 0.20. We retained that run.
+
+\input{handoff}
+\input{incidence}
+\input{scale}
+
+\input{diagnosis}
+
+\subsection{A stricter instrument can lower the number of successful diagnoses}
+
+\paragraph{Accounting for an upgrade.}
+Write $S_-$ and $S_+$ for the optimal certification probabilities under the old
+and new menus with their respective targets. Keeping the \emph{new} target, let
+$U$ forbid the extra test and let $F$ force it first. For $B\ge1$,
+\begin{align}
+ \max(F,U)&\le S_+\le \min(1,F+U),\label{eq:bound}\\
+ S_+-S_-&=\underbrace{S_+-\max(F,U)}_{\text{timing}}
+ +\underbrace{(F-U)_+}_{\text{immediate benefit}}
+ -\underbrace{(S_--U)}_{\text{finer target}}.\label{eq:timing}
+\end{align}
+All three terms are nonnegative. For the upper bound partition the successes of
+an optimal tree by whether it buys the new test. The paths that never buy it are
+achievable under the ban, stopping elsewhere where the test was required.
+Prepaying the test and retaining its outcome until the original tree asks for it
+preserves every successful path that does buy it. Stop any other path before
+exceeding budget. These two feasible procedures prove~\eqref{eq:bound}.
+A decrease in $S$ can thus coexist with a strictly finer instrument.
+
+At three purchases the old diffraction panel certified $65.84\pct$ of cases
+optimally. The two refinements averaged $56.49\pct$, even though their partitions
+were strictly finer. About $28.77\pct$ of rows changed class. Evaluating the
+finer target on the old panel cost 16.00 points. Forcing the new test first
+when useful recovered 4.44 points, and choosing its timing adaptively recovered
+another 2.21. The control changed no class yet raised certification to
+$68.83\pct$ (Table~\ref{tab:upgrades}). It sometimes supplied a cheaper route to
+an existing distinction. A change in score alone does not measure a change
+in instrument resolution.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{One added optical test.} Old and new are optimal percentages.
+The three terms in~\eqref{eq:timing} are in percentage points. Drop and delay
+give the percentages of menu comparisons with lower certification and strictly
+positive timing benefit. Refinements average both configurations.}
+\label{tab:upgrades}
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+Change & $B$ & Old & New & Finer target & Immediate & Timing & Drop & Delay\\
+\midrule
+\readrows{generated/upgrades}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Simulated measurements on the stress samples}
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Selected stress systems.} Percentages of certified rows,
+pairs with different actions, and pairs with two optimal opening choices.
+The last-step row uses rollout of the final-purchase heuristic.}
+\label{tab:planning}
+\setlength{\tabcolsep}{3.8pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{128 circuits, $B=3$}&
+ \multicolumn{3}{c}{80 optical systems, $B=4$}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Rule & Certified & Switch & Both best & Certified & Switch & Both best\\
+\midrule
+\readrows{generated/planning}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Against entropy rollout the paired rollout gained 5.45 points on circuit
+stress ($[4.49,6.37]$) and 2.13 points on optical stress ($[1.44,2.86]$).
+The hybrid gained 3.43 ($[2.89,3.96]$) and 1.29 ($[0.88,1.73]$) over the
+classical portfolio. On the main optical group paired rollout certified
+$75.52\pct$, within 0.45 points of the optimum. Its difference from
+conventional rollout was $+0.10$ ($[-0.10,0.37]$).
+The policies have equal physical budgets and unequal inference costs.
+Appendix~\ref{app:checks} details the evaluation. On these small problems
+a classical dynamic program can afford to optimize the entire tree.
+
+\input{retention}
+
+\input{curriculum}
+
+\subsection{Transfer to two measured archives}\label{sec:archives}
+Holding the trained models fixed, we replaced the forward simulator by two
+catalogs of real measurements. The task now asks which archived configuration
+or spectrum was selected. A measurement buys one bit of an existing recording.
+Across the six designs the paired selector gained 24.50 to 26.67 percentage points
+over initialization. Every pointwise interval for the paired versus conventional
+difference includes zero. Entropy rollout scored 1.30 to 5.20 points higher than
+paired selection. These results test decision rules on different sources of
+binary cuts. They give no estimate of new laboratory measurements, the recovery
+of an unknown law or the response of an object outside the catalog.
+Appendix~\ref{app:recordings} gives the sampling unit and full design.
+
+\subsection{Transfer through short prompts}
+\label{sec:text}
+
+We also fine-tuned two open-weight language models to score individual tests
+by a next-token preference between two answers. The exact reader still
+constructed the report. Table~\ref{tab:text} shows gains over the frozen
+logits from both families. The advantage over conventional RL again remained
+small. The basic prompts contain only budget and sorted numbers of surviving
+classes in the two branches. They cannot distinguish the two opening menus.
+A longer prompt added a statistic about duplicate follow-up decisions.
+Despite having access to this extra information, the paired selectors lost
+2.95 points on SmolLM2 and 1.07 on Qwen3 compared to the basic prompts.
+
+Out of 4,480 first-action inputs at each optical horizon, 4,360 basic and
+4,212 extended prompt contexts also occur at some root of the circuit
+training pool. Only one full numerical feature vector recurs exactly.
+These are counts of available inputs, regardless of the particular examples
+sampled by an optimizer. New systems often yield familiar prompts.
+The additional study tests transfer of a decision rule over these statistics.
+It provides no evidence of open-ended scientific dialogue.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Next-token selectors on optical systems.} Success in percent.
+The difference is paired minus conventional in percentage points with a
+descriptive $95\pct$ interval. Both versions use the same training budgets.
+See Appendix~\ref{app:language} for the cache and prompt restriction.}
+\label{tab:text}
+\setlength{\tabcolsep}{4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+Model & Input & Frozen & Standard & Paired & Difference & Interval\\
+\midrule
+\readrows{generated/text}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\input{gradient}
+\input{correspondence}
+
+\input{strict}
+\input{six-transfer}

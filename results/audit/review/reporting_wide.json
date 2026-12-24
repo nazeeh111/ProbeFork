@@ -1,0 +1,75 @@
+{
+  "cohort": "wide",
+  "estimates": {
+    "readers": {
+      "accepted": 0.47174873737373735,
+      "accuracy": 0.704949889520202,
+      "exact_selector": 0.45192155934343436,
+      "exact_set": 0.6875986426767676,
+      "false_id": 0.010120738636363636,
+      "fitted": {
+        "brier": 0.5254910111279549,
+        "confidence": 0.9542418927038016,
+        "ece10": 0.24938973108880627,
+        "error_given_high": 0.23760152484551228,
+        "high_confidence": 0.8125098642676768,
+        "nll": 1.737265850092206,
+        "wrong_high": 0.1930535827020202
+      },
+      "incorrect_claim_correct_label": 1022,
+      "overclaim": 0.010130602904040404,
+      "premature": 0.0,
+      "raw": {
+        "brier": 0.5132270562804211,
+        "confidence": 0.9428693224440197,
+        "ece10": 0.23823573884800583,
+        "error_given_high": 0.21724253260953458,
+        "high_confidence": 0.7668284406565656,
+        "nll": 1.5682183380227155,
+        "wrong_high": 0.1665877525252525
+      },
+      "rows": 101376,
+      "underclaim": 0.29500078914141414,
+      "unjustified_ambiguity": 9.864267676767678e-06,
+      "verified_resolution": 0.1467901672979798
+    },
+    "witness": {
+      "accepted": 1.0,
+      "accuracy": 1.0,
+      "exact_selector": 0.45192155934343436,
+      "exact_set": 1.0,
+      "false_id": 0.0,
+      "fitted": {
+        "brier": 3.6252173668159605e-08,
+        "confidence": 0.9999217255443492,
+        "ece10": 7.82744556506744e-05,
+        "error_given_high": 0.0,
+        "high_confidence": 1.0,
+        "nll": 7.828565589818613e-05,
+        "wrong_high": 0.0
+      },
+      "incorrect_claim_correct_label": 0,
+      "overclaim": 0.0,
+      "premature": 0.0,
+      "raw": {
+        "brier": 0.015707740629909022,
+        "confidence": 0.931228082020119,
+        "ece10": 0.06877191797989099,
+        "error_given_high": 0.0,
+        "high_confidence": 0.5353732638888888,
+        "nll": 0.07455900865458898,
+        "wrong_high": 0.0
+      },
+      "rows": 101376,
+      "underclaim": 0.0,
+      "unjustified_ambiguity": 0.0,
+      "verified_resolution": 0.45192155934343436
+    }
+  },
+  "panel_hashes": {
+    "wide-3-left.npz": "8912e2dc50fc15372e9d22c1b3aeeaf4eff6be99e92a3ea61d15123a635db51a",
+    "wide-3-right.npz": "a1e82a73ce1a04e2ce47db12f495e24c334fda83da4b4d24af38c99ae679069e",
+    "wide-4-left.npz": "d435e2b403bd9c40ff02553db74136b682c5408d6aff060cafc515a48038b721",
+    "wide-4-right.npz": "c4d6ea036de9590c2ccb0d53182edbfbf5d1ad21a769242f78d5ff0f18e49eaf"
+  }
+}

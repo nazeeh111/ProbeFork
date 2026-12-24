@@ -1,0 +1,194 @@
+{
+  "archives": 76,
+  "study_seed_rows": 5214,
+  "study_seed_sha256": "e332ee3b9c7a0f190ceb7c957dc955e934e1ebf2358d29932fe2b0cffe7a25dd",
+  "menus": 11264,
+  "policy_menus": 1779712,
+  "handoff_values": 8008704,
+  "episodes": 29203456,
+  "tests": 97174717,
+  "certificates": 18215312,
+  "old_seedwise": 17222,
+  "old_policies": 2071,
+  "policies": 627,
+  "previous_last_step": {
+    "trace_groups": 876,
+    "trials": 2728448,
+    "seed_systems": 3840,
+    "primary_repaired_gain": 1761
+  },
+  "contrasts": 660,
+  "prior_contrasts": 61,
+  "crossed_intervals": 60,
+  "primary_denominator": 245760,
+  "primary_fields": [
+    "control",
+    "stage",
+    "gain_rows",
+    "positive",
+    "lo",
+    "hi"
+  ],
+  "primary": [
+    [
+      "smol_init",
+      "first",
+      21751,
+      12,
+      "557713/9830400",
+      "204147/1638400"
+    ],
+    [
+      "smol_init",
+      "middle",
+      33686,
+      12,
+      "70231/655360",
+      "812581/4915200"
+    ],
+    [
+      "smol_init",
+      "last",
+      10181,
+      12,
+      "263239/9830400",
+      "550441/9830400"
+    ],
+    [
+      "smol_init",
+      "total",
+      65618,
+      12,
+      "1391/6144",
+      "3020729/9830400"
+    ],
+    [
+      "smol_standard",
+      "first",
+      794,
+      7,
+      "-21641/9830400",
+      "100961/9830400"
+    ],
+    [
+      "smol_standard",
+      "middle",
+      834,
+      7,
+      "-1247/1638400",
+      "80641/9830400"
+    ],
+    [
+      "smol_standard",
+      "last",
+      235,
+      6,
+      "-3287/1638400",
+      "14067/3276800"
+    ],
+    [
+      "smol_standard",
+      "total",
+      1863,
+      8,
+      "-617/245760",
+      "801/40960"
+    ],
+    [
+      "smol_ordinary",
+      "first",
+      -1276,
+      4,
+      "-95881/9830400",
+      "-6959/9830400"
+    ],
+    [
+      "smol_ordinary",
+      "middle",
+      54,
+      6,
+      "-331/122880",
+      "181/49152"
+    ],
+    [
+      "smol_ordinary",
+      "last",
+      -454,
+      4,
+      "-1/240",
+      "1/5120"
+    ],
+    [
+      "smol_ordinary",
+      "total",
+      -1676,
+      2,
+      "-1131/81920",
+      "21/20480"
+    ],
+    [
+      "entropy",
+      "first",
+      -2260,
+      1,
+      "-70781/4915200",
+      "-6473/1638400"
+    ],
+    [
+      "entropy",
+      "middle",
+      6295,
+      12,
+      "167/7680",
+      "1807/61440"
+    ],
+    [
+      "entropy",
+      "last",
+      6327,
+      12,
+      "72053/3276800",
+      "481/16384"
+    ],
+    [
+      "entropy",
+      "total",
+      10362,
+      12,
+      "166319/4915200",
+      "98849/1966080"
+    ],
+    [
+      "rollout",
+      "first",
+      -5080,
+      0,
+      "-253241/9830400",
+      "-161/10240"
+    ],
+    [
+      "rollout",
+      "middle",
+      -173,
+      6,
+      "-15/4096",
+      "7107/3276800"
+    ],
+    [
+      "rollout",
+      "last",
+      -1761,
+      0,
+      "-379/40960",
+      "-107/20480"
+    ],
+    [
+      "rollout",
+      "total",
+      -7014,
+      0,
+      "-1467/40960",
+      "-70173/3276800"
+    ]
+  ]
+}
