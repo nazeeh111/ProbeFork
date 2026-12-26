@@ -1,0 +1,142 @@
+[
+  {
+    "actions": [
+      [
+        12,
+        12,
+        4,
+        4,
+        4,
+        8
+      ],
+      [
+        4,
+        4,
+        12,
+        12,
+        4,
+        8
+      ]
+    ],
+    "batches": 6,
+    "common_opening_loss": 8,
+    "common_tree": 16,
+    "names": 18,
+    "observations": "f22f646a9b12d21fa71fe38446b20aca22cf30117ef2ac4a60a45bf9a756debd",
+    "order": 2,
+    "outcomes": 22,
+    "swapped_cells": 4,
+    "tests": 6
+  },
+  {
+    "actions": [
+      [
+        24,
+        24,
+        24,
+        8,
+        8,
+        8,
+        8,
+        16
+      ],
+      [
+        8,
+        8,
+        8,
+        24,
+        24,
+        24,
+        8,
+        16
+      ]
+    ],
+    "batches": 29,
+    "common_opening_loss": 16,
+    "common_tree": 32,
+    "names": 44,
+    "observations": "ab56ada4e64793a9ec155e9273f16ba4a69955a2837617e7a750b0270130526c",
+    "order": 3,
+    "outcomes": 198,
+    "swapped_cells": 8,
+    "tests": 8
+  },
+  {
+    "actions": [
+      [
+        48,
+        48,
+        48,
+        48,
+        16,
+        16,
+        16,
+        16,
+        16,
+        32
+      ],
+      [
+        16,
+        16,
+        16,
+        16,
+        48,
+        48,
+        48,
+        48,
+        16,
+        32
+      ]
+    ],
+    "batches": 130,
+    "common_opening_loss": 32,
+    "common_tree": 64,
+    "names": 104,
+    "observations": "17580a8b5aa088e99ff4c7e5484587c2f325d912de13b466152c3f8b21a0c102",
+    "order": 4,
+    "outcomes": 1670,
+    "swapped_cells": 16,
+    "tests": 10
+  },
+  {
+    "actions": [
+      [
+        96,
+        96,
+        96,
+        96,
+        96,
+        32,
+        32,
+        32,
+        32,
+        32,
+        32,
+        64
+      ],
+      [
+        32,
+        32,
+        32,
+        32,
+        32,
+        96,
+        96,
+        96,
+        96,
+        96,
+        32,
+        64
+      ]
+    ],
+    "batches": 562,
+    "common_opening_loss": 64,
+    "common_tree": 128,
+    "names": 240,
+    "observations": "83c948a38708ce7eb944b0b867c43e88338bb59aff957a409a17ddabd0c41e25",
+    "order": 5,
+    "outcomes": 13686,
+    "swapped_cells": 32,
+    "tests": 12
+  }
+]

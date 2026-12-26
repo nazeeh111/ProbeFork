@@ -1,0 +1,61 @@
+{
+  "damage": [
+    "assisted",
+    "assisted_cost",
+    "cheap_high",
+    "cheap_low",
+    "fixed",
+    "full_specimen",
+    "high",
+    "joint",
+    "joint_cost",
+    "known",
+    "known_cost",
+    "low",
+    "specimen",
+    "specimen_cost"
+  ],
+  "training": {
+    "physical": {
+      "assisted": 850,
+      "changed": 190,
+      "individual": 296,
+      "new": 68,
+      "no_proof": 258,
+      "old": 698,
+      "specimen": 766,
+      "structural": 84,
+      "tie": 728
+    },
+    "row_digest": "bceb3d95b9cd8e75796d96516d9208447ce4e1c0851475405084b498a102ec5f",
+    "strict": {
+      "avoidable_transfer_loss": 28,
+      "avoidable_transfer_loss_at_low_cost": 26,
+      "benefit_adaptation": 29,
+      "hidden_erases_full_proof": 20,
+      "informative_tie_break": 11,
+      "mandatory_transfer_loss": 1,
+      "mandatory_transfer_loss_at_low_cost": 4,
+      "planning_value": 2,
+      "reader_value": 2
+    },
+    "systems": 32,
+    "values": {
+      "assisted": 375,
+      "assisted_cost": 2856,
+      "cheap_high": 356,
+      "cheap_low": 200,
+      "fixed": 276,
+      "full_specimen": 766,
+      "high": 368,
+      "joint": 412,
+      "joint_cost": 2898,
+      "known": 379,
+      "known_cost": 2883,
+      "low": 170,
+      "specimen": 370,
+      "specimen_cost": 2870
+    },
+    "worlds": 1024
+  }
+}

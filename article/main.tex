@@ -1,0 +1,132 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[scaled=.93]{helvet}
+\usepackage[letterpaper,left=0.95in,right=0.95in,top=0.94in,bottom=0.98in]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,array,tabularx,graphicx,xcolor}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage{url}
+\definecolor{ink}{HTML}{162E3B}
+\definecolor{sea}{HTML}{006C5A}
+\definecolor{rust}{HTML}{A64522}
+\definecolor{quiet}{HTML}{506475}
+\usepackage[colorlinks,allcolors=sea,breaklinks=true,bookmarksnumbered=true,
+  pdftitle={What Can a Measurement Prove? Adaptive diagnosis with an uncalibrated sensor in ProbeFork},
+  pdfsubject={Adaptive diagnosis with an uncalibrated sensor in ProbeFork},
+  pdfauthor={Nazeeh Abdul-Hadi}]{hyperref}
+\urlstyle{same}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfgentounicode
+  \IfFileExists{glyphtounicode.tex}{\input{glyphtounicode}\pdfgentounicode=1}{}
+\fi
+\renewcommand\thefootnote{\arabic{footnote}}
+\makeatletter
+% The LaTeX file hooks would start a new row before booktabs rules.
+\newcommand{\readrows}[1]{\@@input #1.tex }
+
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.5ex plus -.5ex minus -.2ex}%
+  {1.05ex plus .2ex}{\sffamily\large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2ex plus -.4ex minus -.2ex}%
+  {.7ex plus .15ex}{\sffamily\normalsize\bfseries\color{ink}}}
+\renewcommand\paragraph{\@startsection{paragraph}{4}{0pt}{1ex plus .3ex minus .2ex}%
+  {-.65em}{\sffamily\normalsize\bfseries\color{ink}}}
+\renewcommand{\@makecaption}[2]{\vspace{4pt}\begingroup\small
+  \noindent\textsf{\bfseries\color{ink}#1.}\enspace #2\par\endgroup\vspace{2pt}}
+\makeatother
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{1.5pt plus .2pt}
+\setlength{\textfloatsep}{13pt plus 2pt minus 2pt}
+\setlength{\floatsep}{11pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 1pt minus 2pt}
+\setlength{\emergencystretch}{1.5em}
+\setlength{\bibsep}{3pt plus .3pt}
+\setcounter{topnumber}{3}
+\renewcommand{\topfraction}{.9}
+\renewcommand{\textfraction}{.08}
+\renewcommand{\floatpagefraction}{.74}
+\renewcommand{\arraystretch}{1.08}
+\clubpenalty=8500
+\widowpenalty=8500
+\displaywidowpenalty=8500
+\raggedbottom
+\newtheorem{theorem}{Theorem}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newcommand{\PF}{\textsf{ProbeFork}}
+\newcommand{\Law}{\mathcal{L}}
+\newcommand{\cP}{\mathcal{P}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\ind}{\mathbf{1}}
+\newcommand{\Sa}{S_{A}}
+\newcommand{\opt}{\mathrm{opt}}
+\newcommand{\fix}{\mathrm{fix}}
+\newcommand{\ad}{\mathrm{ad}}
+\newcommand{\file}[1]{\texttt{\nolinkurl{#1}}}
+\newcommand{\hi}[1]{\textbf{\color{sea}#1}}
+\newcommand{\shead}[1]{{\small\sffamily\bfseries\color{ink}#1}}
+\newcommand{\pct}{\,\%}
+\newcommand{\calC}{\mathcal C}
+\newcommand{\calA}{\mathcal A}
+\newcommand{\calH}{\mathcal H}
+
+\begin{document}
+\begin{center}
+  {\sffamily\bfseries\fontsize{23}{26}\selectfont\color{ink}What Can a Measurement Prove?\par}
+  \vspace{5pt}
+  {\sffamily\large\color{sea}Adaptive diagnosis with an uncalibrated sensor in \PF\par}
+  \vspace{9pt}
+  {\normalsize Nazeeh Abdul-Hadi\par}
+\end{center}
+\input{abstract}
+\begin{figure}[ht]
+  \centering
+  \includegraphics[width=\linewidth]{figures/evidence.pdf}
+  \caption{\textbf{Identical readings, different conclusions.}
+  Each trial fixes one of 16 aperture masks and a hidden configuration
+  of test 2. Setup A allows X or Y, setup B allows X or Z.
+  The two masks shown agree on every other test.
+  In B no experiment can separate mask 1 under X from mask 4 under Z.
+  The table gives the best number of public identifications after each
+  forced opening. A common first purchase gives at most 20 wins across the
+  two setups, compared with 22 for separate choices.}
+  \label{fig:trace}
+\end{figure}
+\vfill
+{\small\sffamily\color{quiet}\noindent
+\hyperref[sec:game]{Environment, p.~\pageref*{sec:game}}\hfill
+\hyperref[sec:loss]{Limits, p.~\pageref*{sec:loss}}\hfill
+\hyperref[sec:native]{Training, p.~\pageref*{sec:native}}\hfill
+\hyperref[sec:placement]{Matched pairs, p.~\pageref*{sec:placement}}\hfill
+\hyperref[sec:proofs]{Proofs, p.~\pageref*{sec:proofs}}\par}
+\clearpage
+\input{question}
+\input{game}
+\input{loss}
+\input{natural}
+\input{pairs}
+\input{learn}
+\input{comparison}
+\input{transfer}
+\input{limits}
+\clearpage
+\appendix
+\input{arguments}
+\input{unseen}
+\input{reset-proof}
+\input{width}
+\input{population}
+\input{saturation}
+\input{specimens}
+\input{implementation}
+\input{records}
+\input{replay}
+\clearpage
+\begingroup
+\small\raggedright
+\bibliographystyle{plainnat}
+\bibliography{references}
+\endgroup
+\end{document}

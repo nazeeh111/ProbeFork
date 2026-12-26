@@ -1,0 +1,25 @@
+{
+  "fits": 168,
+  "inputs": {
+    "experiments/unknown/PROTOCOL.md": "db366f9ac5cf01e2dbf72159bd6ab6d80a8e2aba2b9f1032504d814b4a089192",
+    "results/unknown/data/train.jsonl.gz": "2326cb749788997ab39ec9c29a0d41a0df9260c0e9f4cbed5feb270e2a4b7c8f",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/unknownfit/__init__.py": "fecc86ac697510e21642461d5e3ec483fe4a607389c657d77fbc078ba5ddef63",
+    "tools/unknownfit/actor.py": "04d8d8a59cc270a6f2159a6b61f442e3eac370ddc9cd3ca036369502a6671ee5",
+    "tools/unknownfit/circuits.py": "7b29940b862ccc3d82906636fd4d8cae5e35b9acc9c37b18451a1ec2b7da07d4",
+    "tools/unknownfit/geometry.py": "ddfab890aed7d1486889a1449cd3fcaffe2458809ab53a6a2bb9d13e5c20abd8",
+    "tools/unknownfit/optimizer.py": "75d66a70d31f281a4582248c5c816c82e7ee24c29d018af3b38b6932b4bd5bac",
+    "tools/unknownfit/streams.py": "8b1dd0c72c615851363abff0be0998f75f37026d2edcf69ace68cbc6915b1ea0"
+  },
+  "opens": {
+    "experiments/unknown/PROTOCOL.md": 1,
+    "results/unknown/data/train.jsonl.gz": 2,
+    "tools/__init__.py": 1,
+    "tools/unknownfit/__init__.py": 337,
+    "tools/unknownfit/actor.py": 338,
+    "tools/unknownfit/circuits.py": 337,
+    "tools/unknownfit/geometry.py": 337,
+    "tools/unknownfit/optimizer.py": 338,
+    "tools/unknownfit/streams.py": 337
+  }
+}

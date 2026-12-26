@@ -1,0 +1,63 @@
+{
+  "cohort": "seven",
+  "resolution": 2,
+  "representatives": 384,
+  "reports": 384,
+  "totals": {
+    "arms": 384,
+    "naive": 0,
+    "supports": 470,
+    "signatures": 384,
+    "counts": 384,
+    "openings_distinct": 384,
+    "tables": 470,
+    "count": 0,
+    "value": 0,
+    "openings": 0,
+    "policy": 0,
+    "joint": 0
+  },
+  "distributions": {
+    "naive": {
+      "0": 384
+    },
+    "supports": {
+      "1": 347,
+      "3": 17,
+      "5": 9,
+      "2": 10,
+      "7": 1
+    },
+    "signatures": {
+      "1": 384
+    },
+    "counts": {
+      "1": 384
+    },
+    "openings_distinct": {
+      "1": 384
+    },
+    "tables": {
+      "1": 347,
+      "3": 17,
+      "5": 9,
+      "2": 10,
+      "7": 1
+    },
+    "count": {
+      "0": 384
+    },
+    "value": {
+      "0": 384
+    },
+    "openings": {
+      "0": 384
+    },
+    "policy": {
+      "0": 384
+    },
+    "joint": {
+      "0": 384
+    }
+  }
+}

@@ -1,0 +1,355 @@
+{
+  "alignments": 2497,
+  "all_variants_sha256": "0e8b80a639d1a780cadf6499adc96b4f11f8b9de73fcccde2221335c12af9aea",
+  "chosen": {
+    "common": 20,
+    "scores_a": [
+      8,
+      6,
+      8,
+      10,
+      12,
+      8,
+      8
+    ],
+    "scores_b": [
+      8,
+      8,
+      10,
+      10,
+      8,
+      10,
+      12
+    ],
+    "separate": 24,
+    "slot": 0,
+    "source": "train-00890",
+    "xor": [
+      0,
+      312
+    ]
+  },
+  "conflict_counts_by_gap": {
+    "2": 9,
+    "4": 2
+  },
+  "conflicts": [
+    {
+      "common": 22,
+      "scores_a": [
+        10,
+        10,
+        8,
+        12,
+        10,
+        10,
+        8
+      ],
+      "scores_b": [
+        8,
+        12,
+        8,
+        10,
+        10,
+        6,
+        8
+      ],
+      "separate": 24,
+      "slot": 6,
+      "source": "train-00368",
+      "xor": [
+        6,
+        17159
+      ]
+    },
+    {
+      "common": 22,
+      "scores_a": [
+        10,
+        10,
+        8,
+        12,
+        10,
+        10,
+        8
+      ],
+      "scores_b": [
+        8,
+        12,
+        8,
+        10,
+        10,
+        6,
+        8
+      ],
+      "separate": 24,
+      "slot": 6,
+      "source": "train-00368",
+      "xor": [
+        513,
+        17159
+      ]
+    },
+    {
+      "common": 18,
+      "scores_a": [
+        6,
+        10,
+        7,
+        8,
+        8,
+        8,
+        10
+      ],
+      "scores_b": [
+        10,
+        8,
+        7,
+        10,
+        6,
+        8,
+        6
+      ],
+      "separate": 20,
+      "slot": 2,
+      "source": "train-00406",
+      "xor": [
+        0,
+        41104
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        10,
+        10,
+        8,
+        10,
+        12,
+        10,
+        10
+      ],
+      "scores_b": [
+        10,
+        10,
+        8,
+        10,
+        8,
+        8,
+        10
+      ],
+      "separate": 22,
+      "slot": 2,
+      "source": "train-00406",
+      "xor": [
+        4608,
+        40960
+      ]
+    },
+    {
+      "common": 22,
+      "scores_a": [
+        10,
+        10,
+        8,
+        10,
+        12,
+        10,
+        10
+      ],
+      "scores_b": [
+        10,
+        8,
+        8,
+        12,
+        10,
+        10,
+        10
+      ],
+      "separate": 24,
+      "slot": 2,
+      "source": "train-00406",
+      "xor": [
+        4608,
+        45712
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        10,
+        8,
+        8,
+        8,
+        8,
+        6,
+        8
+      ],
+      "scores_b": [
+        10,
+        8,
+        10,
+        8,
+        12,
+        6,
+        8
+      ],
+      "separate": 22,
+      "slot": 5,
+      "source": "train-00647",
+      "xor": [
+        34852,
+        39424
+      ]
+    },
+    {
+      "common": 22,
+      "scores_a": [
+        10,
+        10,
+        10,
+        10,
+        12,
+        10,
+        8
+      ],
+      "scores_b": [
+        12,
+        10,
+        10,
+        10,
+        10,
+        10,
+        8
+      ],
+      "separate": 24,
+      "slot": 6,
+      "source": "train-00814",
+      "xor": [
+        1280,
+        4224
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        8,
+        6,
+        8,
+        10,
+        12,
+        8,
+        8
+      ],
+      "scores_b": [
+        8,
+        8,
+        10,
+        10,
+        8,
+        10,
+        12
+      ],
+      "separate": 24,
+      "slot": 0,
+      "source": "train-00890",
+      "xor": [
+        0,
+        312
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        8,
+        6,
+        8,
+        10,
+        12,
+        8,
+        8
+      ],
+      "scores_b": [
+        8,
+        8,
+        10,
+        10,
+        8,
+        10,
+        12
+      ],
+      "separate": 24,
+      "slot": 0,
+      "source": "train-00890",
+      "xor": [
+        0,
+        2384
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        6,
+        6,
+        8,
+        10,
+        8,
+        8,
+        8
+      ],
+      "scores_b": [
+        8,
+        8,
+        10,
+        10,
+        4,
+        10,
+        12
+      ],
+      "separate": 22,
+      "slot": 0,
+      "source": "train-00890",
+      "xor": [
+        40,
+        2424
+      ]
+    },
+    {
+      "common": 20,
+      "scores_a": [
+        6,
+        6,
+        8,
+        10,
+        8,
+        8,
+        8
+      ],
+      "scores_b": [
+        8,
+        8,
+        10,
+        10,
+        4,
+        10,
+        12
+      ],
+      "separate": 22,
+      "slot": 0,
+      "source": "train-00890",
+      "xor": [
+        2112,
+        2424
+      ]
+    }
+  ],
+  "distinct_sources_in_conflict": 5,
+  "systems": 1024,
+  "systems_by_number_of_swappable_pairs": {
+    "0": 129,
+    "1": 686,
+    "2": 175,
+    "3": 31,
+    "4": 3
+  }
+}

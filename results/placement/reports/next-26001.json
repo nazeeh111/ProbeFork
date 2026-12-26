@@ -1,0 +1,31 @@
+{
+  "config": {
+    "batch": 32,
+    "draws": "7bf1482ddde8a983d37eebe9c32715fba6e56d24a87c74035e5fc8c3ee63f9d7",
+    "mode": "next",
+    "natural": "224038a16baa384f90d96fb65ca4d22c29785141df68de698ae09e62574c93b9",
+    "parameters": 3,
+    "pilot": false,
+    "placement": "05ac0c343595eeb390adfefc15fba900d6f6b55b2e448136de0a938a8ae50a72",
+    "protocol": "8e36d69a8d840fcb76b1ebd08891cda8dc8606477382f595605f98eec5018007",
+    "seed": 26001,
+    "source": {
+      "../merge.py": "4d392d4785938b8577ef8b78239dca96460793eb71ed369ae4bc3a060dc04de1",
+      "../unknown/model.py": "3ecca955ef87b9a31d150fd911325b8bd1f609e4e0691301e52b5a6990352d4c",
+      "../unknown/train.py": "658844d943ee7adc4b01a688eb2d9cf427ecace892851120de3077a8c3130472",
+      "DATA.md": "1f97f613963cef82c682d0a3eacecaa39378ebe4301d06061a62790df4c49ce8",
+      "cohorts.json": "05cf28f3b14e315ca4e080da09ab23b4c17f11bd3b30a219fb816df7b6de99b6",
+      "generate.py": "05baa6aa517089bc56ce80188bcd16ada2a6ab2e6a19d20fb2e8a30543a26e9b",
+      "model.py": "871fc15f834fdc3a4757500e81fceb2f608fea2f7c980817eaf16d9084861616",
+      "train.py": "c97c40914140ffef47b89c268980dd1385cb42de9563350cca1eb0e27e84bd5b"
+    },
+    "steps": 384
+  },
+  "cpu": 1.6954890000000002,
+  "fit": "2637c8909757568e148921a5e6c5fe29fd58bca487634c73eb578de3c3482d9a",
+  "numpy": "2.5.5",
+  "purchases": null,
+  "torch": "2.15.0",
+  "training": "e3c5d25f0b952d6ebc0a42a12cd5d90328608baef0aa025ba2bc31afcbd24d61",
+  "wall": 24.885882707996643
+}

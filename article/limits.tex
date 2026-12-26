@@ -1,0 +1,282 @@
+\section{How much lookahead can be necessary?}\label{sec:depth}
+
+In the two-pair intervention, one simulated purchase cannot
+reveal a difference in the number of compatible names. We
+now make any prescribed number of simulated measurements
+along a path insufficient. This is a mathematical control.
+
+\begin{theorem}[Matched forecasts]\label{thm:forecast}
+Consider two arrangements with $N$ names, $M\ge2$ settings
+and the same binary test indices. Only test $e$ can depend on the
+setting. The full word laws agree between arrangements and
+every fixed batch of up to $k\ge2$ tests leaves the same
+number of possible names on either arrangement at each
+outcome. Use the independent uniform prior and let $U,W$
+be the two public optima at budget $k+1$. If $J$ is the
+loss in counts when sharing the opening and $C$ the loss
+when sharing the whole tree, then
+\[
+  0\le J\le C\le M2^k-|U-W|.
+\]
+Equality $J=C=M2^k$ is possible with $2k+2$ tests and
+$N=(2k+5)2^{k-1}$. Sharing the opening then costs one third
+of all achievable identifications. The examples use the
+minimum $2^k$ ordinary words at which the name counts
+after $e$ can change.
+\end{theorem}
+
+\begin{proof}[Bound]
+Fix a common tree. Stops through depth $k$ score identically.
+At each of at most $2^{k-1}$ histories before the last two
+actions, the advantage in either direction is at most $2M$.
+
+Indeed, if $e$ occurs before the last action, that last test
+is ordinary. Below either penultimate answer it partitions
+names disjointly. The two child name counts have the same
+sum in both arrangements. At most one child can give a win
+only on the first arrangement, of mass at most $M$.
+If $e$ remains unread after an ordinary penultimate test $j$,
+a final ordinary test cannot give different scores because
+all $M$ copies of a name remain together. Consider instead
+the two possible last $e$ splits below $j$, even if the
+controller uses only one. For each fixed answer to $e$,
+the counts across the two answers to $j$ sum to the
+name count on deleting $j$. This shorter history has length
+$k$, so those sums agree. For each of the two $e$ answers
+again at most one child can give a gain.
+
+Thus every tree's two counts differ by at most $M2^k$.
+Use an optimal tree of the higher-scoring arrangement on both
+to obtain the bound. Appendix~\ref{app:forecast} gives
+the construction and support argument.
+\end{proof}
+
+\paragraph{Transferring the same utility to deeper instruments.}
+Each instrument in this family has two $k$-bit addresses,
+a marker and $e$. One arrangement requires the first address
+for its best opening, the other requires the second.
+As a follow-up we took every Plan, Sample and Two steps
+head and the hand score, 73 in all, and varied the lookahead
+without refitting. We used uniform choice among rounded
+maximizers at each history, integrating over ties and all
+worlds. This varies planning depth without giving a fixed
+index an advantage.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}rrrrrrrr@{}}
+\toprule
+ & & & \multicolumn{3}{c}{Wins by simulated depth}
+ &\multicolumn{2}{c}{Optimal wins}\\
+\cmidrule(lr){4-6}\cmidrule(l){7-8}
+$k$ & Names & Worlds & Two & $k$ & $k+1$ & Shared & Separate\\
+\midrule
+\readrows{generated/depth}
+\bottomrule
+\end{tabular}
+\caption{Two arrangements and two settings per constructed
+instrument. The table gives the expected number of public
+identifications for \emph{each} of the 73 heads. Controllers
+replan after each purchase. Every full-depth tie choice attains
+the separate optimum in these cases.}
+\label{tab:depth}
+\end{table}
+
+All heads give the same aggregate results at each tested
+depth (Table~\ref{tab:depth}). With $k$ simulated steps the
+opening sets are identical on the two arrangements. With
+$k+1$ steps every head earns all attainable wins, even on the
+240-name case at six purchases. The Two steps head that
+scored $27.71\pct$ on the earlier pairs can achieve the same
+outcome here as Plan when given full search.
+The examples were constructed analytically. They are four
+systems, with no population sampling interpretation.
+
+\input{reset}
+
+\section{What generalizes beyond the simulations?}\label{sec:external}
+
+\subsection{Thresholds on recorded measurements}
+
+We ran the frozen policies on 20 airfoil-noise designs and 132
+infrared spectrum designs from previously studied archives
+\citep{airfoil,iras}. Each uses 16 records from a single group.
+The two earlier sensor configurations now become two hidden
+possibilities. Each binary purchase compares a within-band
+difference to a threshold. We count that comparator as one
+measurement. These are historical records and simulated
+choices among them. We made no new physical measurements.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Source & Cap & Initial & Replan & Sample & Plan & Hand & Exact\\
+\midrule
+\readrows{generated/recordings}
+\bottomrule
+\end{tabular}
+\caption{Public identifications in percent on archived
+comparators, with each original group weighted equally.
+Airfoil has only five groups, infrared 33. Four designs
+share each group. The fourth purchase and additional planning
+step go beyond the training horizon.}
+\label{tab:archive}
+\end{table}
+
+All Plan fits attain the exact count on every design at
+three purchases. With four purchases they fall short by
+one world in 63 design--seed combinations. Of these, 48
+occur on two airfoil designs, each affecting all 24 seeds.
+The remaining 15 occur on two infrared designs. Integer
+enclosures of the smooth scores confirm that none of
+these shortfalls can be repaired by tie breaking or allowing
+stops. Only one of the 63 first purchases rules out the
+optimum. The hand score reaches the exact count on every
+design at both budgets.
+
+\paragraph{One lost record.}
+On airfoil design 01-2 the first Plan seed buys test 3.
+After a positive answer 22 worlds remain. The planner selects
+the uncertain test 5. At most nine public wins remain on this
+branch. Choosing 0, 1 or 4 instead would allow ten. On the
+whole design, Plan certifies 19 records using 127 purchases
+over 32 trials. Using its certified sign with exact planning
+gives 20 using 118. In particular, record 1 in the first
+setting ends with five possible names under Plan. The
+thresholded planner isolates the name and leaves the setting
+unknown.
+
+\subsection{Separate evidence from known instruments}
+
+In an earlier study each controller saw one installed table
+and could score by identifying a single name or proving its
+complete ambiguity class. It was given an exact interpreter.
+We adapted the final feed-forward projection of
+SmolLM2-135M-Instruct \citep{smollm2} at rank eight. The
+scorer uses numerical embeddings of measurement statistics
+with a total of 28,033 trainable parameters. It does not
+generate a verbal hypothesis or consume a circuit diagram.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Known-instrument policy & Any proof & One name & Tied class & Cost\\
+\midrule
+\readrows{generated/known}
+\bottomrule
+\end{tabular}
+\caption{A different objective on a separate population of 320
+aperture systems. Percentages average budgets three and four,
+both installed instruments and all names. One name and Tied
+class partition Any proof before rounding.}
+\label{tab:known}
+\end{table}
+
+\paragraph{Transfer with limited evidence for paired credit.}
+On circuits with matched measurements, paired training
+subtracts half the other arm's centered return. The conventional
+control uses only the focal return, with the same input
+systems, episode count, optimizer and model. On a separate
+320-system optical cohort, paired training improves over
+initialization by 26.70 points, with $97.5\pct$ interval
+$[22.10,31.30]$. Paired minus conventional is $+0.76$
+$[-0.37,2.14]$. An independently implemented training and
+evaluation pipeline within the project used six fresh seeds,
+1,536 new training circuits and 192 new test apertures.
+It gave $+30.42$ $[21.09,37.15]$ and $+0.66$
+$[-1.02,2.11]$ respectively. These results share the
+simulators and numerical architecture.
+
+The ordinary-menu training control and a trainable grid
+also score highly (Table~\ref{tab:known}). Paired training
+trails entropy rollout by 2.85 points overall while identifying
+3.09 points more individual masks. It proves 5.95 points
+fewer tied classes. Only three of 640 instrument--budget
+comparisons required different optimal openings. This was
+one reason to construct a more diagnostic population.
+
+A related paired-credit result failed to replicate. In a
+separate exhaustive five-test transfer task the initial
+12 seeds suggested a 0.84-point gain. Holding the test census
+fixed and using 64 fresh seeds gave $-0.15$ points
+$[-0.44,0.16]$. The unit there is an optimization run.
+We did not pool those seeds with the first study.
+
+\subsection{Claims and confidence}
+
+A supervised reader on the known-instrument optical study
+recovered the correct surviving set in all 245,760 evaluations.
+It still missed 66,517 justified conclusions and made 30
+unsupported positive claims. Temperature scaling
+\citep{guo} fitted to random subsets and full readings on
+circuits worsened multiclass Brier score from 0.4253 to 0.4415
+and ten-bin calibration error from 0.2092 to 0.2212.
+Among 184,369 verdicts with adjusted confidence at least
+$95\pct$, all 23,106 errors were refusals of warranted claims.
+Changing temperature cannot change a verdict. Calibration
+can depend on the population and on which measurements
+the policy collects \citep{ovadia2019shift,baghi2026acquisition}.
+
+We tested this distinction on fresh systems with the same
+twelve readers. For the learned selector on 320 new apertures,
+unscaled Brier score was 0.4237. Fitting the temperature on
+128 new circuits gave 0.4058 with random informative
+measurements and 0.3704 with measurements from the learned
+selector. The difference was 0.0354, with a $98.75\pct$
+interval of $[0.0219,0.0491]$. Yet random measurements on
+128 labeled apertures gave 0.3276. Even fixing the temperature
+at two gave 0.3373. Across these choices the reader missed
+the same 66,096 warranted claims and made the same 47
+unsupported positive claims. A lower probability error
+does not mean a better certificate.
+
+Even a valid certificate assumes a correct model class. On
+five additional simulated circuit designs, the earlier
+selector certified $57.92\pct$ and $63.19\pct$ on declared
+16-function menus under two sensing regimes. Requiring the
+records to withstand every modeled single stuck-signal
+function of the same design reduced these rates to
+$23.25\pct$ and $13.41\pct$. A missing fault or an
+unmodeled measurement error can invalidate a laboratory
+interpretation without producing a contradiction inside
+the supplied model.
+
+\section{Discussion}
+
+A measurement policy needs to know who will interpret the
+record. The best strategy for a reader with later access to
+calibration can collect no public diagnoses at all. Yet the
+training data give limited evidence that changing that reward
+alone improves a local learner. The matched alternatives
+test the stronger behavioral claim directly. A policy
+using full predictions and simulated futures responds to
+changes that an opening based on local count features cannot
+detect. It also responds to irrelevant copies of the
+calibration labels. The exact count rule handles both cases
+and can reduce expenditure. Even training with no calibration
+variation can give a useful threshold. Extending it to new
+settings requires a choice the training scores cannot resolve.
+In our follow-up, imposing a rule about repeated names restored
+most of the lost identifications without further training.
+
+Changing the capability can matter as much as changing the
+reader. On a retained specimen, independent resets can make
+an instrument statistically distinguishable while leaving
+every possible record inconclusive. One more purchase can
+then make the value of adapting exponential in the budget
+for proofs and exactly zero for guessing. This statement
+concerns optimal design under the specified reset model.
+We did not train the reported networks on that task.
+
+We therefore interpret the learned result as transfer of a
+terminal preference within a known deterministic model.
+The candidate library, the ability to simulate every test,
+the cross-setting correspondence, the search routine and
+the trusted final reader do substantial work. The experiments
+do not establish open-ended mechanism discovery, a general
+advantage of pretraining or matched reinforcement learning,
+or reliable field performance. The value of the environment
+is that a favorable score can be checked against these
+alternative explanations on the same cases.

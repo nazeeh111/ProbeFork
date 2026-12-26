@@ -1,0 +1,151 @@
+{
+  "final_subtrees": [
+    [
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      4,
+      6,
+      7
+    ],
+    [
+      4,
+      5,
+      7,
+      8,
+      11,
+      12,
+      14,
+      15
+    ],
+    [
+      5,
+      6,
+      8,
+      9,
+      12,
+      13,
+      15,
+      16,
+      20,
+      21,
+      23,
+      24,
+      27,
+      28,
+      30,
+      31
+    ]
+  ],
+  "overlap": [
+    {
+      "addresses": 64,
+      "blocks": 2,
+      "depth": 13,
+      "flips": 800,
+      "k": 3,
+      "separation": 2,
+      "trees": 2
+    },
+    {
+      "addresses": 64,
+      "blocks": 3,
+      "depth": 26,
+      "flips": 1632,
+      "k": 5,
+      "separation": 4,
+      "trees": 2
+    },
+    {
+      "addresses": 96,
+      "blocks": 4,
+      "depth": 57,
+      "flips": 5376,
+      "k": 7,
+      "separation": 6,
+      "trees": 3
+    }
+  ],
+  "paired": {
+    "addresses": 384,
+    "affordable": 64,
+    "names": 59400,
+    "ordinary": 53,
+    "pairs": 73536
+  },
+  "resources": {
+    "alpha": [
+      "1.29381537334",
+      "1.29381537335"
+    ],
+    "bounds": [
+      {
+        "block": 32,
+        "depth": 32768,
+        "ordinary_upper": 336855,
+        "pool": 278,
+        "ratio_lower": "38632155/33554432",
+        "spare": 5
+      },
+      {
+        "block": 128,
+        "depth": 2097152,
+        "ordinary_upper": 6206043,
+        "pool": 308,
+        "ratio_lower": "4945102691/4294967296",
+        "spare": 7
+      },
+      {
+        "block": 512,
+        "depth": 134217728,
+        "ordinary_upper": 240288515,
+        "pool": 829,
+        "ratio_lower": "81020731402645/70368744177664",
+        "spare": 9
+      },
+      {
+        "block": 2048,
+        "depth": 8589934592,
+        "ordinary_upper": 12498553491,
+        "pool": 2876,
+        "ratio_lower": "82965237036751215/72057594037927936",
+        "spare": 11
+      },
+      {
+        "block": 8192,
+        "depth": 549755813888,
+        "ordinary_upper": 740476974519,
+        "pool": 10914,
+        "ratio_lower": "84956403163332203605/73786976294838206464",
+        "spare": 13
+      }
+    ]
+  },
+  "small": {
+    "a": "18/103",
+    "adaptive": [
+      0,
+      0,
+      0,
+      128,
+      512
+    ],
+    "addresses": 12,
+    "batch": [
+      0,
+      0,
+      0,
+      32,
+      64
+    ],
+    "f": "2/103",
+    "names": 824,
+    "ordinary": 20,
+    "ratio": "9"
+  }
+}

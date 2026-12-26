@@ -1,0 +1,38 @@
+{
+  "fit_circuit": {
+    "domain": "circuit",
+    "mode": "train",
+    "count": 128,
+    "start": 135000000
+  },
+  "fit_optics": {
+    "domain": "optics",
+    "mode": "train",
+    "count": 128,
+    "start": 136000000
+  },
+  "optics": {
+    "domain": "optics",
+    "mode": "train",
+    "count": 320,
+    "start": 137000000
+  },
+  "circuit": {
+    "domain": "circuit",
+    "mode": "train",
+    "count": 160,
+    "start": 138000000
+  },
+  "phase": {
+    "domain": "optics",
+    "mode": "mechanism",
+    "count": 128,
+    "start": 139000000
+  },
+  "homometry": {
+    "domain": "optics",
+    "mode": "structure",
+    "count": 128,
+    "start": 140000000
+  }
+}

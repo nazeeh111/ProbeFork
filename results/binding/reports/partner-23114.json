@@ -1,0 +1,28 @@
+{
+  "average": 0.191925048828125,
+  "config": {
+    "draws": "163e7060c0204519a03458b94b9693527107fc5d6bc37e78f675d05e546f871d",
+    "mode": "partner",
+    "pairs": 32,
+    "parameters": 540,
+    "population": "76b14e6db48a46d8bae35d440911b4d84ed8ac09c4a5f7beaa2300e614306af7",
+    "protocol": "6dbd636f1e6ffa1382eedfb269940a5e051174aab33dca5d9e598d4916ed2eb6",
+    "script": {
+      "data.py": "7aea74c189eef644774d7a6745c41715b09fb0724c10d786e2dd4c9dd78f7a92",
+      "policy.py": "9272e07ef5967a2b2986300ff857d1ba1bc4fa863c0ac76146fdd2edad73e2b4",
+      "train.py": "64942447a1f6d10860891291d419ea1b50cec1d7d10bb57363c7f4d71e69a151"
+    },
+    "seed": 23114,
+    "steps": 512,
+    "update": "sampled",
+    "view": "joint"
+  },
+  "cpu": 4.848545000000001,
+  "first": 0.140625,
+  "fit": "2f50ea15667aca6a4bf2738b8b6aec3bea8c160149f01b9b67e42f6cdf57d6c1",
+  "initial": "7d3a7a98e0b575d3f2f95a168fb6f15a748ec30cb06e1d55bc3a733c1ffcb464",
+  "last": 0.125,
+  "measured": 98201,
+  "training": "17af298bb6388c1af533fb7e5f70f390251916f89c8c5ac8dd13d2a00b2e27b6",
+  "wall": 29.493330834000517
+}

@@ -1,0 +1,514 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · Eight instruments, one report</title>
+<style>
+:root{--ink:#142f3b;--muted:#49606b;--paper:#f8f8f4;--line:#c9d5d2;--green:#006b5b;--warm:#a23b17;--mint:#ddf1e9;--peach:#fbe9de;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0 auto;padding:0 clamp(16px,4vw,56px);max-width:1280px;background:var(--paper);color:var(--ink);font:16px/1.48 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,footer,.line,nav,.brand,.controls,.strip{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.line,.strip{justify-content:space-between}
+header{min-height:68px;border-bottom:1px solid;padding-block:12px}
+.brand{font-weight:720;font-size:18px;color:var(--ink);text-decoration:none}
+.brand svg{width:26px;color:var(--green)}
+nav,small,footer{font-size:14px;color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+footer{padding:20px 0 36px;margin-top:40px;border-top:1px solid var(--ink)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,4.8vw,62px)/1.08 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:22px;letter-spacing:-.025em;line-height:1.24}
+h3{font-weight:650;font-size:16px}
+p{color:var(--muted);text-wrap:pretty;max-width:78ch}
+h2+p,p+p{margin-top:8px}
+.lead{padding:28px 0 20px}
+.lead p{margin-top:12px;font-size:17px}
+button,select{color:inherit;font:inherit;border-radius:5px;border:1px solid #93aaa8;background:white;min-height:42px;padding:8px 12px;cursor:pointer;touch-action:manipulation}
+button{font-weight:600}
+button:disabled{opacity:.42;cursor:default}
+button:enabled:hover,select:hover{border-color:var(--green);background:var(--mint)}
+:focus-visible{outline:3px solid #126ab2;outline-offset:3px}
+button[aria-pressed=true],button[aria-pressed=true]:hover,.action,.action:enabled:hover{background:var(--ink);color:white;border-color:var(--ink)}
+.action:enabled:hover{background:var(--green)}
+.controls{gap:8px}
+.controls button,.controls select{font-size:14px}
+.strip{border-block:1px solid var(--line);padding:12px 0}
+label{font-weight:600}
+section{padding:24px 0}
+.split{display:grid;grid-template-columns:minmax(290px,4fr) minmax(0,7fr);gap:clamp(20px,4vw,56px)}
+.step{color:var(--green);font:600 14px var(--mono);margin-right:8px}
+.summary{background:white;padding:14px 16px;border:1px solid var(--line);border-left:4px solid var(--warm);margin-top:16px}
+.summary.good{border-left-color:var(--green)}
+.summary b{color:var(--warm)}
+.summary.good b{color:var(--green)}
+.summary p,.note{font-size:14px}
+.summary p{margin-top:4px}
+#questions{display:grid;gap:6px;padding:16px 0 12px}
+.q{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:15px;padding:8px 12px}
+.q code{font-size:16px;letter-spacing:.065em}
+.q .pick{min-width:22px;text-align:center;border:1px solid #9eb1ac;border-radius:3px;font:600 16px/20px var(--mono)}
+.q[aria-pressed=true] .pick{background:var(--mint);color:var(--green)}
+.code,code,#used{font-family:var(--mono)}
+#used{font-size:15px;color:var(--green)}
+#questions code{margin-right:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+th{font-weight:550;text-align:left;color:var(--muted);font-size:13px}
+th,td{padding:7px 8px;border-bottom:1px solid var(--line);line-height:1.25}
+td:last-child,th:last-child{text-align:right}
+th:first-child,td:first-child{padding-left:12px}
+td:last-child{padding-right:12px}
+#ledger{margin-top:12px}
+#ledger th:nth-child(2){width:24%}
+#ledger th:nth-child(3){width:27%}
+#ledger th:last-child{width:15%}
+td.code{font-weight:650;letter-spacing:.1em}
+.wordmark{display:flex;align-items:center;gap:10px}
+.wordmark svg{width:40px;height:22px}
+.score{display:flex;align-items:center;gap:12px}
+.bar{display:flex;gap:3px}
+.bar i{width:clamp(10px,1.55vw,20px);height:12px;background:#dce4e2;border-radius:1px}
+.bar .on{background:var(--green)}
+tr.clash{background:var(--peach)}
+tr.clash td:first-child{box-shadow:inset 3px 0 0 var(--warm);color:var(--warm)}
+tr.shared{background:var(--mint)}
+tr.shared td:first-child{box-shadow:inset 3px 0 0 var(--green)}
+table caption{font-size:14px;text-align:left;color:var(--muted);caption-side:bottom;padding-top:12px}
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{font-weight:620;cursor:pointer;color:var(--green)}
+summary+p,details .split{margin:12px 0 4px}
+#groups{font:14px var(--mono);color:var(--muted)}
+.sub{border-top:1px solid var(--ink);margin-top:16px}
+.first{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin:16px 0}
+.first button{padding:8px 0}
+.first small{display:block;color:inherit;font-size:12px}
+.first strong{display:block;font-size:21px}
+.reading{display:flex;justify-content:space-between;border-block:1px solid var(--line);padding:12px 0;gap:8px;margin-top:16px}
+.reading b{font-size:20px;color:var(--green)}
+.reading small{display:block}
+#tree{display:block;width:100%;height:auto;font:600 16px var(--mono);background:#fff;border:1px solid var(--line)}
+#tree text{fill:var(--ink);text-anchor:middle}
+#tree .active text{fill:white}
+#tree .trail{stroke:var(--green);stroke-width:3.5}
+#tree .edge{font-size:13px}
+#tree .leaf{font:600 13px system-ui,sans-serif}
+#tree .result{fill:var(--green)}
+#tree .off{fill:var(--muted)}
+#verdict{padding:10px 0;font:15px/1.55 var(--mono)}
+#windows{display:flex;flex-wrap:wrap;gap:4px}
+#windows button{padding:4px 0;flex:1 0 34px;max-width:48px;font-size:14px;min-height:35px}
+#windows .won:after{content:"";display:block;height:3px;width:65%;margin:3px auto -6px;background:var(--green)}
+#windows .won[aria-pressed=true]:after{background:#a1f8d3}
+#probe{margin-top:12px}
+#probe svg{display:block;width:100%;height:auto;margin-top:8px;background:var(--ink)}
+@media(max-width:920px){
+  .split{grid-template-columns:1fr;gap:24px}
+  .q{justify-content:flex-start}
+  .q code{margin:0 0 0 8px}
+  .q span:last-child{margin-left:auto}
+  th,td{padding:8px}
+}
+@media(max-width:540px){
+  header nav a:first-child,.wordmark svg{display:none}
+  .lead{padding-top:20px}
+  .lead p{font-size:16px}
+  .controls{gap:6px}
+  .controls button,.controls select{padding-inline:10px}
+  th,td,th:first-child,td:first-child,td:last-child{padding:8px 4px}
+  .bar i{width:7px;height:9px}
+  .score{gap:6px}
+  td.code{letter-spacing:.04em}
+  #ledger th:nth-child(2){width:auto}
+  #tree{font-size:20px}
+  #tree .leaf,#tree .edge{font-size:18px}
+  #windows{display:grid;grid-template-columns:repeat(8,1fr)}
+  #windows button{max-width:none}
+  #verdict{font-size:14px}
+  #groups{font-size:13px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 24V13L15 5 25 13V24M15 5V20" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="5" cy="24" r="3.5"/><circle cx="15" cy="20" r="3.5"/><circle cx="25" cy="24" r="3.5"/></g></svg>ProbeFork</a>
+<nav><a href="starts.html">First measurements</a><a href="#trial">Run a diagnosis ↓</a></nav>
+</header>
+<main>
+<div class="lead">
+<h1>Eight instruments, one lab report</h1>
+<p>Each instrument has five binary tests and 16 possible causes. The lab says how often every pair of readings occurs and how many causes each fixed triple identifies. Eight different tables fit those numbers. What else must you ask to predict the best three-step diagnosis?</p>
+</div>
+<noscript>Enable JavaScript to run the offline experiment.</noscript>
+<div class="strip">
+<div class="controls" role="group" aria-label="Possible instruments">
+<button id="all" aria-pressed="true">All eight tables</button>
+<button id="phase" aria-pressed="false">One detector changes</button>
+</div>
+<small id="scope"></small>
+</div>
+<section class="split" aria-label="Design a message">
+<div>
+<div class="line"><h2><span class="step">01</span>Choose the bits</h2><b id="used"></b></div>
+<p class="note">Each question asks how many of the 16 possible causes give <b>000</b> on the listed tests. Send the same questions to every instrument. Each yes or no costs one bit.</p>
+<div id="questions"></div>
+<div class="controls">
+<button class="action" id="best">Show shortest code</button>
+<button id="clear">Clear</button>
+</div>
+</div>
+<div>
+<div class="line"><h2><span class="step">02</span>Compare replies</h2><span id="groups"></span></div>
+<table id="ledger">
+<thead><tr><th>Table</th><th>Reply</th><th>Solved</th><th>Start</th><th>Cost</th></tr></thead>
+<tbody id="records"></tbody>
+<caption>Solved counts the cases a best adaptive strategy identifies. Cost is its fewest total measurements across all 16 cases. Start lists every opening that attains both.</caption>
+</table>
+<div id="result" class="summary" role="status" aria-live="polite" aria-atomic="true"></div>
+</div>
+</section>
+<details>
+<summary>Inspect the original report</summary>
+<p>Counts use the test order shown. A fixed triple earns one success for each reading pattern supplied by exactly one cause. These numbers agree across all eight tables.</p>
+<div class="split">
+<table><thead><tr><th>Pair</th><th>00</th><th>01</th><th>10</th><th>11</th></tr></thead><tbody id="pairs"></tbody></table>
+<table><thead><tr><th>Fixed triple</th><th>Causes identified</th><th>Possible 000 counts</th></tr></thead><tbody id="triples"></tbody></table>
+</div>
+</details>
+<details>
+<summary>Why are these the only questions?</summary>
+<p>For a triple the report fixes the sums of counts at patterns that differ in one place. Once the count at 000 is known, each neighbor’s count follows by subtraction. Repeating this determines all eight counts. Exactly three triples can vary across the eight tables. The first has three possible counts and the other two have two each.</p>
+<p>Every informative yes-or-no question on a set of two or three numbers singles out one number, possibly reversing yes and no. The five buttons cover every such distinction. The bench tries all 32 subsets and checks whether a reply ever mixes two different best scores. It selects a shortest set that also determines a common optimal policy and all five opening values.</p>
+<p>This minimum assumes each bit comes from one triple’s count table and all questions are fixed before replies arrive. With access to the complete table a central sender could encode the three possible scores directly in two bits. These costs exclude the initial lab report and the later measurements on a specimen.</p>
+</details>
+<section class="sub" id="trial">
+<div class="line">
+<h2><span class="step">03</span>Follow a diagnosis</h2>
+<div class="controls"><label for="menu">Table</label><select id="menu"></select><button id="opt">Best opening</button></div>
+</div>
+<p id="device"></p>
+</section>
+<div class="split">
+<div>
+<h3>Force the first test</h3>
+<p class="note">The number below each test is its best score if you start there. The rest of the tree adapts to each answer.</p>
+<div id="first" class="first"></div>
+<h3>Trace one of the 16 cases</h3>
+<p class="note">Underlined cases can be identified by this tree. Every case is equally likely.</p>
+<div id="windows" style="margin-top:12px"></div>
+<div class="reading" id="stats"></div>
+</div>
+<div>
+<svg viewBox="0 0 640 334" id="tree" role="img" aria-label="Decision tree"></svg>
+<div id="verdict" role="status"></div>
+<small id="left"></small>
+<div id="probe"></div>
+</div>
+</div>
+<details style="margin-top:24px">
+<summary>Check the simulation</summary>
+<p>The page enumerates all sets of 16 distinct five-bit words matching the report. Renaming cases gives the same table for this calculation. The tree search tries every unused test at each branch, including the option to stop. It maximizes the number of identified cases, then minimizes total purchases. If a case is unresolved the page gives a separating test, even when no purchase remains.</p>
+<p>A, B and C evaluate the same aperture geometries at the same five pixels. Only the direction of a reference wave changes, at detector 2. Intensities are squared magnitudes of the summed fields. The other five tables are abstract completions of the report. Common case numbers refer to the same specimen only on A, B and C.</p>
+</details>
+</main>
+<footer><nav><a href="index.html">Experiment bench</a><a href="evidence.html">Prove a diagnosis</a><a href="feedback.html">Feedback</a><a href="calibration.html">Calibration</a></nav><span>Runs offline · No data leaves this page</span></footer>
+<script id="engine">
+const Lab = (() => {
+  const range = n => Array.from({length:n}, (_,i) => i)
+  const tests=range(5)
+  const bit=(x,j)=>(x>>>j)&1
+  const unique=xs=>[...new Set(xs)]
+  const axes=range(32).map(s=>tests.filter(j=>bit(s,j)))
+  const parts=k=>axes.filter(A=>A.length===k).sort((a,b)=>a.join("").localeCompare(b.join("")))
+  const project=(x,A)=>A.reduce((n,j)=>2*n+bit(x,j),0)
+  function grid(xs,A) {
+    const counts=range(2**A.length).map(()=>0)
+    for (const x of xs) counts[project(x,A)]++
+    return counts
+  }
+  const pairs=parts(2), triples=parts(3)
+  // Published counts in lexicographic answer order, first index most significant.
+  const faces=[
+    [4,4,4,4],[5,3,5,3],[4,4,3,5],[4,4,4,4],[5,3,5,3],
+    [4,4,3,5],[4,4,4,4],[5,5,2,4],[6,4,2,4],[3,4,5,4]
+  ]
+  const wins=[2,1,0,2,2,1,2,2,1,0]
+  function certifyReport(xs){
+    return xs.length===16 && unique(xs).length===16 &&
+      pairs.every((A,i)=>grid(xs,A).every((n,j)=>n===faces[i][j])) &&
+      triples.every((A,i)=>grid(xs,A).filter(n=>n===1).length===wins[i])
+  }
+  function enumerate(){
+    // Split on test 2. Check the pairs involving 2 before joining the two halves.
+    const slices=[[],[]]
+    for(const v of [0,1]){
+      const words=range(32).filter(x=>bit(x,2)===v), held=[]
+      function visit(start,left){
+        if(!left){
+          for(const [i,A] of pairs.entries()){
+            const idx=A.indexOf(2)
+            if(idx<0) continue
+            const other=A[1-idx]
+            let ones=0
+            for(const x of held) ones+=bit(x,other)
+            if(ones!==faces[i][idx===0 ? v*2+1 : 2+v])return
+          }
+          slices[v].push([...held])
+          return
+        }
+        for(let j=start; j<=words.length-left; j++){
+          held.push(words[j]);visit(j+1,left-1);held.pop()
+        }
+      }
+      visit(0,v===0 ? 10 : 6)
+    }
+    const valid=[]
+    for(const a of slices[0]) for(const b of slices[1]){
+      const xs=[...a,...b]
+      if(certifyReport(xs)) valid.push(xs.sort((x,y)=>x-y))
+    }
+    return valid
+  }
+  const stripes=[
+    "000222000222000222000222000222000222",
+    "000000000222000222000222000222000222",
+    "000222000000000222000222000222000222",
+    "000000000222000000000222000222000222",
+    "000222000000000000000222000222000222",
+    "000000000000000000000222000222000222",
+    "000222000222000000000222000222000000",
+    "000000000000000000000222000222000000",
+    "000222000222000222000000000222000022",
+    "000000000222000222000000000222222202",
+    "000222000000000222000000000222222202",
+    "000000000000000222000000000222000022",
+    "000222000222000000000000000222001102",
+    "000000000222000000000000000222223302",
+    "000222000000000000000000000222223302",
+    "000000000000000000000000000222001102"
+  ]
+  function holes(row){
+    return Array.from(stripes[row],(q,i)=>range(8).map(y=>
+      [8*i+(2*Number(q)-Math.floor(i/6)*y+40)%8,y])).flat()
+  }
+  function intensity(arm,row,j){
+    const v=[0,1,5,2,3][j]
+    let [a,b]=j===2?[[16,0],[0,-16],[-16,0]][arm]:[0,0]
+    for(const [x,y] of holes(row)){
+      const phase=-(x+v*y)*Math.PI/4
+      a+=Math.cos(phase)
+      b+=Math.sin(phase)
+    }
+    return Math.round(a*a+b*b)
+  }
+  const optical=range(3).map(arm=>range(16).map(row=>
+    tests.reduce((x,j)=>x+(Number(intensity(arm,row,j)>640)<<j),0)))
+  const signature=xs=>xs.reduce((s,x)=>s+2**x,0)
+  const found=enumerate().sort((x,y)=>signature(x)-signature(y))
+  if(found.length!==8 || optical.some(xs=>!certifyReport(xs))) throw Error("Inconsistent report")
+  const tables=[...optical,...found.filter(xs=>!optical.some(ys=>signature(xs)===signature(ys)))]
+  if(tables.length!==8) throw Error("Missing optical instrument")
+  function solve(words,live,remaining,forced=null){
+    let best={names:live,solved:Number(live.length===1),cost:0,test:null}
+    if(remaining.length<=2 || live.length<=1) return best
+    for(const j of remaining){
+      if(forced!==null && forced!==j)continue
+      const next=remaining.filter(k=>k!==j)
+      const kids=[0,1].map(b=>solve(words,live.filter(i=>bit(words[i],j)===b),next))
+      const solved=kids[0].solved+kids[1].solved
+      const cost=live.length+kids[0].cost+kids[1].cost
+      if(forced!==null || solved>best.solved || (solved===best.solved && cost<best.cost))
+        best={names:live,test:j,kids,solved,cost}
+    }
+    return best
+  }
+  const questions=[[[0,1,2],1],[[0,1,2],2],[[0,1,2],3],[[0,2,4],4],[[1,2,4],4]]
+  const data=tables.map((words,i)=>{
+    const roots=tests.map(j=>solve(words,range(16),tests,j))
+    const best=solve(words,range(16),tests)
+    const starts=tests.filter(j=>roots[j].solved===best.solved && roots[j].cost===best.cost)
+    const bits=questions.map(([A,n])=>Number(grid(words,A)[0]===n))
+    return {words,roots,best,starts,bits,name:"ABCDEFGH"[i],index:i}
+  })
+  function route(i,opening,row){
+    const {words,roots}=data[i]
+    let here=roots[opening]
+    const path=[]
+    while(here.test!==null) {
+      const j=here.test, b=bit(words[row],j)
+      path.push([j,b])
+      here=here.kids[b]
+    }
+    const separator=tests.find(j=>here.names.some(k=>bit(words[k],j)!==bit(words[row],j)))
+    return {path,live:here.names,separator:separator??null}
+  }
+  const message=(item,chosen)=>item.bits.filter((_,j)=>bit(chosen,j)).join("")
+  function compare(chosen,n) {
+    const rows=data.slice(0,n)
+    const replies=rows.map(t=>message(t,chosen))
+    let conflict=null,same=null
+    for(let i=0;i<n;i++)for(let j=0;j<i;j++){
+      if(replies[i]!==replies[j])continue
+      if(rows[i].best.solved!==rows[j].best.solved)conflict??=[j,i]
+      else same??=[j,i]
+    }
+    return {rows,replies,conflict,same,groups:unique(replies).length}
+  }
+  const shortest=n=>[...range(32)].sort((i,j)=>axes[i].length-axes[j].length||j-i)
+                         .find(s=>!compare(s,n).conflict)
+  return {range,bit,tests,axes,pairs,triples,faces,wins,grid,holes,intensity,signature,
+          data,route,questions,shortest,compare}
+})()
+</script>
+<script id="interface">
+const Bench=(()=>{
+  const el=id=>document.getElementById(id)
+  const {data,range,tests,bit,axes,questions}=Lab
+  let scope=8, chosen=0, menu=1, opening=0, row=10
+  const mark=(x,on)=>x.setAttribute("aria-pressed",String(Boolean(on)))
+  const button=(id,text)=>`<button type="button" id="${id}">${text}</button>`
+  function resetTrial(i){
+    menu=i
+    opening=data[i].best.test
+    row=range(16).find(k=>Lab.route(i,opening,k).live.length===1)
+    el("menu").value=String(i)
+    drawTrial()
+  }
+  function glyph(words){
+    const positions=range(32).map(x=>`<rect width="4" height="4" y="${Math.floor(x/8)*5}" x="${x%8*5}" fill="${words.includes(x)?"#496971":"#d5dfdc"}"/>`)
+    return `<svg viewBox="0 0 39 19" aria-hidden="true">${positions.join("")}</svg>`
+  }
+  function drawReport(){
+    const current=Lab.compare(chosen,scope)
+    mark(el("all"),scope===8)
+    mark(el("phase"),scope===3)
+    el("scope").textContent=scope===8?"Any distinct set of five-bit responses":"A, B and C · Only detector 2 changes"
+    el("used").textContent=axes[chosen].length+(axes[chosen].length===1?" bit":" bits")
+    el("groups").textContent=`${current.groups} ${current.groups===1?"reply":"replies"} / ${scope} tables`
+    el("clear").disabled=!chosen
+    for(const i of tests){
+      const on=bit(chosen,i)
+      mark(el("q"+i),on)
+      el("tick"+i).textContent=on?"✓":""
+    }
+    el("records").innerHTML=current.rows.map((t,i)=>{
+      const {solved,cost}=t.best
+      const bar=range(4).map(k=>`<i class="${k<solved?"on":""}"></i>`).join("")
+      const cls=current.conflict?current.conflict.includes(i)?"clash":"":current.same?.includes(i)?"shared":""
+      return `<tr class="${cls}"><td><div class="wordmark"><b>${t.name}</b>${glyph(t.words)}</div></td>
+        <td class="code">${current.replies[i]||"—"}</td>
+        <td><div class="score"><b>${solved}</b><span class="bar" aria-hidden="true">${bar}</span></div></td>
+        <td>${t.starts.join(", ")}</td><td>${cost}</td></tr>`
+    }).join("")
+    const out=el("result")
+    out.className="summary"+(current.conflict?"":" good")
+    if(current.conflict){
+      const [i,k]=current.conflict
+      const [a,b]=[data[i],data[k]]
+      const word=current.replies[i]
+      const prefix=word?`Both send ${word}.`:"No extra measurements of the table have been reported."
+      out.innerHTML=`<b>${a.name} and ${b.name} still look alike</b><p>${prefix} An optimal strategy solves ${a.best.solved} cases on ${a.name} and ${b.best.solved} on ${b.name}. Pick another question to separate them.</p>`
+    }else{
+      const need=axes[Lab.shortest(scope)].length
+      const note=scope===8?"B and H can still share a reply. The same tree is optimal on both.":"Only the first three questions can distinguish the detector settings."
+      const cost=axes[chosen].length===need?"You reached the minimum.":`Try removing ${axes[chosen].length-need} ${axes[chosen].length===need+1?"bit":"bits"}.`
+      out.innerHTML=`<b>Every reply determines the best score</b><p>${cost} ${note}</p>`
+    }
+  }
+  function diagram(here,x,y,d,follow){
+    if(here.test===null){
+      const won=here.names.length===1
+      const label=won?"#"+here.names[0]:here.names.length+" left"
+      const fill=follow?won?"#006b5b":"#142f3b":won?"#ddf1e9":"#f1f4f3"
+      const style=follow?"":won?" result":" off"
+      return `<g class="${follow?"active":""}"><rect x="${x-36}" y="${y-16}" rx="5" width="72" height="32" fill="${fill}"/>
+        <text x="${x}" y="${y+5}" class="leaf${style}">${label}</text></g>`
+    }
+    let items=""
+    here.kids.forEach((next,v)=>{
+      const xx=x+(2*v-1)*d, yy=y+92
+      const match=follow && next.names.includes(row)
+      items+=`<path d="M ${x} ${y} L ${xx} ${yy}" stroke="#adc3bd" stroke-width="1.6" class="${match?"trail":""}"/>`
+      const mx=(x+xx)/2
+      items+=`<circle cx="${mx}" cy="${y+46}" r="12" fill="#fff"/>
+        <text class="edge" x="${mx}" y="${y+51}">${v}</text>`
+      items+=diagram(next,xx,yy,d/2,match)
+    })
+    return items+`<g class="${follow?"active":""}"><circle cx="${x}" cy="${y}" r="20" stroke="${follow?"#006b5b":"#49606b"}" fill="${follow?"#006b5b":"white"}" stroke-width="1.6"/>
+       <text x="${x}" y="${y+6}">T${here.test}</text></g>`
+  }
+  function drawTrial(){
+    const t=data[menu], path=Lab.route(menu,opening,row)
+    const root=t.roots[opening]
+    const ref=["+16","−16i","−16"][menu]
+    const mode=ref?`Reference ${ref} at pixel (1, 5). The mask and the other four detectors stay fixed across A, B and C.`:
+      "This is a compatible binary response table. Its case numbers are local to this table."
+    el("device").textContent=mode
+    el("menu").value=String(menu)
+    el("opt").disabled=opening===t.best.test
+    for(const j of tests){
+      mark(el("t"+j),j===opening)
+      el("t"+j).innerHTML=`<small>Test ${j}</small><strong>${t.roots[j].solved}</strong>`
+      el("t"+j).setAttribute("aria-label",`Start with test ${j}, solves ${t.roots[j].solved} cases`)
+    }
+    for(const i of range(16)){
+      const key=el("r"+i), won=Lab.route(menu,opening,i).live.length===1
+      mark(key,i===row)
+      key.className=won?"won":""
+      key.setAttribute("aria-label",`Case ${i}, ${won?"identifiable":"unresolved"}`)
+    }
+    el("stats").innerHTML=`<div><small>Solved</small><b>${root.solved} / 16</b></div>
+      <div><small>Total cost</small><b>${root.cost}</b></div>
+      <div><small>This case</small><b>${path.path.length} / 3</b></div>`
+    el("tree").innerHTML=diagram(root,320,28,160,true)
+    const trail=path.path.map(([i,b])=>`T${i} = ${b}`).join("  →  ")
+    const end=path.live.length===1?`Identified #${row}`:`${path.live.length} remain`
+    el("verdict").textContent=trail+"  →  "+end
+    el("tree").setAttribute("aria-label",`Table ${t.name}, case ${row}. ${trail}. ${end}.`)
+    el("left").textContent=path.live.length===1?
+      "The readings exclude every other case. The reader can certify this diagnosis.":
+      `Cases ${path.live.join(", ")} remain possible. Test ${path.separator} would split them. ${path.path.length<3?"No affordable continuation adds a diagnosis, so the policy stops.":"The budget is exhausted."}`
+    if(!ref){
+      el("probe").innerHTML=""
+      return
+    }
+    const spots=Lab.holes(row).map(([x,y])=>`M${x} ${y}h1v1h-1z`).join("")
+    const power=Lab.intensity(menu,row,2)
+    el("probe").innerHTML=`<small>Mask ${row} · Simulated intensity on test 2 is ${power}. Output ${Number(power>640)} at threshold 640.5.</small>
+       <svg role="img" aria-label="The 288 open sites of mask ${row}" viewBox="0 0 288 8" shape-rendering="crispEdges"><path d="${spots}" fill="#b0ffdd"/></svg>`
+  }
+  function selectScope(n){
+    scope=n
+    el("menu").innerHTML=data.slice(0,scope).map(t=>`<option value="${t.index}">${t.name} · ${t.index<3?"optical":"table"}</option>`).join("")
+    if(menu>=n) resetTrial(1)
+    el("menu").value=String(menu)
+    drawReport()
+  }
+  function listen(id,fn){el(id).addEventListener("click",fn)}
+  el("questions").innerHTML=questions.map(([A,n],i)=>`<button type="button" class="q" id="q${i}" aria-label="Do ${n} cases give three zeros on tests ${A.join(", ")}?"><span class="pick" id="tick${i}" aria-hidden="true"></span><code>${A.join(" · ")}</code><span>000 on ${n} ${n===1?"case":"cases"}?</span></button>`).join("")
+  el("windows").innerHTML=range(16).map(i=>button("r"+i,i)).join("")
+  el("first").innerHTML=tests.map(j=>button("t"+j,"")).join("")
+  el("pairs").innerHTML=Lab.pairs.map((A,i)=>`<tr><td>${A.join(" · ")}</td>${Lab.faces[i].map(n=>"<td>"+n+"</td>").join("")}</tr>`).join("")
+  el("triples").innerHTML=Lab.triples.map((A,i)=>{
+    const values=[...new Set(data.map(t=>Lab.grid(t.words,A)[0]))].sort()
+    return `<tr><td>${A.join(" · ")}</td><td>${Lab.wins[i]}</td><td>${values.join(", ")}</td></tr>`
+  }).join("")
+  tests.forEach(i=>{
+    listen("q"+i,()=>{chosen^=1<<i;drawReport()})
+    listen("t"+i,()=>{opening=i;drawTrial()})
+  })
+  range(16).forEach(i=>listen("r"+i,()=>{row=i;drawTrial()}))
+  listen("all",()=>selectScope(8))
+  listen("phase",()=>selectScope(3))
+  listen("best",()=>{chosen=Lab.shortest(scope);drawReport()})
+  listen("clear",()=>{chosen=0;drawReport()})
+  listen("opt",()=>{opening=data[menu].best.test;drawTrial()})
+  el("menu").addEventListener("change",e=>resetTrial(Number(e.target.value)))
+  selectScope(8)
+  drawTrial()
+  return {state:()=>({scope,chosen,menu,opening,row})}
+})()
+</script>
+</body>
+</html>

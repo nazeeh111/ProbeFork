@@ -24,7 +24,9 @@ def choose(obs):
     cuts = {j: sum(rows[i][j] == "1" for i in live) for j in range(len(rows[0]))}
     split = [j for j, v in cuts.items() if 0 < v < len(live)]
     legal = [j for j in obs["available"] if j in split or obs["error_limit"]]
-    if split and legal:
+    proved = (obs.get("target") == "specimen" and
+              len({i % obs["names"] for i in live}) == 1)
+    if split and legal and not proved:
         pick = max(legal, key=lambda j: min(cuts[j], len(live) - cuts[j]))
         return {"measure": pick}
     claim = "identified" if len(live) == 1 else "unresolved" if split else "ambiguous"
@@ -33,15 +35,17 @@ def choose(obs):
     }
 
 
-def play(path, arm, budget, one_error=False):
+def play(path, arm, budget, one_error=False, *, unknown=None):
+    if unknown is not None and (arm is not None or one_error):
+        raise ValueError("choose a known arm or a hidden setting")
+    expected = "probefork/2" if unknown is not None else "probefork/1"
     cmd = [
         sys.executable,
         "-m",
         "probefork",
         "interact",
         str(path),
-        "--arm",
-        arm,
+        *(["--unknown", unknown] if unknown is not None else ["--arm", arm or "left"]),
         "--budget",
         str(budget),
     ]
@@ -51,7 +55,7 @@ def play(path, arm, budget, one_error=False):
         result = None
         for line in proc.stdout:
             obs = json.loads(line)
-            if obs["protocol"] != "probefork/1":
+            if obs["protocol"] != expected:
                 raise ValueError("incompatible protocol")
             if obs["event"] == "result":
                 result = obs
@@ -66,8 +70,13 @@ def play(path, arm, budget, one_error=False):
 if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("panel", type=Path)
-    p.add_argument("--arm", default="left")
+    menu = p.add_mutually_exclusive_group()
+    menu.add_argument("--arm")
+    menu.add_argument("--unknown", choices=("specimen", "joint", "assisted"))
     p.add_argument("--budget", type=int, default=3)
     p.add_argument("--one-error", action="store_true")
     args = p.parse_args()
-    print(json.dumps(play(args.panel, args.arm, args.budget, args.one_error), indent=2))
+    if args.unknown and args.one_error:
+        p.error("--one-error requires a known instrument")
+    result = play(args.panel, args.arm, args.budget, args.one_error, unknown=args.unknown)
+    print(json.dumps(result, indent=2))

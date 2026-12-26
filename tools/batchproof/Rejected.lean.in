@@ -1,0 +1,47 @@
+import BatchChecks
+
+/-!
+Each false statement must be rejected by kernel evaluation. No proof of
+a false statement is included in the exported modules.
+-/
+
+open ProbeFork ProbeFork.Batch ProbeFork.Batch.Bits
+open ProbeFork.Batch.Seeds
+
+def m : Bits 2 := cons true (cons false nil)
+def z := uniform false 2
+def weak (p : Setting) := compact m p
+def y (p : Setting) := project (flip m) z (win (weak p))
+
+-- A single bit anchored at the first shift cannot separate two
+-- other completions of a report consisting of the total alone.
+example : (one (weak (true,true)) (weak (false,false)) ==
+    one (weak (true,true)) (weak (false,true))) = false ∨
+    y (false,false) = y (false,true) := by
+  decide +kernel
+
+-- Dropping a winner face can lose the yield of the associated test.
+example : project m z (win (pair m true)) = project m z (win (pair m false)) := by
+  decide +kernel
+
+-- The cap of three is sharp for one bit with only the total supplied.
+example : weak (true,false) (cons true (cons true nil)) ≤ 3 := by
+  decide +kernel
+
+-- The finite four-setting example has more than two optimal values.
+set_option maxHeartbeats 2000000 in
+example : bellman (Seeds.four 13198950) rows24 six 3 ∈ [2,4] := by
+  decide +kernel
+
+-- Two spare tests already admit an intermediate optimal count.
+set_option maxHeartbeats 2000000 in
+example : Scalar.value 0x96699e07 ∈ [2,4] := by
+  decide +kernel
+
+-- Revealing q on each winner exposes one complete parity group and
+-- distinguishes the first two modes, even though their totals agree.
+example : project (Scalar.triple false false true) (uniform false 3)
+    (win (Scalar.seed.count 0x96969e07)) =
+    project (Scalar.triple false false true) (uniform false 3)
+    (win (Scalar.seed.count 0x96699e07)) := by
+  decide +kernel

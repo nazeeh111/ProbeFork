@@ -1,0 +1,395 @@
+{
+  "bounds": {
+    "cost_B_thousandths_min": 57,
+    "gain_A_thousandths_max": 181,
+    "gain_A_thousandths_min": 165
+  },
+  "devices": [
+    {
+      "budget": 4,
+      "device": "circuit",
+      "responses": 432
+    },
+    {
+      "budget": 5,
+      "device": "circuit",
+      "responses": 952
+    },
+    {
+      "budget": 4,
+      "device": "grating",
+      "responses": 432
+    },
+    {
+      "budget": 5,
+      "device": "grating",
+      "responses": 952
+    }
+  ],
+  "sizes": [
+    {
+      "budget": 4,
+      "cost": 92,
+      "heads": [
+        {
+          "early": {
+            "cells": 381,
+            "maximum": 4,
+            "minimum": 4,
+            "opening_superset": [
+              2,
+              3,
+              4
+            ],
+            "public": 4,
+            "scale": 1000000000000,
+            "value_interval": [
+              -57745151287120,
+              -57745151287048
+            ]
+          },
+          "forced": {
+            "cells": 381,
+            "maximum": 4,
+            "minimum": 4,
+            "opening_superset": [
+              2,
+              3,
+              4
+            ],
+            "public": 4,
+            "scale": 1000000000000,
+            "value_interval": [
+              -57745151287120,
+              -57745151287048
+            ]
+          },
+          "replay": {
+            "purchases": 288,
+            "wins": 4
+          }
+        },
+        {
+          "early": {
+            "cells": 381,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "public": 4,
+            "scale": 1000000000000,
+            "value_interval": [
+              -58435101503968,
+              -58435101503896
+            ]
+          },
+          "forced": {
+            "cells": 381,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "public": 4,
+            "scale": 1000000000000,
+            "value_interval": [
+              -58435101503968,
+              -58435101503896
+            ]
+          },
+          "replay": {
+            "purchases": 288,
+            "wins": 0
+          }
+        }
+      ],
+      "names": 36,
+      "public": 4
+    },
+    {
+      "budget": 5,
+      "cost": 200,
+      "heads": [
+        {
+          "early": {
+            "cells": 1298,
+            "maximum": 12,
+            "minimum": 12,
+            "opening_superset": [
+              2,
+              3
+            ],
+            "public": 12,
+            "scale": 1000000000000,
+            "value_interval": [
+              -105107276834608,
+              -105107276834472
+            ]
+          },
+          "forced": {
+            "cells": 1298,
+            "maximum": 12,
+            "minimum": 12,
+            "opening_superset": [
+              2,
+              3
+            ],
+            "public": 12,
+            "scale": 1000000000000,
+            "value_interval": [
+              -105107276834608,
+              -105107276834472
+            ]
+          },
+          "replay": {
+            "purchases": 680,
+            "wins": 12
+          }
+        },
+        {
+          "early": {
+            "cells": 1298,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "public": 12,
+            "scale": 1000000000000,
+            "value_interval": [
+              -107177127485152,
+              -107177127485016
+            ]
+          },
+          "forced": {
+            "cells": 1298,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "public": 12,
+            "scale": 1000000000000,
+            "value_interval": [
+              -107177127485152,
+              -107177127485016
+            ]
+          },
+          "replay": {
+            "purchases": 680,
+            "wins": 0
+          }
+        }
+      ],
+      "names": 68,
+      "public": 12
+    },
+    {
+      "budget": 6,
+      "cost": 428,
+      "heads": [
+        {
+          "early": {
+            "cells": 4231,
+            "maximum": 28,
+            "minimum": 28,
+            "opening_superset": [
+              2,
+              3,
+              4
+            ],
+            "public": 28,
+            "scale": 1000000000000,
+            "value_interval": [
+              -199831527929584,
+              -199831527929320
+            ]
+          },
+          "forced": {
+            "cells": 4231,
+            "maximum": 28,
+            "minimum": 28,
+            "opening_superset": [
+              2,
+              3,
+              4
+            ],
+            "public": 28,
+            "scale": 1000000000000,
+            "value_interval": [
+              -199831527929584,
+              -199831527929320
+            ]
+          },
+          "replay": {
+            "purchases": 1584,
+            "wins": 28
+          }
+        },
+        {
+          "early": {
+            "cells": 4231,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "public": 28,
+            "scale": 1000000000000,
+            "value_interval": [
+              -204661179447520,
+              -204661179447256
+            ]
+          },
+          "forced": {
+            "cells": 4231,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "public": 28,
+            "scale": 1000000000000,
+            "value_interval": [
+              -204661179447520,
+              -204661179447256
+            ]
+          },
+          "replay": {
+            "purchases": 1584,
+            "wins": 0
+          }
+        }
+      ],
+      "names": 132,
+      "public": 28
+    },
+    {
+      "budget": 7,
+      "cost": 912,
+      "heads": [
+        {
+          "early": {
+            "cells": 13424,
+            "maximum": 60,
+            "minimum": 60,
+            "opening_superset": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "public": 60,
+            "scale": 1000000000000,
+            "value_interval": [
+              -389280030119536,
+              -389280030119016
+            ]
+          },
+          "forced": {
+            "cells": 13424,
+            "maximum": 60,
+            "minimum": 60,
+            "opening_superset": [
+              2,
+              3,
+              4,
+              5
+            ],
+            "public": 60,
+            "scale": 1000000000000,
+            "value_interval": [
+              -389280030119536,
+              -389280030119016
+            ]
+          },
+          "replay": {
+            "purchases": 3640,
+            "wins": 60
+          }
+        },
+        {
+          "early": {
+            "cells": 13424,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "public": 60,
+            "scale": 1000000000000,
+            "value_interval": [
+              -399629283372256,
+              -399629283371736
+            ]
+          },
+          "forced": {
+            "cells": 13424,
+            "maximum": 0,
+            "minimum": 0,
+            "opening_superset": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7
+            ],
+            "public": 60,
+            "scale": 1000000000000,
+            "value_interval": [
+              -399629283372256,
+              -399629283371736
+            ]
+          },
+          "replay": {
+            "purchases": 3640,
+            "wins": 0
+          }
+        }
+      ],
+      "names": 260,
+      "public": 60
+    }
+  ]
+}

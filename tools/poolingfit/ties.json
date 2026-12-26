@@ -1,0 +1,72 @@
+{
+  "changed_maximizer_sets": 586,
+  "changes_across_unequal_inputs": 0,
+  "coordinates": 184320,
+  "first_difference": {
+    "answer": 0,
+    "batch_index": 4,
+    "coordinate": 4,
+    "mixed_inputs": false,
+    "numpy_values": [
+      "-0x1.8fe5e208c35dcp-5",
+      "-0x1.8fe5e208c35dap-5"
+    ],
+    "opening": 2,
+    "seed": 24201,
+    "tests": [
+      1,
+      4
+    ],
+    "torch_values": [
+      "-0x1.8fe5e208c35d9p-5",
+      "-0x1.8fe5e208c35d9p-5"
+    ]
+  },
+  "first_updates": 24,
+  "first_winner_compatible_seeds": [
+    24201,
+    24202,
+    24203,
+    24204,
+    24205,
+    24206,
+    24207,
+    24208,
+    24209,
+    24210,
+    24211,
+    24212,
+    24213,
+    24214,
+    24215,
+    24216,
+    24217,
+    24218,
+    24219,
+    24220,
+    24221,
+    24222,
+    24223,
+    24224
+  ],
+  "first_winner_exact_seeds": [],
+  "largest_first_winner_gradient_discrepancy": 1.1858461261560205e-19,
+  "largest_message_discrepancy": 4.440892098500626e-16,
+  "numpy_multiplicity": [
+    0,
+    173621,
+    10227,
+    472,
+    0
+  ],
+  "numpy_ties_across_unequal_inputs": 0,
+  "raw_difference_sha256": "4cc003bfe53def04542353a32e1cc8f72a4fd0bc97afbd16b790ab716f7c0d8f",
+  "torch_multiplicity": [
+    0,
+    173057,
+    10738,
+    525,
+    0
+  ],
+  "torch_ties_across_unequal_inputs": 0
+}

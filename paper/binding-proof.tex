@@ -1,0 +1,228 @@
+\subsection{Winner identities and the cost of a common first measurement}
+\label{app:flags}
+
+We prove Theorem~\ref{thm:flags}. Keep the notation of
+Appendix~\ref{app:clarify}. Grouping the complete flag vectors
+$D_T(i)$ with each $h-2$ readings implies all the corresponding
+winner reports. The converse can fail.
+
+\paragraph{A necessary condition.}
+If optimal values or minimum expenditures differ at any prescribed
+opening, some cell at depth $h-1$ must have different optimal
+continuations in count or minimum cost. The earlier branch masses
+are all known. A cell of size at most three has optimal count
+and cost determined by size. For a larger cell a last test can
+isolate at most one name. So some $h$-batch $J$ has a difference
+of exactly one in winner counts grouped by its readings except
+for one bit $j$. By the equal projections through $h-2$ its
+difference of singleton patterns has the form
+\[
+       g(z)=f_A(z)-f_B(z)
+           =\chi(z)\left(a_0+\sum_{i\in J}a_i(-1)^{z_i}\right).
+\]
+Indeed only the top two degrees can occur. Every $2a_i$ is
+integral by taking edge differences of $\chi g$, and then so
+is $2a_0$. The sum of absolute coefficients is at most one,
+by taking the maximizing signs. Summing over bit $j$ gives
+$|2a_j|=1$. Hence exactly one other coefficient has magnitude
+$1/2$ and the rest vanish. The support of $g$ is half the cube.
+The two count tables have disjoint singleton patterns, so each
+has exactly $2^{h-2}$ winners.
+
+Partition the winners by their full vectors $D_T(i)$. For any
+nonempty class, its two projections to $J$ have disjoint supports
+and equal margins through $h-2$. On a smallest subset where
+the counts differ, of size $s\ge h-1$, the difference alternates.
+Its positive part has at least $2^{s-1}$ units, the usual
+minimum-volume trade bound \citep[Lemma~4]{ghorbani2020trades}.
+Thus the winners are a single flag class. Each name in that
+class changes its reading on the replaced test. The parity of
+all readings of its least-indexed name must flip. Sending that
+bit for each flag class of size $2^{h-2}$ therefore distinguishes
+every such pair with different opening values. This comparison
+uses fixed flag identities and one change by name.
+
+\paragraph{Equal flag histograms with unequal values.}
+Use the following two seeds on 34 names each. As in
+Appendix~\ref{app:named-proof} we give column masks. The final
+pair in each line gives the two alternatives for $e$. In the
+second seed we include a marker to exclude signed permutations.
+\[
+\begin{aligned}
+ &13743895338,\ 972,\ 13891534896,\ 17116954608,\ 4291019760,\\
+ &\hspace{12mm}16106142768,\quad (11453246086,\ 11430963529),\\[2pt]
+ &3485666533,\ 13753332522,\ 15372,\ 16156459056,\ 17115922416,\\
+ &\hspace{12mm}17179607088,\ 3288072240,\quad (11453246134,\ 11453158777).
+\end{aligned}
+\]
+For each subset group rows by their restricted words. Each seed
+matches named singleton membership and the multisets of nonempty
+cell sizes, and has identical labeled counts through order two.
+Group rows by the resulting vector of singleton indicators and
+tally either $e$ reading within each group. These counts agree
+too. For all other individual tests agreement follows by name.
+The first seed's three-purchase forced counts are
+$(4,2,2,2,3,2,3)$ and $(3,2,2,2,3,2,3)$.
+For the marked seed they are $(4,3,2,3,3,0,3,3)$ and
+$(3,4,2,3,3,0,3,3)$. These finite computations can be
+repeated using the following rule. After two purchases use
+$n$ for a cell of size $n\le2$, otherwise the indicator that
+any remaining column has a singleton on either side. Maximize
+the sum over second readings and add over first readings.
+
+Let $d=h-3$, $L=2^d$. Replicate every seed name over all $d$-bit
+tags and replace $e$ by its exclusive-or with the tag parity.
+The tags and the new $e$ are $d+1$ shares. A fixed batch missing
+two shares wins nowhere. Missing exactly one leaves one extension
+per compatible seed row. Buying all shares reveals the old $e$.
+Thus every lifted flag is constant or a copy of a seed flag,
+independently of the tag. The same reasoning preserves all
+profiles. A set of at most $h-2=d+1$ tests either sees a proper
+subset of shares, uniform given the seed row, or all shares
+and no ordinary reading. The full flag histogram in the latter
+case follows from the seed histogram at $e$. The usual tape
+argument multiplies the optimal counts by $L$. On the first
+seed this gives $4L$ versus $3L$ as claimed.
+
+\paragraph{Forcing the opening.}
+The preceding lift alone would allow an optimal common first share.
+Take the lifted marked seed instead. Write its ordinary bits as
+$u,v,y,a,b,c,r$, in order of increasing significance. Call the
+first six the site, with marker $r$. Add $d$ code tests, zero on
+the lifted core. For each nonzero code add two names with sites
+57 and 58, respectively, both with $r=1$, zero tags and $e=1$
+in both settings. The result has
+\[
+                        N=36L-2,\qquad m=2h+2 .
+\]
+The added rows are identical across settings. We check the
+matches, as a change to the flag vector of an old row could
+otherwise change the joint histogram.
+
+Before augmentation, the only site contributions to unequal
+labeled counts are the changed singletons at $1,2,5,6$.
+Changed doubletons cancel. On those four sites $u\ne v$,
+$a=b=c=r=0$ and the old $e_A=v\oplus y$. A discrepancy
+requires every share, $y$ and at least one of $u,v$. Buying
+any of $a,b,c,r$ separates the additions from all such sites.
+If none is bought, exchange $u,v$ when both are observed, or
+complement the single observed one. This matches the projected
+multisets including the additions. In fact the diagonal sites
+$u=v=0$ and $u=v=1$ have equal projected multiplicities at
+each $y,e$ in the seed after dropping $a,b,c,r$, and the two
+off-diagonal groups exchange. The additions come in mirrored
+pairs at each code. These checks prove all profile matches.
+
+No added row can destroy an isolation of a changed core name.
+With the marker present they disagree on it. Without it each
+added row agreeing with a core name on the measured code bits
+has an unchanged core witness at the same site with zero tags
+and $e=1$. Hence such an isolation could not have held before
+augmentation. Unchanged core names keep equal flag vectors
+across arms since additions join their cells identically.
+For new names, either the core witness is present or only
+unchanged rows can be compatible. Thus their flags agree as
+well. Subtracting all unchanged rows before augmentation shows
+that the changed rows alone have equal joint flag reports.
+Their flags have not changed, so the new reports agree.
+
+\paragraph{Counts for all orders.}
+Let $U=u,V=v$ on A and $U=v,V=u$ on B. For $d\ge1$
+the unique optimal opening $U$ earns $11L/2-2$. Opening
+with $V$ earns $5L-2$, and no remaining opening does better
+than $V$. Here is an attaining policy for each.
+
+On $U=1$ buy $b$. If zero, buy $y$ and all tags. If one,
+buy $V$, then all tags after a one and all code bits after
+a zero. This earns $2L$ core successes and $L-1$ new ones.
+On $U=0$ and $d=1$, buy the tag and recover the old $e$,
+then buy $a$ after zero or $y$ after one, earning $2L$.
+For $d\ge2$ first read two tags on this side. If both are
+zero buy all code bits. Otherwise finish the tags and apply
+the same seed strategy using $e$. This earns $3L/2+L-1$,
+a formula also valid for $d=1$. For the alternative opening
+$V$, on $V=1$ use the above rule for $U=1$ with $U,V$
+interchanged. On $V=0$ buy $U$, then $a$ and the tags after
+zero or all code bits after one. This earns $3L+2(L-1)$
+over the two branches.
+
+We supply a finite upper certificate to avoid any extrapolation
+in $d$. The seed has no two-purchase successes. Thus a path
+identifying a core name cannot buy a code bit. With just $d$
+shares it needs three ordinary tests. With all $d+1$ it needs
+at least two. For $d=1,2$ use direct live-set recursion. For
+$d\ge3$ write $X=2^{d-3}$ and represent an upper bound by
+$A+B(X-1)$. The state comprises surviving seed names, the
+surviving additional sites, and the numbers $j,t$ of ordinary
+and share purchases. Before any code purchase and for $j,t\le3$
+the numbers of extensions per seed, per extra site, and available
+leaf slots are
+\[
+                R=2^{3-t}X,\qquad M=8X-1,\qquad P=2^{3-j}R .
+\]
+With no extra site left, use $R$ times the seed optimum
+for $3-j$ more tests, by the tape argument. With an extra
+site present at $j=3$ or $t=3$, use $P-1$. The remaining
+population cannot equal $P$. At $t=3,j=0$ there are $34X$
+core names, and at $t=3,j>0$ one extra site alone exceeds
+$P$. At $j=3$, $P=R$. Even a single seed with an extra
+site exceeds it. With no seed, the only case of supply no
+larger than $P$ is $t=0$ and one extra site, giving $P-1$.
+
+Otherwise try each ordinary split and one share split. The
+latter keeps all seed rows in both children and sends every
+extra site to just one child. Sum the two bounds. A code
+purchase instead gives at most $M$ times the number of
+extra sites, and at most $P$ minus the indicator of any
+core presence. Take the bound with the smaller slope,
+breaking ties by intercept. Maximize the two coefficients
+separately over actions, valid since $X\ge1$.
+The recursion gives $(A,B)=(42,44)$ at $U$, $(38,40)$
+at $V$ and at a share, and at most $(38,40)$ at every
+other opening. Substitution gives the claimed counts.
+For $d=0$ use the seed figures above. The price in
+\eqref{eq:shared} is $1/68$ at $d=0$ and $L/(4N)$
+thereafter, both larger than $1/144$.
+
+\paragraph{Excluding a signed relabeling.}
+The smaller counts of the two readings at $u,v,y,a,b,c,r$
+are
+\[
+     18L-1,\quad18L-1,\quad6L,\quad10L-2,\quad14L,
+     \quad16L,\quad14L-2.
+\]
+For $d>0$ the shares and codes have smaller counts $17L$
+and $L$, respectively. At $d=0$ the smaller count on $e$
+is 16. Thus the unique optimal opening forces an exchange
+of $u,v$, while $y,a,b,r$ are fixed without polarity
+changes. Among the $14L-2$ rows with $r=1$, the counts
+of ones on $u,v$ are $8L-1,6L-1$. Both bits must therefore
+be complemented in the exchange. But the nonempty cell
+$r=1,y=0,a=1,b=0$ always has $u=v=1$, a contradiction.
+
+\paragraph{Enumeration and implementations.}
+The affine recursion and a separate case analysis are in
+\file{tools/bindingcheck}. The same directory extends the
+six-test enumeration of Appendix~\ref{app:named} by grouping
+the winning flags with each single reading. Of the 32,696
+normalized placements with unequal optima and 1,608 with
+disjoint openings, respectively 188 and eight survive when the
+entire affordable flag vector must match jointly with every
+single reading. None survive using the entire vector of all
+64 flags. The unmarked seed obtained by dropping $r$ already
+gives disjoint optimal openings and the full match at width
+seven. Thus at $h=3$ the minimum width for either discrepancy
+separately under the full flag report is seven.
+
+The implementation in \file{probefork/batches.py} takes arbitrary
+uniform resolution $r$. At $h=3,r=1$ we checked the count,
+cost, choice and every available action against a separate
+candidate-level recursion at 362,922 nonempty preterminal
+histories, counting each measured subset and its answers once
+per table. These cover both finite opening-conflict catalogs
+and three examples. Under the respective five- and six-test
+population weights, $15/16$ and $17/18$ of instruments use
+no additional bits. Mean clarification lengths are $27/232$
+and $14/99$ bits after the initial reports. The local decoder
+can spend bits even when global feasibility would rule out some
+of its candidate completions.\par

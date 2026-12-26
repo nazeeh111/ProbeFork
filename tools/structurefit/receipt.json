@@ -1,0 +1,64 @@
+{
+  "canonical_training": "6271cb254bbd554ad0a085e6daa17d6941911abc70c5a846be47ef31b33f9017",
+  "counts": {
+    "circuit_responses": 229376,
+    "draw_arrays": 72,
+    "fit_arrays": 384,
+    "fits": 192,
+    "gradient_entries": 1152,
+    "input_arrays": 4,
+    "integrated_fits": 96,
+    "integrated_returns": 1179648,
+    "presentations": 2359296,
+    "purchases": 7069147,
+    "sampled_episodes": 2359296,
+    "sampled_fits": 96,
+    "steps": 73728,
+    "systems": 1024,
+    "training_arrays": 1248,
+    "weights": 576
+  },
+  "fixed": {
+    "max_abs_change_in_b_minus_c": 2.7760085896666453e-13,
+    "max_first_or_last_gradient_difference_b_c": 1.3655743202889425e-14
+  },
+  "inputs": {
+    "circuit": "cf330f3d0ccffdf9ab66a29c93deb680bf3f674bfe20670ed099e69b74c46423",
+    "fixed": "e68e32a212386575e7e78c676549f82bfb751c66464241547c20e214549946b9",
+    "iid": "777cc12fcbd20b0d7b86e0fc8c0d5b23b4c7cc53dca21d2b643fd10a004a4486",
+    "shuffle": "c04d6930282e2fc3cb156592d29e2f015f5fe98073b9caf540e84c80371f478e"
+  },
+  "protocol": "887f66f8a7663e8caa82505ecef0f2c5a0905ffa204ace8d5d15e8ae7e69286f",
+  "seed_digests": {
+    "27101": "197ba66a81cbd91393c0818c9c087830c34fc34c8491e2d20743e64e700a6206",
+    "27102": "75408af9fa13d756fc79f92200be6ad374bfae9deeeb353fdb38a310c20ec172",
+    "27103": "6e107872801c72aa8644112f09b52d11d8343c730d2d5312c45cc59c0c88370d",
+    "27104": "ec9f4ee774818d5c6fceb19165b6354e0872984a83943b4da84dbfe7ae4a3822",
+    "27105": "0455731a7e9273145b0fcf19d6d0efad460d3861244c862025a0a1b0abd04c9e",
+    "27106": "0944a4081d97f4259f0d597bdb789ebc6f03f3004640eff8b3d6444bf68fc812",
+    "27107": "4d45ea2e8986a833fbb58874f3a319d10139425cce8e0da43007e38374467ec6",
+    "27108": "0a70c927e0577b963fa3ec07b7e2aec77e837cdf5ff19c2923ef5f29419c0c53",
+    "27109": "012cbea31c6d2642bd1437da446758de3e7f9a0ae9ee3c5ea6f790871d6b0be3",
+    "27110": "5b5a624dd88c728af8d34fff5c5eb6d4158c24fa458c9026e6a4ce1b0916b0b7",
+    "27111": "1f0cfd894629c5ddce682d4010d3349f5b837c0083e1cae2bfbae932f40e22c5",
+    "27112": "7d57e3f086251599ac21160260ad5f84881cb92b32cf2111a6d341dfa1ec7fe1",
+    "27113": "7c97acb82a501ba662a3470978664d6aa9e9612e0f98120308e7625744639f5d",
+    "27114": "a37e116385efbcc05262f0a6b697ca0898dd9821955bc802948f6fa228b3d0b0",
+    "27115": "dc35eb838349c007242d0233fdcf35693d39a511b42a5f6dfa99f11cd4b60398",
+    "27116": "bdfc1541037e94de78934102d882e71fb0da1a6af94c7cb69279d2db154664d9",
+    "27117": "1ec9f7fefa9bbb6766e0ff68f3729fdf076dc4a7a4ad2d48b80789dc73737bab",
+    "27118": "4b856b53aa7655444d8a95fd54d1272a6446a350a3a423d546ca2473490065c4",
+    "27119": "8e36dc89b7f884a847cccb56ef5e6b4b4ddbc6079bf1d2ef93bcfbf59bbd5105",
+    "27120": "cf662540a25b84fa6dab53e62a55cdc277cc1ff2aba8c14b8547dfd8b6b4eced",
+    "27121": "d3dcae9cf1d6b5768172d59f73e01ab6c4b7846d1faeb0acc9c95513ae121fc5",
+    "27122": "66de62acbdccd2bc18f61b4a1023a2d78158a359a4f6c92f01cc6924a7aecfd4",
+    "27123": "2ece8ecd75e5a6f468a18b0510135fda264bf670578d2fd059aa838f3e5ed185",
+    "27124": "045cafdf8253ef89ae5de90d5c512b726451c58c7fa90e3a3a4c2082be2e2509"
+  },
+  "versions": [
+    [
+      "2.5.5",
+      "2.15.0"
+    ]
+  ]
+}

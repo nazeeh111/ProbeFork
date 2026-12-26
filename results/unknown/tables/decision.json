@@ -1,0 +1,12 @@
+{
+  "bootstrap": 20000,
+  "decisions": {
+    "own-informed": false,
+    "specimen-assisted": false,
+    "specimen-joint": true,
+    "specimen-masked": true
+  },
+  "evaluation": "865dbae772f6bac73b09b8e968365a9ad58a44748937d6fee05453d3e302620d",
+  "protocol": "db366f9ac5cf01e2dbf72159bd6ab6d80a8e2aba2b9f1032504d814b4a089192",
+  "seed": 250152
+}

@@ -499,6 +499,95 @@ def incidence_table(results):
         ))
 
 
+def acquisition_tables(results):
+    """Recheck the exact seed means and typed denominators in the follow-up studies."""
+    for series, complete in (("binding", 16), ("pooling", 24)):
+        root = series + "/tables"
+        input_field = "view" if series == "binding" else "pool"
+        plans = (4, 80) if series == "binding" else (6, 168)
+        fits = read("training", root)
+        if len(fits) != plans[1] or any(int(t["presentations"]) != 32768 for t in fits):
+            raise ValueError("missing exposure or fits")
+        example = "named" if series == "binding" else "paired"
+        for condition in read("policies", root):
+            if condition["population"] != example or condition["native"] != "True":
+                continue
+            mode, view = condition["mode"], condition[input_field]
+            agents = [r for r in read("per_seed", root)
+                      if (r["population"], r["mode"], r[input_field]) == (example, mode, view)]
+            count = complete if view else 1
+            if len(agents) != count or len({r["seed"] for r in agents}) != count:
+                raise ValueError("wrong optimization replicate count")
+            for field in ("success", "opening", "purchases", "switch", "both"):
+                key = field + "_exact"
+                exact = sum(Fraction(x[key]) for x in agents)/count
+                if exact != Fraction(condition[key]) or float(exact) != float(condition[field]):
+                    raise ValueError("seed reduction failed", series, mode, view, field)
+        comparisons = [r for r in read("contrasts", root) if r["primary"] == "True"]
+        if len(comparisons) != plans[0]:
+            raise ValueError("missing primary comparisons")
+        for item in comparisons:
+            x = [Fraction(v) for v in item["by_seed"].split()]
+            if (len(x) != complete or sum(x)/complete != Fraction(item["exact"])
+                    or sum(float(v) > 0 for v in x) != int(item["positive"])
+                    or (float(item["lo"]) > 0) != (item["passed"] == "True")):
+                raise ValueError("contrast does not match archived changes")
+            if series == "pooling" and item is comparisons[0]:
+                results["acquisition-gaps"].append(r"\midrule")
+            a, b = (item[k].capitalize() for k in ("a", "b"))
+            results["acquisition-gaps"].append(row(
+                "Six" if series == "binding" else "Seven", a, b,
+                f"${100*float(item['mean']):+.3f}$",
+                f"$[{percentage(item, 'lo', 3)}, {percentage(item, 'hi', 3)}]$",
+                f"{item['positive']}/{complete}",
+            ))
+
+    root = "binding/tables"
+    for name, title in (
+        ("initial", "Initial"), ("joint", "Joint"), ("marginal", "Marginal"),
+        ("total", "Total"), ("sampled", "Sampled"), ("partner", "Partner"),
+        ("random", "Random priority"), ("fixed", "Fixed"), ("witness", "Witness total"),
+        ("entropy", "Entropy"), ("last", "Last exact"), ("rollout", "Rollout"),
+        ("shared", "Shared"), ("analytic", "Exact"),
+    ):
+        five, train, six, seven = (get("policies", root, population=k, mode=name, native=True)
+                                  for k in ("heldout", "train", "named", "figure"))
+        if name in ("random", "shared"):
+            results["binding"].append(r"\midrule")
+        results["binding"].append(row(
+            title, percentage(train), percentage(five), percentage(six), percentage(six, "opening"),
+            percentage(six, "switch"), percentage(six, "both"), f"{float(six['purchases']):.4f}",
+            percentage(seven),
+        ))
+
+    root = "pooling/tables"
+    for name, title in (
+        ("initial-next", "Initial Next"), ("initial-max", "Initial Max"),
+        ("mean", "Mean"), ("eligible", "Eligible"), ("next", "Next"),
+        ("opposite", "Opposite"), ("max", "Max"), ("sampled", "Sampled"),
+        ("partner", "Partner"), ("random", "Random priority"), ("fixed", "Fixed"),
+        ("witness", "Witness total"), ("entropy", "Entropy"), ("last", "Last exact"),
+        ("rollout", "Rollout"), ("shared", "Shared"), ("changed", "Changed"),
+        ("other", "Other"), ("analytic", "Exact"),
+    ):
+        def fetch(tag):
+            if name.startswith("initial-"):
+                return get("policies", root, population=tag, mode="initial", pool=name[8:])
+            return get("policies", root, population=tag, mode=name, native=True)
+
+        pairs = fetch("paired")
+        ancillary = ["--"]*4
+        if name not in ("shared", "changed", "other"):
+            ancillary = [percentage(fetch(k)) for k in ("circuit", "optics", "single")]
+            ancillary.append(f"{float(fetch('single')['purchases']):.3f}")
+        if name in ("random", "shared", "analytic"):
+            results["pooling"].append(r"\midrule")
+        results["pooling"].append(row(
+            title, percentage(fetch("equal")), percentage(fetch("different")),
+            *(percentage(pairs, key) for key in ("success", "opening", "both")), *ancillary,
+        ))
+
+
 def disclosure_table(results):
     report = json.loads((RESULTS / "disclosure/summary.json").read_text(encoding="utf8"))
     entries = {(r["cohort"], r["budget"]): r for r in report["populations"]}
@@ -633,6 +722,50 @@ def handoff_tables(results):
     results["handoff"] = rows
 
 
+def calibration_tables(results):
+    folder = "temperature/tables"
+    methods = {"smol": "Learned", "random": "Random", "entropy": "Entropy",
+               "rollout": "Rollout"}
+    scales = {"unit": "Unscaled", "historical": "Historical", "fixed": "Fixed 1.5",
+              "fixed_two": "Fixed 2"}
+    scales.update({f"{s}_{p}": f"{t}, {v.lower()}"
+                   for s, t in (("circuit", "Circuit"), ("optics", "Aperture"))
+                   for p, v in methods.items()})
+    scales.update({"standardized_"+p: "Weighted, "+methods[p].lower()
+                   for p in ("smol", "random", "entropy")})
+    rows = []
+    for key, label in scales.items():
+        a = get("standardized", folder, calibration=key)
+        if (int(a["trials"]) != 245760 or int(a["confident_errors"]) != int(a["confident_missed"])
+                or a["correct"] != a["accepted"] or a["exact_set"] != a["trials"]):
+            raise ValueError("optical reader audit", key)
+        brier = [f"{float(a['brier']):.4f}"]
+        if key == "fixed_two" or key.startswith("standardized_"):
+            brier.extend(["---"]*3)
+        else:
+            for p in methods:
+                b = get("summary", folder, cohort="optics", calibration=key, policy=p)
+                if p == "smol":
+                    if any(b[k] != v for k, v in a.items()):
+                        raise ValueError("reader deployment drift", key)
+                else:
+                    brier.append(f"{float(b['brier']):.4f}")
+        rows.append(row(label, *brier, f"{float(a['ece']):.4f}",
+                        f"{int(a['confident']):,}", f"{int(a['confident_errors']):,}"))
+    results["temperature"] = rows
+    labels = {"raw_minus_matched": r"Unit minus $C_S$",
+              "circuit_random_minus_matched": r"$C_R$ minus $C_S$",
+              "optical_random_minus_matched": r"$O_R$ minus $C_S$",
+              "interaction": r"Source by deployment"}
+    results["temperature-effects"] = []
+    for key, label in labels.items():
+        a = get("contrasts", folder, contrast=key)
+        val, lo, hi = (float(a[x]) for x in ("effect", "low", "high"))
+        results["temperature-effects"].append(
+            row(label, f"$ {val:+.4f}$", f"$[{lo:.4f},{hi:.4f}]$", a["positive"], a["negative"])
+        )
+
+
 def build(check=False, include_plans=True):
     out = ARTICLE / "generated"
     results = primary_tables()
@@ -651,7 +784,9 @@ def build(check=False, include_plans=True):
         incidence_table(results)
         scale_table(results)
         disclosure_table(results)
+        acquisition_tables(results)
         handoff_tables(results)
+        calibration_tables(results)
     if not check:
         out.mkdir(parents=True, exist_ok=True)
     for key, lines in results.items():

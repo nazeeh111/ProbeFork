@@ -1,0 +1,14 @@
+{
+  "analysis": "61a26570249abd94ec034889b304931972f6b20c312baca9601aac3f6f26d7f9",
+  "decisions": {
+    "plan-shared": true,
+    "sample-shared": true,
+    "together-apart": false,
+    "together-plan": false,
+    "together_rl-apart_rl": false
+  },
+  "draws": 20000,
+  "evaluation": "97140f3debb7bbf8abb1eafdd33af02dad845beb11406f8acbaf2b634b67b86f",
+  "protocol": "8e36d69a8d840fcb76b1ebd08891cda8dc8606477382f595605f98eec5018007",
+  "seed": 260092
+}

@@ -1,0 +1,17 @@
+{
+  "archive": "c41c3c5622d5db99114fbf4005867bd74aa9a033d829b0e234fe134cb4699e2c",
+  "catalog": "669f69c661a3ecb1925cbfafcd16eb81bc833684b7c3d4bac71b391bd84d3f35",
+  "fits": "72dd2cea97150a006ef93a1f27eb421b1ee852ac1cc272ed7c5280ad95118d33",
+  "invariance": "59b1b22a6e0173982f3e0feb377033e297f77f990e5ca0db5d98324d442232f1",
+  "programs": {
+    "experiments/extension/PROTOCOL.md": "f9769d6750ba0480ba5f00cce029e0ab685d3bd0a55f3a526db35c42df52241a",
+    "experiments/extension/data.py": "ec8d47077fc5d31e97c9e61a9e5fcb6d76cb2a65ba1f7ae3797bd69251883296",
+    "experiments/extension/evaluate.py": "9e84793269f24f1a790225f3f3400a7dd0e65a3d0fae2e870705e2b653bf95ba",
+    "experiments/refinement/copies.py": "d259046eaf249c199a811d33115752cafa15a3e5fe2cdfe39f0caa850436e3a6",
+    "experiments/refinement/tree.py": "637e4b8abc6703bbed6aec0bc85b390a0ae7c94792f921d7fdfb8243d89ac3fb",
+    "experiments/structure/evaluate.py": "c5d53462e8eb3f9b185948c9a9f8efea17413683066aa10e521f90086f6830b1",
+    "probefork/acquisition.py": "7075960cdf8c8be487a4d844649d136aeb1ae146124d45e560983570269a3f8d"
+  },
+  "protocol": "f9769d6750ba0480ba5f00cce029e0ab685d3bd0a55f3a526db35c42df52241a",
+  "tie_seed": 261421
+}

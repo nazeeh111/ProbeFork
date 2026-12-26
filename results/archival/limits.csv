@@ -1,0 +1,5 @@
+domain,budget,groups,designs,worlds,public,public_cost,assisted,assisted_cost,low,high,cheap_low,cheap_high,conflict,cheap_conflict,never,too_late,affordable,foregone
+airfoil,3,5,20,640,236,1820,244,1848,114,224,124,222,3,4,282,21,337,101
+airfoil,4,5,20,640,356,2116,412,2254,216,355,226,354,1,2,282,2,356,0
+iras,3,33,132,4224,1558,12032,1609,12068,759,1498,836,1444,18,29,1252,458,2514,956
+iras,4,33,132,4224,2807,15338,3191,15973,1839,2725,1908,2700,26,30,1252,50,2922,115

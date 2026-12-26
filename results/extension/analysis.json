@@ -1,0 +1,23 @@
+{
+  "code": "f977528cc872cf509163961989fd6fba53c3f538535dbaad05be5c8fc9efd8b0",
+  "draws": 20000,
+  "endpoints": [
+    0.004166666666666667,
+    0.9958333333333333
+  ],
+  "evaluation": "43eecabc5abe5a439faaa6f0462381523ce4efa1d759c66b454314d0dbaf04b8",
+  "files": {
+    "bootstrap.npz": "8cdbb054e2d0ea5bb4ec676dd467b639fa77cdb3fc50e7b2d43f9e161ba3b8ec",
+    "tables/contrasts.csv": "7c1929d9a5c4222db690e4ac196184532903a23acaf9a64c7860601b761eb136",
+    "tables/effects.csv": "a82e20e68aeced0d10a2309a2dd1ab10aa74ad59a7a9831269545b75ef03bf04",
+    "tables/gains.csv": "480f0f99b072790b1fc1a027d06953b920fe6fe847cf342c0b8aeb9670743781",
+    "tables/per_seed.csv": "b1cf745765c79c10ba05ceb64b5ede83c8e3c3775809da722db60bf4c4141011",
+    "tables/summary.csv": "7e2920bcf9b8f0a5e627d4ac47c22d7f721a11ba61b62fb2c1cb75b18c90fc2c"
+  },
+  "margin": 0.001953125,
+  "optimal": 7295,
+  "protocol": "f9769d6750ba0480ba5f00cce029e0ab685d3bd0a55f3a526db35c42df52241a",
+  "seed": 261422,
+  "shared": 6638,
+  "trials": 20480
+}

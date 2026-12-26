@@ -1,0 +1,150 @@
+\section{Additional results and reproducibility}\label{app:records}
+
+\subsection{Two-setting systems without a conflict screen}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+ & \multicolumn{3}{c}{All purchases allowed}
+ & \multicolumn{2}{c}{Ordinary only}\\
+\cmidrule(lr){2-4}\cmidrule(l){5-6}
+Policy & Public & Uses $e$ & Cost & Public & Cost\\
+\midrule
+\readrows{generated/uncertain}
+\bottomrule
+\end{tabular}
+\caption{The original 320 aperture systems. Public and uses $e$
+are percentages of all trials. Cost counts the actual purchases
+per trial, including failures. The restriction removes $e$ from
+the available actions with unchanged public input columns.
+The fixed and classical plans are recomputed.}
+\label{tab:avoid}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+ & Initial & Public & Assisted & Joint & Masked & Own & Replan\\
+\midrule
+\readrows{generated/native}
+\bottomrule
+\end{tabular}
+\caption{Public identification percentages by transfer cohort,
+with all seven tests available. The final column is the
+exploratory split-and-replan control. Scores for the three
+objective choices all use the public criterion.}
+\label{tab:nativeall}
+\end{table}
+
+\paragraph{What a single-setting assumption hides.}
+Take Public's deployed histories, assume the first setting,
+then separately assume the second. Count a claim whenever that
+assumption leaves exactly one name. A claim lacks public
+justification if the unrestricted history allows another name.
+On the 320 apertures, across both assumptions and all 24
+training seeds, 9,487 of 138,290 such claims ($6.86\pct$)
+lack justification. These are counterfactual reports by a
+simplified interpreter. The supplied interpreter of the actual
+policy makes none of these unsupported claims.
+
+\subsection{Paired arrangements}
+
+Tables~\ref{tab:packed}--\ref{tab:passes} give all actor
+conditions for the primary transfer population and a breakdown
+over all five cohorts. The references include distinct forms of
+extra knowledge. Common opening can inspect both arrangements
+and uses an optimal continuation. Potential uses full response
+classes on its own arrangement and an optimal continuation.
+The learned policies make the actual subsequent choices unless
+a column explicitly gives the value after replacing them.
+
+\begin{table}[ht]
+\centering\footnotesize
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+Policy & Wins & Public & Low & High & Uses $e$ & Assisted & Joint & Cost\\
+\midrule
+\readrows{generated/deployment}
+\bottomrule
+\end{tabular}
+\caption{\textbf{All 32 conditions on the 320 aperture pairs.}
+Priority through Hand score each use 20,480 trials. Neural
+initializations, fitted policies and Earlier public use all 24
+seeds and 491,520 trials per condition. All rates are percentages.
+Low and High allow arbitrary resolution of each learned greedy
+tie. For classical controls both columns repeat the deployed
+count expressed as a percentage. Assisted and Joint evaluate
+the same purchases with different readers. Cost includes
+unsuccessful trials.}
+\label{tab:packed}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+ & Init. & Earlier & Plan & Sample & Together & Replan & $B$ & $V$\\
+\midrule
+\readrows{generated/generalization}
+\bottomrule
+\end{tabular}
+\caption{Public identification percentages on separate cohorts
+of selected pairs. Earlier is Public from the first study,
+used unchanged. Replan uses a fixed second-stage pair to value
+the first test. Every instrument has a positive difference
+between separate and common optimal openings by design.}
+\label{tab:allpairs}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+&\multicolumn{5}{c}{Largest certified setting count}
+&\multicolumn{1}{c}{Pass at two} & \multicolumn{1}{c}{Public}\\
+\cmidrule(lr){2-6}
+Condition & 0 & 1 & 2 & 3 & $4+$ & of 24 & smooth (\%)\\
+\midrule
+\readrows{generated/certificates}
+\bottomrule
+\end{tabular}
+\caption{The sign certificate is assessed on every unmasked
+three-parameter head. Zero means the rule already fails at
+one setting. The last column gives the separate smooth deployment
+score on the 320 aperture pairs. Initializations differing by
+a positive scale have identical signs but different logits.}
+\label{tab:passes}
+\end{table}
+
+\paragraph{What the instruments rule out.}
+Across all five selected populations there are 53,248 worlds.
+In 18,484 a full transcript still leaves more than one name.
+Another 5,532 permit a proof, but no proof of at most three
+measurements. To calculate this price for a world, find the
+smallest test subset on which its word differs from every
+word with a different name. A feasible subset is a valid
+fixed sequence for that world. Conversely any successful
+adaptive path supplies such a subset.
+
+This leaves 29,232 worlds with an individual short proof,
+and only 19,103 can be covered simultaneously by optimal
+trees. For each world we reoptimize with the additional
+requirement of covering it. At an internal node following
+that world, constrain its child recursively and optimize the
+other child freely. Of the 10,129 gap, 5,490 worlds require
+giving up at least one other win in net count to serve them.
+The other 4,639 can each be covered by changing the chosen
+optimum. In all, 23,742 worlds belong to the union of optimal
+successes and 13,812 to the intersection, ignoring cost.
+
+\paragraph{When the uncertain sensor is used.}
+Forbidding $e$ reduces the best possible count to 16,548,
+but reserving it for the third purchase still allows 19,004.
+Only 47 of the 1,664 arrangements require it before the last
+measurement. In 18 it is among the optimal first choices.
+The task frequently requires changing the interpretation
+of an ordinary opening in light of \emph{future} access to
+another measurement. It seldom requires starting with the
+uncertain measurement itself.

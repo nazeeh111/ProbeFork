@@ -1,0 +1,22 @@
+{
+  "H_cells_differ": {
+    "records": 1560,
+    "weight": 161280
+  },
+  "H_sha256": "0d02e5ee7d88ef19fd4403db5ac5b1b895dd756d289707af053c6f4826fa6d66",
+  "H_totals_differ": {
+    "records": 0,
+    "weight": 0
+  },
+  "uniform_informative": {
+    "certification": "1391/9600",
+    "mean_purchases": "6287/2100",
+    "per_arm_denominator": 3456000,
+    "per_arm_numerators_sha256": "7da7cdd9a9069071aba10d384d4ea8c11f771085fe3a5494de5e2523e8dfa9db"
+  },
+  "union_totals_differ": {
+    "records": 1536,
+    "weight": 158976
+  },
+  "word_order_sha256": "40313e900e98123f5619c2da60f2348a1caf1e9c4ce55a2424cb0708863bd5ee"
+}

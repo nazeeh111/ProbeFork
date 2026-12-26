@@ -1,0 +1,112 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Checking Decision.lean
+Checking Minimum.lean
+Checking Seeds.lean
+Checking Lift.lean
+Checking BatchWords.lean
+Checking BatchContrast.lean
+Checking BatchCode.lean
+Checking BatchSigns.lean
+Checking BatchLocal.lean
+Checking BatchFour.lean
+Checking BatchCapacity.lean
+Checking BatchSharp.lean
+Checking BatchPanels.lean
+Checking BatchWidth.lean
+Checking BatchPlanning.lean
+Checking BatchSeeds.lean
+Checking BatchScalar.lean
+Checking BatchParity.lean
+Checking BatchInstrument.lean
+Checking BatchLift.lean
+Checking BatchObstruction.lean
+Checking the theorem contracts and controls
+'ProbeFork.Batch.Accept.local_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Accept.order_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Accept.cap_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Accept.width_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Accept.four_symbols' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Accept.planning_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Accept.scalar_contract' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.half_cover' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.vanish_of_sub' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.orthogonal' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Faces.shift' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Faces.ext' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.near_endpoint' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.five_shifts' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.disjoint' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.two_bits' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.separated' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.endpoints_empty' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.at_most_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.one_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.zero_bits' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.pair_counts' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.pair_wins' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.pair_compatible' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.pair_yields' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.no_zero' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_expansion' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_faces' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_uniform' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_compatible' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_present' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.four_distinct' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.no_three_symbols' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.power_mod_three' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.three_empty' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.at_most_two_capped' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.capped_alphabet' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.capped_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.common_names' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.panel_bound' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.twins_table' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.twins_other' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.rivals_table' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.rivals_other' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.deploy_lower' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.deploy_order_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.every_tree' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.feasible_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Equivalent.optimum' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Equivalent.openings' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.using_one' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.using_two' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.using_zero' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Seeds.four_roots' depends on axioms: [propext]
+'ProbeFork.Batch.Seeds.two_roots' depends on axioms: [propext]
+'ProbeFork.Batch.Seeds.four_optima' depends on axioms: [propext]
+'ProbeFork.Batch.Seeds.two_optima' depends on axioms: [propext]
+'ProbeFork.Batch.Seeds.four_fixed' depends on axioms: [propext]
+'ProbeFork.Batch.Seeds.two_fixed' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.fixed' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Scalar.primary_laws' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.openings' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.optima' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.no_scalar_bit' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Scalar.split_value' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Scalar.split_histogram' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.collapse_char' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.Instrument.width' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.Instrument.cell_split' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.seed_cells' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.seed_targets' depends on axioms: [propext]
+'ProbeFork.Batch.Scalar.stage_facts' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Scalar.group_sizes' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.Facts.realized' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.Facts.unlabelled' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.Facts.all_others' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.Facts.agree' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.Facts.different' depends on axioms: [propext, Quot.sound]
+'ProbeFork.Batch.Scalar.obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Batch.Scalar.uniform_obstruction' depends on axioms: [propext, Classical.choice, Quot.sound]
+Exporting 80 theorems with all dependencies
+7 acceptance contracts, 80 axiom reports and four report corruption tests passed.
+Export contains 1585 theorem declarations. Axioms present are Classical.choice, Quot.sound, propext.
+Lean default kernel accepts the solution
+Replaying the export with the independent Lean4Lean kernel
+checked 2757 declarations
+All six false claims were rejected.
+{"cap": {"positive_1": 56625, "positive_2": 1175, "summaries": 64358, "tables": 65536, "zero_max": 2}, "compact": {"families": 114, "margins": 3402, "other_projections": 3600}, "scalar": {"decoded": 237, "families": 15, "other_projections": 2660, "settings": 45, "shared_margins": 455}, "seeds": {"decoded": 18, "settings": 6}}
+Fixed-batch coding thresholds and finite controls verified.

@@ -1,0 +1,31 @@
+{
+  "fits": 168,
+  "inputs": {
+    "experiments/binding/PROTOCOL.md": "6dbd636f1e6ffa1382eedfb269940a5e051174aab33dca5d9e598d4916ed2eb6",
+    "experiments/pooling/PROTOCOL.md": "4a1e79549099a7d2ad83119491a127f89e8447c53011e3abd48c14df5efc1d09",
+    "probefork/data/strict.tsv.gz": "76b14e6db48a46d8bae35d440911b4d84ed8ac09c4a5f7beaa2300e614306af7",
+    "tools/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "tools/bindingfit/__init__.py": "84ae10a0c0efb1f6499d00701166932a66915440286de7c7351c063c5bd93629",
+    "tools/bindingfit/net.py": "d992f4d79e3117b94629f627c1a501ee570b8b55351d848a787df05ae9230fc6",
+    "tools/bindingfit/optimizer.py": "c49e4e287920f7eb8bbc5ca2cad2aff558fc8cc7b8e44daf61c4484a425335c8",
+    "tools/bindingfit/population.py": "72d897a11def115c95d1a03d2c70cb952ed4b361f05bf46bda1e4da09ca98f0f",
+    "tools/bindingfit/streams.py": "09f97320a58e005cb0b13f509057e5d526379630bfd839649af0233835adf273",
+    "tools/poolingfit/__init__.py": "d749371d65787ba9a42c7d37f51829b423c139a688d26236c1eaf00d8a8c0990",
+    "tools/poolingfit/actor.py": "309dbd48d40711feb302e8b3f0daab2f269500e980818a8bfa798a43c827f91d",
+    "tools/poolingfit/optimizer.py": "e207bb8ffb4beefef63fe8bf9ac1f2588232afbe9549abcca77546e860c9efa5"
+  },
+  "opens": {
+    "experiments/binding/PROTOCOL.md": 1,
+    "experiments/pooling/PROTOCOL.md": 1,
+    "probefork/data/strict.tsv.gz": 2,
+    "tools/__init__.py": 1,
+    "tools/bindingfit/__init__.py": 337,
+    "tools/bindingfit/net.py": 338,
+    "tools/bindingfit/optimizer.py": 337,
+    "tools/bindingfit/population.py": 337,
+    "tools/bindingfit/streams.py": 337,
+    "tools/poolingfit/__init__.py": 337,
+    "tools/poolingfit/actor.py": 337,
+    "tools/poolingfit/optimizer.py": 338
+  }
+}

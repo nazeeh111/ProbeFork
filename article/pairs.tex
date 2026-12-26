@@ -1,0 +1,94 @@
+\section{Two arrangements with the same reading law}\label{sec:placement}
+
+We now make the first purchase diagnostic. Each physical system
+has a shared configuration $X$. Its two arrangements are A with
+configurations $(X,Y)$ and B with $(X,Z)$. The controller is told
+the prediction tables of its own arrangement. It must decide
+which test to buy without being told which of its two possible
+settings is active. The letter A here labels an arrangement,
+separately from the assisted score $A(T)$.
+
+\paragraph{The intervention.}
+Take two disjoint pairs of names $P,Q$, each an entire cell of
+the ordinary tests. Every version of $e$ splits each pair.
+On $P$, $X$ and $Y$ agree by name while $Z$ reverses the answers.
+On $Q$ the roles of $Y,Z$ are exchanged. Outside these pairs
+$Y$ and $Z$ agree. In Figure~\ref{fig:trace} the pairs are
+$\{1,4\}$ and $\{9,14\}$. The settings come from real alternatives
+in the simulator's detector bank. The optical masks are held fixed.
+
+\begin{proposition}[What the swaps hide]\label{prop:swaps}
+Every rule using just past purchases and readings, with the same
+law of private randomness, has the same distribution of histories
+on A and B, even conditional on the setting index. This continues
+to hold if each history is annotated with its assisted and joint
+scores. The complete collection of thirteen-feature inputs to the
+local policy before the first purchase also agrees.
+\end{proposition}
+
+\begin{proof}
+Couple the two world populations by leaving the names fixed on
+the first setting and exchanging the two members of each pair on
+the second. This preserves every response and the setting index.
+The same decisions therefore visit paired histories. Counts by
+setting and complete word agree, proving the score statement.
+The only local input requiring more care is the number of distinct
+names after a proposed purchase. An ordinary test leaves exactly
+the same names. For either answer to $e$, one pair contributes one
+distinct name and the other contributes two, in both arrangements.
+\end{proof}
+
+\paragraph{A testable ceiling.}
+Let $Q_i(j)$ be the best public count out of $2N$ when the first
+purchase must be $j$ in arrangement $i$. Define
+\[
+ B=\frac{\max_j [Q_{\mathrm A}(j)+Q_{\mathrm B}(j)]}{4N},
+ \qquad
+ V=\frac{\max_j Q_{\mathrm A}(j)+\max_j Q_{\mathrm B}(j)}{4N}.
+\]
+Any controller with identical opening distributions on the two
+arrangements has success probability at most $B$ under a fair
+choice of arrangement. This follows by averaging the forced
+values against the common opening distribution. Subsequent
+decisions may be different and even optimal on each side.
+It covers arbitrary functions of the original opening features
+with a common tie rule. It does not cover a controller using
+additional statistics of the full public matrices.
+
+The penalty has a small absolute scale. Write $U,W$ for the two
+optimal counts and $\delta=|U-W|$. On a fixed common tree only
+a leaf isolating one of the pairs after buying $e$ can change
+its public success. An isolated reading of a pair gives two
+worlds and changes the count by two, in opposite directions for
+the two pairs. Each pair can provide at most two such readings.
+Thus the two counts on a common tree differ by at most four.
+Reusing the tree for the better arrangement on the other one
+loses at most $4-\delta$ wins in total. In particular
+\[
+ 0\le 4N(V-B)\le 4-\delta .
+\]
+The bound is sharp at $N=16$ (Appendix~\ref{app:swaps}).
+This limits the possible size of a gain, independent of model
+architecture or training time.
+
+\paragraph{Sampling conditional on conflict.}
+After a training-library search and feasibility pilots we fixed
+a new generator requiring $V>B$. We retain the first qualifying
+instrument from each eligible bank. No learned score enters this
+screen. Of 38,366 generated banks the study uses 1,344 instruments
+with 2,688 arrangements, including 512 training circuits and a
+new set of 320 primary transfer apertures. Four additional cohorts
+each have 128 instruments. The selection makes a common opening a
+strict disadvantage on \emph{every} included pair. It precludes a
+claim about the prevalence of such conflicts in an unselected
+population.
+
+\paragraph{What can break the symmetry?}
+The full matrices give the answer correspondence for all possible
+readings. For example, mark each world whose complete word would
+certify a name. For an ordinary test separating $P$ from $Q$,
+the number of marked worlds in either child changes by four.
+Thus even one extra count per branch can expose the arrangement.
+A successful switch requires no understanding of the optics.
+We include an opening rule using precisely these marks, with
+optimal continuation, as a shortcut control.

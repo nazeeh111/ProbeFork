@@ -1,0 +1,30 @@
+[
+  {
+    "device": "circuit",
+    "names": 18,
+    "order": 2,
+    "readings": 162,
+    "sha256": "ee2e2b22fc8a2eac796f9997eeae5d7bfcf1401737b3b946498fde89f1320a19"
+  },
+  {
+    "device": "grating",
+    "names": 18,
+    "order": 2,
+    "readings": 162,
+    "sha256": "ee2e2b22fc8a2eac796f9997eeae5d7bfcf1401737b3b946498fde89f1320a19"
+  },
+  {
+    "device": "circuit",
+    "names": 44,
+    "order": 3,
+    "readings": 484,
+    "sha256": "5c777464095951678f8c2ab3ee7d6e9bb195af7ac2b2d4f492e344c8bb2e0391"
+  },
+  {
+    "device": "grating",
+    "names": 44,
+    "order": 3,
+    "readings": 484,
+    "sha256": "5c777464095951678f8c2ab3ee7d6e9bb195af7ac2b2d4f492e344c8bb2e0391"
+  }
+]

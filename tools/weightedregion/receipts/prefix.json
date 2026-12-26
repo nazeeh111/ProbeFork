@@ -1,0 +1,54 @@
+{
+  "cross_checked_symmetric_X": 208368,
+  "cross_checked_symmetric_Y": 6144,
+  "fixed_choice_checks": {
+    "2": {
+      "symmetric_Y": 1024,
+      "compatible_X": 2996,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 576
+    },
+    "3": {
+      "symmetric_Y": 1024,
+      "compatible_X": 5936,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 1584
+    },
+    "4": {
+      "symmetric_Y": 1024,
+      "compatible_X": 9112,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 720
+    },
+    "5": {
+      "symmetric_Y": 1024,
+      "compatible_X": 8972,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 816
+    },
+    "6": {
+      "symmetric_Y": 1024,
+      "compatible_X": 9601,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 744
+    },
+    "7": {
+      "symmetric_Y": 1024,
+      "compatible_X": 10080,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 800
+    },
+    "8": {
+      "symmetric_Y": 1024,
+      "compatible_X": 11217,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 856
+    },
+    "11": {
+      "symmetric_Y": 1024,
+      "compatible_X": 14952,
+      "asymmetric_Y": 64,
+      "asym_compatible_X": 1024
+    }
+  }
+}

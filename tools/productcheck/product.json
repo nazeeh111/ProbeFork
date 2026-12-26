@@ -1,0 +1,210 @@
+[
+  {
+    "batches": 84,
+    "blocks": 1,
+    "design": "one",
+    "fields": 4,
+    "h": 3,
+    "names": 104,
+    "optima": {
+      "1": 2,
+      "2": 14
+    },
+    "parameter": 2,
+    "probes": 16,
+    "r": 0,
+    "width": 9
+  },
+  {
+    "batches": 84,
+    "blocks": 1,
+    "design": "one",
+    "fields": 3,
+    "h": 3,
+    "names": 56,
+    "optima": {
+      "2": 2,
+      "4": 6
+    },
+    "parameter": 3,
+    "probes": 8,
+    "r": 1,
+    "width": 9
+  },
+  {
+    "batches": 330,
+    "blocks": 1,
+    "design": "one",
+    "fields": 4,
+    "h": 4,
+    "names": 368,
+    "optima": {
+      "2": 2,
+      "4": 4
+    },
+    "parameter": 2,
+    "probes": 6,
+    "r": 1,
+    "width": 11
+  },
+  {
+    "batches": 120,
+    "blocks": 2,
+    "design": "dense",
+    "fields": 6,
+    "h": 3,
+    "names": 358,
+    "optima": {
+      "1": 4,
+      "2": 60
+    },
+    "parameter": 3,
+    "probes": 64,
+    "r": 0,
+    "width": 10
+  },
+  {
+    "batches": 220,
+    "blocks": 2,
+    "design": "dense",
+    "fields": 4,
+    "h": 3,
+    "names": 776,
+    "optima": {
+      "2": 4,
+      "4": 12
+    },
+    "parameter": 2,
+    "probes": 16,
+    "r": 1,
+    "width": 12
+  },
+  {
+    "batches": 364,
+    "blocks": 3,
+    "design": "dense",
+    "fields": 6,
+    "h": 3,
+    "names": 3080,
+    "optima": {
+      "2": 8,
+      "4": 56
+    },
+    "parameter": 2,
+    "probes": 64,
+    "r": 1,
+    "width": 14
+  },
+  {
+    "batches": 495,
+    "blocks": 2,
+    "design": "dense",
+    "fields": 8,
+    "h": 4,
+    "names": 1672,
+    "optima": {
+      "1": 3,
+      "2": 9
+    },
+    "parameter": 4,
+    "probes": 12,
+    "r": 0,
+    "width": 12
+  },
+  {
+    "batches": 715,
+    "blocks": 2,
+    "design": "dense",
+    "fields": 6,
+    "h": 4,
+    "names": 2828,
+    "optima": {
+      "2": 3,
+      "4": 7
+    },
+    "parameter": 3,
+    "probes": 10,
+    "r": 1,
+    "width": 13
+  },
+  {
+    "batches": 1365,
+    "blocks": 2,
+    "design": "dense",
+    "fields": 4,
+    "h": 4,
+    "names": 6160,
+    "optima": {
+      "4": 3,
+      "8": 5
+    },
+    "parameter": 2,
+    "probes": 8,
+    "r": 2,
+    "width": 15
+  },
+  {
+    "batches": 220,
+    "blocks": 2,
+    "design": "thin",
+    "fields": 6,
+    "h": 3,
+    "names": 854,
+    "optima": {
+      "1": 1,
+      "2": 6
+    },
+    "parameter": 3,
+    "probes": 7,
+    "r": 0,
+    "width": 12
+  },
+  {
+    "batches": 286,
+    "blocks": 2,
+    "design": "thin",
+    "fields": 4,
+    "h": 3,
+    "names": 840,
+    "optima": {
+      "2": 1,
+      "4": 4
+    },
+    "parameter": 2,
+    "probes": 5,
+    "r": 1,
+    "width": 13
+  },
+  {
+    "batches": 1365,
+    "blocks": 2,
+    "design": "thin",
+    "fields": 6,
+    "h": 4,
+    "names": 6284,
+    "optima": {
+      "2": 1,
+      "4": 6
+    },
+    "parameter": 3,
+    "probes": 7,
+    "r": 1,
+    "width": 15
+  },
+  {
+    "batches": 1820,
+    "blocks": 2,
+    "design": "thin",
+    "fields": 4,
+    "h": 4,
+    "names": 6416,
+    "optima": {
+      "4": 1,
+      "8": 4
+    },
+    "parameter": 2,
+    "probes": 5,
+    "r": 2,
+    "width": 16
+  }
+]

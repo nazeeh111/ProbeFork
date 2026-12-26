@@ -1,0 +1,93 @@
+{
+  "cohorts": "74171d9da0a6fe4fac333669dde4ef4622e275e7b5f57a1e5ea4b2369670ed1c",
+  "generated": {
+    "circuit": {
+      "last": 138000159,
+      "logical": "80b805eeec5afaec06e6c42e6e329103217f498c8ba329f68c77f4eedbcea6aa",
+      "size": 160,
+      "skipped": {}
+    },
+    "fit_circuit": {
+      "last": 135000127,
+      "logical": "9f8d30ddd1782fb399d8e9715ef9821ade8d11a0891d933126c9e3def37856de",
+      "size": 128,
+      "skipped": {}
+    },
+    "fit_optics": {
+      "last": 136000127,
+      "logical": "d0bc7f6608b4a65ffdf4f5a286bc4bb86522c50e412013738838e79d1088aaf7",
+      "size": 128,
+      "skipped": {}
+    },
+    "homometry": {
+      "last": 140000127,
+      "logical": "368d4514029de173b4726ca955575db8e3b823a5dd651906dc6105815a3f8bef",
+      "size": 128,
+      "skipped": {}
+    },
+    "optics": {
+      "last": 137000320,
+      "logical": "0774751397ceed8ee8efe9dc1b02789be7088a91f26bdd5fae2eff1a4d30717d",
+      "size": 320,
+      "skipped": {
+        "137000208": "collision"
+      }
+    },
+    "phase": {
+      "last": 139000127,
+      "logical": "c6979d219a5439634953706e29993597984a05702ef1717329602aa09f4f50f5",
+      "size": 128,
+      "skipped": {}
+    }
+  },
+  "older": {
+    "results/contexts/challenge/challenge3.jsonl.gz": "7cd2808df97f06edc1ebe702524a30dd730077ad980c26d911f500ca73be10ba",
+    "results/contexts/challenge/challenge4.jsonl.gz": "4d3fe48440755cc5739d0bfc344ddb6ee6c1e6c6999af404fe605c0526464ba4",
+    "results/contexts/data/test3.jsonl.gz": "e7740cfcdf1be5e37375721df02ba744d8d23128363137d3b7d85977f1759252",
+    "results/contexts/data/test4.jsonl.gz": "c0ce4ba464c32be5d8ee0644bea83876ca8a94fedd3f38edd690b169d6649889",
+    "results/contexts/data/train3.jsonl.gz": "af735d02a470be6010f5a0fc16fb331901fdabca9db609e6d8e9303976dc8f21",
+    "results/contexts/data/train4.jsonl.gz": "00ad39b25078f8feef2411f537abd32dc3dfcfcc7ee751a351ed2a0bc6230fa1",
+    "results/correspondence/data/aperture.jsonl.gz": "b661ccff53d173b9874bff8b79acf4ecd4cfdab6796ba69fa47d8dcf30ae01b4",
+    "results/correspondence/data/signed.jsonl.gz": "01dea0597480a3e3fd1a63050c4e00428c188a0f12d23904268fc0561d0c4516",
+    "results/datasets/adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "results/datasets/circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "results/datasets/homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "results/datasets/matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "results/datasets/optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "results/datasets/phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "results/datasets/raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "results/datasets/raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "results/datasets/repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "results/datasets/reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "results/datasets/rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "results/datasets/stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "results/datasets/stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "results/datasets/unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "results/datasets/validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "results/datasets/wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+    "results/development/pilot.jsonl.gz": "ff47712dfad15c3d52a68cc8ce1199323db2bbabca44585c10da1f42b0d8f7db",
+    "results/handoff/data/adder.jsonl.gz": "ff5b14fbe1d9bc8d196d403eb43a299512d28e2dd8c8e9718fbf29f99987c505",
+    "results/handoff/data/aperture.jsonl.gz": "c64058b90be4156fc8773ae609ea45ff284fca7a539d7204811946a25b314de3",
+    "results/handoff/data/phase.jsonl.gz": "ddfbfb840c48cc1a9b5f31827ce15f38ea3d2fbf2c629027829361174bc6bd41",
+    "results/incentives/data/fresh.jsonl.gz": "0d4782f6531fbdd96d5e730b52f6b585b85a4f91f331af5cc38cd5f65ad0a70d",
+    "results/incentives/data/homometric.jsonl.gz": "216bd3daa172c9dfbceea55a47f8cfadf97a32ff5f53ceb35f9db16820986d10",
+    "results/incidence/data/adder.jsonl.gz": "551a46fd4c351fd15da0fa89129eb8aab690825bb8430a1549eb94c3e6949e0e",
+    "results/incidence/data/aperture.jsonl.gz": "537bfa80ca66184572f3d37c412ac8f8e89a796ccd38e491ca3429f710d3e3fd",
+    "results/incidence/data/phase.jsonl.gz": "0d33ca99a1323e39a8fc91656747fbbcbd3578353985c3d49d07c28a746fd1cd",
+    "results/placement/data/adder.jsonl.gz": "a9e56bc424d73c013fd2c770712d65991eff27490f63d09b35c73c07fc4aa720",
+    "results/placement/data/aperture.jsonl.gz": "dcd19d79d01b77d26dc51d5770c5c5d43b0a8de78ac8e170ff5200e074d9dae5",
+    "results/placement/data/homometry.jsonl.gz": "c8dcb498a8efb67cd96980f34d90367e15485cf881b9ebae0cdfc9c82190d65f",
+    "results/placement/data/phase.jsonl.gz": "684b67d0ad2e9ee4d68eefd16ff37d0b31c6311301a0627724f001bfa5dc7d57",
+    "results/placement/data/rewire.jsonl.gz": "518cd2860985c3b8bcbe30cc137af1471fa24bbce4733101b19a19053583afa4",
+    "results/placement/data/train.jsonl.gz": "63efc543794f0ca00226c6843a38712ceecb0f8472749b549b79d8563ff48b60",
+    "results/pooling/data/circuit.jsonl.gz": "9ce672106e4296aecb0e233105143f6e0d491cf12f781cfc15a67807bd532dcb",
+    "results/pooling/data/optics.jsonl.gz": "d61faef11b37fb22149d5b4ee31060b03a07732de0018ce8fcf26fde8698d91f",
+    "results/unknown/data/adder.jsonl.gz": "338534bb77b748997a0d40badab9631b04f26e2b743e9e0b9349be216a701d78",
+    "results/unknown/data/aperture.jsonl.gz": "838439942ab32399b06629662386354a678920dcf995090a80f952b492c187cd",
+    "results/unknown/data/homometry.jsonl.gz": "8f23c685f8698a4e0f09b0420c8ee7ce9eba0d46df7a8c39382971e7f4911dec",
+    "results/unknown/data/phase.jsonl.gz": "602117756eb5752a659550b7ea06568a9df6d02aa6a34383c89e88a6254d6352",
+    "results/unknown/data/rewire.jsonl.gz": "54d8da03050e20cf9fb0835ce663fadad944df80c33b6ca1f9bfe84f510c7017",
+    "results/unknown/data/train.jsonl.gz": "2326cb749788997ab39ec9c29a0d41a0df9260c0e9f4cbed5feb270e2a4b7c8f"
+  },
+  "protocol": "a3ebd018e999fdb220da3a6ac433c527cb4b19dd52c2ee67e67830018fbbce86"
+}

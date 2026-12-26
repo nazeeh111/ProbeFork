@@ -1,0 +1,140 @@
+\section{What does a learned planner need to recover?}\label{sec:score}
+
+The preceding experiment tested a network that ranks purchases
+one at a time. Here we ask what changes if the controller can
+score possible terminal evidence, then propagate those scores
+back to the opening.
+
+\paragraph{A small acquisition policy.}
+For a nonempty predicted cell let $s$ be its number of worlds
+and $r$ the size of the intersection of its two surviving name
+sets. The two inputs are $1/s$ and $2r/s$. The policy fits three
+numbers $a,b,c$ and scores a possible terminal cell by
+\begin{equation}\label{eq:utility}
+      s\,u(s,r)=3s\tanh\{4(a/s+2br/s+c)\}.
+\end{equation}
+Empty cells have score zero. For an action add the scores of its
+two possible children. If another simulated step is allowed and
+a child can be split, replace its score by the best action score
+there. The resulting sums are logits for a softmax over informative
+tests. At deployment the controller uses a greedy choice and
+replans on its current evidence. It stops when no informative
+test remains or at the measurement cap.
+
+We call the three-step version Plan. One Step and Two Steps
+restrict simulated depth and are trained separately. At depth
+one the swaps leave both input coordinates unchanged for every
+potential first action. At full depth the policy can use the
+changed intersection in future cells. Masked replaces $r$ by
+the independent-alignment expectation $n_0 n_1/16$ throughout.
+Its complete search inputs are then identical across arrangements.
+
+\paragraph{What is supplied.}
+All response predictions, the surviving name correspondence and
+the entire search algorithm are supplied. The fitted object is
+a terminal preference. We optimize from end-of-episode rewards,
+without optimal-action labels or labels for the head at internal
+nodes. The real public reward can be written down by hand since
+$s-r$ is the number of names. Our hand comparator sets
+$(a,b,c)=(3,1,-2)$, giving numerator $3-2(s-r)$. We include
+both its smooth controller and the exact public planner. This
+distinguishes learning a useful preference from the benefit of
+search with a correct model.
+
+\subsection{A check on every possible cell}
+
+An aggregate trajectory score cannot tell us whether the learned
+preference correctly classifies \emph{all} possible evidence.
+For this separate question replace the head by the sign of its
+logit, with zero treated as insufficient. Extend $r$ to more
+settings by counting occurrences of names beyond their first.
+Write $M$ for a cap on the number of copies of each name.
+
+\begin{proposition}[Four decisive cells]\label{prop:sign}
+Fix an integer $M\ge1$. The sign rule correctly classifies
+every nonempty cell in every population with at most $M$ settings
+if and only if the following four tests on $(s,r)$ pass.
+\[
+\begin{array}{ll}
+ (1,0):a+c>0, & (M,M-1):a+2b(M-1)+cM>0,\\[1pt]
+ (2,0):a+2c\le0, & (2M,2M-2):a+4b(M-1)+2cM\le0.
+\end{array}
+\]
+For $M>1$ every one of the four cells is necessary for any
+complete audit querying individual cell verdicts only.
+\end{proposition}
+
+\begin{proof}
+Multiply by $s$. Each name appearing $m$ times contributes
+$c+(2b+c)(m-1)$ to the numerator, in addition to a common
+offset $a$. The four conditions say that at both endpoints
+$m=1,M$ this contribution lies in $(-a,-a/2]$, implying $a>0$.
+Linearity gives the same bounds at every intermediate
+multiplicity. One name gives a positive sum and two or more
+give a nonpositive sum. The cells are all realizable with two
+specimens by buying either, both or neither of two tests,
+one revealing the name and one indicating setting one.
+The necessity of testing each cell separately is proved in
+Appendix~\ref{app:sign}.
+\end{proof}
+
+We convert the stored weights to their exact integer ratios for
+this test. If they pass, using the sign as the binary leaf reward
+in~\eqref{eq:dp} preserves the count and cost of every tree, hence
+also every optimal first action, at arbitrary width and depth.
+The formal proof covers the integer comparison and tree statement.
+This certificate does not apply to the smooth logits used for the
+empirical comparisons. In particular, a head's real-valued margins
+can favor one kind of success over another.
+
+\subsection{When does the whole objective transfer?}
+
+A correct sign need not give a good smooth planner. There are
+matched instances at every $h\ge3$ with $N=2^{h+1}$ and a
+single fixed head $(4,1,-2)$ that passes the four tests at
+every cap. Every tree maximizing its smooth score earns zero
+public wins. The binary rule gives $2^{h+1}-2$ wins out of
+$2^{h+2}$. A strictly negative score on failures can produce
+the same separation with coefficients depending on $h$
+(Appendix~\ref{app:smooth}).
+
+One can also ask a converse. How deep an experiment might be
+needed to expose that a leaf value changes \emph{which trees
+are optimal}? Affine freedom in utility and invariances of
+optimal policies are classical \citep{ng1999policy,skalse2023invariance,
+skalsegaming}. Here we vary just the finite library and budget
+and require equality of optimal sets, including every tie.
+
+\begin{theorem}[Depth needed to determine the objective]\label{thm:kernel}
+Fix $M\ge2$ settings and $k\ge1$. Use any finite binary library
+in which only one test may depend on the setting, and every
+fixed batch of at most $k$ tests has the same joint reading law
+in every setting. Keep the uniform prior and allow early stops.
+Let a nonempty leaf of $s$ worlds with $n$ names contribute
+$F(s,n)$ to an additive score. The maximizing trees coincide
+exactly with those maximizing public wins on every such library
+through budget $k+1$ if and only if
+\begin{equation}\label{eq:residue}
+ F(s,n)=\beta s+\alpha s\ind\{n=1\}+g(s\bmod M),
+ \qquad \alpha>0,\qquad g(-d)=-g(d)
+\end{equation}
+on the cyclic residues. Agreement through $k+2$ forces $g=0$,
+which suffices at all budgets. Thus the least depth forcing
+universal agreement is $k+1$ for two settings and $k+2$ for
+a fixed $M\ge3$. If one function must work across all setting
+counts up to $M$, the least depth is always $k+1$.
+\end{theorem}
+
+For intuition, each history through $k$ tests has mass divisible
+by $M$. Corrections at the last children of such a history
+cancel because their residues are negatives of one another.
+With three settings one can add a point at residue one and
+subtract it at two without changing the value of a single tree
+through $k+1$. A further purchase exposes the difference.
+
+The proof is in Appendix~\ref{app:kernel}. This statement uses
+all population sizes, permits repeated complete words and does
+not impose the generators' additional screens. It addresses
+ties before minimizing cost. A score could disobey the formula
+by preferring one of two equally good strategies. The smooth
+example above exhibits a strict loss.

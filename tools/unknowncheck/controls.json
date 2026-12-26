@@ -1,0 +1,270 @@
+{
+  "complete_programs": 2636992,
+  "physical_replays": 768,
+  "records": [
+    {
+      "fixed": 10,
+      "geometry": {
+        "assisted": 32,
+        "changed": 6,
+        "individual": 12,
+        "new": 8,
+        "no_proof": 0,
+        "old": 24,
+        "specimen": 32,
+        "structural": 0,
+        "tie": 20
+      },
+      "id": "train-00000",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 96,
+        "cheap_high": 12,
+        "cheap_low": 12,
+        "high": 12,
+        "id_after_all": 32,
+        "joint": 8,
+        "joint_cost": 96,
+        "known": 12,
+        "known_cost": 96,
+        "low": 12,
+        "outcomes": 868,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 96
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 28,
+        "changed": 4,
+        "individual": 8,
+        "new": 4,
+        "no_proof": 4,
+        "old": 24,
+        "specimen": 28,
+        "structural": 0,
+        "tie": 24
+      },
+      "id": "train-00001",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 96,
+        "cheap_high": 12,
+        "cheap_low": 6,
+        "high": 12,
+        "id_after_all": 28,
+        "joint": 12,
+        "joint_cost": 96,
+        "known": 12,
+        "known_cost": 96,
+        "low": 6,
+        "outcomes": 1519,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 96
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 24,
+        "changed": 6,
+        "individual": 8,
+        "new": 0,
+        "no_proof": 12,
+        "old": 20,
+        "specimen": 20,
+        "structural": 4,
+        "tie": 24
+      },
+      "id": "train-00002",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 96,
+        "cheap_high": 12,
+        "cheap_low": 4,
+        "high": 12,
+        "id_after_all": 20,
+        "joint": 12,
+        "joint_cost": 96,
+        "known": 12,
+        "known_cost": 96,
+        "low": 4,
+        "outcomes": 1562,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 96
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 28,
+        "changed": 6,
+        "individual": 8,
+        "new": 0,
+        "no_proof": 8,
+        "old": 24,
+        "specimen": 24,
+        "structural": 4,
+        "tie": 24
+      },
+      "id": "train-00003",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 96,
+        "cheap_high": 12,
+        "cheap_low": 4,
+        "high": 12,
+        "id_after_all": 24,
+        "joint": 12,
+        "joint_cost": 84,
+        "known": 12,
+        "known_cost": 96,
+        "low": 4,
+        "outcomes": 1534,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 96
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 32,
+        "changed": 6,
+        "individual": 12,
+        "new": 4,
+        "no_proof": 0,
+        "old": 28,
+        "specimen": 32,
+        "structural": 0,
+        "tie": 20
+      },
+      "id": "train-00004",
+      "values": {
+        "assisted": 10,
+        "assisted_cost": 82,
+        "cheap_high": 10,
+        "cheap_low": 6,
+        "high": 10,
+        "id_after_all": 32,
+        "joint": 8,
+        "joint_cost": 82,
+        "known": 12,
+        "known_cost": 96,
+        "low": 4,
+        "outcomes": 985,
+        "programs": 329624,
+        "specimen": 10,
+        "specimen_cost": 82
+      }
+    },
+    {
+      "fixed": 10,
+      "geometry": {
+        "assisted": 26,
+        "changed": 6,
+        "individual": 8,
+        "new": 0,
+        "no_proof": 10,
+        "old": 22,
+        "specimen": 22,
+        "structural": 4,
+        "tie": 24
+      },
+      "id": "train-00005",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 96,
+        "cheap_high": 12,
+        "cheap_low": 6,
+        "high": 12,
+        "id_after_all": 22,
+        "joint": 12,
+        "joint_cost": 96,
+        "known": 12,
+        "known_cost": 96,
+        "low": 6,
+        "outcomes": 1145,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 96
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 32,
+        "changed": 6,
+        "individual": 12,
+        "new": 4,
+        "no_proof": 0,
+        "old": 28,
+        "specimen": 32,
+        "structural": 0,
+        "tie": 20
+      },
+      "id": "train-00006",
+      "values": {
+        "assisted": 10,
+        "assisted_cost": 80,
+        "cheap_high": 10,
+        "cheap_low": 6,
+        "high": 10,
+        "id_after_all": 32,
+        "joint": 10,
+        "joint_cost": 80,
+        "known": 10,
+        "known_cost": 80,
+        "low": 4,
+        "outcomes": 961,
+        "programs": 329624,
+        "specimen": 10,
+        "specimen_cost": 80
+      }
+    },
+    {
+      "fixed": 8,
+      "geometry": {
+        "assisted": 28,
+        "changed": 4,
+        "individual": 8,
+        "new": 2,
+        "no_proof": 4,
+        "old": 26,
+        "specimen": 28,
+        "structural": 0,
+        "tie": 24
+      },
+      "id": "train-00007",
+      "values": {
+        "assisted": 12,
+        "assisted_cost": 76,
+        "cheap_high": 12,
+        "cheap_low": 12,
+        "high": 12,
+        "id_after_all": 28,
+        "joint": 12,
+        "joint_cost": 76,
+        "known": 12,
+        "known_cost": 76,
+        "low": 6,
+        "outcomes": 966,
+        "programs": 329624,
+        "specimen": 12,
+        "specimen_cost": 76
+      }
+    }
+  ],
+  "rejected": [
+    "response changed",
+    "changed a shared response",
+    "response changed",
+    "response signature",
+    "multiple sensor changes",
+    "unequal refinements by name"
+  ]
+}

@@ -29,7 +29,7 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def sources():
+def sources(directory=PAPER):
     """Inline our article sections and generated table rows. Leave TeX system files alone."""
     inputs = {}
 
@@ -37,19 +37,19 @@ def sources():
         path = key + ".tex"
         if path in inputs:
             raise ValueError(f"duplicate manuscript include {path}")
-        stream = (PAPER/path).read_text(encoding="utf8")
+        stream = (directory/path).read_text(encoding="utf8")
         inputs[path] = stream.encode("utf8")
         return INCLUDE.sub(lambda m: expand(m[1]).rstrip("\n"), stream)
 
     flat = expand("main")
-    figures = {key: (PAPER/key).read_bytes() for key in GRAPHIC.findall(flat)}
-    expected = set(p.relative_to(PAPER).as_posix() for glob in
-                   ("*.tex", "generated/*.tex", "figures/*.pdf") for p in PAPER.glob(glob))
+    figures = {key: (directory/key).read_bytes() for key in GRAPHIC.findall(flat)}
+    expected = set(p.relative_to(directory).as_posix() for glob in
+                   ("*.tex", "generated/*.tex", "figures/*.pdf") for p in directory.glob(glob))
     if set(inputs).union(figures) != expected:
         raise ValueError(f"check source coverage {expected.symmetric_difference(set(inputs).union(figures))}")
-    database = references.build().encode()
-    if database != (PAPER/"references.bib").read_bytes():
-        raise ValueError("stale bibliography, run python -m paper.references")
+    database = references.build(directory).encode()
+    if database != (directory/"references.bib").read_bytes():
+        raise ValueError("stale bibliography, regenerate the selected publication")
     # The primitive used by the modular source has no role in the flattened tree.
     flat = re.sub(r"(?m)^% The LaTeX file hooks[^\n]*\n\\newcommand\{\\readrows\}.*\n", "", flat)
     return {**inputs, **figures, "references.bib": database}, {"main.tex": flat.encode(), **figures}
@@ -130,17 +130,18 @@ def publish(dest, data, check):
     staged.replace(dest)
 
 
-def build(out, *, check=False):
+def build(out, *, check=False, directory=PAPER, tables=tabulate,
+          stem="fixed-batches", source_name="fixed-batches-source.tar.gz"):
     for binary in ("pdflatex", "bibtex"):
         if not shutil.which(binary):
             raise RuntimeError(f"{binary} must be on PATH")
-    tabulate.build(check=True)
+    tables.build(check=True)
     scratch = ROOT/"work"/"paper"
     scratch.mkdir(exist_ok=True, parents=True)
     # Keep the logs so any discrepancy can be diagnosed on the actual build.
     work = Path(tempfile.mkdtemp(prefix="build-",dir=scratch))
     print("Build log folder", work.relative_to(ROOT),flush=True)
-    original, flat = sources()
+    original, flat = sources(directory)
     write_all(work/"modular",original)
     pdf, pages = compile_tex(work/"modular", True)
     flat["main.bbl"] = (work/"modular"/"main.bbl").read_bytes()
@@ -149,8 +150,8 @@ def build(out, *, check=False):
     copy, pages2 = compile_tex(work/"submission", False)
     if copy != pdf or pages != pages2:
         raise ValueError(f"modular and arXiv builds differ, inspect {work}")
-    publish(out/"pdf/probefork.pdf",pdf,check)
-    publish(out/"probefork-arxiv.tar.gz",archive,check)
+    publish(out/"pdf"/(stem+".pdf"),pdf,check)
+    publish(out/source_name,archive,check)
     print(json.dumps(dict(pages=pages, identical_rebuild=True, pdf=digest(pdf),
                           source=digest(archive), files=sorted(flat)), indent=2))
 

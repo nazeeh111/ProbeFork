@@ -16,9 +16,9 @@ CITE = re.compile(r"\\cite[pt]?\*?(?:\[[^]]*\]){0,2}\{([^}]+)\}")
 ENTRY = re.compile(r"(?ms)^@\w+\{([^,\s]+),.*?^\}")
 
 
-def build():
+def build(directory=PAPER):
     keys = set()
-    for source in sorted(PAPER.glob("*.tex")):
+    for source in sorted(directory.glob("*.tex")):
         for group in CITE.findall(source.read_text(encoding="utf8")):
             keys.update(k.strip() for k in group.split(","))
     db = {}

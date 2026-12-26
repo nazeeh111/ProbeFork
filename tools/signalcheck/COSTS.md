@@ -134,9 +134,10 @@ claiming that either prefix is optimal for the penalized problem.
 
 ## Saturation on the core
 
-Fix a deterministic rule, including what to do with each possible
-message. Its expected success count is affine in $\lambda$ because
-only one message is drawn. Internal randomization cannot improve
+Consider a flip or an erasure. Fix a deterministic rule, including
+what to do with each possible message. Its expected success count is
+affine in $\lambda$ because one message is drawn from an affine
+family of laws. Internal randomization cannot improve
 the ordered objective. The core optimum is $N(1+\lambda)$, the
 line joining the raw optimum to perfect resolution.
 
@@ -154,7 +155,10 @@ Until the message the path is independent of its strength. At any
 positive strength every message of positive probability at such a
 history must induce a purchase. Stopping earns zero, and a test can
 resolve at least one possible setting by the perfect tree argument.
-This proves the full cost $D$ for the core.
+This proves the full cost $D$ for the core. At any fixed strength,
+monotonicity in $\eta$ then extends the result from these two
+channels to every finite channel on the same bit. An arbitrary
+channel need not vary affinely with strength.
 
 ## Why preloading preserves cost with guards
 

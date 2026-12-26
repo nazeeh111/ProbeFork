@@ -1,0 +1,76 @@
+{
+  "episodes": 12,
+  "per_device": 2304,
+  "results": {
+    "circuit": [
+      {
+        "identified": [
+          32,
+          35,
+          48,
+          51
+        ],
+        "raw": 2,
+        "setting": 1,
+        "yes": true
+      },
+      {
+        "identified": [
+          32,
+          35,
+          40,
+          43
+        ],
+        "raw": 4,
+        "setting": 2,
+        "yes": false
+      },
+      {
+        "identified": [
+          32,
+          35,
+          40,
+          43
+        ],
+        "raw": 4,
+        "setting": 3,
+        "yes": false
+      }
+    ],
+    "grating": [
+      {
+        "identified": [
+          32,
+          35,
+          48,
+          51
+        ],
+        "raw": 2,
+        "setting": 1,
+        "yes": true
+      },
+      {
+        "identified": [
+          32,
+          35,
+          40,
+          43
+        ],
+        "raw": 4,
+        "setting": 2,
+        "yes": false
+      },
+      {
+        "identified": [
+          32,
+          35,
+          40,
+          43
+        ],
+        "raw": 4,
+        "setting": 3,
+        "yes": false
+      }
+    ]
+  }
+}

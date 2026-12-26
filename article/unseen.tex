@@ -1,0 +1,168 @@
+\subsection{Proof of Theorem~\ref{thm:unseen}}\label{app:unseen}
+
+\paragraph{Two indistinguishable scores on identical settings.}
+We prove the fixed example and the sharpness statement together.
+Let $(K,d)=(1,1)$ or $(h,\tfrac12\log(8-1/h))$. In both
+cases $K\ge d\ge 1$. Give both heads coefficients
+\[
+ a=4K-d,\qquad b+c=-K,\qquad
+ b_A=K,\quad b_B=3K-5d/4 .
+\]
+Divide~\eqref{eq:utility} by three. Inside the hyperbolic tangent
+we have four times the following numerator divided by $s$:
+\[
+   A:\ a-2Kn,\qquad B:\ a-2Kn+(b_B-K)(s-2n).
+\]
+Thus A dominates B pointwise. They agree whenever every name
+appears twice. Put
+\[
+ t=\tanh d,\quad v=\tanh(2d),\quad r=\tanh(2K+d/2),
+ \quad u=\tanh(8K-4d),\quad w=\tanh(4K+d).
+\]
+For $n=1,s=1$ the two per-world scores are $u,t$. For
+$n=1,s=2$ both are $\tanh(4K-2d)\ge v$. For $n\ge2$ even A
+is at most $-t$, since $s\le2n$. This proves the margin
+condition with $\delta=t$.
+
+\paragraph{Codes.}
+There are $p=2^{h-1}$ addresses of length $h-1$. Append two
+suffix bits to form each ordinary code. The $h+1$ ordinary
+tests read individual bits. Mark the four addresses with
+high $h-3$ bits all one. Put one name at every code and a
+second name at suffix 11 of each marked address.
+The variable test $e$ gives one in just these worlds.
+\begin{itemize}
+\setlength{\itemsep}{0pt}
+\item At each unmarked address, the name with suffix 00
+in the setting equal to address parity.
+\item At each marked address, one of the names at suffix 11
+in one setting and its twin in the other setting.
+\end{itemize}
+Both settings split the same four doubletons into singletons.
+The one count is $p/2+2$ in each. Parity balances even after
+fixing one address bit, on the whole address set and on the
+marked subset. Thus all pair counts with ordinary tests agree.
+Marked twins give the same ordinary code. The changed unmarked
+singletons rule out exchangeability within ordinary classes.
+A control selecting suffix 01 at the first $p/2+2$ addresses
+has the same one count and splits nothing. No installed test
+is constant or equal up to sign to another.
+
+A path without $e$ leaves at least two ordinary codes. With $e$
+it leaves at least four before considering its answer. Every
+one of those codes is possible after zero. A one on a marked
+address cannot distinguish its twins. The only winnable worlds
+are therefore the $p-4$ unmarked ones. Buying $e$ and the
+address bits wins them all.
+
+\paragraph{Tree bound.}
+Assign $q$ ordinary codes containing $j$ duplicated codes
+the additive allowance
+\[
+ L(q,j)=-2tq+(2t-4r)j,\qquad
+ g=8t+u-w-6r>0.
+\]
+We will bound B by the total allowance, strictly if it wins
+anything. We will bound A by the allowance plus $g$ per
+winnable world, strictly if it misses any.
+The inequalities below use $.761<t<.778$, $v>.964$, $r>.986$
+and $u,w>.999$, obtained by monotonicity and the exponential
+series. For $K=d=1$ we also use $t<.762$.
+At a leaf without $e$, $q\ge2$ and $s=2n=2(q+j)$. When
+$n=2$ the allowance is exact. When $n=3$ the contribution is
+at most $-6v$, below both possible allowances. For $n\ge4$
+it is at most $-2nr\le L(q,j)$ since $j\le q$. Equality holds
+for $q=j=2$.
+
+Now consider a node buying $e$. Below its zero answer let a
+leaf have $q\ge4$ compatible ordinary codes, of which $l$ are
+unmarked 00 codes. Then $s=2q-l$, $n\ge q$.
+Either head contributes at most
+\[
+ f_q(s)=-s\tanh\{4(2Kq-a)/s\}.
+\]
+This is convex in $s$. With $x=4(2Kq-a)/s$ its second
+derivative is $2x^2\tanh(x)/(s\cosh^2(x))>0$.
+The chord on $[q,2q]$ gives
+$f_q(2q-l)\le -2rq+(2r-w)l$. This bound is additive over
+ordinary codes.
+
+Complete the one subtree by stopping at any missing answer.
+Its leaves, including empty ones, partition the same incoming
+\emph{ordinary codes} when the answer to $e$ is ignored.
+Thus we can sum the zero bound using this second partition.
+Within one group with $q,j,l$ as above the one leaf has
+$s=n=l+2j$. Write $H$ for its score, zero if empty.
+The combined excess over the allowance is bounded by
+\[
+ E=-2(r-t)q+(2r-w)l+(4r-2t)j+H .
+\]
+If $s=0$ this is negative. If $s\ge4$, $H\le-rs$,
+so $E\le -2(r-t)(q-j)+(r-w)l\le0$.
+For $s=2,3$, $H\le -vs$, $j\le1$, $l\le3$, giving
+\[
+ E\le -8(r-t)+3\max(0,2r-w-v)+(4r-2t-2v)<0 .
+\]
+Finally at $s=1$, $l=1$ and $j=0$. For A,
+$H=u$ and $E\le g$. For B, $H=t$ and
+$E\le9t-w-6r<0$. The last inequality follows from the
+numerical bounds for $K=d=1$. For $K=h$ use
+\[
+ t=(7h-1)/(9h-1),\qquad
+ 7-w-6r<14e^{-4h}<2/(9h-1)=7-9t,
+\]
+since $e^{4h}>(4h)^3/6>63h$. Summing over disjoint nodes
+at which $e$ is first bought and the leaves omitting it
+proves both bounds and their strict cases. Repeated or constant
+purchases can be pruned.
+
+\paragraph{Attainment.}
+Read the high $h-3$ address bits. For B read both suffix bits
+and one remaining address bit. Each leaf has $q=2$, $j=0$
+or $j=2$ and attains the allowance. For A do the same if
+the four addresses are marked. Otherwise buy $e$. After one
+read the last two address bits, winning four worlds.
+After zero read the suffix bits. The 00 leaf has four worlds
+and four names. The other three leaves each have eight worlds
+and four names. Total utility for this group is
+$4(u-w-6r)$, exactly $4g$ above its allowance. These trees
+split whenever possible through the deadline, so the same
+extrema hold with or without voluntary stopping.
+For $K=h$, B loses $(p-4)/(8p+8)$ against an upper bound
+of $1/(8-1/h)$. Both tend to $1/8$. This proves uniform
+sharpness without asserting sharpness at each fixed margin.
+
+For the fixed pair, \file{tools/fixedscore} encloses all
+maximizing trees by rational intervals through $h=7$ and
+checks gate and grating realizations at $h=4,5$.
+
+\paragraph{Why rounding an exact action value does not change the result.}
+For $K=d=1$ any strictly inferior tree loses more than
+$10^{-4}$ in normalized total score. A missed win for A
+costs at least $g>0.160$ and a win for B at least
+$w+6r-9t>0.055$. We detail the smaller slacks.
+Without $e$ the three-name case is strict by more than $0.3$.
+For $n\ge4$ and $q>j$ we lose at least $2(r-t)$. For
+$q=j$ and $n\ge6$ the per-world magnitude is at least
+$\tanh 3>r+0.008$. The remaining cases attain the allowance.
+
+In the one-branch partition, $s=0,2,3$ loses more than
+$0.5$. For $s\ge4$ use $H\le-ws$ to gain $4(w-r)>0.048$
+in the upper bound. At $s=1$ for A, $q>4$ loses at least
+$2(r-t)$. Thus only A with $q=4,l=1,j=0$ in every one
+group can require a closer check. There are then no duplicated
+codes on the zero branch. For $q\ge5$, the two chord
+endpoints improve by at least $\tanh(14/5)-r$ and
+$\tanh(28/5)-w$ per world, respectively. Both exceed
+$0.00005$ for at least five worlds. When $q=4$ the
+endpoints are exact and the mixed cases $l=1,2,3$ have
+slack $-8r+(2r-w)l+(8-l)\tanh(20/(8-l))>0.023$.
+
+Now suppose a tree chose a strictly inferior action after
+rounding the current scores to millionths, with exact unrounded
+future values. Keep the path to the first such action and that
+choice. Complete all other branches and all subsequent actions
+optimally. Since values are totals over worlds, the resulting
+tree loses at most $10^{-6}$ in the original, tripled objective.
+This contradicts the gap for every $h$. Numerical error inside
+the backups is outside this guarantee.

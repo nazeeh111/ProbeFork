@@ -1,0 +1,49 @@
+{
+  "examples": [
+    {
+      "affordable_full": 220,
+      "fields": 8,
+      "group_size": 2,
+      "h": 3,
+      "names": 576,
+      "options": 2,
+      "placements": 4,
+      "scores": [
+        2,
+        4
+      ],
+      "selectors": 2,
+      "width": 12
+    },
+    {
+      "affordable_full": 455,
+      "fields": 27,
+      "group_size": 3,
+      "h": 3,
+      "names": 2432,
+      "options": 3,
+      "placements": 9,
+      "scores": [
+        2,
+        4
+      ],
+      "selectors": 3,
+      "width": 15
+    },
+    {
+      "affordable_full": 1001,
+      "fields": 12,
+      "group_size": 2,
+      "h": 4,
+      "names": 4288,
+      "options": 3,
+      "placements": 4,
+      "scores": [
+        2,
+        4
+      ],
+      "selectors": 3,
+      "width": 14
+    }
+  ]
+}

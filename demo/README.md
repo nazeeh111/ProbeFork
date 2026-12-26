@@ -2,6 +2,22 @@
 
 Open [index.html](index.html) directly in a modern browser with JavaScript enabled. On GitHub, download the file first. The single file includes ten pairs of experiments, forward simulators, a verifier, an exact planner and the actions of a trained selector. There is no server, account, build or network requirement. Reloading clears progress.
 
+## Prove a diagnosis
+
+Open [evidence.html](evidence.html). Two readings have left masks 1 and 4 in play. Measure detector **2** in setup A. Submit mask 1. Change to B and try the same inference. If nothing can separate the two candidates, certify the ambiguity instead. Switch to a blind trial to start with no readings. The suggested next detector depends on who is allowed to see the instrument setting.
+
+The page uses the [first held-out aperture pair](../docs/placement.md). Run `python -BS -m demo.evidence` to compare 336 optical powers and readings, 638 distinct nonempty cells, 11,484 verdicts and 64 blind trials with Python.
+
+## Guess or prove
+
+Open [retest.html](retest.html). The teaching example has already bought five measurements. B has probability two thirds. Click **F5** to eliminate A. Set the budget to five to see whether *any* history can prove a setup at that deadline. Compare **Frozen** and **Redraw each time**, then run the strategies in the [comparison](retest.html#comparison). The [derivation](../docs/retest.md) explains the three regimes. Run `python -BS -m demo.retest` to verify the controls and exact outcomes.
+
+## Change labels without changing the physics
+
+Open [copies.html](copies.html) and slide from one label to two, then eleven. The left-hand graph shows the number of public diagnoses out of 64 trials. Select **Normalize copies** or **Verified sign** and compare the new first tests. Use **Find a lost diagnosis** to inspect one mask and its measured bits.
+
+These are [two examples chosen after evaluation](../tools/labelwitness/README.md). For frequencies across the whole study see the [population results](../experiments/refinement/README.md). Run `python -BS -m demo.copies` to compare 2,304 trajectories with Python and check all 96 combinations of example, policy and slider position. To refresh embedded data, append `--refresh` to either page's command. Run `make demo` to test all nine pages locally with Node and Python.
+
 ## Edit the opening figure
 
 Open [starts.html](starts.html) to change an entire decision tree. The same strategy runs against both sets of optical responses. The initial strategy is the only complete tree that identifies four masks on B. Switch to **Best for A**, or click any circle to edit its test. If the incoming detector occurs below it, the two tests exchange places on those paths. Use **Undo** to back up.
@@ -13,6 +29,14 @@ Open [starts.html](starts.html) to change an entire decision tree. The same stra
 - Set a first test, then use **Keep the first test** to optimize the rest for A or B. There is no opening that works optimally for both.
 
 Run `python -BS -m demo.starts` for the optical replay and cross-check of all 128 batches, all 157,500 tree scores in aggregate, every prescribed opening value and 1,064 mask traces. Use `--refresh` to regenerate the embedded geometry. As in the other pages this check exercises JavaScript and controls in Node, without a browser layout engine.
+
+## Eight instruments, one report
+
+Open [clarify.html](clarify.html). Choose which of five yes-or-no questions to send to every instrument. The highlighted rows show a pair still sending the same reply despite having different optimal scores. Use **Show shortest code**, then switch between **All eight tables** and **One detector changes**. Try removing bits again. The shortest message shrinks from four bits to two when the possibilities are limited to the three optical settings.
+
+Under **Follow a diagnosis**, start with table B and case 10. Detector 0 gives zero and detectors 2 and 1 each give one. Force a different opening and see which cases the new tree identifies. The page reconstructs the eight response tables from the published counts in JavaScript and sums fields at the actual openings in each of the sixteen gratings. It also recomputes every optimal tree shown.
+
+Run `python -BS -m demo.clarify` to compare all 4,608 aperture sites, 64 message selections and 640 executed case histories with Python. It calls the JavaScript controls in Node, without rendering a graphical page.
 
 ## What is one bit worth?
 

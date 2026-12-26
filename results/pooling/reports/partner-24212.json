@@ -1,0 +1,14 @@
+{
+  "cpu": 3.9649089999999774,
+  "design": "8bf7e4cc513456b04a2278052d038524a77967fa3e2b1119e1a60f5ae6090ff4",
+  "draws": "38864d76e44d8989dd357524c0cf9abbc1cfdf15647a71a780f06d234e375052",
+  "initial": "0c9d240ca8cadd06ea2bce45ec50faaed4efa87c896945fe54660f814056d7f8",
+  "mean": 0.19720458984375,
+  "measurements": 98191,
+  "mode": "partner",
+  "pool": "next",
+  "seed": 24212,
+  "trained": "0f864a7baad99e16699c1ffdc2bbc7f3e4f67b8362cd4d9cb63c667f202c891e",
+  "training": "0e65ab2375befbf0d03bc637f12516f0607a8a9df85a9ca04acf7d835fb18f1e",
+  "wall": 14.033823499999926
+}

@@ -78,6 +78,9 @@ option { color: var(--ink); background: var(--raised) }
 .navset button[aria-current=true] span { border-bottom: 1px solid var(--accent) }
 .navset button[aria-current=true] svg { color: var(--ink) }
 .navset .icon { color: var(--faint) }
+.navset a { display: flex; align-items: center; min-height: 36px; padding-inline: 8px; color: var(--muted); font-size: 14px; text-decoration: none }
+.navset a:hover,.navset a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.menu .navset a { min-height: 44px }
 .side .foot { margin-top: auto }
 .mobile { display: none }
 main { margin-left: var(--side); padding: 28px var(--pad) 32px; max-width: 1544px }
@@ -862,7 +865,16 @@ const Lab = (() => {
     const group = (label, names) => `<div class="navset"><h2>${label}</h2>${names.map(n =>
       `<button class="plain" data-act="example" data-value="${n}" aria-current="${n === id}">${icon(n)}<span>${examples[n].title}</span></button>`
     ).join("")}</div>`
-    return group("Optical masks", ["fork", "crossing", "switch", "information", "regret", "feature-tie", "same-rows"]) + group("Circuit faults", ["mux", "parity", "checker"])
+    return group("Optical masks", ["fork", "crossing", "switch", "information", "regret", "feature-tie", "same-rows"]) + group("Circuit faults", ["mux", "parity", "checker"]) +
+      `<div class="navset"><h2>More experiments</h2>
+        <a href="evidence.html">Prove a diagnosis</a>
+        <a href="copies.html">Duplicate labels</a>
+        <a href="starts.html">Edit a decision tree</a>
+        <a href="deadline.html">Share a deadline</a>
+        <a href="calibration.html">Check calibration</a>
+        <a href="feedback.html">Request feedback</a>
+        <a href="clarify.html">Design a report</a>
+      </div>`
   }
   const utilities = `<button class="plain" data-act="rules">${icon("help")}Rules and scoring</button>
     <button class="plain" data-act="model">${icon("model")}Simulation details</button>`

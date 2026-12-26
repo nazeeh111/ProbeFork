@@ -1,0 +1,95 @@
+\subsection{The exact population cost}\label{app:saturation}
+
+For exact maximizers we can strengthen the last lower bound.
+We first determine most coordinates of every optimal solution
+of~\eqref{eq:packing}. Write
+\[
+  L=\lceil\log_2(D+1)\rceil,\qquad h=L+1,\qquad K=3L+2 .
+\]
+In this appendix $L$ denotes this bit count throughout.
+Let $\nu_2(q)$ denote the number of factors of two in $q$.
+
+\begin{lemma}[Forced coordinates]\label{lem:forced}
+Every optimal solution of the packing program satisfies
+$x_d=T_d:=n_d/m_{D-d}$ at every depth $d\ge K$.
+\end{lemma}
+
+\begin{proof}
+For $i\ge h$, single-depth packs give $x_i\le T_i$,
+since every possible maximizer of $m_{D-i}$ is at most
+$D+1\le n_i$. These upper bounds increase with depth.
+Every coordinate also satisfies $x_i\le 2^i$ by using a
+single terminal parent.
+
+We need a gap between consecutive recovery factors.
+For $j\ge1$ take a maximizing size $q$ for $m_{j-1}$,
+using $t=j+1-E(q)$ sensor readings. Raising the size by
+one costs $a=E(q+1)-E(q)=1+\nu_2(q)$ additional tests.
+If feasible, comparison with size $q+1$ gives
+$2^{t-1}\le(q+1)2^a-q\le 2q(q+1)$. Otherwise $t\le a+1$
+gives the same last bound. Keeping $q$ and adding a sensor
+draw gains $q/2^t\ge1/(4(q+1))$. Since $q\le j$ and
+$m_j\le j+1$,
+\[
+  1-m_{j-1}/m_j\ge 1/[4(j+1)^2].
+\]
+
+Call depths at least $h$ high. Consider a pack using at least
+two depths with largest depth $k\ge h$, and write
+$R=\sum_{i\ge h}r_i\le D$. For positive $u,v$ with
+$u+v\le D$,
+\[
+ E(u+v)-E(u)-E(v)\le L.
+\]
+Indeed $E(u)=\sum_{s\ge0}\lfloor(u-1)/2^s\rfloor$ and each
+of at most $L$ differences is zero or one. Combining two
+high groups at the larger depth saves at least one purchase.
+If there is only one high group, the lower groups cost at least
+one. Thus the total cost $c$ satisfies $c\ge k+E(R)+1$.
+In~\eqref{eq:telescoped}, even substituting all high upper
+bounds, the high part is at most
+\[
+ f(b-c)\sum_{i\ge h}r_i/m_{D-i}
+ \le \frac{m_{D-k-1}}{m_{D-k}}
+ \le 1-\frac{1}{4(D+1)^2}.
+\]
+
+Suppose $x_d<T_d$ for some $d\ge K$. Raise every $x_i$
+with $i\ge d$ and $x_i=x_d$ by $\varepsilon T_d$.
+Multiply all $x_i$ with $i<h$ by $1-4(D+1)^2\varepsilon$.
+For sufficiently small $\varepsilon>0$ this preserves order
+and nonnegativity. Single-depth constraints involving a raised
+coordinate have slack. In every tight row involving a raised
+coordinate, the increase is at most $\varepsilon$, since
+$T_i\ge T_d$ there. The low part decreases by at least
+$\varepsilon$. The remaining tight constraints cannot
+increase and there are only finitely many slack constraints.
+The objective loss relative to the gain at $d$ alone is at most
+\[
+ \frac{4(D+1)^2\sum_{i<h}2^{i-D-1}2^i}
+      {2^{d-D-1} n_d/(D+1)}
+ <\frac83(D+1)^3 4^{h-d}<1 .
+\]
+This contradicts optimality.
+\end{proof}
+
+\paragraph{A stronger lower bound.}
+Let $D$ be sufficiently large and suppose a uniform instrument
+attains $R_b$. It induces an optimal solution $x_d=V_d/F_b$.
+The equality $x_D=2n_D$ and the inequalities
+$V_D\le n_D U_D\le 2n_D F_b$ imply that
+$Z=2NF_b=N U_D$ is an integer. Take
+$P_0=\lfloor(D-4L-2)/4\rfloor$. For each even $r$ from
+two through $2P_0$ choose $B,t,j$ as in
+Appendix~\ref{app:population}. Here $j\le4P_0+L$, and the
+proof that $m_j=r(1-1/B)$ does not require $j<D/2$.
+Thus $d=D-j\ge K$ and Lemma~\ref{lem:forced} gives
+\[
+    Z=\frac{(2N V_d)r(B-1)}{B n_d}.
+\]
+The count $2N V_d$ is integral and the denominator a power
+of two. The odd part of every such $r$ therefore divides $Z$.
+The same binomial argument gives
+$Z\ge2^{P_0}/[P_0(P_0+1)]$. Since $A_b\le1/2$ and
+$R_b\ge n_D$, we have $N\ge R_b Z\ge2^{5D/4-O(\log D)}$.
+This last step uses exact optimality.

@@ -1,0 +1,25 @@
+{
+  "cap": {
+    "positive_1": 56625,
+    "positive_2": 1175,
+    "summaries": 64358,
+    "tables": 65536,
+    "zero_max": 2
+  },
+  "compact": {
+    "families": 114,
+    "margins": 3402,
+    "other_projections": 3600
+  },
+  "scalar": {
+    "decoded": 237,
+    "families": 15,
+    "other_projections": 2660,
+    "settings": 45,
+    "shared_margins": 455
+  },
+  "seeds": {
+    "decoded": 18,
+    "settings": 6
+  }
+}

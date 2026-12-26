@@ -1,0 +1,224 @@
+\subsection{How many available tests are necessary?}
+\label{app:width}
+
+We prove Theorem~\ref{thm:width}. All populations below have
+the same prior on names in both arrangements. The number $m$
+counts ordinary tests. The resettable sensor costs one more
+menu entry. We retain $D=b-2$, $n_d=2^{d-1}$, $m_j$, $E(r)$
+and $\gamma$ from Appendix~\ref{app:reset}. Here $m_j$ is a
+recovery factor, unrelated to the menu size.
+
+\paragraph{Necessary resources.}
+Fix any record of ordinary answers. On the two arrangements,
+count all compatible ones of the frozen sensor across both
+settings. These counts are equal by equality of the frozen
+laws. Modulo two they count the mixed names. Hence if a
+switch leaves names on just one side, at least two names
+remain. A fixed list buying the corresponding ordinary tests
+and two sensor readings succeeds with probability at least
+$1/(2N)$. On each complete ordinary word at most one side can
+be proved after a switch. Thus $F_b>0$ implies
+\[
+   F_b\ge1/(2N),\qquad A_b\le f(b)/2,\qquad A_b/F_b<N .
+\]
+This explains why the number of specimens cannot remain small.
+
+If $m\le D$, measure all ordinary tests and buy the sensor
+twice. This obtains at least half the mass of mixed atoms
+that can ever be proved, so $A_b/F_b\le2$. For $m>D$ and
+$V_0=0$, all successful paths of an ordinary depth-$d$ tree
+use a common first test. Extend their test sets to size $d$.
+Each resulting list covers at most $U_d$ and there are at
+most $\binom{m-1}{d-1}$ of them. Together with the terminal
+parent bound and~\eqref{eq:stopping} this gives
+\[
+ \frac{A_b}{F_b n_D}
+ \le\sum_{j=0}^{D-1}
+ \frac{2^{-1-2j}}{f(j+2)}
+ \min\left\{1,\frac{\binom{m-1}{D-j-1}}{2^{D-j-1}}\right\}.
+\]
+If the left side is at least a fixed $c>0$, the tail bound by
+$\sum_j 4^{-j}$ forces the binomial coefficient to be
+$\Omega_c(2^D)$ at some $j=O_c(1)$. With natural logarithms
+and $m=\alpha D+\delta$, $\delta=O(\log D)$, Stirling's
+formula gives
+\[
+ \log\binom{m-1}{D-j-1}
+ =D\log 2+\delta\log(\alpha/(\alpha-1))
+   -\tfrac12\log D+O_c(1).
+\]
+Comparing at this scale and using monotonicity in $m$ yields
+$m\ge\alpha D+\log D/(2\log(\alpha/(\alpha-1)))-O_c(1)$.
+The case $V_0>0$ has ratio one and does not affect this limit.
+
+\paragraph{A first construction.}
+Before optimizing the constant, here is an instrument with
+$2D-1$ ordinary tests for every $D\ge4$. An address is
+$x_1,\ldots,x_{D-1}$, with $x_D=1$ and parity $p$ of the
+first $D-1$ bits. Give each address the ordinary word
+\[
+  q_1=x_1,\qquad
+  q_{i,t}=x_i\oplus x_{i-1}\oplus t
+  \quad(2\le i\le D,\ t=0,1).
+\]
+Query $q_1$, then the test indexed by the preceding answer at
+each level. This returns $x$ and ends in one. Use $D$ target
+pairs per address with $X=Y=l$, $Z=1-l$, $l=0,1$. Add one
+blocker for each of the $D$ path tests by flipping just that
+bit of the ordinary word. Give it $X=p$, $Y=Z=1-p$. Use $p$
+as the control for both types. Finally add one neutral pair
+at each of the all-zero and all-one ordinary words, setting
+$X=Y=Z=l$ and the control to the common ordinary bit.
+
+A flip changes every subsequent answer by the selection rule.
+Every blocker therefore ends in zero. A target can be proved
+after a switch precisely by buying its whole path, since
+omitting any one bit leaves the associated blocker. The
+$n_D$ distinct test sets each require $D$ purchases. Only a
+switch on the first two sensor draws can leave enough budget.
+Consequently
+\[
+ N=3D n_D+4,\qquad A_b=\frac{D n_D}{2N},\qquad
+ F_b=A_b/n_D .
+\]
+As in Appendix~\ref{app:reset}, a strategy that detects the
+first switch also maximizes guessing accuracy. If the first
+two outcomes agree, continue buying the sensor.
+
+The ordinary word of a blocker determines its address and flip.
+A flip at level one leaves every later pair complementary
+and changes the final answer to zero. A later flip produces
+exactly one equal pair, with value $1-x_i$ at its level $i$.
+The preceding and following address bits can then be
+recovered from the other tests. Neutral words have more than
+one equal pair. The control therefore preserves ordinary
+classes. Within each blocker level every ordinary bit depends
+on at most two of the free bits, so parity remains balanced
+even after conditioning on that bit. Target and neutral pairs
+balance each version and split identically. This gives the
+matching also within refined size strata. The ordinary
+coordinates on targets are distinct nonzero linear forms
+up to sign across levels. The blockers break complementarity
+within each level. Parity uses more free bits, each version
+splits a target pair, and the neutral names prevent
+complementary versions.
+
+\paragraph{Approaching the sharp coefficient.}
+The previous design used one pair of tests per level to
+remember a single answer. We now remember $k$ answers by
+\emph{which set of $k$ tests} the policy buys next.
+It is essential that flipping any one required bit still
+causes a failure, even when two such sets overlap.
+
+Take $D$ sufficiently large, $k=\lfloor D^{1/3}\rfloor$ and
+$J=\lfloor\log_2 k\rfloor$. Let $P$ be the largest multiple
+of $k$ at most $D-k(J+1)-J$. Use the depths
+$d=D-j$, $0\le j\le J$. Each depth has its own targets
+indexed by $x_1,\ldots,x_{d-1}$ with $x_d=1$. Its tree
+queries $P$ tests in common blocks, then $d-P$ tests
+private to that depth. Every target gives the answers $x$
+on its own path. All its tests private to other depths are
+zero. We give each target one blocker per path bit, differing
+only on that test. The following assignment ensures every
+blocker ends in zero in \emph{every} tree.
+
+\paragraph{Common blocks.}
+Each block of $k$ queries uses its own pool of tests.
+The first buys $k$ predetermined tests. Each subsequent
+block buys, in increasing order, the $k$-subset indexed by
+the preceding $k$ answers. There are $2^k$ such subsets
+in a pool of size $M=\alpha k+O(\log^2 D)$ with
+$|S\setminus T|>\log_2 D$ for any two distinct subsets.
+Indeed, the elementary greedy bound for constant weight
+codes \citep[see also][]{graham1980constant} removes at most
+\[
+ \sum_{i=0}^{\lfloor\log_2 D\rfloor}
+       \binom{k}{i}\binom{M-k}{i}=2^{O(\log^2 D)}
+\]
+sets per selection. At $M=\lceil\alpha k+C\log^2 D\rceil$,
+the log of $\binom{M}{k}$ exceeds $k\log 2$ by
+$C\log^2 D\log(\alpha/(\alpha-1))+o(\log^2 D)$ by
+Stirling's formula. A sufficiently large fixed $C$ suffices.
+
+Fill the unqueried bits of each target separately, one block
+at a time. Inductively each earlier flip has produced an
+answer vector different from the true vector at the end of
+the preceding block. It therefore selects a different
+subset here. With independent fair bits outside the target's
+subset, each of the at most $D$ earlier flips has probability
+strictly below $1/D$ of recovering the whole true vector.
+A union bound yields an assignment preventing every such
+recovery. A flip in this block changes its answer vector
+directly. This proves the induction, starting with the first
+block. Keep the chosen bits fixed in all blockers except for
+the single prescribed change.
+
+\paragraph{Private tests.}
+Within a depth and level, index the tests by the following
+two pieces of information.
+\begin{enumerate}
+\item One answer in the final common block, cycling through
+its $k$ positions. The private part has at least $k(J+1)$
+levels, so each position is named at least $J+1$ times.
+\item The last $j+1$ private answers, or all of them so far
+if fewer are available.
+\end{enumerate}
+On a target give all other indices at that level the
+complement of its path answer. An altered common vector
+eventually selects a different index. From the first changed
+private answer onward the previous answer keeps every
+selection different. A flip in the private part propagates
+in the same way. Thus every blocker ends in zero, including
+in the other trees whose private tests all return zero.
+Buying a full target path rules out every blocker. Omitting
+any one of its bits leaves a blocker agreeing with the entire
+record.
+
+\paragraph{Counting fixed lists.}
+A list with at most $D$ ordinary measurements cannot complete
+paths of two depths. This would cost at least
+$P+2(D-J-P)>D$. In one tree, differing answers in any
+common block before the last require more than $J$ extra
+tests in the next block. A difference in the last common
+block requires at least $J+1$ extra private tests. Two
+private strings differing before their last $j$ address bits
+require at least $j+1$ extra tests, since their next $j+1$
+indices differ. Thus affordable paths agree except possibly
+in the last $j$ address bits. In that final subtree the
+indices retain all branch directions since the last common
+node. Covering $r$ paths costs at least $d+E(r)$ tests.
+
+\paragraph{Putting the masses back.}
+Use $K_j=\lfloor D/m_j\rfloor$ target pairs per address.
+Make the assignments once per address and share its $d$
+blockers among all copies.
+Replicate each target pair and each blocker with the four
+auxiliary tags, and add the neutral indicator and neutral
+pairs as in Appendix~\ref{app:reset}. The matching argument
+there applies here. In particular each used test has a target
+and a blocker differing only on that ordinary coordinate.
+Discard unused indices. The number of available ordinary
+tests is at most
+\[
+ 3+(P/k)M+\sum_{j=0}^J (D-j-P)2^{j+2}
+ \le \alpha D+O(D^{2/3}\log^2 D).
+\]
+There are $N=4(2+\sum_{j=0}^J n_{D-j}(2K_j+D-j))$
+names, at most $40D n_D+8$ since $K_j\le2D$.
+An address carries favorable prior mass $4K_j/N$.
+A fixed list therefore achieves at most $4K_jm_j/N\le
+4D/N$. One depth-$D$ path and two sensor readings attain
+equality. After a first switch at draw $j+2$, follow the
+depth-$(D-j)$ tree. The $j=0$ term alone gives
+$A_b\ge4D n_D/N\ge1/12$. Summing gives
+\[
+ \frac{A_b}{F_b n_D}
+ \ge\sum_{j=0}^J 2^{-1-2j}\frac{K_j}{D}
+ \ge \gamma-\frac{2}{3D}-\frac{4^{-J}}3 .
+\]
+The two errors bound rounding down and the omitted tail.
+This lower bound tends to the unrestricted limit. As before,
+the switch event suffices for optimal guessing, and the
+adaptive proof optimum can be attained by waiting for the
+first switch. The width bound concerns the available tests.
+It gives no small representation guarantee for the population.

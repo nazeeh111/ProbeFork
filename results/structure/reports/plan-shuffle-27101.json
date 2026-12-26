@@ -1,0 +1,36 @@
+{
+  "config": {
+    "batch": 32,
+    "draws": "0cccd701bdde468afbe2aec9e41aa74974138fd470e5b9d97f21c13c904ab343",
+    "inputs": "020750104688addb84721af59c895b8bfef7241490f14ae85fc226219cf016f6",
+    "method": "plan",
+    "pool": "shuffle",
+    "protocol": "887f66f8a7663e8caa82505ecef0f2c5a0905ffa204ace8d5d15e8ae7e69286f",
+    "seed": 27101,
+    "source": {
+      "local": {
+        "PROTOCOL.md": "887f66f8a7663e8caa82505ecef0f2c5a0905ffa204ace8d5d15e8ae7e69286f",
+        "data.py": "6670d609e8c0cd87b0e95945a9d8ba5a7f27e3a57885ec30d43397cc8174a35b",
+        "train.py": "ee2d10fd0b12b0104a486af8df791e6c6efbb7d3616e11f9feacc086b647ebdf"
+      },
+      "previous": {
+        "../merge.py": "4d392d4785938b8577ef8b78239dca96460793eb71ed369ae4bc3a060dc04de1",
+        "../unknown/model.py": "3ecca955ef87b9a31d150fd911325b8bd1f609e4e0691301e52b5a6990352d4c",
+        "../unknown/train.py": "658844d943ee7adc4b01a688eb2d9cf427ecace892851120de3077a8c3130472",
+        "DATA.md": "1f97f613963cef82c682d0a3eacecaa39378ebe4301d06061a62790df4c49ce8",
+        "cohorts.json": "05cf28f3b14e315ca4e080da09ab23b4c17f11bd3b30a219fb816df7b6de99b6",
+        "generate.py": "05baa6aa517089bc56ce80188bcd16ada2a6ab2e6a19d20fb2e8a30543a26e9b",
+        "model.py": "871fc15f834fdc3a4757500e81fceb2f608fea2f7c980817eaf16d9084861616",
+        "train.py": "c97c40914140ffef47b89c268980dd1385cb42de9563350cca1eb0e27e84bd5b"
+      }
+    },
+    "steps": 384
+  },
+  "cpu": 3.916706000000005,
+  "fit": "d1c03878680e23025a8bb4a0dcd7e00c78b7c6d0477b08941aea7218afbc3970",
+  "numpy": "2.5.5",
+  "purchases": null,
+  "torch": "2.15.0",
+  "training": "8ec75c3024c6246dca09dfd8d36fc30eb7fd1966a3c4e361b63e06b39634aeab",
+  "wall": 240.64571504101332
+}

@@ -1,0 +1,43 @@
+{
+  "numpy": "2.5.5",
+  "pairs": 32,
+  "parameters": 540,
+  "pilot": false,
+  "population": "76b14e6db48a46d8bae35d440911b4d84ed8ac09c4a5f7beaa2300e614306af7",
+  "protocol": "4a1e79549099a7d2ad83119491a127f89e8447c53011e3abd48c14df5efc1d09",
+  "seeds": [
+    24201,
+    24202,
+    24203,
+    24204,
+    24205,
+    24206,
+    24207,
+    24208,
+    24209,
+    24210,
+    24211,
+    24212,
+    24213,
+    24214,
+    24215,
+    24216,
+    24217,
+    24218,
+    24219,
+    24220,
+    24221,
+    24222,
+    24223,
+    24224
+  ],
+  "sources": {
+    "binding/data.py": "7aea74c189eef644774d7a6745c41715b09fb0724c10d786e2dd4c9dd78f7a92",
+    "binding/policy.py": "9272e07ef5967a2b2986300ff857d1ba1bc4fa863c0ac76146fdd2edad73e2b4",
+    "binding/train.py": "64942447a1f6d10860891291d419ea1b50cec1d7d10bb57363c7f4d71e69a151",
+    "model.py": "58c0f8486a47e569cb7f33b347e1d6210e5e0c7acf5d40f2aeaabaa0cfdcf3fe",
+    "train.py": "821d3e553f4205fab849ba9c94142ee184622fbbf234c1f4377f6bfe9a77c69b"
+  },
+  "steps": 512,
+  "torch": "2.15.0"
+}

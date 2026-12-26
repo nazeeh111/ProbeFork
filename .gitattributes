@@ -18,3 +18,10 @@ tools/extrema/witnesses.txt -text whitespace=-blank-at-eof
 experiments/**/PROTOCOL.md -text whitespace=-blank-at-eof
 tools/joint/*.md -text whitespace=-blank-at-eof
 tools/joint/incentive.svg -text whitespace=-blank-at-eol
+
+# The training records and the distribution wheel bind these exact source bytes.
+experiments/unknown/model.py -text whitespace=-blank-at-eof
+probefork/placement.py -text whitespace=-blank-at-eof
+
+# The companion archive uses an escaped TeX space at a line break.
+paper/binding.tex whitespace=-blank-at-eol

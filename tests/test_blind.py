@@ -60,21 +60,21 @@ def test_messages_survive_until_stop_even_when_current_signals_agree():
     # both models predict the same last columns, so forgetting would matter.
     a, b = Table(4, (12, 10, 0)), Table(4, (12, 10, 8))
     for view in ("mask", "counts"):
-        l, r = (BlindEpisode(a, b, arm, 1, 3, view=view) for arm in (0, 1))
-        assert l.observe().messages != r.observe().messages
-        assert l.step(0) is None and r.step(0) is None
-        s, t = l.observe(), r.observe()
+        left, right = (BlindEpisode(a, b, arm, 1, 3, view=view) for arm in (0, 1))
+        assert left.observe().messages != right.observe().messages
+        assert left.step(0) is None and right.step(0) is None
+        s, t = left.observe(), right.observe()
         assert s.available == t.available == (1, 2)
         assert s.history == t.history and s.messages[-1] == t.messages[-1]
         assert s.live == (3, 0) and t.live == (0, 3)
         for bad in (s.messages[:-1], s.messages[::-1], (*s.messages, ()), ((True,), s.messages[1])):
             with pytest.raises(ValueError):
                 blind_action(replace(s, messages=bad))
-        assert l.step(None)[1].reward == 0
+        assert left.step(None)[1].reward == 0
         with pytest.raises(RuntimeError):
-            l.step(1)
+            left.step(1)
         with pytest.raises(ValueError):
-            r.step(0)
+            right.step(0)
     raw = BlindEpisode(a, b, 1, 3, 2)
     assert raw.observe().possible == (True, True)
     raw.step(2)
@@ -125,11 +125,11 @@ def test_choose_effect_sizes_without_exposing_the_matrices():
 def test_real_measurements_on_a_shared_device(device):
     design = DisclosureDesign(4, 1, 3, False)
     assert design.gains == (Fraction(1, 12), Fraction(1, 24))
-    l, r = design.panels(device)
+    left, right = design.panels(device)
     a, b = design.tables()
-    assert (l.compile(), r.compile()) == (a, b)
+    assert (left.compile(), right.compile()) == (a, b)
     for arm, view in enumerate(("mask", "counts")):
-        env = BlindEpisode(l, r, arm, 11, design.budget, view=view)
+        env = BlindEpisode(left, right, arm, 11, design.budget, view=view)
         policy = FeedbackOracle(a, b)
         while not (last := env.step(blind_action(env.observe(), policy))):
             assert env.observe().possible[arm]

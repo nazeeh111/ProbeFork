@@ -35,6 +35,41 @@ The replay row is for the referee alone. A report must include every surviving r
 
 Change the domain to `optics`, `airfoil` or `iras`. The last two use fixed collections of measurements included in the package. See the distributed license and notices for the data and model credits.
 
+## Diagnose a specimen with unknown calibration
+
+~~~sh
+python -m probefork placement
+python -m probefork placement --arrangement B > setup-b.json
+python -m probefork unknown setup-b.json --plan learned --setting 0 --row 10
+python -m probefork unknown setup-b.json --plan verified --setting 0 --row 10
+python -m probefork depth --order 3 --device grating --arrangement B > grating.json
+python -m probefork unknown grating.json --budget 4 --plan verified --setting 1 --row 0
+~~~
+
+On the first pair the best public opening changes even though every common policy sees the same distribution of readings. One point requires proving the same name across all remaining settings. A valid report must include every surviving world. A complete ambiguity certificate can therefore receive zero when two different specimen names remain.
+
+Both policies use the same circuit-trained score. The learned planner adds smooth utilities over simulated branches. The verified planner checks the sign at four boundary cells and optimizes the number of supported names, then expenditure. Its guarantee applies to at most two settings. Use `Utility.shipped()` to access the score, `CanonicalPlanner` to account for identical setting copies and `DepthChallenge(order=3).prices()` for exact counts on the deeper pair.
+
+For a separate policy process, use the saved pair above.
+
+~~~sh
+python -m probefork interact setup-b.json --unknown specimen --budget 3
+~~~
+
+Read one JSON object per line and reply with one action such as `{"measure":1}`. Protocol `probefork/2` lists both settings without telling you which is active. Prediction row `i` represents setting `settings[i // names]` and specimen `i % names`. Submit every surviving world index in increasing order. If worlds 1 and 20 are the only survivors and agree on all tests, the correct report is `{"report":{"verdict":"ambiguous","candidates":[1,20]}}`. With 16 names this earns zero for the specimen objective because two names remain.
+
+## Retest the same specimen
+
+Which of two possible instruments produced the observations? The sensor can keep its original setting or draw a new private setting each time. Try the same eight-address device in both modes.
+
+~~~sh
+python -m probefork retest --design flags --order 3 --budget 6 --frozen
+python -m probefork retest --design flags --order 3 --budget 5
+python -m probefork retest --design flags --order 3 --budget 6
+~~~
+
+The first mode has identical laws under both arrangements. In the second, a guess can beat chance but no five-measurement transcript can prove the answer. With six measurements an adaptive agent can prove one case in eight. A fixed list can prove at most one in 64. Use `--device circuit` or `--device grating` for a physical replay. Use `ProbeFork-Retest-v0` in Gymnasium. The exact proof rate counts justified arrangement identifications only. Verified impossibility earns separate credit in the environment.
+
 ## Try a large optical library or an unknown instrument
 
 ~~~sh
@@ -86,6 +121,8 @@ while True:
         break
 env.close()
 ~~~
+
+For uncertain calibration use `ProbeFork-Unknown-v0` with `target="specimen"` or `ProbeFork-Placement-v0` for pairs with different optimal openings. Both support `track="submit"` to grade complete world reports. Import `observation` and `action` from `probefork.unknown_gym` to decode public data and encode a submission.
 
 The other registrations are `ProbeFork-v0` for verdicts, `ProbeFork-Submit-v0` for full certificates, `ProbeFork-OneError-v0` for one faulty reading, `ProbeFork-Pooled-v0` for a shared deadline, `ProbeFork-Counts-v0` for large libraries with forecasts, `ProbeFork-Calibrate-v0` for preliminary calibration and `ProbeFork-Feedback-v0` for a hidden setting on one target. Keep seeds and referee objects private in an evaluation. The raw calibration interface and the count interface expose different information.
 

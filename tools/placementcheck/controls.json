@@ -1,0 +1,222 @@
+{
+  "individual": {
+    "adder": {
+      "impossible": 2592,
+      "incompatible": 2016,
+      "mandatory": 1964,
+      "minimum": [
+        0,
+        4,
+        1904,
+        2992,
+        640,
+        60,
+        0,
+        0
+      ],
+      "sacrifice": {
+        "0": 3701,
+        "1": 213,
+        "2": 924,
+        "3": 26,
+        "4": 34,
+        "5": 2
+      },
+      "too_long": 700
+    },
+    "aperture": {
+      "impossible": 7148,
+      "incompatible": 3637,
+      "mandatory": 5392,
+      "minimum": [
+        0,
+        420,
+        5138,
+        5426,
+        1870,
+        430,
+        44,
+        4
+      ],
+      "sacrifice": {
+        "0": 9048,
+        "1": 86,
+        "2": 1710,
+        "3": 39,
+        "4": 97,
+        "5": 4
+      },
+      "too_long": 2348
+    },
+    "homometry": {
+      "impossible": 2896,
+      "incompatible": 1434,
+      "mandatory": 2139,
+      "minimum": [
+        0,
+        140,
+        2114,
+        2110,
+        730,
+        180,
+        16,
+        6
+      ],
+      "sacrifice": {
+        "0": 3605,
+        "1": 47,
+        "2": 663,
+        "3": 16,
+        "4": 29,
+        "5": 4
+      },
+      "too_long": 932
+    },
+    "phase": {
+      "impossible": 2828,
+      "incompatible": 1488,
+      "mandatory": 2117,
+      "minimum": [
+        0,
+        108,
+        2054,
+        2224,
+        824,
+        150,
+        4,
+        0
+      ],
+      "sacrifice": {
+        "0": 3600,
+        "1": 45,
+        "2": 688,
+        "3": 16,
+        "4": 35,
+        "5": 2
+      },
+      "too_long": 978
+    },
+    "rewire": {
+      "impossible": 3020,
+      "incompatible": 1554,
+      "mandatory": 2200,
+      "minimum": [
+        0,
+        84,
+        2148,
+        2366,
+        512,
+        52,
+        10,
+        0
+      ],
+      "sacrifice": {
+        "0": 3788,
+        "1": 72,
+        "2": 692,
+        "3": 18,
+        "4": 25,
+        "5": 1,
+        "6": 2
+      },
+      "too_long": 574
+    },
+    "train": {
+      "impossible": 10148,
+      "incompatible": 8233,
+      "mandatory": 7931,
+      "minimum": [
+        0,
+        24,
+        7190,
+        12622,
+        2620,
+        158,
+        6,
+        0
+      ],
+      "sacrifice": {
+        "0": 15077,
+        "1": 581,
+        "2": 3858,
+        "3": 111,
+        "4": 195,
+        "5": 12,
+        "6": 2
+      },
+      "too_long": 2784
+    }
+  },
+  "rejections": {
+    "aperture calibration": "repeated physical probe",
+    "aperture changed ordinary test": "ordinary reading changed",
+    "aperture continued": "screening sequence",
+    "aperture false collision": "selection boundary",
+    "aperture identity": "apparatus identity",
+    "aperture inflated score": "opening challenge",
+    "aperture missing swap": "missing opposite pair",
+    "aperture order": "seed order",
+    "aperture prediction": "response signature",
+    "aperture probe": "physical prediction",
+    "aperture slot": "inconsistent base",
+    "aperture unearned": "unqualified placement accepted",
+    "train calibration": "repeated physical probe",
+    "train changed ordinary test": "ordinary reading changed",
+    "train continued": "screening sequence",
+    "train false collision": "selection boundary",
+    "train identity": "apparatus identity",
+    "train inflated score": "opening challenge",
+    "train missing swap": "missing opposite pair",
+    "train order": "seed order",
+    "train prediction": "response signature",
+    "train probe": "physical prediction",
+    "train slot": "inconsistent base",
+    "train unearned": "unqualified placement accepted"
+  },
+  "symmetries": [
+    "train-00000",
+    "aperture-00000",
+    "phase-00000",
+    "homometry-00000",
+    "rewire-00000",
+    "adder-00000"
+  ],
+  "timing": {
+    "adder": {
+      "e_necessary": 194,
+      "never": 2496,
+      "third_only": 2874,
+      "value_before_third": 5
+    },
+    "aperture": {
+      "e_necessary": 427,
+      "never": 6388,
+      "third_only": 7304,
+      "value_before_third": 19
+    },
+    "homometry": {
+      "e_necessary": 173,
+      "never": 2540,
+      "third_only": 2904,
+      "value_before_third": 14
+    },
+    "phase": {
+      "e_necessary": 179,
+      "never": 2496,
+      "third_only": 2882,
+      "value_before_third": 7
+    },
+    "rewire": {
+      "e_necessary": 193,
+      "never": 2628,
+      "third_only": 3040,
+      "value_before_third": 2
+    },
+    "train": {
+      "e_necessary": 758,
+      "never": 10052,
+      "third_only": 11518,
+      "value_before_third": 42
+    }
+  }
+}

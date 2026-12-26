@@ -1,0 +1,37 @@
+{
+  "adder": {
+    "arrangements": 256,
+    "decisions": 24606,
+    "purchases": 24574,
+    "trials": 8192,
+    "wins": 2884
+  },
+  "aperture": {
+    "arrangements": 640,
+    "decisions": 58566,
+    "purchases": 61412,
+    "trials": 20480,
+    "wins": 7345
+  },
+  "homometry": {
+    "arrangements": 256,
+    "decisions": 23468,
+    "purchases": 24570,
+    "trials": 8192,
+    "wins": 2925
+  },
+  "phase": {
+    "arrangements": 256,
+    "decisions": 23618,
+    "purchases": 24564,
+    "trials": 8192,
+    "wins": 2898
+  },
+  "rewire": {
+    "arrangements": 256,
+    "decisions": 24064,
+    "purchases": 24572,
+    "trials": 8192,
+    "wins": 3044
+  }
+}

@@ -1,0 +1,72 @@
+{
+  "adder": {
+    "difference": -0.0026448567708333335,
+    "interval": [
+      -0.010477956136067708,
+      0.00527979532877602
+    ],
+    "raw": "338534bb77b748997a0d40badab9631b04f26e2b743e9e0b9349be216a701d78",
+    "records": "80e51ffe553a9f43bb661b5269b1403d17f451702585b956c8fb1cde238cfc8e",
+    "replan": 1342,
+    "replan_cost": 12272,
+    "specimen": 31948,
+    "specimen_cost": 294900,
+    "systems": 128
+  },
+  "aperture": {
+    "difference": -0.01248779296875,
+    "interval": [
+      -0.01846923828125,
+      -0.006514485677083333
+    ],
+    "raw": "838439942ab32399b06629662386354a678920dcf995090a80f952b492c187cd",
+    "records": "7ee69e321ba3b454e8dc1fb287d10ecbd555855ecf6f28cd8c777c9f4c9616f8",
+    "replan": 3020,
+    "replan_cost": 30354,
+    "specimen": 69411,
+    "specimen_cost": 736402,
+    "systems": 320
+  },
+  "homometry": {
+    "difference": -0.008738199869791666,
+    "interval": [
+      -0.01947046915690104,
+      0.0016377766927083333
+    ],
+    "raw": "8f23c685f8698a4e0f09b0420c8ee7ce9eba0d46df7a8c39382971e7f4911dec",
+    "records": "fc010f80d867e15a3f0d9a3c2c1d5b4e649b14a6839c1a6b2f347cb442069dbc",
+    "replan": 1200,
+    "replan_cost": 12140,
+    "specimen": 27941,
+    "specimen_cost": 294502,
+    "systems": 128
+  },
+  "phase": {
+    "difference": -0.012939453125,
+    "interval": [
+      -0.023743184407552083,
+      -0.002542877197265647
+    ],
+    "raw": "602117756eb5752a659550b7ea06568a9df6d02aa6a34383c89e88a6254d6352",
+    "records": "0dcff3f062a8253f7d1360128b0d2400fe7c413ddd029da0b1157cd3042687c8",
+    "replan": 1212,
+    "replan_cost": 12168,
+    "specimen": 27816,
+    "specimen_cost": 294308,
+    "systems": 128
+  },
+  "rewire": {
+    "difference": -0.0022176106770833335,
+    "interval": [
+      -0.011647796630859375,
+      0.00738525390625
+    ],
+    "raw": "54d8da03050e20cf9fb0835ce663fadad944df80c33b6ca1f9bfe84f510c7017",
+    "records": "05326719aeaa8d2ccbb3f09e4b569b2638dbf33e270b03f0221ae69d68d942ff",
+    "replan": 1398,
+    "replan_cost": 12246,
+    "specimen": 33334,
+    "specimen_cost": 294772,
+    "systems": 128
+  }
+}

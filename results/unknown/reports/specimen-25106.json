@@ -1,0 +1,25 @@
+{
+  "config": {
+    "draws": "acdbfe09ca9e0f6123ade0468fff14dab72fb1eb6bc1c05d79d427ac3b3627df",
+    "mode": "specimen",
+    "parameters": 720,
+    "protocol": "db366f9ac5cf01e2dbf72159bd6ab6d80a8e2aba2b9f1032504d814b4a089192",
+    "seed": 25106,
+    "source": {
+      "cohorts.json": "03d9d8fba0e93a921c972b734f406a0e01053f2dd88e8dca28d974fcce4700c1",
+      "data.py": "38979c9261effc981b69f53c19c7c4acd9465b14c7b5baf31aafecf15b420168",
+      "model.py": "3ecca955ef87b9a31d150fd911325b8bd1f609e4e0691301e52b5a6990352d4c",
+      "train.py": "658844d943ee7adc4b01a688eb2d9cf427ecace892851120de3077a8c3130472"
+    },
+    "steps": 384,
+    "systems": 32,
+    "training": "224038a16baa384f90d96fb65ca4d22c29785141df68de698ae09e62574c93b9"
+  },
+  "cpu": 2.7906380000000013,
+  "fit": "54c3d08d47abbdaa44c5e5b842467df55b48dcb9ee2dea911947020c2777702f",
+  "numpy": "2.5.5",
+  "purchases": null,
+  "torch": "2.15.0",
+  "training": "637ef754d092e12f89e4b752ccf7ba63135b42f1b9e82470de7c7fc3c86557d8",
+  "wall": 14.961193291999734
+}

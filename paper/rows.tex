@@ -78,6 +78,39 @@ In this family the two arms differ by just one diagnosis and
 both success probabilities vanish. See Proposition~\ref{prop:highstarts}
 and Corollary~\ref{cor:highstarts} for the proof.
 
+\subsection{Where the successful cases occur}
+\label{sec:flag-reports}
+
+Can the controller get by without the final bit of
+Theorem~\ref{thm:clarify} if we give it much richer information
+about \emph{who} wins? Suppose for each set of up to $h-2$
+tests it receives the joint histogram of those readings and
+the entire vector of fixed diagnoses $D_T(i)$. This reports
+all overlaps of the winning sets, even for unaffordable batches.
+It groups rows by their flags, without attaching their names
+to readings. Giving each named row's individual readings
+would disclose the entire table.
+
+\begin{theorem}[Joint reports can miss the opening]\label{thm:flags}
+For every $h\ge3$ the above reports, the labeled counts through
+$h-1$, all fixed profiles and all $D_T(i)$ by name together
+need not determine the optimal count. Separately, they need
+not determine any optimal first test. Even granting perfect
+continuation after the first purchase, the price in~\eqref{eq:shared}
+can exceed $1/144$ at every $h$, with no signed relabeling.
+Each construction changes one test.
+\end{theorem}
+
+There is a stringent condition for such a failure. Some
+$h$-batch must identify exactly $2^{h-2}$ names, all with
+identical fixed-diagnosis vectors. For the single-test change,
+one parity bit from a representative of each such class
+distinguishes every pair with different opening values.
+Appendix~\ref{app:flags} proves both directions. The proof
+also explains a practical statistic for a three-purchase learner.
+Instead of simply counting the winners of each triple, ask
+how many of them would reach each two-answer cell.
+
 \paragraph{What if the agent must learn which instrument it has?}
 Draw several unlabeled specimens before diagnosing a fresh target
 on the same unknown instrument. In the higher-order construction

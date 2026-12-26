@@ -61,6 +61,13 @@ def _stripes(bits):
         # Field 2 times the reference direction.
         angle = bits.index(1)
         return (angle, angle, 0, 0, 2, 2)
+    if count == 2:
+        # Field with two adjacent components of magnitude two. Its
+        # powers are 20 and 4 when the squared period is factored out.
+        for i in range(4):
+            j = (i+1) % 4
+            if bits[i] and bits[j]:
+                return (i, i, j, j, 0, 2)
     if count == 3:
         # Field 4 times the direction opposite the dark setting.
         angle = (bits.index(0) + 2) % 4

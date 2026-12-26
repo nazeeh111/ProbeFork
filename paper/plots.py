@@ -329,9 +329,10 @@ def main():
     from .density_figure import density
     from .confirmation_figure import confirmation
     from .disclosure_figure import disclosure
+    from .acquisition_figure import acquisition
 
     plots = (starts, menus, cases, deadline, transfer, planning, reports,
-             credit, handoff, density, confirmation, disclosure)
+             credit, handoff, density, confirmation, disclosure, acquisition)
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("figures", nargs="*", help="figure names, all if omitted")
     wanted = parser.parse_args().figures

@@ -1,0 +1,23 @@
+{
+  "analysis": "04242d1be894a589ad368d0b99d82f871b070fa12b81a34c0482b4e8d0ac1aa9",
+  "draws": 20000,
+  "endpoints": [
+    0.003125,
+    0.996875
+  ],
+  "evaluation": "4d0232655f69e1cfa1628f70cd8662ce5de792fbf36070a543215f688282c3c4",
+  "independent": 7324,
+  "margin": 0.001953125,
+  "products": {
+    "bootstrap.npz": "04c49dd2cd1d19fda8518e2a431830bd8f8f61ba23e519dcb0dc6cfd5320df2c",
+    "tables/contrasts.csv": "22f4e771e533bbae0e3118800420064c48f9afc781a8c3f82eef98c72be5e183",
+    "tables/effects.csv": "ac3c5065e34633d9fedf200774db23f23fbb095b802003d3d7619d1454b21429",
+    "tables/gains.csv": "a70c64b2cfc4283c67f3360f68fc75a428bbfbe201755715d9911727e9c97a5b",
+    "tables/per_seed.csv": "3111a60238fa32fbddd0c4eb51d26300e0d54c61aabea5a6e9eea84abd051dba",
+    "tables/summary.csv": "645763eab455b32cad15828669819a496c2b4f7e2fc98893fa383f69804139c5",
+    "tables/training.csv": "96485230d2f13a0798c065434fc52687e04c9cc2fa37defda3d70db9ff6fc39f"
+  },
+  "rng": 261413,
+  "shared": 6673,
+  "worlds": 20480
+}

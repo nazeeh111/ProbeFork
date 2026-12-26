@@ -1,0 +1,189 @@
+\subsection{Learning from the locations of fixed diagnoses}
+\label{app:binding}
+
+The experiment in Section~\ref{sec:acquisition} was proposed
+after observing the earlier five- and six-test results.
+Its local protocol, \file{experiments/binding/PROTOCOL.md},
+fixed the comparisons before these fits or their evaluation.
+The challenge populations themselves were known. We trained
+from scratch by sampling from the 1,560 size-16 representatives,
+weighted as in the five-test study. Individual seeds saw
+1,555 to 1,560 distinct representatives. Primary evaluation uses the 150
+representatives of the 1,520,640 named six-test pairs. The four
+other five-test sizes together have weight 195,072. The single
+pair of Figure~\ref{fig:starts} is kept separate. The number
+of tests, population size, matching requirements and distribution
+of table structures change together. A transfer comparison does
+not isolate the effect of any one change.
+
+\paragraph{Computing the inputs.}
+For ordered tests $j,a$ with $j\ne a$ let $n_{bc}$ count
+rows with $T_{ij}=b,T_{ia}=c$. Let
+\[
+ H_{bc}=\sum_{i:T_{ij}=b,\ T_{ia}=c}\ 
+        \sum_{t\notin\{j,a\}}\ind\{\{j,a,t\}\in D_T(i)\}.
+\]
+The two matrices are computed separately on each arm. This
+preprocessing takes $O(Nm^3)$ elementary observations of
+predicted bits by direct enumeration. Use $H_{b+},H_{+c},H_{++}$
+for the margins and total. The total agrees across arms on each
+of the training and testing pairs because the number of winners
+of every triple agrees. Counting the union of winners instead
+would distinguish 1,536 of 1,560 training representatives, or
+$69/70$ of the weight.
+
+Joint uses the four sizes, four entries of $H$, margins and
+total. Marginal substitutes $n_{bc}H_{++}/N$ for $H_{bc}$,
+retaining both true margins. Total also imputes each margin
+using the corresponding sum of the imputed cells. Only the
+opening differs. At the next purchase the realized $j,b$ are
+known, and each possible $a$ has its true two cell summaries
+$n_{bc},H_{bc}$. At the last purchase use the sizes of the
+two hypothetical groups only. Thus all fitted policies may
+use the same kind of information from the second purchase
+onward. No changed index, row name, sibling response, value
+or target action is supplied.
+
+\paragraph{Network.}
+Write $t=m-2$. Encode cell size $n$ by $(n/(n+1),n/(n+4))$.
+Append $H/(1+H),H/(2t)$ at the first two stages, then
+$H_{b+}/(4t),H_{+c}/(4t),H_{++}/(8t)$ at the opening.
+Apply the substitutions before nonlinear transformations.
+Every hidden layer is affine with 12 outputs followed by
+$\operatorname{SiLU}(x)=x/(1+\exp(-x))$. At the opening,
+apply a layer to each cell, sum over $c$, apply a second
+layer, average over $a\ne j$ and apply a third layer with
+a scalar readout. Sum over $b$ for the test score. Each
+later stage has its own single layer and readout applied to
+each possible answer and summed. Readouts omit biases.
+Only tests with two possible readings can be bought.
+No score network uses the maximum of any true action values.
+
+\paragraph{Optimization.}
+For each of 16 seeds, 23101 through 23116, start all five
+conditions from identical parameters and use identical draws.
+At each of 512 updates sample 32 pairs with replacement,
+presenting both arms. Use CPU float64, Adam with step size
+0.005, moment factors $(0.9,0.999)$, stabilizer $10^{-8}$,
+global gradient norm cap one, no weight decay or entropy term.
+The three view conditions differentiate the exact expected
+terminal reward, averaging over the softmax action probabilities
+and all names. This objective sums over trajectories. It has
+no maximization over follow-ups.
+
+Sampled and Partner use Joint inputs and REINFORCE. Each pair
+shares a uniform name. Actions use independent Gumbel perturbations
+on each arm and purchase. Subtract a moving reward mean, initially
+$1/2$, updated by a factor of $0.05$ after each step. Partner
+also subtracts half the other arm's centered return. Under the
+shared row and independent action draws this term has zero expected
+product with the score gradient conditional on the row and pair.
+Both methods draw 524,288 episodes over seeds. They buy 1,571,195
+and 1,571,162 measurements respectively. An integrated condition
+instead sees 524,288 menu presentations with analytic expectations.
+CPU times summed over fits were 86.3, 86.7, 86.7, 74.5 and
+74.1 seconds for Joint, Marginal, Total, Sampled and Partner.
+Computing training features and checking the supports before
+fitting took 0.31 and 0.32 CPU seconds in the two eight-seed
+processes. On six-test evaluation, setup including game
+construction, forced and fixed counts and all three feature
+views took 0.10 CPU seconds. We do not equate analytic
+exposure with independent episodes.
+
+\paragraph{Deployment and comparisons.}
+Use the final parameters. Round each logit to the nearest millionth
+with ties to even. Maximize among informative tests, using a single
+priority permutation throughout a tree and its partner. Average over
+all $m!$ permutations. This integrates tie breaking exactly on these
+quantized outputs. Stop at a singleton or after three purchases.
+All full words are distinct. An exact reader awards one on a
+singleton and zero for a justified unresolved answer.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Fixed successes grouped by different readings.}
+Percentages average over seeds when applicable. Train and Other
+give five-test certification at size 16 and the remaining sizes
+respectively. On six tests, Final is direct certification, First
+uses the same opening with optimal continuation, Switch changes the
+first test across arms and Both opens optimally on both. Tests
+is the mean number bought. The last column refers only to
+Figure~\ref{fig:starts}.}
+\label{tab:binding}
+\setlength{\tabcolsep}{3.4pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+ & \multicolumn{2}{c}{Five tests} & \multicolumn{5}{c}{Six tests} & Seven\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-8}
+Rule & Train & Other & Final & First & Switch & Both & Tests & Fig.~\ref{fig:starts}\\
+\midrule
+\readrows{generated/binding}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Random priority always chooses the earliest informative test in
+the permutation. Fixed chooses a triple maximizing fixed successes,
+then minimizing charges by ordering the tests and skipping constant
+readings. The triple never adapts. Witness total at the opening
+sums $H_{++}$ over second tests. Then it maximizes $H_{b+}$,
+followed by an optimal last test. Entropy balances row counts,
+Last exact replaces its final purchase by an optimum, and Rollout
+evaluates possible openings by simulating Last exact with the same
+tie priority, breaking equal yields by balance. It replans after the
+opening. Shared first chooses the best common test on each pair.
+Both Shared and Exact optimize subsequent choices. We independently
+checked the exact forced counts against optional stopping, which
+can save measurements on unproductive branches.
+
+\paragraph{Results.}
+Table~\ref{tab:binding} compares direct and opening-only transfer.
+Joint exceeded the two restricted policies in every seed. The
+advantage over initialization was 4.44 points. The difference
+from Shared was $-0.46$ points. Even with optimal continuation
+Joint earned only $8.6705\pct$, compared with $8.6656\pct$ directly.
+Thus the first decision accounted for almost the entire deficit
+on the six-test population. Holding the Joint parameters fixed
+and replacing only the opening view by Marginal or Total gave
+$7.41\pct$ and $7.39\pct$. The descriptive Partner minus Sampled
+contrast was $+0.05$ points $[-0.24,0.37]$ at $95\pct$.
+Table~\ref{tab:acquisition-gaps} includes every primary comparison.
+
+\paragraph{How much information did Marginal really lose?}
+A separate exact calculation after fixing the study used a policy
+given one arm's opening view, then full information for all further
+choices. For each observation, average the forced counts over
+the compatible arms and select a maximizing index. We represent
+these classes by canonicalizing each observation over test
+permutations and polarity flips. Average over \emph{all} maps
+taking a view to its canonical form to handle symmetries of that
+view. Giving the replacement index additionally left the bounds
+unchanged. The lookup can use the full evaluation population to
+compute its rules and cannot be credited as transfer.
+
+Under Marginal, five size-26 representatives, of total weight
+46,080, have identical opening observations within each pair.
+They each lose one name across arms. The ceiling drops from the
+Joint value by exactly $46{,}080/(2\cdot26\cdot1{,}520{,}640)=1/1716$
+in probability. On the five-test size holdouts the corresponding
+loss is $7/9144$. Sixteen of the forty affected size-18
+representatives require polarity flips to exhibit the collision.
+The remaining Marginal observations admit openings attaining
+the arm optima. The gap between trained methods can be much larger
+than this loss of information.
+
+A second certificate uses a single additive score on both
+populations and all three views. For each answer to an opening
+take the distribution over subsequent tests of the unordered
+pair of their two input vectors. Assign an integer to each
+of the 8,948 distinct distributions and add the two integers
+for an opening. The file \file{tools/bindingreplay/branch.json}
+provides scores in $[-2,3]$ satisfying all 5,141 required strict
+inequalities with margin at least one. It attains the corresponding
+ceilings with exact continuation. This shows the sufficiency
+of an additive architecture with unrestricted branch computation
+on these finite inputs. It gives no guarantee for width 12.
+The independent reconstruction compared 304,051,200 records
+of policy, arm and priority, including initialization, all
+changes of view and the controls. A separate training implementation
+reproduced all 80 fits from the seeds.\par

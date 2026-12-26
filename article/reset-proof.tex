@@ -1,0 +1,288 @@
+\subsection{Proof of Theorem~\ref{thm:reset}}\label{app:reset}
+
+\paragraph{Time of a change.}
+An atom is an arrangement and specimen with its original
+prior mass. Call it mixed if the two versions of $e$ disagree.
+Conditional on a mixed atom, successive sensor outcomes are
+independent fair bits. Otherwise all agree. No history with
+only one sensor outcome can prove the arrangement. It was
+possible under a frozen setting, so by equality of the complete
+word laws it is possible on the other arrangement too. This
+includes histories with no sensor purchase.
+
+Restrict to mixed atoms and keep their masses \emph{unnormalized}.
+On this population let $V_d$ and $U_d$ be the greatest mass
+that can be classified with certainty by $d$ ordinary binary
+tests in a tree and a fixed list, respectively. Put $D=b-2$.
+Then
+\begin{equation}\label{eq:stopping}
+ A_b=\sum_{d=0}^D 2^{1-b+d}V_d,\qquad
+ F_b=\max_{0\le d\le D} f(b-d)U_d.
+\end{equation}
+To see the upper bound, fix the private random tape of the
+controller and a stream of sensor outcomes in advance on
+mixed atoms. If the first change is at sensor purchase $t$,
+every successful path must spend at least $t$ on the sensor.
+Simulate the tree on this tape, truncating before ordinary
+purchase $b-t+1$. This preserves all successful paths and
+uses at most $b-t$ ordinary tests. Every mixed atom satisfying
+those ordinary answers admits the same sensor tape. Thus a
+proof in the original experiment requires purity of the
+ordinary leaf on the mixed population. The probability of
+first change at $t$ is $2^{1-t}$ for $t\ge2$. Attain the bound
+by buying $e$ until the first change and then using an optimal
+ordinary tree. The same argument without branching gives the
+list formula. If $V_0>0$, all mixed atoms have one label and
+the ratio is one. Otherwise set $V_0=0$ throughout.
+
+\paragraph{A sharp uniform bound.}
+In a binary tree of depth $d\ge1$ pad early stops with
+dummy nodes requiring no purchases. All paths under one
+terminal parent can be covered by a list of $d$ tests.
+The largest such group accounts for at least a $2^{1-d}$
+fraction of the successes. At depth $d\ge2$ the best
+grandparent group accounts for at least a $2^{2-d}$ fraction
+using at most $d+1$ tests. Acquiring more ordinary evidence
+preserves every pure leaf. Consequently
+\[
+ V_d\le 2^{d-1}U_d,\qquad V_d\le 2^{d-2}U_{d+1}\quad(d\ge2).
+\]
+Divide~\eqref{eq:stopping} by $2^{D-1}F_b$ and write $j=D-d$.
+The $j=0$ contribution is at most one. For $1\le j\le D-2$
+the second inequality gives $4^{-j}/[4(1-2^{-j})]$.
+For $D\ge2$ the last term ($j=D-1$) is at most
+$4^{1-D}/[2(1-2^{-D})]$ by the first inequality.
+At $D=1,2,3$ the totals are bounded by $1$, $1+1/6$,
+$1+1/8+1/28$, respectively. At $D\ge4$ they are at most
+$1+1/8+1/36+1/120<7/6$ by summing the middle terms from
+$j=2$ as a geometric upper bound.
+
+\paragraph{Attaining the constant with four purchases.}
+Use ordinary bits $a,p,q,h,t$. Create target pairs differing
+in $X=i$, $i\in\{0,1\}$. Their first four bits are 0100,
+1010 and 0001 with three, three and two copies of the
+respective pairs. Set $t=0$, $Y=X$, $Z=1-X$ on all targets.
+Use eight distractors with $(a,p,q)$ equal to 000, 110,
+001 or 100, $h=0$, $t=0,1$ and $X=a\oplus t$,
+$Y=Z=1-X$. Add four neutral names with the first four bits
+zero, $t=0,1$ and $X=Y=Z=i$, $i=0,1$. Give the neutral names
+their own ordinary indicator. The resolution-preserving
+control is one on the first two target groups, zero on the
+last and the distractors, and $t$ on the neutral names.
+
+After a switch, the first target group requires both $a,p$,
+the second both $a,q$ and the last $h$. For each required
+bit there is a distractor differing only there. These
+requirements also suffice. Two adaptive ordinary tests can
+capture the first two groups by branching on $a$. A fixed
+pair captures at most six target names, and one ordinary
+test captures four. These counts use one favorable arrangement
+per name. Thus $A_4=(12/2+4/4)/56=1/8$ and
+$F_4=\max(6/2,4\cdot3/4)/56=3/56$. Aligning the targets
+makes guessing depend only on whether a switch occurred, as
+proved below. To obtain the 24-name control, omit the neutral
+names and indicator, and exchange $Y,Z$ on the second group.
+Both versions pass the matching checks. We optimized both
+criteria on each using integer likelihoods, first maximizing
+them lexicographically and then maximizing guessing alone.
+All authorized claims of the displayed proof policy were also
+checked on both arrangements, every name and all eight
+three-bit sensor tapes. The three draws suffice for proof. To optimize guessing
+among proof-optimal adaptive policies, after three identical
+readings spend the remaining purchase on $e$ for the 28-name
+instrument or on $a$ for the 24-name instrument.
+
+\paragraph{Exact optimization for every budget.}
+Let $n_d=2^{d-1}$ for $1\le d\le D$. The minimum number of
+nodes needed to include $r>0$ terminal parents and their
+ancestors in a full depth-$d$ binary tree is
+\[
+ c_d(r)=\sum_{\ell=0}^{d-1}\lceil r/2^\ell\rceil
+        =d+E(r),\qquad E(r)=2(r-1)-\operatorname{popcount}(r-1).
+\]
+Each level requires at least the stated summand. The leftmost
+$r$ parents attain all bounds simultaneously. The last identity
+follows by summing the binary expansion of $r-1$.
+Set $c_d(0)=0$. A packing is a vector of integers
+$0\le r_d\le n_d$ with $c=\sum_d c_d(r_d)\le D$. Define
+\[
+ h_i(r)=1-\prod_{d=i}^D(1-r_d/n_d).
+\]
+The following linear program has value $R_b$.
+\begin{align}
+ \text{maximize}\quad &\sum_{d=1}^D 2^{1-b+d} x_d
+ \label{eq:packing}\\
+ \text{subject to}\quad & 0=x_0\le x_1\le\cdots\le x_D,\nonumber\\
+ & f(b-c)\sum_{i=1}^D(x_i-x_{i-1})h_i(r)\le1
+                    \quad\text{for every packing }r.\nonumber
+\end{align}
+
+For the upper bound put $x_d=V_d/F_b$.
+For each $d$ choose a maximizing tree with success set $S_d$.
+Sample a uniform tree automorphism independently at each
+depth and take the paths to the images of the leftmost $r_d$
+parents. Include their ordinary tests in one fixed list.
+This costs at most $c$, leaving room for $b-c$ sensor purchases.
+Each atom in $S_d$ has probability $r_d/n_d$ of being covered
+by those paths. For the \emph{expected} mass of their union we
+may equivalently activate each whole $S_d$ independently with
+probability $r_d/n_d$. This equality uses linearity over atoms
+and independence across trees, without independence within a
+tree. The mass of any such union is at least the maximum mass
+of an active set. Since $V_d$ is nondecreasing, the expected
+maximum is $\sum_i(V_i-V_{i-1})h_i(r)$. Multiplying by
+$f(b-c)$ cannot exceed the best fixed value. This proves
+feasibility, including when the maximizing trees have very
+different success sets.
+
+\paragraph{A polynomial-size formulation.}
+Expressing a dynamic program by linear inequalities is
+classical \citep{martin1990polyhedral}. Here the key is
+that, at any fixed cost, only one coverage value must pass
+from each depth to the next.
+For a chosen pack write $p_i=r_i/n_i$. Telescoping its
+constraint gives
+\begin{equation}\label{eq:telescoped}
+  f(b-c)\sum_{i=1}^D p_i x_i \prod_{k>i}(1-p_k)\le1 .
+\end{equation}
+Introduce $y_{i,C}$ for the largest unscaled sum using depths
+through $i$ and ordinary cost at most $C$, $0\le C\le D$.
+Set $y_{0,C}=0$. Require, for each $i\ge1$ and
+$0\le r\le n_i$ with $c_i(r)\le C$,
+\[
+ y_{i,C}\ \ge\ (r/n_i)x_i+(1-r/n_i)y_{i-1,C-c_i(r)},
+ \qquad f(b-C)y_{D,C}\le1 .
+\]
+The smallest values satisfying the recursion are exactly the
+desired maxima by induction, since $1-r/n_i\ge0$. A cheaper
+packing can always use more sensor draws, so the final
+inequalities at all capacities are equivalent to the original
+ones. With $r\le D$ when affordable, the formulation uses
+$O(D^2)$ variables and $O(D^3)$ inequalities with rational
+coefficients of $O(D)$ bits.
+
+The implementation uses the recursion at exact costs to find
+violated constraints, then pivots with rational arithmetic.
+We claim no polynomial pivot bound for that procedure.
+A separate verifier prices every cost and checks the dual
+multipliers against the original packing inequalities.
+
+\paragraph{A matching population.}
+Take a rational optimizer, which exists since the rational
+polytope is bounded by the single-parent constraints.
+For each depth $d$ use a full binary tree with a distinct
+ordinary test at every internal node. No test is shared
+between trees. A path encoding selects one terminal parent,
+records its $d-1$ branch directions at the corresponding
+ancestors, sets that parent's bit to one and all other
+bits to zero. For each $i$ create targets in proportion to
+$x_i-x_{i-1}$. Each has an independently uniform path
+encoding in every tree $d\ge i$, with all earlier trees
+zero. Use the entire Cartesian product and clear denominators
+by copying names.
+
+For each target add distractors obtained by flipping exactly
+one required path bit in \emph{each} of its active trees, in
+all combinations. In every tree a distractor satisfies no
+complete path. Either its only terminal one has disappeared,
+or its ancestor directions rule out that parent. Make targets
+mixed on B only and distractors mixed on both sides. After
+a switch a target can be proved precisely when some complete
+path has been purchased. Indeed, otherwise some required bit
+is missing in each active tree. The distractor obtained by
+flipping one such bit in each agrees on the whole purchased
+record. A distractor itself can never be proved.
+
+Let $\lambda$ be the common scaling from increments of $x$
+to prior mass of mixed targets. At depth $d$ following that
+tree classifies mass at least $\lambda x_d$. A fixed list
+completing $r_d$ paths in each tree costs at least $c$ for
+its ordinary part. Independent uniform path choices mean
+that the fraction covered for type $i$ is exactly $h_i(r)$.
+The constraints therefore bound its proof probability by
+$\lambda$. The resulting adaptive-to-fixed ratio is at least
+the program value, which the upper bound already showed was
+maximal.
+
+To realize the required setting comparisons, repeat each
+ordinary target pattern as a pair with $X=Y=i$, $Z=1-i$,
+$i=0,1$. Append two independent ordinary bits $u,v$ in all
+four combinations to every pattern. For distractors set
+$X=u\oplus v$ and $Y=Z=1-X$. Include neutral pairs with
+all path bits zero and $X=Y=Z=i$, distinguished by a separate
+neutral indicator. Use $u\oplus v$ as the control. Each
+target has all the required distractors with the very same
+auxiliary bits. Each installed version splits exactly the
+same pairs. The neutral and distractor patterns rule out
+duplicate or complementary versions. For each ordinary
+test and each refined class size, target and neutral pairs
+balance both outcomes, and on distractors parity balances
+them even after fixing one auxiliary bit. This proves the
+joint and stratified matching conditions. The control is
+constant within ordinary classes. Discard trees with no active target. Within an active tree
+a distractor can flip any given path bit while preserving all
+other bits of that tree. Across trees the complete product
+of path choices on the earliest positive type separates the
+columns. At depth one the single terminal bit is constant on
+those targets but zero on their distractors. The neutral
+indicator and the two independent bits are likewise distinct. The circuit compiler uses a buffer per name. Drive each
+buffer with the corresponding row entry for the selected test
+and feed all outputs to a parity gate with the column parity
+as an extra input. Forcing buffer $i$ to zero produces exactly
+entry $i$. Different copies have different fault sites. The
+grating compiler uses additional unoffered tag coordinates
+when distinct physical masks must realize repeated words.
+
+For this population the signs of the differences of
+likelihoods agree across all targets. On every constant
+sensor string A has at least as much mass as B, while on
+every nonconstant one B has at least as much mass as A.
+Other names add equal mass. Even if all ordinary observations
+were given for free together with $b$ sensor outcomes, total
+variation would be just $s f(b)$, where $s$ is the fraction
+of target names. A fixed list of $b$ sensor readings attains
+this distance. The adaptive proof rule detects exactly the
+same event, a change before the deadline. Thus the same
+extremal ratio is possible with no adaptivity advantage for
+guessing and no conflict between adaptive objectives.
+
+\paragraph{The limiting constant.}
+For $j\ge0$ define
+\[
+ m_j=\max_{\substack{r\ge1\\ E(r)\le j}}
+                  r f(j+2-E(r)),\qquad
+ \gamma=\sum_{j\ge0}\frac{2^{-1-2j}}{m_j}.
+\]
+Since $E(r)\ge r-1$, at most $j+1$ choices need be
+checked. Consider $d>D/2$ and $j=D-d$. Then
+$j+1\le d\le n_d$. The constraint packing just depth $d$
+gives $x_d\le n_d/m_j$. All these bounds can be attained
+together. Set earlier $x_d$ to zero and take equality for
+$d>D/2$. This sequence is increasing on its positive part
+because $n_d$ increases and $m_{D-d}$ cannot increase.
+No affordable packing uses two depths above $D/2$.
+Adding lower levels to such a packing only reduces the
+sensor budget and leaves $h_i$ unchanged for positive
+increments. This proves feasibility.
+
+After division by $2^{D-1}$ these terms give the first
+$\lceil D/2\rceil$ terms of the series. Each remaining
+term of either the normalized program or the series is
+bounded by $4^{-j}$ using just one parent. Thus the absolute
+difference is at most $4^{1-\lceil D/2\rceil}/3$.
+Summing 32 terms with rational arithmetic and bounding the
+tail gives
+\[
+ 1.151373961280993<\gamma<1.151373961280994.
+\]
+The release includes primal and dual rational certificates
+for every budget from three through twenty and for budgets
+24, 32, 48, 64, 96 and 128. Exhaustive packing enumeration
+also verifies the first ten values. For example,
+at budgets three to six the optimal ratios are
+$1$, $7/3$, $65/14$ and $277/30$.
+At budget seven, the single-depth bounds alone would allow
+$x_1=32/31$ and $x_3=8/3$. Packing one parent of each
+depth violates the joint constraint by giving $67/62>1$
+on its left. The need for combined constraints is therefore
+visible at a small budget.

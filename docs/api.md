@@ -142,6 +142,40 @@ assert actor.choose(table.full, 4) in table.splitters(table.full)
 
 Use `--policy hybrid` or `--policy hybrid-two` with `probefork play`. The corresponding controls `entropy-last` and `entropy-two` use entropy for interior purchases as well. The portable scorer uses seed 101 and Python floating-point arithmetic. Use the [experiment code](../experiments/handoff/PROTOCOL.md) to reproduce all twelve seeds and the float32 tie behavior.
 
+## Unknown settings and a public diagnosis
+
+Use `UnknownEpisode` when one hidden setting and one hidden specimen are fixed for the trial. Supply aligned panels or response tables in setting order. `observation.worlds()` gives all compatible (setting, row) pairs, while `observation.specimens()` gives distinct names across settings. `observation.prove()` builds the complete **world** report. The verifier checks that report before computing reward.
+
+| Target | A valid report earns one when |
+| --- | --- |
+| `"specimen"` | All surviving worlds name one specimen |
+| `"assisted"` | There is exactly one surviving name in the privately known true setting |
+| `"joint"` | All surviving worlds have the same full vector of readings |
+
+The assisted reward does not reveal the setting during measurement. A correct public name can coexist with unresolved worlds. For the semantics, examples and independent checks see [the three reader rules](unknown.md) and [matched placements](placement.md).
+
+~~~python
+from probefork import DepthChallenge, UnknownEpisode, UnknownOracle, Utility
+
+task = DepthChallenge(order=3)
+tables = task.tables("B")
+exact = UnknownOracle(tables, target="specimen")
+assert tuple(q.solved for q in exact.q(task.budget)) == task.openings("B")
+
+referee = UnknownEpisode(tables, setting=1, row=0, budget=task.budget,
+                         target="specimen")
+view = referee.observe()
+policy = Utility.shipped().sign.planner(view)
+while (j := policy.choose(view.remaining, view.live)) is not None:
+    view = referee.measure(j)
+evidence = view.prove()
+print(view.history, view.specimens(), evidence, referee.submit(evidence))
+~~~
+
+`DepthChallenge(order=k).prices()` computes total optimal public identifications across A and B without enumerating an exponential library. At order three, the two arrangements together offer 48 successes among 176 worlds. Sharing the opening reduces that to 32. `tables` builds explicit models for small instances, and `episode("B", 1, 0, device="grating")` runs the same case through physical diffraction. The other executable device is `"circuit"`. See [size limits and exact prices](../tools/depthcheck/README.md).
+
+`Utility.shipped().planner(view)` runs the **smooth** lookahead used by the first prespecified Plan seed. The verified planner above uses its thresholded rule after checking the setting cap. This certificate applies to any aligned model with up to two possible settings. A third setting can break it. `Utility.shipped().sign.counterexample(3)` returns a failing (worlds, repeated names) cell. `CanonicalPlanner(view, verified=True)` first removes a common factor from the multiplicities of identical setting tables. It preserves their relative frequencies and still consumes the original survivor masks. These policies receive neither the episode object nor the hidden setting. [Try the label stress test](../experiments/refinement/README.md)
+
 ## Gymnasium
 
 Import `probefork.gym` before `gymnasium.make`. For the four table-based tasks below, options include `domain`, `mode`, `n`, `m`, `budget`, `arm`, `pool`, `render_mode="ansi"` and `one_error=True`. The default `arm="random"` samples uniformly from left, right and control. Use `"base"` for the original menu, `"ordinary"` for an unconditioned one, or `"left"`, `"right"` or `"control"`. If a nonempty `pool` of panels is supplied, the environment draws from it uniformly instead of generating. All panels must have the same shapes. Let `w=m` on the base and `w=m+1` otherwise.
@@ -165,6 +199,44 @@ python -m examples.maskable_ppo --output work/ppo
 ```
 
 Treat the saved SB3 archive as executable. Load only your own trusted checkpoints. The research weights in [results/weights](../results/weights) use safetensors.
+
+### Public and assisted evidence with a hidden setting
+
+Two further registrations use the same interface. Use `track="select"` to buy measurements with an exact report writer, or `track="submit"` to submit all evidence yourself. [A complete submission loop](../README.md#build-an-agent) uses only public observations.
+
+- `ProbeFork-Unknown-v0` defaults to the six-setting label construction with `target="joint"`. Choose one of the three targets above. With `problem="labels"` set `budget` from 3 to 7 and `bits` from 0 to 3 to reveal more of the calibration. With `problem="generated"` supply `domain="circuit"` or `"optics"` and a generator `mode`. Each reset draws a new pair with `n` names and `m+1` tests. One bit reveals the setting and zero bits leave it hidden.
+- `ProbeFork-Placement-v0` uses the public specimen target with 16 names, two settings, seven tests and three purchases. The default is one training circuit. Pass `pool=[pair, ...]` with validated `Placement` objects to sample more than one, and optionally `arrangement="A"` or `"B"`. Otherwise each reset draws a uniform arrangement. Only its possible settings appear. The matched partner and the sampled indices stay private.
+
+For `s` settings, `n` names and `w` tests, `predictions` has shape `(s,n,w)`. The `possible` array marks publicly allowed settings at reset. Combine that information with `readings`, `remaining` and `target` using `probefork.unknown_gym.observation(data)`. The helper reconstructs the partial assignment in test-index order. Record your action sequence separately if a policy uses time order.
+
+On the selection track actions `0..w-1` buy measurements. Action `w` requests the final report. Budget exhaustion triggers it automatically. On submission the action space is `MultiDiscrete([w+3] + [2]*(s*n) + [w+1])`. The last purchase leaves a separate submission step. The three verdict indices and separator convention follow the table above. Membership bits use the complete setting-major order, with all out-of-group bits zero. `probefork.unknown_gym.action(data, test)` encodes a purchase and `action(data)` builds an exact report. The concatenated mask rules out unavailable purchases, leaving all verdict and evidence choices open.
+
+### Retest one specimen
+
+`ProbeFork-Retest-v0` hides arrangement A or B. One specimen stays in place. Independent resets redraw the setting at each purchase of sensor `e`. Use `redraw=False` to keep the first setting, or `redraw=None` to sample the public capability at reset. The same seed in the paired versions reuses the specimen, arrangement and underlying setting tape. Keep that seed private in evaluation.
+
+~~~python
+import gymnasium as gym
+import probefork.gym
+from probefork.retest_gym import observation
+
+env = gym.make("ProbeFork-Retest-v0", design="flags", order=3, budget=6)
+data, _ = env.reset(seed=8)
+while True:
+    public = observation(data)
+    j = public.choose()
+    data, reward, done, truncated, info = env.step(public.e + 1 if j is None else j)
+    if done or truncated:
+        print(observation(data).prove(), reward, info)
+        break
+env.close()
+~~~
+
+The observation includes ordered `history` pairs (padded with −1), the public `redraw` bit, the `design` index (0 for `depth`, 1 for `flags`), `order` and a mask of available measurements. Index `e` is the last test. It alone can be repeated. Ordinary tests are available once. `track="select"` has a stop action `e+1` and calls the exact reader on stop or budget exhaustion. On `track="verdict"` a separate final action is required. Send `e+1` through `e+5` for A, B, equivalent laws, unresolved, or no proof possible despite different laws, in that order. The mask never suggests a verdict. The reader fills in the likelihood counts. An unsupported claim ends the trial at −1. Both kinds of verified impossibility and a justified A or B earn +1. An honest unresolved record earns zero. Report `info["identified"]` separately from episode reward.
+
+To submit a complete report, use `RetestEpisode` directly. Supply order, budget, private arrangement, specimen index and a tuple of fair bits with length equal to the budget. The referee consumes one bit per sensor purchase, or the first bit only in frozen mode. It never consumes a bit on an ordinary purchase. A `RetestReport` contains a verdict, two compatible counts and their unreduced denominator. The checker recomputes the counts and the scope of the verdict. `RetestView.optima()` returns the **initial** adaptive optimum and nondominated fixed designs with test lists. `choose()` implements a policy attaining both initial objectives. It does not solve arbitrary off-policy suffixes. Use `permits(j)` on very wide symbolic instances. The explicit Gymnasium mask and physical compilations have finite size limits.
+
+[Read the design, rewards and formulas](retest.md) · [Check the exact frontier](../tools/resetcheck/README.md) · [Inspect the largest possible gain](../tools/resetlp/README.md)
 
 ### Independent devices with a shared deadline
 
@@ -222,6 +294,26 @@ A report has one of the following forms. The row numbers here illustrate the syn
 ```
 
 The referee sends a final `result` object with `valid`, `reward`, `spent` and `unjustified` and ends the stream. Duplicate JSON fields, invalid actions, EOF before a decision or lines longer than one million characters end the attempt as invalid. Launch one fresh process per episode. See [examples/pipe_agent.py](../examples/pipe_agent.py) for a working subprocess agent.
+
+### Hidden instrument settings
+
+An external agent can also work with the two upgrades in a matched family. Try the example agent on the measured airfoil data.
+
+```sh
+python examples/pipe_agent.py examples/recorded/airfoil-uncertain.json --unknown specimen --budget 4
+```
+
+To connect your own agent, start `python -m probefork interact examples/recorded/airfoil-uncertain.json --unknown specimen --budget 4` in a subprocess. The referee samples the setting and specimen independently and uniformly. Omit `--arm` and `--one-error`. Every message uses `"protocol":"probefork/2"`. Each observation includes all the fields above, plus `settings` (ordered possible settings), `names` (number of specimens per setting) and `target`. Readings are noiseless. Prediction row `i` represents setting `settings[i // names]` and specimen `i % names`.
+
+Submit the complete ordered list of **world indices** using the same report formats. For example, with 16 names, survivors 1 and 17 name the same specimen. If their full words agree, submit `{"report":{"verdict":"ambiguous","candidates":[1,17]}}`. If a test separates them, report `unresolved` with that separator. Either correct report proves specimen 1. Omitting world 17 earns −1.
+
+| Target | Condition for +1 after a valid report |
+| --- | --- |
+| `specimen` | All surviving worlds name one specimen. |
+| `joint` | All survivors agree on every test, including unmeasured tests. |
+| `assisted` | Exactly one specimen survives in the actual setting. This scoring rule gives the reader private information at grading time. |
+
+A valid report that misses its target receives zero. The referee sends no intermediate score. Use `unknown` for a deterministic replay and full oracle totals. A supplied pair accepts any nonnegative budget. The built-in six-setting device supports budgets from three through seven.
 
 ## Bring a new mechanism
 

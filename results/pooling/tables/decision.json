@@ -1,0 +1,16 @@
+{
+  "covered": 0.9916666666666667,
+  "crossed_seed": 240144,
+  "decisions": {
+    "max-mean": true,
+    "max-shared": false,
+    "next-eligible": true,
+    "next-mean": false,
+    "next-opposite": true,
+    "next-shared": false
+  },
+  "population": "paired",
+  "protocol": "4a1e79549099a7d2ad83119491a127f89e8447c53011e3abd48c14df5efc1d09",
+  "resamples": 60000,
+  "rng": 240143
+}

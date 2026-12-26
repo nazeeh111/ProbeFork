@@ -1,0 +1,241 @@
+\section{What did the training instruments teach?}\label{sec:training}
+
+A high success rate on optics does not identify which properties
+of the circuits a policy needed. The search code already knows
+how to simulate a test and how to follow a branch. We first ask
+a stronger question than whether a learner can extrapolate from
+rewards. Suppose we could see the \emph{exact terminal utility}
+on every possible instrument in a training population. Would
+this tell us which measurements its planner will choose?
+
+\subsection{An unobserved direction in the score}
+
+Keep the two setting labels but give them identical predictions.
+Then every nonempty cell has $s=2n$ and $2r/s=1$.
+In~\eqref{eq:utility} the parameters $b,c$ enter only through
+their sum. This is true on every possible simulated branch.
+Rank conditions for identifying rewards and transferring them
+are familiar in inverse reinforcement learning
+\citep{rolland2022multiple,schlaginhaufen2023constrained}.
+Here even observing the scores themselves, together with a
+guarantee on their signs in deployment, leaves a consequential
+ambiguity.
+
+\begin{theorem}[Identical training scores]\label{thm:unseen}
+Normalize a per-world score to lie in $(-1,1)$. Assume it is
+at least $\delta>0$ on each public success and at most
+$-\delta$ on each failure. If $P^*$ is the best public
+identification probability and $P$ is that of any tree
+maximizing expected score, then
+\[
+       P^*-P < (1-\delta)/(1+\delta).
+\]
+The factor one cannot be reduced uniformly in $\delta$, even
+for two-setting instruments satisfying the matching conditions
+of Section~\ref{sec:game}.
+
+Specifically, divide the per-world score in~\eqref{eq:utility} by three.
+The two triples $(3,1,-2)$ and $(3,7/4,-11/4)$ agree on all
+cells of all identical-setting libraries. Both have margin
+$\tanh(1)$ on \emph{every} two-setting library. For each
+$h\ge4$, set $p=2^{h-1}$. There is an instrument with $h+2$
+tests and $4p+4$ names where, with $h$ purchases, every
+maximizer of the first score wins $p-4$ of $8p+8$ trials,
+the public optimum. Every maximizer of the second wins zero.
+\end{theorem}
+
+\begin{proof}[Bound and idea of the construction]
+The public optimum has expected score at least
+$(1+\delta)P^*-1$. The score optimizer earns at most
+$(1+\delta)P-\delta$. Equality in both estimates would
+require $P^*=1$ and $P=0$, contradicting optimality.
+
+In the example a seldom-seen reading can identify one
+world per eligible address. Buying that test makes the other
+branch expensive in smooth utility. The two scores value this
+same success differently. Appendix~\ref{app:unseen} gives
+the construction, proves the claim for all ties and varies
+the coefficients with $h$ to approach the bound.
+\end{proof}
+
+For the fixed pair the loss approaches one eighth of the
+population against an upper bound of $e^{-2}\simeq0.1353$. A public planner using the exact
+binary criterion can resolve the difference directly. It is
+the extrapolation of a smooth \emph{preference} that the
+training scores leave undetermined.
+
+\subsection{Circuits, scrambled responses and random tables}
+
+To examine the role of the training population, we repeated
+Plan and Sample using four different inputs. The models know
+the dimensions and have the same measurement simulator in the
+form of response predictions. This keeps a strong prior even
+if we remove all gates. Learning a measurement strategy on
+synthetic functions has precedents
+\citep{li2026amortized,kobayashi2025}.
+
+We drew 1,024 more circuit systems. \emph{Circuit} uses their
+two prediction arrays. \emph{Shuffle} independently permutes
+the names for each test, using the same permutation in both
+settings. It preserves the cross-setting counts for each
+single test. \emph{IID} draws fresh independent fair bits for
+the first table, copies the table and replaces a random column
+in the copy by a new fair column conditioned on differing.
+\emph{Fixed} supplies the first circuit table twice. It changes
+the possible histories and rewards and creates the unobserved
+direction above. Within an optimizer and seed all four inputs
+use the same initialization, system indices, name indices and
+random numbers for sampling actions when applicable.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+& &\multicolumn{2}{c}{Identified (\%)}& &\multicolumn{2}{c}{Minus Circuit, one copy (pp)}\\
+\cmidrule(lr){3-4}\cmidrule(l){6-7}
+Fit & Input & One & Two & Signs & Difference & $99.375\pct$ interval\\
+\midrule
+\readrows{generated/training-inputs}
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Training input intervention.} We evaluated all
+192 fits on 320 new positive-aperture pairs selected for opening
+conflicts. One and Two refer to copies of each label. Signs
+counts the heads out of 24 passing the two-setting sign test.
+The deployment keeps the same exact evidence interpreter.
+The two interaction estimates complete this family of eight
+comparisons in the text.}
+\label{tab:traininginputs}
+\end{table}
+
+\paragraph{How little physical structure sufficed.}
+The public optimum is 7,324 of 20,480 worlds ($35.762\pct$).
+The best shared opening allows 6,673 ($32.583\pct$). Plan
+trained on Circuit falls just 122 short of the optimum over
+491,520 seed--world trials. Training on IID costs a further
+54, with 436 individual gains and 490 losses. For Sample,
+IID gains 2,079 and loses 2,101. All four one-copy intervals
+for Shuffle and IID lie within the specified tolerance of
+$\pm 1/512$ in probability, one proof per eight full pairs
+on average (Table~\ref{tab:traininginputs}). We did not need
+physically correct training rows for this level of aggregate
+performance. The common representation, three-step search,
+explicit name correspondence and known forward models remain.
+
+\paragraph{Where the agreement breaks.}
+For Plan, the IID-minus-Circuit difference changes by $-1.8974$
+points when each label is copied twice
+$[-2.7241,-1.1125]$. It changes in this direction on all
+24 seeds. For Sample the change is $+0.3982$ points
+$[-2.5280,3.2889]$. Both comparisons reuse the identical
+underlying trials. We did not test the difference between
+optimizers. The intervals in this study resample optimization
+seeds and entire instruments independently in 20,000 common
+draws. The two-sided percentile level adjusts for eight
+comparisons. It does not measure variability from regenerating
+the training pools.
+
+Fixed trails Circuit on every seed under both algorithms.
+The initial policy scores $12.849\pct$ on the original
+representation. None of the 48 Fixed heads passes the sign
+certificate. Even two hand rules that agree on every Fixed
+history, $(3,1,-2)$ and $(3,0,-1)$, give $35.752\pct$ and
+$23.262\pct$ respectively. A large deficit for an unconstrained
+learner cannot by itself establish that physical variability
+in training is indispensable.
+
+\subsection{Changing the extrapolation without changing any training score}
+\label{sec:extended}
+
+Could the Fixed learner have learned something useful after all?
+Write $\rho=b+c$. On Fixed the argument before the gain of four
+is $a/(2n)+\rho$. It cannot distinguish coefficients with the
+same $\rho$. We chose one way to remove this ambiguity after
+seeing the preceding aggregate results. We fixed the change and
+analysis before generating a further 320 optical pairs. We kept
+all fitted models and made no optimizer updates.
+
+\begin{corollary}[Extension to all multiplicities]\label{cor:extend}
+Suppose the sign of the Fixed score is correct for one and two
+surviving names. Among scores of the form~\eqref{eq:utility}
+agreeing with it on every Fixed cell, exactly one classifies
+every nonempty cell correctly for arbitrarily many settings.
+Its coefficients are $(a,-\rho,2\rho)$.
+\end{corollary}
+
+\begin{proof}
+Equality of scores at $n=1,2$ fixes $a$ and $\rho$ by
+injectivity of the hyperbolic tangent. By
+Proposition~\ref{prop:sign}, the contribution of each name to
+the numerator must stay in $(-a,-a/2]$ no matter how many
+times it appears. Its slope $2b+c$ must vanish. Together
+with $b+c=\rho$ this gives the stated coefficients. Conversely
+the new numerator is $a+2\rho n$. Correct signs on the two
+Fixed cells give $a+2\rho>0$ and $a+4\rho\le0$, implying
+$\rho<0$ and the desired verdict at every $n$.
+\end{proof}
+
+For the two-setting task alone this extension is a choice.
+The analyst imposes the extra requirement. It preserves the
+threshold established by the learner and changes the score on
+new histories. We call the result \emph{Extended} and apply
+the same rule to each untrained initialization as
+\emph{Extended start}. All 48 Fixed fits have the required
+training signs. After the change all pass the all-settings test,
+including with the deployed binary64 coefficients. No Extended
+start passes even the two-setting test.
+
+\begin{table}[ht]
+\centering\small
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{Comparison policy}&
+\multicolumn{2}{c}{Extended minus comparison (pp)}&
+\multicolumn{2}{c}{Trial changes}\\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+Fit & Input & Rate (\%) & Difference & $99.167\pct$ interval & Gained & Lost\\
+\midrule
+\readrows{generated/extension}
+\bottomrule
+\end{tabular*}
+\caption{\textbf{Same training scores, different experiments.}
+Extended identifies $35.566\pct$ for Plan and $35.455\pct$ for
+Sample. Counts compare the same 491,520 seed--world trials in
+each row. Intervals use 20,000 paired resamples of seeds and
+whole instruments with an adjustment for the six comparisons.
+All arms use the same search and exact public reader.}
+\label{tab:extension}
+\end{table}
+
+Both optimizers recover over 21 percentage points
+(Table~\ref{tab:extension}). Both intervals against Circuit
+contain zero and fit inside the prespecified descriptive band
+of $\pm 1/512$ in probability. This agreement in means hides
+thousands of individual changes. All 24 Extended Plan heads
+choose identical trees on these instruments. Plan trails
+Circuit on each seed, yet the totals across seeds tie on 309
+of the 320 instruments. The hand score attains the public
+optimum of 7,295 in 20,480. Extended Plan gets 7,284. Its
+sign guarantee alone does not imply optimal smooth search.
+
+\paragraph{Why did Fixed fail?}
+The following diagnostic came after evaluation. With two
+settings write $r$ for the number of names seen twice and
+$v$ for those seen once. For $\rho<0$ a positive score means
+\[
+     r+\lambda v<\theta,\qquad
+     \lambda=\frac{c}{2\rho}=\frac14-\frac{b-c}{4\rho},
+     \qquad\theta=-\frac{a}{2\rho}.
+\]
+Fixed always has $v=0$. Its two gradients for $b,c$ coincide,
+so Adam from equal moments preserves the initial difference
+$b-c$ in exact arithmetic. Across the 48 fits, $\theta$ ranges
+from 1.001 to 1.181 and $\lambda$ from 0.220 to 0.286.
+Every head thus scores two or three distinct names observed
+once each as a success. The public reader rejects these errors.
+Extended sets $\lambda=1$. For Plan the fraction of openings
+buying the uncertain sensor changes from $63.78\pct$ to
+$0.31\pct$. The score on the observed training cells gives
+no warning of this behavioral difference.

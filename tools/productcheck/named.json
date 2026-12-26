@@ -1,0 +1,81 @@
+{
+  "control": {
+    "compared": 2400,
+    "differing": 1792
+  },
+  "examples": [
+    {
+      "affordable_full": 220,
+      "all_batches": 4096,
+      "blocks": 3,
+      "contexts": 3,
+      "h": 3,
+      "local_bits": 9,
+      "names": 1072,
+      "options": 3,
+      "r": 0,
+      "scores": [
+        1,
+        2
+      ],
+      "tags": 6,
+      "width": 12
+    },
+    {
+      "affordable_full": 286,
+      "all_batches": 8192,
+      "blocks": 3,
+      "contexts": 8,
+      "h": 3,
+      "local_bits": 6,
+      "names": 1152,
+      "options": 2,
+      "r": 1,
+      "scores": [
+        2,
+        4
+      ],
+      "tags": 5,
+      "width": 13
+    },
+    {
+      "affordable_full": 715,
+      "all_batches": 8192,
+      "blocks": 3,
+      "contexts": 3,
+      "h": 4,
+      "local_bits": 12,
+      "names": 2944,
+      "options": 4,
+      "r": 0,
+      "scores": [
+        1,
+        2
+      ],
+      "tags": 6,
+      "width": 13
+    },
+    {
+      "affordable_full": 1365,
+      "all_batches": 32768,
+      "blocks": 3,
+      "contexts": 8,
+      "h": 4,
+      "local_bits": 9,
+      "names": 8576,
+      "options": 3,
+      "r": 1,
+      "scores": [
+        2,
+        4
+      ],
+      "tags": 6,
+      "width": 15
+    }
+  ],
+  "extras": [
+    64,
+    512,
+    4096
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "draws": 50000,
+  "level": 0.9875,
+  "population": "named",
+  "positive": {
+    "initial": true,
+    "marginal": true,
+    "shared": false,
+    "total": true
+  },
+  "protocol": "6dbd636f1e6ffa1382eedfb269940a5e051174aab33dca5d9e598d4916ed2eb6",
+  "rng": 240327
+}

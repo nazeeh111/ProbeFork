@@ -1,0 +1,142 @@
+{
+  "canonical_training": [
+    "224038a16baa384f90d96fb65ca4d22c29785141df68de698ae09e62574c93b9",
+    "05ac0c343595eeb390adfefc15fba900d6f6b55b2e448136de0a938a8ae50a72"
+  ],
+  "counts": {
+    "draws_arrays": 216,
+    "fit_arrays": 600,
+    "fits": 288,
+    "gradient_entries": 13104,
+    "integrated_fits": 216,
+    "integrated_returns": 2654208,
+    "presentations": 3538944,
+    "purchases": 5299339,
+    "sampled_episodes": 1769472,
+    "sampled_fits": 72,
+    "steps": 110592,
+    "training_arrays": 1656,
+    "weights": 6552
+  },
+  "observation": {
+    "clock": "UTC. The pairs give first and last filesystem modification times per archive group in each original run folder. They are local observations, not start times or externally attested timestamps.",
+    "comparison_sha256": "0fc53383ca03b79d1727aee7fd61e0e6933a72b51e8e21ab42672f16b4d6578a",
+    "independent": {
+      "draws": [
+        [
+          "26001.npz",
+          "2026-12-26T05:42:07.800676+00:00"
+        ],
+        [
+          "26016.npz",
+          "2026-12-26T06:38:10.418445+00:00"
+        ]
+      ],
+      "fit": [
+        [
+          "plan-26001.npz",
+          "2026-12-26T05:42:31.552651+00:00"
+        ],
+        [
+          "apart_rl-26016.npz",
+          "2026-12-26T06:50:52.365762+00:00"
+        ]
+      ],
+      "training": [
+        [
+          "plan-26001.npz",
+          "2026-12-26T05:42:31.553467+00:00"
+        ],
+        [
+          "apart_rl-26016.npz",
+          "2026-12-26T06:50:52.366975+00:00"
+        ]
+      ]
+    },
+    "original": {
+      "draws": [
+        [
+          "26001.npz",
+          "2026-12-26T05:36:44.293622+00:00"
+        ],
+        [
+          "26008.npz",
+          "2026-12-26T06:34:53.214891+00:00"
+        ]
+      ],
+      "fit": [
+        [
+          "plan-26001.npz",
+          "2026-12-26T05:37:27.459782+00:00"
+        ],
+        [
+          "apart_rl-26024.npz",
+          "2026-12-26T06:48:54.330157+00:00"
+        ]
+      ],
+      "reports": [
+        [
+          "plan-26001.json",
+          "2026-12-26T05:37:27.468754+00:00"
+        ],
+        [
+          "apart_rl-26024.json",
+          "2026-12-26T06:48:55.072595+00:00"
+        ]
+      ],
+      "training": [
+        [
+          "plan-26001.npz",
+          "2026-12-26T05:37:27.466024+00:00"
+        ],
+        [
+          "apart_rl-26024.npz",
+          "2026-12-26T06:48:55.063888+00:00"
+        ]
+      ]
+    },
+    "original_pretransfer_check": "2026-12-26T06:49:50.826581+00:00",
+    "release_archive_sha256": {
+      "draws": "45c36135d2f929c3463ef13df8c7dd237182c12c598d4cbffb04b7e69dfabe39",
+      "fit": "a44bb9daa2211ea1d33d994ef89a57b1806616a9d9c6e7333024f7239ec7ead3",
+      "reports": "818cf153d4ff6810d72ce2e7f8082e1e54018e518ad0102730c5356f0928e3f5",
+      "training": "1548dde07fe6d4c32468317e0cfde609a9e53fbed1ab59db92300061d85789dc"
+    },
+    "release_comparison_recorded": "2026-12-26T06:53:27.088273+00:00",
+    "release_files": 888,
+    "scope": "Second in-project implementation on the same machine, shared PyTorch CPU, NumPy and two circuit training catalogs. No learned transfer evaluation in this check."
+  },
+  "protocol": "8e36d69a8d840fcb76b1ebd08891cda8dc8606477382f595605f98eec5018007",
+  "seed_digests": {
+    "26001": "472487d1faf294052410574a17778e7c6537ed87d8b0e336d7e1d9bf5bc38c01",
+    "26002": "7959be3538edc200dbccfff54ce35368febd6017b1b53210913d36b1af1cd0bb",
+    "26003": "244d5d07b2160422eb8fc71891c31191d86441a567261dfb4cf60dc18884320f",
+    "26004": "f91e1521238f1518e33a89b6ab7bfec904cec6fe8191b8b3dad6bbea58ae24b0",
+    "26005": "b915d1dbfe6c1c18eceb6c36880454376841e842115d10d622cd16d696893e28",
+    "26006": "73b62d155832d3292770c85fe6813e9de7389ad368b98259ef43c925f4bee821",
+    "26007": "849f7a7482f17f148fdafade701234f14b0df2f81952e3587052a15dab284c6e",
+    "26008": "96e849efb97c88b8d4cbba9db420f1278605b8d777e2f70324e1af0cb50e32c2",
+    "26009": "8ab80496981132286b4234bffcf6622fca5c282a134bfa5478bb92fc91190934",
+    "26010": "9dcc2563cbc0a0d09ab584d15f4e3479c88f8352886b3f29170c0985b835d401",
+    "26011": "1b76beae1e6faac8b96577deb52a7ea6562a3fb7a27abdf13155d3760767b6ff",
+    "26012": "9cbe5d8ee2012aca92d3dad4c778390889d28c7a1f6b3bbb445e161f1635b736",
+    "26013": "e5e6416e054a50f770e3cf69886b8239d9c48d740cab7187de08df897628bd28",
+    "26014": "c0d2f44947a2d40675d3fa23a4ee8a9d388234de7f80c64b29b21062051f5969",
+    "26015": "87ce2390ab2171b3b3f720f2656d1262d9524056c98deb59243acdd9aeee2566",
+    "26016": "d633bed72eb022fd630f09fe8b94a294f6b56f02ae0039310c444f6f9fc6c480",
+    "26017": "a8638838048da7da04e5cbc57bfdb8d2837e9cb489585a306e95baa50f19c02b",
+    "26018": "5f0e2f57738dda26bcbb4c01a2336eef62e6a842a25ea1e879fd8300df642f70",
+    "26019": "60011c6b7a2c4d0f41bcf71d192a0973a6fda88300f69666668e3676111d299d",
+    "26020": "0e60e6817cac25210a5c9e9bd7a6a38543d290e6a12e1f3945852c17257ba428",
+    "26021": "35608ff8317051cb91e7a01a1f0e6876125732f64df65cdccf7d336bb6112ffd",
+    "26022": "1f5a276cc941bbec924d3e238b8204b2612cb8742522b1c6758ccb0d512cc352",
+    "26023": "f8cb020f129d44d6c154d0d1380c57d58e753da5be36bf05a794450538d3b20d",
+    "26024": "a7c18a6eb622cfcb315b112aa5d1c133b73b3d7c9f6978b9590ab07354ca0cbb"
+  },
+  "versions": [
+    [
+      "2.5.5",
+      "2.15.0"
+    ]
+  ]
+}

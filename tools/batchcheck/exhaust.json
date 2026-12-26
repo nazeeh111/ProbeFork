@@ -1,0 +1,80 @@
+{
+  "3": {
+    "changed_in_large_cell": 2946,
+    "groups": 325089,
+    "multiple_unproductive": 15503,
+    "solutions": 651877,
+    "summaries": 631412,
+    "tables": 390625,
+    "two_patterns": 2971,
+    "winner_2_directions_1": 2286,
+    "winner_2_directions_2": 672,
+    "winner_4_directions_0": 7,
+    "winner_4_directions_1": 6
+  },
+  "4": {
+    "changed_in_large_cell": 40,
+    "groups": 50,
+    "multiple_unproductive": 9,
+    "solutions": 118,
+    "summaries": 59,
+    "tables": 50,
+    "two_patterns": 50,
+    "winner_4_directions_1": 16,
+    "winner_4_directions_2": 24,
+    "winner_8_directions_0": 2,
+    "winner_8_directions_1": 8
+  },
+  "5": {
+    "changed_in_large_cell": 60,
+    "groups": 72,
+    "multiple_unproductive": 11,
+    "solutions": 166,
+    "summaries": 83,
+    "tables": 72,
+    "two_patterns": 72,
+    "winner_16_directions_0": 2,
+    "winner_16_directions_1": 10,
+    "winner_8_directions_1": 20,
+    "winner_8_directions_2": 40
+  },
+  "6": {
+    "changed_in_large_cell": 84,
+    "groups": 98,
+    "multiple_unproductive": 13,
+    "solutions": 222,
+    "summaries": 111,
+    "tables": 98,
+    "two_patterns": 98,
+    "winner_16_directions_1": 24,
+    "winner_16_directions_2": 60,
+    "winner_32_directions_0": 2,
+    "winner_32_directions_1": 12
+  },
+  "7": {
+    "changed_in_large_cell": 112,
+    "groups": 128,
+    "multiple_unproductive": 15,
+    "solutions": 286,
+    "summaries": 143,
+    "tables": 128,
+    "two_patterns": 128,
+    "winner_32_directions_1": 28,
+    "winner_32_directions_2": 84,
+    "winner_64_directions_0": 2,
+    "winner_64_directions_1": 14
+  },
+  "8": {
+    "changed_in_large_cell": 144,
+    "groups": 162,
+    "multiple_unproductive": 17,
+    "solutions": 358,
+    "summaries": 179,
+    "tables": 162,
+    "two_patterns": 162,
+    "winner_128_directions_0": 2,
+    "winner_128_directions_1": 16,
+    "winner_64_directions_1": 32,
+    "winner_64_directions_2": 112
+  }
+}

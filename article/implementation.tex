@@ -1,0 +1,233 @@
+\section{Populations and learning procedures}\label{app:experiments}
+
+\paragraph{Order of decisions.}
+These are local plans and records. The earlier known-instrument
+studies and six-setting examples preceded the hidden-reader
+comparison. We fixed its cohorts before drawing them and its
+learning and inference plan after generation began, before
+fitting. That comparison and subsequent control analyses
+informed the design of the arrangement pairs. We specified their
+catalogs before generating them. We then recorded the fitting
+and inference rules after training-only development and before
+the final fits. In each study the test systems were generated
+and available for physical and structural checks, including
+the prices needed to select conflicts. We withheld learned
+transfer scoring until the entire roster was fitted. There was
+no third-party registration or external blind test.
+
+A three-seed pilot using the older systems motivated a separate
+intervention on the training inputs (Section~\ref{sec:training}).
+Its design preceded generation of either new sample. We fixed
+the complete 192-fit inventory before running those policies on
+the new apertures. The constant-setting results then motivated
+an explicit extrapolation of the score. We specified this
+follow-up before generating another test population. The two
+analyses have separate comparison families.
+
+\subsection{Sampling and representation}
+
+The population order is training circuits, positive apertures,
+phase plates, homometric apertures, rewirings and adders. For
+the initial study the respective integer seed streams start at
+$105,\ldots,110$ million. The second study starts at
+$125,\ldots,130$ million. Advance by one per bank, retaining the
+first eligible apparatuses in the stream. Previous experimental
+records are excluded by apparatus plus unordered specimen
+library and by a second check on response tables. Sort the
+Hamming distances from each response word to all rows, then
+sort those lists. This invariant blocks repetitions even after
+relabeling rows, permuting measurements and reversing readings.
+It may exclude distinct tables. Apply the check between systems,
+allowing the deliberate matches within a system. The first
+study excludes 35 earlier catalogs, and the second excludes
+those and all six catalogs of the first. Conditional subproblems
+and some physical components can recur.
+
+\paragraph{Arrangement generator.}
+Use six ordinary output readings on circuits and allow the
+union of calibrated optical readings on apertures. Choose the
+versions and control of the uncertain test from the supplementary
+channels. Normalize polarity and group cuts by the number of
+positive names. Shuffle alternative pairs at distance four.
+Try potential shared configurations and sample up to three
+six-test subsets per triple. Screen for the ordinary twin
+structure and the matched family conditions. Evaluate at most
+six feasible candidates per bank for conflicting openings.
+Randomize common test order, polarities and arrangement order.
+The selection ledger records rejections and allows the search
+to be re-executed. The policies see only their own two settings.
+
+\paragraph{Feature map.}
+For each prospective child, encode each of five counts $x$ as
+$(x/32,1/(1+x))$. The counts are worlds, names, distinct full
+words and the smaller and larger setting populations. Write
+$k_j$ for the minority count on test $j$ among its $s$ worlds.
+Append the fraction of the seven $k_j$ that are positive, the
+mean of $2k_j/\max(1,s)$ and the maximum of the same ratios.
+Give the local policy a separate biased linear layer from 13
+to 16, a hyperbolic tangent and a bias-free scalar readout for
+each decision. Masked changes the name count \emph{before}
+encoding it. The planning Network condition uses the initial
+head architecture shared across all levels, multiplies each
+output by cell mass and uses the Plan recursion, with no
+additional scaling or outer nonlinearity.
+
+\paragraph{State space.}
+A pair of binary masks stores the tests already purchased and
+the positive outcomes among them. For depth $d$ there are
+$\binom{7}{d}2^d$ entries before removing impossible histories.
+The vectorized implementation therefore scores 99 candidate
+decision states and represents 280 additional final cells per
+instrument. A split uses two child indices. In a single live
+episode only the observed branch incurs a purchase. For the
+lookahead models the computational cost includes all hypothetical
+branches. With $m$ tests and lookahead $h$, the corresponding
+state count through the terminal level is
+$\sum_{d=0}^h\binom md2^d$. This is practical here. It can
+grow prohibitively even when individual simulator calls are cheap.
+
+\subsection{Optimization}
+
+We used double precision CPU PyTorch, one thread per fit.
+The 24 seeds in each study are consecutive starting at 25101
+and 26001 respectively. Set the framework seed for each fit,
+use its default linear initialization and share starts within
+each architecture and seed. For the scalar model multiply all
+three initial parameters by 0.05 except in the default-scale
+ablation. For all fits use 384 Adam updates of batch size 32
+with learning rate 0.005, moments $(0.9,0.999)$, $\epsilon=10^{-8}$,
+global gradient norm clipped to one, no weight decay and no
+entropy bonus. Keep the last iterate for every seed.
+
+\paragraph{Exact expectation.}
+Let $\pi_\theta$ be the softmax of the legal action logits.
+Use terminal world counts $g_o$ as in~\eqref{eq:dp}. If a child
+has no further splitting action its value is terminal. Otherwise
+the expected count at each decision is
+\[
+  R_\theta(C,b)=\sum_{j}\pi_\theta(j\mid C,b)
+       \sum_{v=0}^1 R_\theta(C_{jv},b-1).
+\]
+The gradient is that of the negative mean of $R_\theta/32$
+at the root. This sum integrates the actual policy, including
+its subsequent stochastic purchases. The separate maxima
+inside the Plan \emph{logits} propagate a modeled preference.
+Their gradients are divided equally at exact ties. Neither
+policy is trained to predict the actions of the exact solver.
+
+\paragraph{Sampled updates.}
+For a uniform specimen simulate one trajectory on each setting,
+independently sampling actions by maximizing logits plus standard
+Gumbel noise. Let $R$ be a trajectory's terminal binary reward
+and $b$ a scalar initialized to 0.5. Maximize the batch average
+of $(R-b)\sum_t\log\pi_\theta(j_t\mid C_t,b_t)$, where $b_t$
+is the remaining budget. Partner in the first study further
+subtracts half of the other setting's $R-b$ from the multiplier.
+The baseline then moves $5\pct$ toward the uncentered batch
+mean. Each sampled fit has 24,576 episodes. All conditions
+compute the full array of hypothetical decisions, including
+those not visited by a sample.
+
+\paragraph{Exposure and pairing.}
+Use NumPy's default generator with seed equal to the run seed
+plus 20 million for the first study or 26 million for the
+second. Draw complete $384\times32$ integer arrays of library
+indices and then specimen indices, followed by Gumbel noise
+of shape $(384,32,2,3,7)$. The natural conditions present the
+full index array. For paired training keep the first row of
+each consecutive block of two. Each entry $2i+j$ selects
+instrument $i$ and arrangement $j$. The second row takes
+the other arrangement, retaining the separate draws of name
+and action noise. Apart uses those rows directly. Together
+interleaves each column's two entries with their names and
+noise before dividing back into two updates. The two schedules
+see the same multiset in each block. Their optimization paths
+can differ. Comparisons to natural training change the pool
+itself as well.
+
+\paragraph{Development.}
+Before the second protocol, eight exploratory network fits used
+896 training systems and scored the other 128. Twelve
+default-scale scalar pilots used gains four or eight and
+either the natural or paired training pool. Nine more used
+the smaller initialization, including three sampled fits.
+These last nine had 320 updates. The others had 384.
+The 29 fits involve only training circuits, seeds 178 and
+199 for the networks and 178, 199 and 203 for the scalar
+models. For example at gain four, the three default-scale
+scalar fits on the natural pool obtained $35.41,20.17,8.00\pct$
+on the paired training circuits. That instability informed
+the smaller initialization. The exploratory records are
+kept separate from all comparisons.
+
+\subsection{Controls and statistical comparisons}
+
+\paragraph{Classical rules.}
+Priority takes the first splitting test in an instrument's
+random order. Entropy takes the most even world split. Last
+uses entropy until the final step and then an optimal public
+purchase or stop. Rollout evaluates each possible next test
+by finishing with entropy, using the actual public score at
+the leaves. It replans after the real answer. Edge cut
+minimizes the expected number of remaining unordered world
+pairs with distinct names. Fixed triple tries every batch of
+three and takes the most successful, skipping tests constant
+on the realized path. Split and replan evaluates each first
+test with the best fixed remaining pair on each possible child.
+After opening it buys the earlier test of the best pair on the
+observed child, then reselects the last test.
+
+The guessing planner replaces terminal public wins with the
+largest surviving multiplicity of a single name and optimizes
+this relaxed score exactly. Its measurements are still judged
+on public proof. For Potential, mark each world belonging to
+a full class of only one name. At an opening with children
+of masses $s_v$ containing $p_v$ marked worlds, maximize
+$\sum_v p_v^2/s_v$, then use optimal public continuation.
+This favors openings with large differences in marker density.
+Common opening chooses a maximizer in the formula for $B$,
+then optimizes separately. This bound uses both arrangements.
+Its implementation is a comparator with additional knowledge.
+The shared opening is the earliest maximizer in the common
+priority order. Each subsequent decision maximizes success
+and minimizes purchases among ties. Requiring minimum total
+cost at the opening too would change 166 of 320 aperture
+choices, reducing cost from 57,672 to 54,974 purchases
+(2.816 to 2.684 per trial) with the same 6,693 wins.
+Exact individual planners minimize cost among count optima
+unless we report an envelope over all maximizers.
+
+\paragraph{Greedy policies.}
+For learned actions round legal logits to the nearest millionth,
+ties to even. Use one uniform permutation of the seven tests
+per instrument to break remaining ties, shared across actors,
+worlds and arrangements. Draw permutations in file order with
+seeds 250151 and 260091 for the respective studies. Additionally
+compute both extremes over the arrangement policies' greedy
+ties by allowing arbitrary choices at every reached history.
+These extrema need not use a single consistent priority through
+the tree. They include priority choices that depend on the
+arrangement even if the logits agree. The bound $B$ applies
+only to policies that preserve the common opening distribution.
+
+\paragraph{Resampling.}
+For every comparison take a within-pair difference on the
+same public task, integrating all 32 worlds per arrangement.
+For each of 20,000 resamples, sample a complete seed list and
+an equally sized replacement list of instruments relative to
+the original number of instruments. Average over the Cartesian
+product of the lists. Use the same draws for all methods,
+keeping both arrangements and every outcome on an instrument
+together. Replicate deterministic rules across seeds for this
+calculation. Use NumPy's default generator with seed 250152
+in the first study and 260092 in the second. For each test
+population, draw all seed indices as a single 64-bit integer
+matrix followed by all instrument indices. Report the indicated
+two-sided percentile intervals with linear interpolation.
+The four and five primary comparisons use Bonferroni levels
+within their respective studies. A positive lower endpoint
+is required for a positive contrast. Other intervals use
+$95\pct$ descriptively. The bootstrap is conditional on the
+training libraries, the actual priority draw and the selection
+protocol. It does not reflect uncertainty about a different
+physical simulator or distributions outside these designs.

@@ -1,0 +1,44 @@
+Rejected 9 deliberately altered records.
+619 checked
+26001 checked
+26002 checked
+26003 checked
+26004 checked
+26005 checked
+26006 checked
+26007 checked
+26008 checked
+26009 checked
+26010 checked
+26011 checked
+26012 checked
+26013 checked
+26014 checked
+26015 checked
+26016 checked
+Changed maximizer 26017 apart 0 1.2356821547654384e-06 7.33172966782547e-11 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+Changed maximizer 26017 apart 1 3.7241663490839017e-06 2.016871114562946e-10 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+Changed maximizer 26017 apart 2 7.2788908979104505e-06 3.2826075191394466e-11 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+Changed maximizer 26017 apart_rl 0 1.5943740617068575e-05 1.6041172661018788e-09 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+Changed maximizer 26017 apart_rl 1 4.804897894095106e-05 6.358589210719856e-10 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+Changed maximizer 26017 apart_rl 2 9.391802598771037e-05 2.7340703867562155e-09 (25, ((0, 0),), 6, 1, 7.36959060443354e-09)
+26017 checked
+26018 checked
+26019 checked
+26020 checked
+26021 checked
+26022 checked
+26023 checked
+26024 checked
+plan 75 directions, max absolute difference 5.13824892356407e-10
+near 75 directions, max absolute difference 5.011795240969508e-10
+next 75 directions, max absolute difference 5.610306663683673e-10
+masked 75 directions, max absolute difference 4.970994093786429e-10
+assisted 75 directions, max absolute difference 6.424397125393e-10
+default 75 directions, max absolute difference 1.8978693200333296e-09
+net 100 directions, max absolute difference 4.715142633976432e-10
+sample 75 directions, max absolute difference 6.186899881299723e-09
+together 75 directions, max absolute difference 6.33781541137246e-10
+apart 75 directions, max absolute difference 6.483942271984233e-10
+together_rl 75 directions, max absolute difference 5.382029599765303e-09
+apart_rl 75 directions, max absolute difference 6.6009513410847376e-09

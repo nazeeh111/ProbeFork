@@ -277,6 +277,8 @@ even with arbitrary resolution of ties.
 Appendix~\ref{sec:six-transfer} separates limits of the inputs,
 the scoring rule and the learned policy.
 
+\input{acquisition}
+
 \subsection{Keeping every earlier diagnosis}
 \label{sec:keep-main}
 A higher total can conceal losses on individual cases. On the
@@ -340,10 +342,16 @@ A trial is one seed, apparatus, arm, budget and truth.}
 \label{fig:reader}
 \end{figure}
 
-A temperature chosen on circuit validation records worsened the optical
-Brier score from 0.4253 to 0.4415 and ten-bin calibration error from 0.2092
-to 0.2212. The calibrated model made 23,106 incorrect verdicts with at least
-$95\pct$ confidence. A confident error can also be an unwarranted refusal.
+We fitted a temperature on a mix of random subsets and complete
+circuit readings. On optical measurements from the learned selector
+the Brier score worsened from 0.4253 to 0.4415 and ten-bin
+calibration error from 0.2092 to 0.2212. Of 184,369 verdicts with
+scaled confidence of at least $95\pct$, 23,106 were wrong. All
+of those errors were unwarranted refusals.
+A follow-up on fresh systems found that fitting the scale
+on completed histories from the deploying policy reduced
+the Brier score from 0.4237 to 0.3704. A fixed temperature
+of two reached 0.3373 (Appendix~\ref{app:calibrationsource}).
 On larger circuits even the set prediction deteriorated. Of 1,027
 unsupported claims of resolution, 1,022 had the correct verdict type
 and an incorrect set.

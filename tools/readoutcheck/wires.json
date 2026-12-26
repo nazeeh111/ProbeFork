@@ -1,0 +1,41 @@
+[
+  {
+    "assisted_purchases": 4464,
+    "assisted_successes": 1120,
+    "budget": 3,
+    "complete_purchases": 4080,
+    "complete_successes": 600,
+    "readings": 288,
+    "rejected_singletons": 524,
+    "specimen_known_word_uncertain": 672,
+    "specimen_purchases": 3492,
+    "specimen_successes": 792,
+    "trials": 4608
+  },
+  {
+    "assisted_purchases": 11808,
+    "assisted_successes": 2240,
+    "budget": 4,
+    "complete_purchases": 10560,
+    "complete_successes": 1200,
+    "readings": 672,
+    "rejected_singletons": 1048,
+    "specimen_known_word_uncertain": 1344,
+    "specimen_purchases": 8568,
+    "specimen_successes": 1584,
+    "trials": 9216
+  },
+  {
+    "assisted_purchases": 29376,
+    "assisted_successes": 4480,
+    "budget": 5,
+    "complete_purchases": 25920,
+    "complete_successes": 2400,
+    "readings": 1536,
+    "rejected_singletons": 2096,
+    "specimen_known_word_uncertain": 2688,
+    "specimen_purchases": 20304,
+    "specimen_successes": 3168,
+    "trials": 18432
+  }
+]

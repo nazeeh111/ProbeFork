@@ -1,0 +1,44 @@
+{
+  "constant": {
+    "central_differences": 28,
+    "conditional_path_pairs": 16,
+    "parameter_derivatives": 5040,
+    "paths": 32
+  },
+  "first_training_pair": {
+    "central_differences": 28,
+    "conditional_path_pairs": 518499,
+    "parameter_derivatives": 5040,
+    "paths": 5758
+  },
+  "forced": {
+    "post_proof": [
+      [
+        0,
+        1,
+        -1
+      ],
+      [
+        0,
+        1,
+        -1
+      ]
+    ],
+    "same_history_assisted": [
+      1.0,
+      0.0
+    ],
+    "same_history_public": [
+      0.0,
+      0.0
+    ]
+  },
+  "mapped_legal_scores": 39610,
+  "public_histories_per_view": 388096,
+  "toy": {
+    "central_differences": 28,
+    "conditional_path_pairs": 49063,
+    "parameter_derivatives": 5040,
+    "paths": 1747
+  }
+}

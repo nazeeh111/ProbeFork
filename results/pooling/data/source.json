@@ -1,0 +1,30 @@
+{
+  "circuit": {
+    "banks": 201,
+    "decoded": "4a011d50fb2c7ad508f48a4b95a34284a4113bd4e3282971fa822152443e2995",
+    "largest_bank_count": 11,
+    "size": 128,
+    "start": 94000000
+  },
+  "optics": {
+    "banks": 133,
+    "decoded": "2448f02581815cc242067a7fafa38bba7fe5969161a043602a84e50ea7f08a0b",
+    "largest_bank_count": 2,
+    "size": 128,
+    "start": 95000000
+  },
+  "pairs": {
+    "counts": {
+      "candidates": 5611,
+      "different_optimum": 205,
+      "distance_collision": 93,
+      "stratum_full": 5326
+    },
+    "draws": 40000000,
+    "last": 18998778,
+    "per_stratum": 96,
+    "records": "2a6e6577e82554bde80d686cbf60c0f6bbea3d33a73ff27c4c3b0a26d2f3ab74",
+    "seed": 240029,
+    "stream": "9b30af795c5289165ba7d7a6bc35eea98fef9dd0d50d4d6853a7efb749e9b41c"
+  }
+}

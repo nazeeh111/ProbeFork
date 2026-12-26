@@ -1,0 +1,904 @@
+{
+  "airfoil-paired-01-2": {
+    "fits": {
+      "plan-26001": {
+        "allow_stop": [
+          386186,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          386186,
+          19,
+          19
+        ]
+      },
+      "plan-26002": {
+        "allow_stop": [
+          364838,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          364838,
+          19,
+          19
+        ]
+      },
+      "plan-26003": {
+        "allow_stop": [
+          390329,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          390329,
+          19,
+          19
+        ]
+      },
+      "plan-26004": {
+        "allow_stop": [
+          395166,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          395166,
+          19,
+          19
+        ]
+      },
+      "plan-26005": {
+        "allow_stop": [
+          335725,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          335725,
+          19,
+          19
+        ]
+      },
+      "plan-26006": {
+        "allow_stop": [
+          369217,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          369217,
+          19,
+          19
+        ]
+      },
+      "plan-26007": {
+        "allow_stop": [
+          362828,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          362828,
+          19,
+          19
+        ]
+      },
+      "plan-26008": {
+        "allow_stop": [
+          405329,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          405329,
+          19,
+          19
+        ]
+      },
+      "plan-26009": {
+        "allow_stop": [
+          372631,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          372631,
+          19,
+          19
+        ]
+      },
+      "plan-26010": {
+        "allow_stop": [
+          419171,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          419171,
+          19,
+          19
+        ]
+      },
+      "plan-26011": {
+        "allow_stop": [
+          344094,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          344094,
+          19,
+          19
+        ]
+      },
+      "plan-26012": {
+        "allow_stop": [
+          410065,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          410065,
+          19,
+          19
+        ]
+      },
+      "plan-26013": {
+        "allow_stop": [
+          380115,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          380115,
+          19,
+          19
+        ]
+      },
+      "plan-26014": {
+        "allow_stop": [
+          429647,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          429647,
+          19,
+          19
+        ]
+      },
+      "plan-26015": {
+        "allow_stop": [
+          366364,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          366364,
+          19,
+          19
+        ]
+      },
+      "plan-26016": {
+        "allow_stop": [
+          420022,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          420022,
+          19,
+          19
+        ]
+      },
+      "plan-26017": {
+        "allow_stop": [
+          351128,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          351128,
+          19,
+          19
+        ]
+      },
+      "plan-26018": {
+        "allow_stop": [
+          408709,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          408709,
+          19,
+          19
+        ]
+      },
+      "plan-26019": {
+        "allow_stop": [
+          412123,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          412123,
+          19,
+          19
+        ]
+      },
+      "plan-26020": {
+        "allow_stop": [
+          367765,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          367765,
+          19,
+          19
+        ]
+      },
+      "plan-26021": {
+        "allow_stop": [
+          423811,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          423811,
+          19,
+          19
+        ]
+      },
+      "plan-26022": {
+        "allow_stop": [
+          379010,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          379010,
+          19,
+          19
+        ]
+      },
+      "plan-26023": {
+        "allow_stop": [
+          424546,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          424546,
+          19,
+          19
+        ]
+      },
+      "plan-26024": {
+        "allow_stop": [
+          436853,
+          19,
+          19
+        ],
+        "opening_loss": 0,
+        "public": 19,
+        "split": [
+          436853,
+          19,
+          19
+        ]
+      }
+    },
+    "public_optimum": 20
+  },
+  "airfoil-paired-03-2": {
+    "fits": {
+      "plan-26001": {
+        "allow_stop": [
+          326742,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          326742,
+          21,
+          21
+        ]
+      },
+      "plan-26002": {
+        "allow_stop": [
+          291854,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          291854,
+          21,
+          21
+        ]
+      },
+      "plan-26003": {
+        "allow_stop": [
+          215557,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          215557,
+          21,
+          21
+        ]
+      },
+      "plan-26004": {
+        "allow_stop": [
+          304129,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          304129,
+          21,
+          21
+        ]
+      },
+      "plan-26005": {
+        "allow_stop": [
+          106253,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          106253,
+          21,
+          21
+        ]
+      },
+      "plan-26006": {
+        "allow_stop": [
+          309527,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          309527,
+          21,
+          21
+        ]
+      },
+      "plan-26007": {
+        "allow_stop": [
+          251825,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          251825,
+          21,
+          21
+        ]
+      },
+      "plan-26008": {
+        "allow_stop": [
+          285922,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          285922,
+          21,
+          21
+        ]
+      },
+      "plan-26009": {
+        "allow_stop": [
+          245120,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          245120,
+          21,
+          21
+        ]
+      },
+      "plan-26010": {
+        "allow_stop": [
+          685437,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          685437,
+          21,
+          21
+        ]
+      },
+      "plan-26011": {
+        "allow_stop": [
+          147588,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          147588,
+          21,
+          21
+        ]
+      },
+      "plan-26012": {
+        "allow_stop": [
+          193129,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          193129,
+          21,
+          21
+        ]
+      },
+      "plan-26013": {
+        "allow_stop": [
+          255683,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          255683,
+          21,
+          21
+        ]
+      },
+      "plan-26014": {
+        "allow_stop": [
+          346538,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          346538,
+          21,
+          21
+        ]
+      },
+      "plan-26015": {
+        "allow_stop": [
+          344034,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          344034,
+          21,
+          21
+        ]
+      },
+      "plan-26016": {
+        "allow_stop": [
+          326373,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          326373,
+          21,
+          21
+        ]
+      },
+      "plan-26017": {
+        "allow_stop": [
+          286690,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          286690,
+          21,
+          21
+        ]
+      },
+      "plan-26018": {
+        "allow_stop": [
+          578310,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          578310,
+          21,
+          21
+        ]
+      },
+      "plan-26019": {
+        "allow_stop": [
+          471974,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          471974,
+          21,
+          21
+        ]
+      },
+      "plan-26020": {
+        "allow_stop": [
+          163431,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          163431,
+          21,
+          21
+        ]
+      },
+      "plan-26021": {
+        "allow_stop": [
+          497503,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          497503,
+          21,
+          21
+        ]
+      },
+      "plan-26022": {
+        "allow_stop": [
+          207329,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          207329,
+          21,
+          21
+        ]
+      },
+      "plan-26023": {
+        "allow_stop": [
+          305817,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          305817,
+          21,
+          21
+        ]
+      },
+      "plan-26024": {
+        "allow_stop": [
+          335484,
+          21,
+          21
+        ],
+        "opening_loss": 0,
+        "public": 21,
+        "split": [
+          335484,
+          21,
+          21
+        ]
+      }
+    },
+    "public_optimum": 22
+  },
+  "iras-paired-21-1": {
+    "fits": {
+      "plan-26001": {
+        "allow_stop": [
+          82367,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          82367,
+          17,
+          17
+        ]
+      },
+      "plan-26002": {
+        "allow_stop": [
+          21646,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          21646,
+          17,
+          17
+        ]
+      },
+      "plan-26003": {
+        "allow_stop": [
+          165896,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          165896,
+          17,
+          17
+        ]
+      },
+      "plan-26004": {
+        "allow_stop": [
+          194004,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          194004,
+          17,
+          17
+        ]
+      },
+      "plan-26005": {
+        "allow_stop": [
+          340037,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          340037,
+          17,
+          17
+        ]
+      },
+      "plan-26006": {
+        "allow_stop": [
+          18426,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          18426,
+          17,
+          17
+        ]
+      },
+      "plan-26007": {
+        "allow_stop": [
+          180900,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          180900,
+          17,
+          17
+        ]
+      },
+      "plan-26008": {
+        "allow_stop": [
+          158132,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          158132,
+          17,
+          17
+        ]
+      },
+      "plan-26011": {
+        "allow_stop": [
+          131356,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          131356,
+          17,
+          17
+        ]
+      },
+      "plan-26012": {
+        "allow_stop": [
+          160929,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          160929,
+          17,
+          17
+        ]
+      },
+      "plan-26014": {
+        "allow_stop": [
+          122424,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          122424,
+          17,
+          17
+        ]
+      },
+      "plan-26016": {
+        "allow_stop": [
+          144159,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          144159,
+          17,
+          17
+        ]
+      },
+      "plan-26017": {
+        "allow_stop": [
+          292792,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          292792,
+          17,
+          17
+        ]
+      },
+      "plan-26022": {
+        "allow_stop": [
+          58205,
+          17,
+          17
+        ],
+        "opening_loss": 0,
+        "public": 17,
+        "split": [
+          58205,
+          17,
+          17
+        ]
+      }
+    },
+    "public_optimum": 18
+  },
+  "iras-paired-25-3": {
+    "fits": {
+      "plan-26010": {
+        "allow_stop": [
+          218408,
+          23,
+          23
+        ],
+        "opening_loss": 1,
+        "public": 23,
+        "split": [
+          218408,
+          23,
+          23
+        ]
+      }
+    },
+    "public_optimum": 24
+  }
+}

@@ -1,0 +1,290 @@
+[
+  {
+    "aligned": 2,
+    "archived_positions_per_device": 184,
+    "budget": 3,
+    "frontier": [
+      [
+        12,
+        12,
+        46
+      ],
+      [
+        5,
+        14,
+        48
+      ],
+      [
+        4,
+        16,
+        48
+      ]
+    ],
+    "prices": {
+      "assisted": 16,
+      "assisted_cost": 48,
+      "cheap_high": 4,
+      "cheap_low": 4,
+      "full_specimen": 12,
+      "high": 4,
+      "joint": 10,
+      "joint_cost": 48,
+      "known": 16,
+      "known_cost": 48,
+      "low": 4,
+      "specimen": 12,
+      "specimen_cost": 46
+    },
+    "width": 6,
+    "words": 8
+  },
+  {
+    "aligned": 2,
+    "archived_positions_per_device": 496,
+    "budget": 4,
+    "frontier": [
+      [
+        28,
+        28,
+        126
+      ],
+      [
+        5,
+        30,
+        128
+      ],
+      [
+        4,
+        32,
+        128
+      ]
+    ],
+    "prices": {
+      "assisted": 32,
+      "assisted_cost": 128,
+      "cheap_high": 4,
+      "cheap_low": 4,
+      "full_specimen": 28,
+      "high": 4,
+      "joint": 12,
+      "joint_cost": 102,
+      "known": 32,
+      "known_cost": 128,
+      "low": 4,
+      "specimen": 28,
+      "specimen_cost": 126
+    },
+    "width": 8,
+    "words": 16
+  },
+  {
+    "aligned": 4,
+    "archived_positions_per_device": 560,
+    "budget": 4,
+    "frontier": [
+      [
+        28,
+        28,
+        126
+      ],
+      [
+        10,
+        29,
+        128
+      ],
+      [
+        9,
+        30,
+        128
+      ],
+      [
+        8,
+        32,
+        128
+      ]
+    ],
+    "prices": {
+      "assisted": 32,
+      "assisted_cost": 128,
+      "cheap_high": 8,
+      "cheap_low": 8,
+      "full_specimen": 28,
+      "high": 8,
+      "joint": 18,
+      "joint_cost": 122,
+      "known": 32,
+      "known_cost": 128,
+      "low": 8,
+      "specimen": 28,
+      "specimen_cost": 126
+    },
+    "width": 9,
+    "words": 16
+  },
+  {
+    "aligned": 2,
+    "archived_positions_per_device": 1248,
+    "budget": 5,
+    "frontier": [
+      [
+        60,
+        60,
+        318
+      ],
+      [
+        5,
+        62,
+        320
+      ],
+      [
+        4,
+        64,
+        320
+      ]
+    ],
+    "prices": {
+      "assisted": 64,
+      "assisted_cost": 320,
+      "cheap_high": 4,
+      "cheap_low": 4,
+      "full_specimen": 60,
+      "high": 4,
+      "joint": 12,
+      "joint_cost": 198,
+      "known": 64,
+      "known_cost": 320,
+      "low": 4,
+      "specimen": 60,
+      "specimen_cost": 318
+    },
+    "width": 10,
+    "words": 32
+  },
+  {
+    "aligned": 4,
+    "archived_positions_per_device": 1376,
+    "budget": 5,
+    "frontier": [
+      [
+        60,
+        60,
+        318
+      ],
+      [
+        10,
+        61,
+        320
+      ],
+      [
+        9,
+        62,
+        320
+      ],
+      [
+        8,
+        64,
+        320
+      ]
+    ],
+    "prices": {
+      "assisted": 64,
+      "assisted_cost": 320,
+      "cheap_high": 8,
+      "cheap_low": 8,
+      "full_specimen": 60,
+      "high": 8,
+      "joint": 22,
+      "joint_cost": 254,
+      "known": 64,
+      "known_cost": 320,
+      "low": 8,
+      "specimen": 60,
+      "specimen_cost": 318
+    },
+    "width": 11,
+    "words": 32
+  },
+  {
+    "aligned": 2,
+    "archived_positions_per_device": 3008,
+    "budget": 6,
+    "frontier": [
+      [
+        124,
+        124,
+        766
+      ],
+      [
+        5,
+        126,
+        768
+      ],
+      [
+        4,
+        128,
+        768
+      ]
+    ],
+    "prices": {
+      "assisted": 128,
+      "assisted_cost": 768,
+      "cheap_high": 4,
+      "cheap_low": 4,
+      "full_specimen": 124,
+      "high": 4,
+      "joint": 12,
+      "joint_cost": 390,
+      "known": 128,
+      "known_cost": 768,
+      "low": 4,
+      "specimen": 124,
+      "specimen_cost": 766
+    },
+    "width": 12,
+    "words": 64
+  },
+  {
+    "aligned": 4,
+    "archived_positions_per_device": 3264,
+    "budget": 6,
+    "frontier": [
+      [
+        124,
+        124,
+        766
+      ],
+      [
+        10,
+        125,
+        768
+      ],
+      [
+        9,
+        126,
+        768
+      ],
+      [
+        8,
+        128,
+        768
+      ]
+    ],
+    "prices": {
+      "assisted": 128,
+      "assisted_cost": 768,
+      "cheap_high": 8,
+      "cheap_low": 8,
+      "full_specimen": 124,
+      "high": 8,
+      "joint": 22,
+      "joint_cost": 480,
+      "known": 128,
+      "known_cost": 768,
+      "low": 8,
+      "specimen": 124,
+      "specimen_cost": 766
+    },
+    "width": 13,
+    "words": 64
+  }
+]

@@ -1,0 +1,23 @@
+[
+  {
+    "changed": [
+      3,
+      2,
+      4
+    ],
+    "original": [
+      3,
+      4,
+      2
+    ],
+    "rejected_field": "tests",
+    "step_index": 1,
+    "trajectory_index": 0
+  },
+  {
+    "rejected_field": "gradient_7"
+  },
+  {
+    "rejected_field": "cell.weight"
+  }
+]

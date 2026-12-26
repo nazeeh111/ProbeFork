@@ -1,0 +1,209 @@
+\section{One additional capability can separate guessing from proof}
+\label{sec:reset}
+
+Until now the agent knows the arrangement and must identify a
+specimen. Turn the question around. \emph{Which arrangement
+is installed?} The two candidates have the same law of complete
+response words with a frozen setting. An agent that keeps this
+setting cannot distinguish the arrangements even if it measures
+every coordinate. Nor can it do so on independent repetitions
+of this entire trial.
+
+Now keep one specimen and independently redraw the hidden
+setting at each purchase of $e$. This is the only new capability.
+It does not force a change. Take a uniform prior on the two
+arrangements and an independent uniform specimen. Each ordinary
+test is deterministic and costs one. Each purchase of $e$ costs
+one and uses one of two versions with equal probability. We
+compare a list chosen in advance with a policy that can branch
+on earlier outcomes. The budget $b$ is a hard limit.
+
+A \emph{proof} of the arrangement requires a record of zero
+likelihood under the alternative. The verifier checks both
+integer likelihood counts. A \emph{guess} maximizes posterior
+probability, including on records compatible with both sides.
+We use its accuracy only as a comparator. Call the optimal
+probabilities of obtaining a proof $A_b$ adaptively and $F_b$
+with a fixed list. They exclude credit for correctly reporting
+that proof is impossible.
+
+\subsection{An instrument with three regimes}
+
+Write $L=2^k$, $k\ge2$. Each of $L$ addresses $a$ has four
+specimens. Ordinary tests give the $k$ bits of $a$, an auxiliary
+bit and $L$ binary flags. The independent sensor choices are
+$(X,Y)$ on A and $(X,Z)$ on B. Let $\pi(a)$ be the parity of
+the address.
+\begin{itemize}
+\item Two specimens at $a$, indexed by $i=0,1$, have auxiliary
+bit and flags zero. Set $X=i$, $Y=i\mathbin{\oplus}\pi(a)$,
+$Z=1-Y$.
+\item Two distractors at $a$, indexed by their auxiliary bit
+$g=0,1$, have just flag $a$ set. Set
+$X=g\mathbin{\oplus}\pi(a)$ and $Y=Z=1-X$.
+\end{itemize}
+
+With the setting frozen, $Y$ and $Z$ exchange labels within
+ordinary words. In the new experiment, let
+$f(t)=1-2^{1-t}$ for $t\ge2$, and zero otherwise. This is the
+chance that $t$ fair sensor readings include both values.
+We obtain
+\[
+ A_b=\tfrac14 f(b-k-1),\qquad
+ F_b=\max_{0\le q\le L}\frac{q}{4L}f(b-k-q),\qquad
+ G_b=\tfrac12+\tfrac14 f(b-k),
+\]
+where $q$ is integral and $G_b$ is the best guessing accuracy
+for \emph{either} strategy class.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrrl@{}}
+\toprule
+Budget & Guess & Fixed proof & Adaptive proof & What the laws allow\\
+\midrule
+Through $k+1$ & $1/2$ & 0 & 0 & Identical distributions\\
+$k+2$ & $5/8$ & 0 & 0 & Different odds, same support\\
+$k+3$ & $11/16$ & $1/(8L)$ & $1/8$ & Some histories prove the setup\\
+\bottomrule
+\end{tabular*}
+\caption{The same retained specimen and the same available
+tests. The identification advantage at $k+3$ is a factor
+$2^k$. The menu has $2^k+k+2$ tests, so this construction
+grows exponentially in the address length.}
+\label{tab:flags}
+\end{table}
+
+\paragraph{Why these values hold.}
+An address coordinate left unread pairs the two parities on
+the first type of specimen. The likelihood differences cancel
+and distractors contribute equally. Even a full address leaves
+a distractor with auxiliary bit zero until flag $a$ is tested.
+Constant sensor strings always have a rival explanation.
+A proof therefore requires all address bits, flag $a$ and both
+sensor outcomes. Together they suffice on the first type when
+its sensor varies, one quarter of the population. A fixed list
+covering $q$ flags covers just $q/L$ of those cases. An adaptive
+tree can always choose the right flag.
+
+For guessing, any leaf with nonzero likelihood difference
+uses at most $b-k$ sensor draws. Reveal the entire ordinary
+word and those draws. This suffices to simulate every such
+leaf, pooling any paths requiring further draws into a single
+outcome of zero signed mass. On the first type of specimen the
+comparison at each address is a fair constant against fresh
+fair bits. Its total variation distance is $f(b-k)$, with zero
+draws understood for negative arguments. After averaging, the
+distance is halved. For $b\ge k$ the address and $b-k$ sensor draws alone
+attain it because distractors add equal mass. Accuracy under
+equal priors is one half plus half this distance.
+
+One adaptive policy attains both scores. Buy $e$ until both
+outcomes appear or only $k$ purchases remain. Read the address,
+then its flag if both outcomes appeared and funds remain.
+After both outcomes, further sensor readings are independent
+fair bits under either surviving explanation. We use this rule
+when $b\ge k+2$. Earlier budgets admit an equal-law certificate.
+
+\subsection{How large can the proof advantage be?}
+
+\begin{theorem}[Optimal gain from adaptation]\label{thm:reset}
+For the retained-specimen model with one binary sensor redrawn
+independently, suppose the two complete frozen word laws agree.
+For $b\ge3$ let $R_b$ be the supremum of $A_b/F_b$ over finite
+menus with $F_b>0$. Then
+\[
+ R_b\le \tfrac76\,2^{b-3},\qquad R_4=\tfrac73,\qquad
+ \lim_{b\to\infty}\frac{R_b}{2^{b-3}}=1.15137396128\ldots
+\]
+A rational linear program with $O(b^2)$ variables and
+$O(b^3)$ constraints gives $R_b$ for every $b$.
+Its optimum is attained even with the matching conditions of
+Section~\ref{sec:game}, equal best guessing accuracies for the
+two strategy classes, and a single adaptive strategy attaining
+both objectives.
+\end{theorem}
+
+\begin{figure}[tbp]
+\centering
+\includegraphics[width=\linewidth]{figures/retest.pdf}
+\caption{\textbf{Two consequences of an independent reset.}
+Left, separate optima on the same eight-address device.
+With five readings, a correct guess becomes more likely while
+a conclusive proof remains impossible. Right, the largest
+adaptive-to-fixed proof ratio across all eligible instruments
+at each budget, after removing the exponential factor.
+Each point has a rational primal and dual certificate.}
+\label{fig:reset}
+\end{figure}
+
+Figure~\ref{fig:reset} compares the example with the extremal
+calculation. The proof in Appendix~\ref{app:reset} uses the time of the
+first change. It turns the problem into selecting a different
+ordinary decision tree for each possible remaining budget.
+The fixed competitor can combine parts of several such trees,
+which is essential for the exact answer. At four purchases,
+a 28-name device gives $1/8$ adaptive against $3/56$ fixed.
+Both strategy classes can reach $3/4$ when optimizing
+guessing alone. Requiring optimal proof coverage keeps this
+accuracy for adaptive policies but caps fixed lists at $5/7$.
+On a 24-name device the same proof ratio holds, again with
+$3/4$ best guessing accuracy. Requiring optimal proof
+coverage there reduces the best adaptive guessing accuracy to
+$23/32$ and the best fixed accuracy to $2/3$. Both were compiled into gates and gratings, measured
+independently and checked by integer optimization. These parity
+circuits have 30 and 26 inputs, respectively, and the gratings
+use period 16. They are larger than the study instruments. These are constructed cases, with no population
+frequency interpretation.
+
+\subsection{Does the separation require an enormous menu?}
+
+The flag construction offers a separate test for every
+address. This is unnecessary. At budget six, an instrument
+with seven ordinary tests and 100 names gives adaptive and
+fixed proof probabilities $4/25$ and $1/50$. Both strategy
+classes can guess with accuracy $81/100$. Here an answer
+chooses between the next two ordinary tests. Reading even
+one wrong branch can leave a rival in play. The construction
+extends to every $D=b-2\ge4$ with $2D-1$ ordinary tests
+and proof ratio $2^{D-1}$. We can also ask how few
+ordinary tests suffice near the largest possible ratio.
+
+\begin{theorem}[Necessary and sufficient menu growth]\label{thm:width}
+Keep the reset model with equal frozen word laws, a uniform
+name, two fair settings and $F_b>0$. Let $m$ count ordinary
+tests, $N$ count names and $D=b-2$. Write $\gamma$ for the limit in
+Theorem~\ref{thm:reset}. Define $\alpha>1$ by
+\[
+ \alpha\log_2\alpha-(\alpha-1)\log_2(\alpha-1)=1,
+ \qquad \alpha=1.293815\ldots .
+\]
+For any sequence with $A_b/(2^{D-1}F_b)$ bounded below by
+a positive constant as $D\to\infty$,
+\[
+   \liminf m/D\ge\alpha,\qquad N>A_b/F_b.
+\]
+There are matched instruments with $m/D\to\alpha$,
+$N=O(D2^D)$ and $A_b\ge1/12$ such that
+$A_b/(2^{D-1}F_b)\to\gamma$.
+The two best guessing accuracies are again equal, and an
+adaptive policy can attain both of its optima.
+\end{theorem}
+
+The lower bound counts the different test sets available
+along a tree's successful paths. The construction approaches
+this counting bound by storing a block of past answers in
+the choice of the next set of tests. It also prevents a
+path that missed one required answer from rejoining a
+successful path. Appendix~\ref{app:width} gives the proof.
+Thus a linear menu can support the full leading advantage.
+The number of possible specimens must still grow exponentially.
+There is a further cost to attaining the \emph{exact} ratio.
+Even allowing arbitrarily many tests, exact maximizers
+require at least $2^{5D/4-O(\log D)}$ names
+(Appendix~\ref{app:saturation}). Proposition~\ref{prop:population}
+gives a related estimate for nearly optimal populations.
+Conversely, for every budget there exists an exact maximizer
+with $2^{O(D)}$ names (Appendix~\ref{app:specimens}). The
+minimum population for exact attainment thus grows as
+$2^{\Theta(D)}$. Its leading exponent is open.

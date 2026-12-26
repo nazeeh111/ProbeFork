@@ -376,3 +376,48 @@ $Q=(1-\eta,0,\eta)$. At one the laws are disjoint and
 $\eta=1$. The flip and erasure results bound all these
 channels at each strength. On the 38-name example the cost
 is $228-17\eta$ below strength one and 188 at one.\par
+
+\paragraph{How large can this saving be?}
+Now require matching named diagnoses on \emph{every} fixed batch
+and a single changed test $e$. Write $G$ for the minimum flip cost
+minus the minimum erasure cost per trial at $0<\lambda<1$, among
+count maximizers. Then
+\[
+                       G\le\frac{\lambda}{2}\left(1-\frac1N\right).
+\]
+Indeed, copy a minimum-cost erasure prefix. If the total one-sided
+mass on it is at most $N-1$ names per arm, the channel formula
+gives the result. Otherwise every terminal cell is one-sided.
+Each contains at least four names per setting, since two or three
+distinct words always admit a singleton split. The flip has full
+support and would require buying the last test everywhere. The
+same successes can be obtained without a signal by always taking
+the productive action.
+
+Each such path must purchase $e$ before the final test. Otherwise
+the survivors agree by name and every possible completion certifies
+the same names. Every winner has changed its $e$ reading too, since
+an unchanged winner would be certified on both settings. At a
+purchase of $e$ take the continuation with more pooled successes,
+breaking ties arbitrarily, and use it for both answers. Every one
+of its successes now occurs also on the other setting, with the
+same ordinary readings and fixed diagnosis. Thus the count cannot
+fall. Simulate the chosen answer, delaying $e$ until the end.
+At each former last cell of the chosen subtree a single ordinary
+test isolates one winner. The opposite answer excludes this winner
+on both settings and has positive mass, so one can stop without
+$e$ on it. This saves at least one purchase in total, giving
+$G\le\lambda/2-1/(2N)$ in this case.
+
+For every fixed $k\ge2$ the supremum is $\lambda/2$, even
+requiring all fixed profiles to agree and excluding signed
+permutations. The accompanying construction and proof in
+\file{tools/signalcheck/NAMED.md} extend Figure~\ref{fig:starts}
+to $N=2^{k-2}(60+2^{d+1})$ names for $d\ge3$. The two
+channels earn $6\cdot2^{k-2}$ pooled successes and give
+$G=(\lambda/2)(1-31/(60+2^{d+1}))$. For $k=1$ the maximum
+under the profile condition is $\max(0,\lambda/2-2/5)$,
+or zero if signed permutations are excluded. At either endpoint
+of strength the costs agree. Approaching the positive supremum
+for fixed $k\ge2$ requires $N\to\infty$, hence vanishing
+success probability by the $2^{k+1}$ leaf bound.

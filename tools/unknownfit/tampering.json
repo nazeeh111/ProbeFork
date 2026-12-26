@@ -1,0 +1,105 @@
+[
+  {
+    "actual_setting": 1,
+    "edit": "wrong_setting",
+    "failure": [
+      "wrong terminal reward",
+      "informed"
+    ],
+    "method": "informed",
+    "step": 0,
+    "survivors": [
+      1,
+      2
+    ],
+    "test": "trajectory",
+    "trajectory": 33
+  },
+  {
+    "at_depth": 2,
+    "edit": "premature_proof",
+    "failure": [
+      "wrong stop",
+      2
+    ],
+    "method": "own",
+    "specimen": 6,
+    "step": 0,
+    "test": "trajectory",
+    "trajectory": 41
+  },
+  {
+    "edit": "wrong_mate",
+    "failure": [
+      "credit assignment"
+    ],
+    "method": "partner",
+    "test": "trajectory"
+  },
+  {
+    "edit": "joint_score",
+    "failure": [
+      "first objective",
+      "rewards",
+      "specimen"
+    ],
+    "method": "specimen",
+    "test": "first update"
+  },
+  {
+    "edit": "unmasked_input",
+    "failure": [
+      "first objective",
+      "rewards",
+      "masked"
+    ],
+    "method": "masked",
+    "test": "first update"
+  },
+  {
+    "edit": "reordered_purchases",
+    "failure": [
+      "own-257 training",
+      "actions",
+      "different tensor"
+    ],
+    "method": "own",
+    "new": [
+      0,
+      1,
+      2
+    ],
+    "old": [
+      0,
+      2,
+      1
+    ],
+    "step": 1,
+    "test": "refit",
+    "trajectory": 0
+  },
+  {
+    "edit": "reversed_gradient",
+    "failure": [
+      "assisted-257 training",
+      "last",
+      "different tensor"
+    ],
+    "method": "assisted",
+    "test": "refit"
+  },
+  {
+    "edit": "adjacent_weight",
+    "failure": [
+      "partner-257 fit",
+      "0.0.weight",
+      "different tensor"
+    ],
+    "method": "partner",
+    "test": "refit"
+  },
+  {
+    "edit": "one_wrong_prediction",
+    "test": "circuit"
+  }
+]

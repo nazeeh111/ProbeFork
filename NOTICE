@@ -30,8 +30,8 @@ Recorded measurements and their derivatives
     https://doi.org/10.24432/C5B02R
 
     The original tables in probefork/data/recordings and the derived
-    panels, replays and example records in results/recordings and
-    examples/recorded retain these terms. Changes include selection,
+    panels, replays and example records in results/recordings,
+    results/archival and examples/recorded retain these terms. Changes include selection,
     rescaling to integers, differences, thresholding and policy evaluation.
     See probefork/data/recordings/CREDITS.md for citations, source mirrors,
     changes and integrity checks. No endorsement is implied.

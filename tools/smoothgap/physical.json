@@ -1,0 +1,51 @@
+[
+ {
+  "device": "circuit",
+  "names": 16,
+  "tests": 7,
+  "distinct_words": 14,
+  "responses": 144
+ },
+ {
+  "device": "circuit",
+  "names": 8,
+  "tests": 5,
+  "distinct_words": 8,
+  "responses": 56
+ },
+ {
+  "device": "grating",
+  "names": 8,
+  "tests": 5,
+  "distinct_words": 8,
+  "responses": 56
+ },
+ {
+  "device": "circuit",
+  "names": 16,
+  "tests": 8,
+  "distinct_words": 16,
+  "responses": 160
+ },
+ {
+  "device": "grating",
+  "names": 16,
+  "tests": 8,
+  "distinct_words": 16,
+  "responses": 160
+ },
+ {
+  "device": "circuit",
+  "names": 32,
+  "tests": 10,
+  "distinct_words": 32,
+  "responses": 384
+ },
+ {
+  "device": "grating",
+  "names": 32,
+  "tests": 10,
+  "distinct_words": 32,
+  "responses": 384
+ }
+]

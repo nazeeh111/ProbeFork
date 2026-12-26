@@ -1,0 +1,248 @@
+\subsection{How to combine possible follow-up measurements}
+\label{app:pooling}
+
+On the six-test challenge a well-chosen continuation rarely
+rescued a poor learned opening. This suggested testing the
+operation that combines possible continuations. We kept the
+count inputs, 540 trainable parameters and training distribution
+of Joint. The protocol in \file{experiments/pooling/PROTOCOL.md}
+followed the six-test outcomes. It fixed two alternatives and
+six primary contrasts before these fits. It was recorded locally.
+We do not claim new pooling operators. Softmax weighting in a
+differentiable tree has a precedent in \citet[Eq.~9]{farquhar2018tree}.
+Coordinatewise maxima on learned set representations appear in
+\citet{qi2017point}. Different aggregations can have different
+approximation properties \citep{bueno2021set}.
+
+\paragraph{Intervention.}
+For first test $j$, possible answer $b$ and potential second
+test $a\ne j$, let $v_{jba}$ be the 12-dimensional vector
+before the mean in Appendix~\ref{app:binding}. Write $s_{jba}$
+for the actual second-stage logit. At this point the network
+can compute all of them from public predictions. Change only
+the aggregation over $a$ sent to the opening readout.
+
+\begin{description}
+\item[Mean] Average all $m-1$ vectors as in Joint.
+\item[Eligible] Average the vectors for tests that split
+the possible branch $j,b$.
+\item[Next] Use the softmax of $s_{jba}$ over those eligible
+indices as weights. Gradients pass through this distribution.
+\item[Opposite] Instead weight by the softmax of $s_{j,1-b,a}$
+over the same indices eligible on $j,b$.
+\item[Max] Take coordinatewise maxima over all $a\ne j$.
+A vector may combine coordinates from different tests. At
+a tie the derivative is shared equally among the maximizers
+of that coordinate.
+\end{description}
+
+Use Mean for any empty eligible set. Sampled and Partner take
+Next as their architecture. The other five conditions use the
+exact expectation update. Seeds 24201 through 24224 give
+24 fresh runs with the optimization settings and paired draws
+of Appendix~\ref{app:binding}, including common initialization
+within seed. The same draw scheme is used with new streams.
+Each condition has 786,432 presentations. Sampled buys
+2,357,153 measurements, Partner 2,357,120. Total fitting CPU
+time by condition in the above order is $119.1,118.1,120.0,
+119.5,119.7$ seconds, then 101.1 and 100.9 seconds for
+Sampled and Partner. Next requires evaluating second-stage
+scores even when only the initial choice is wanted.
+
+Every two-test grid has full support on all 3,120 training
+arms. Mean and Eligible therefore apply the same training rule.
+Their fitted weights and training records are byte-identical
+for every seed. The opening maximizers differ after transfer
+on 1,026 of 9,216 paired arm--seed combinations, exclusively
+when a grid has an empty cell. Hence the small difference in
+their scores tests the deployment rule alone.
+
+\paragraph{A fresh seven-test challenge.}
+We designed a family from the pattern of singletons in the
+38-name example, after examining structural acceptance rates.
+Use ordinary bits $x,y_0,y_1,z_0,z_1,z_2$ and test $e$.
+Occupy sites $0,1,6,7$ with singletons giving $e=x\oplus y_0$
+in one arm and its complement in the other. Sites 56 and 62
+have one unchanged name each with $e=0$. Place fourteen
+doubletons, each giving both answers. At $x=0$ balance their
+numbers between complementary $y$ patterns. The
+\file{experiments/pooling/seven.cpp} generator draws five or
+six such pairs and places the remaining doubletons at $x=1$.
+Require common change status for any two sites that include
+a singleton and are alone in their smallest enclosing subcube.
+Use unchanged assignments on unforced doubletons. Reject
+inconsistent placements. This applies the criterion of
+Appendix~\ref{app:named-proof}.
+
+Of 40 million proposals, 4,709,358 passed this alignment
+step. We found 5,611 candidates with disjoint optimal starts,
+205 also having unequal values. In order keep 96 with equal
+optima and 96 with unequal optima. Require distinct
+nonconstant cuts and remove distance collisions. For each
+row sort its Hamming distances to all other rows. Sort the
+resulting lists. This signature is invariant under test
+permutations, polarity flips and row renamings. Keep both
+arms only if the signatures differ from each other and all
+retained signatures, also excluding the 34-name value example.
+The filter can reject inequivalent menus. Ninety-three candidates
+failed this screen and 5,326 arrived after their quota was full.
+A direct check of every retained pair verifies the 128 named
+and profile matches and all labeled counts through pairs.
+Use equal weight per pair and setting. The resulting challenge
+is deliberately balanced, with no prevalence interpretation.
+
+\paragraph{Measurements outside this template.}
+We additionally sampled 128 circuit and 128 optical panels, all
+with 16 names and seven tests. Within each domain use 64 from
+the held-out mechanism generator and 64 from the structural
+generator. Sample seven distinct cuts from the union of ordinary
+and optional measurements. Retain distinct full words and remove
+repeated distance signatures, without screening for difficulty
+or opening choice. Multiple reference measurements are allowed.
+The optical panels use three to seven nonzero references, 62
+using seven. The circuit panels have zero to five internal
+measurements, 117 using at least one. These are single
+instruments. We checked 14,336 circuit outputs
+with Icarus Verilog and 14,336 optical responses with an
+independent field sum. The named seven-test challenge is separately
+realizable in both domains, with 58,752 response comparisons in
+each, including base and control panels.
+
+\paragraph{Statistics.}
+The six- and seven-test studies use separate families of four
+and six contrasts respectively. All effects concern direct
+certification on their primary populations. Average over all
+names and tie priorities before resampling. Use a common matrix
+of paired seed indices for the contrasts within each study.
+We used 50,000 and 60,000 percentile bootstrap draws with
+linear interpolation, giving individual nominal coverage
+$1-0.05/4$ and $1-0.05/6$. The directional requirement was
+a strictly positive lower endpoint. These are uncertainty
+estimates over optimization with fixed menus. They do not
+count equivalent copies as independent data. For the 256
+additional systems also use 20,000 crossed resamples over
+seeds and systems, stratifying by domain and generator.
+All other comparisons below are descriptive.
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{All planned contrasts of the two studies.}
+The left method minus the right, in certification percentage
+points. Positive counts the seeds with positive differences.
+Intervals are $98.75\pct$ on six tests and approximately
+$99.17\pct$ on seven. Shared uses the best common opening
+and optimal continuation. Initial is Joint before training.}
+\label{tab:acquisition-gaps}
+\begin{tabular*}{.95\linewidth}{@{\extracolsep{\fill}}lllrrr@{}}
+\toprule
+Tests & Left & Right & Difference & Interval & Positive\\
+\midrule
+\readrows{generated/acquisition-gaps}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\caption{\textbf{Which computation transfers to seven tests?}
+On the selected pairs, Equal and Unequal refer to the optimal
+counts of the two arms. All is direct certification across both
+strata, First grants optimal continuation and Both counts pairs
+where both openings maximize success. Changed always starts
+at $e$ and Other optimizes over all other openings, both with
+optimal continuation. On the separate single instruments, Tests
+is mean expenditure. Other entries are percentages. All rows
+average over the $5{,}040$ priority orders.}
+\label{tab:pooling}
+\setlength{\tabcolsep}{2.65pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{192 selected pairs} & \multicolumn{4}{c}{256 single instruments}\\
+\cmidrule(lr){2-6}\cmidrule(lr){7-10}
+Rule & Equal & Unequal & All & First & Both & Gates & Masks & All & Tests\\
+\midrule
+\readrows{generated/pooling}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Results and interventions at inference.}
+Three of the six contrasts passed the specified criterion.
+Next improved on Eligible and Opposite. Its difference from
+Mean remained inconclusive. Max improved on Mean. Neither
+proposed alternative established an improvement over Shared.
+With optimal continuation, Max's openings alone reached
+$8.89\pct$, above Shared's $8.79\pct$. The $0.32$ points lost
+on the later choices exceeded the $0.22$ point shortfall in
+direct performance. This decomposition is descriptive.
+Replacing the trained Next weighting by Eligible or Opposite
+lowered certification on the pairs from $8.40\pct$ to
+$7.31\pct$ or $7.23\pct$. Replacing Mean by Next at deployment
+raised it from $7.84\pct$ to $8.66\pct$. Replacing Max by
+Mean lowered it from $8.57\pct$ to $7.08\pct$. These swaps
+preserve all later decisions at a given history. They change
+which histories occur.
+
+Partner minus Sampled gave $+0.13$ points $[-0.39,0.67]$
+on the pairs at $95\pct$. On the earlier six-test population
+Max reached $9.36\pct$ compared with $9.13\pct$ for Shared.
+This known-population result was secondary. On the new single
+instruments, Max minus Mean was $-0.07$ points $[-0.69,0.52]$
+for circuits and $+0.43$ $[-0.17,1.04]$ for optics with crossed
+$95\pct$ intervals. Max exceeded its initialization by $7.16$
+points $[5.26,9.03]$ over seeds on the fixed set of singles.
+
+\paragraph{Can the template give the answer away?}
+In every one of the 384 arms, only deleting $e$ leaves exactly
+six uniquely identifiable names after buying everything else.
+The two tests with an odd number of ones are $y_0,y_1$.
+These facts survive permuting tests, reversing polarities and
+renaming cases. The existence of a two-test batch that isolates
+at least one name predicts unequal values on all 96 unequal
+pairs and on two of the 96 equal pairs. The signal agrees across
+settings and cannot tell them apart.
+
+Here is an opening rule we designed after seeing the support.
+If the two-test signal is present, buy $e$. Otherwise compare
+the two odd tests. For each, count the answer cells it forms
+with $e$ in which some third test isolates at least one name.
+Take the larger count, using the common priority in a tie.
+With optimal continuation this certifies $1{,}226$ of $13{,}056$
+cases in expectation ($9.39\pct$), compared with $1{,}148$ for
+Shared and $1{,}340$ without restrictions. The rule needs just
+one public table at deployment. Even beating Shared would leave
+open whether the rule transfers beyond the template.
+
+\paragraph{Checks.}
+A separate implementation in \file{tools/sevenaudit} regenerated
+the entire proposal stream and checked these shortcuts. Using
+released weights, \file{tools/poolingreplay} checked $69{,}941{,}760$
+maximizer sets and expanded the grouped histories to compare
+$1{,}351{,}687{,}680$ priority records, including controls and old
+six-test inputs. It also checked 171 contrasts over seeds and
+12 crossed intervals. All 17 injected corruptions were rejected.
+The large counts measure computational coverage. The training
+uncertainty still rests on 24 seeds.
+
+\paragraph{Sensitivity to the training seeds.}
+After inspecting the results we calculated the complete empirical
+bootstrap distributions for all ten contrasts in
+Table~\ref{tab:acquisition-gaps}. Multiply the $n$ seed
+differences by a common denominator and count integer sums over
+all $n^n$ ordered resamples, using convolution or sums of two
+half samples with multiplicities (\file{tools/seedlaw}). Linear
+interpolation at the original tail probabilities gives the same
+ten directional decisions. This removes simulation error in
+those quantiles. It leaves uncertainty about new seeds and
+instruments.
+
+Repeating this calculation after omitting each seed in turn
+changed the decision in only two comparisons. The complete
+interval for Next minus Eligible on all 24 seeds is
+$[0.008,1.210]$ points. The lower endpoint stayed positive in
+only 8 of 24 omissions. For Next minus Mean the corresponding
+interval is $[-0.036,1.152]$ and 6 omissions gave a positive
+lower endpoint. Next minus Opposite and Max minus Mean stayed
+positive in all 24. The omission counts are sensitivity checks
+on overlapping samples, with no seeds removed from the primary
+analysis.

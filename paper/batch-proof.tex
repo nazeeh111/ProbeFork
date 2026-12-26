@@ -1,0 +1,249 @@
+\subsection{What a clarification can determine}
+\label{app:clarify}
+
+We prove Theorem~\ref{thm:clarify}. Fix a budget $h\ge3$.
+For each $h$-batch $J$, let $\mathcal D_J$ contain the reported
+subsets of $J$ and all their subsets, always including the empty
+set. We assume these are proper subsets. The report on $S$ gives
+one number for each setting of the bits in $S$, counting the names
+that both display those bits and are isolated on $J$. The reports
+link neither identities nor readings across different batches.
+Here the word \emph{face} means $J$ with one coordinate omitted.
+
+For $m\ge h+2$ the exact worst-case rule for a field on $J$ is
+\begin{enumerate}
+\item zero bits if all faces belong to $\mathcal D_J$,
+\item one bit if a face is missing but $\mathcal D_J$ meets every
+      complementary pair $\{S,J\setminus S\}$,
+\item two bits otherwise.
+\end{enumerate}
+Take the maximum over batches. The lower examples may make
+\emph{just} $J$ ambiguous, even if the controller receives all other
+$h$-batch count tables. Thus the conclusion applies to each such
+field under a local code. It is not a lower bound multiplied by
+the number of fields.
+
+\paragraph{Four integer offsets.}
+Write $n(z)$ for the number giving pattern $z$ on $J$,
+$f(z)=\ind\{n(z)=1\}$ and $F=\sum_z f(z)$. The constraints
+on ordinary counts are those of a contingency table with prescribed
+margins \citep{dobra2001bounds}. In the binary case the margins
+specify the sum of the two counts on every edge of the cube.
+Hence the difference between any two solutions alternates in sign
+across every edge. With $\chi(z)=(-1)^{\sum_i z_i}$ and one
+integer solution $n_0$, all solutions take the form
+\[
+                       n_d=n_0+d\chi .
+\]
+The constraints $0\le n_d(z)\le 2^{m-h}$ cut out an integer interval.
+The upper bound uses distinct full words. The all-zero pattern
+need only have count zero in a provisional solution, which may
+have negative entries elsewhere. This fixes a common ordering of
+the offsets.
+
+If $F=0$, the singleton pattern vanishes. Otherwise a singleton on
+an even word forces the offset within one unit of the lower endpoint,
+and one on an odd word puts it within one unit of the upper endpoint.
+This leaves at most four offsets. Distinct offsets have disjoint
+singleton patterns. The device and controller enumerate the candidates
+that also match the winner reports. An index in that ordered list
+therefore takes at most two bits.
+
+\paragraph{When two offsets suffice.}
+Suppose $\mathcal D_J$ meets every complementary pair. Consider
+three feasible offsets in increasing order $L,M,H$ with $F>0$.
+Since $H-L\ge2$, all $L$ singletons are even and all $H$
+singletons are odd. Thus
+\[
+                   f_L+f_H=\chi(f_L-f_H).
+\]
+For $S\subseteq J$ write $\chi_S(z)=(-1)^{\sum_{i\in S}z_i}$.
+The difference on the right is orthogonal to every $\chi_S$ for
+$S\in\mathcal D_J$, by the common projected counts. In the
+orthogonal character basis, multiplication by $\chi$ replaces
+each index by its complement. The sum $f_L+f_H$ thus belongs to
+the span indexed by $\mathcal D_J$. Its inner products with
+$f_L$ and $f_M$ must agree. With counting measure they are $F$
+and zero by disjointness, a contradiction. For all subsets
+through size $r$, meeting every complementary pair is equivalent
+to $r\ge\lfloor h/2\rfloor$.
+
+Given the true singleton pattern, after any $h-1$ purchases the
+yield of a final test is the sum at the two possible answers.
+A reported face supplies exactly that yield directly. No final
+choice needs a name. Earlier branch sizes are projections of the
+given ordinary counts. Backward induction, summing child values
+and charging each current name once per purchase, gives all forced
+opening values and the optimal policy. Include stopping with
+zero additional cost and one success if the current cell is a
+singleton. Resolve ties in favor of lower cost. These local
+calculations assume a report from an actual table. Local
+consistency alone need not imply global realizability.
+
+\paragraph{No spare test, or one.}
+At $m=h$ all names can be resolved, and all earlier stopping costs
+follow from the ordinary counts. At $m=h+1$ the two remaining
+tests at depth $h-1$ permit at most four survivors. For sizes
+$0,1,2,3,4$ the optimal counts are respectively $0,1,2,1,0$
+and costs $0,0,2,3,0$. In particular four survivors fill the
+square. Thus all opening values follow from the ordinary counts.
+To choose a final action only size two presents uncertainty.
+If either extension reports the face corresponding to this
+history, buy that test if productive and the other otherwise.
+Even with neither face, one bit per ambiguous batch suffices.
+Each $h$-cell has capacity two, so two feasible offsets differing
+by two have no singletons. Three offsets with a common positive
+winner total are impossible.
+
+For necessity suppose neither extension reports the face $S$.
+Write $x$ for the $h-1$ bits on $S$ and $y,z$ for the last two
+tests. For every $x$ include a row with $yz=00$ and one with
+$yz=10$ or $01$ according to the parity of $x$. Reverse this rule
+in the second setting. Complementing one coordinate of $x$ by
+name suffices, preserving every fixed profile and named diagnosis.
+Any count projection omitting an $x$ bit agrees. On a batch extending
+$S$ both names win for one parity of $x$, neither for the other.
+Omitting any $x$ bit equalizes the winner counts as well.
+
+Either instrument separately allows perfect diagnosis by buying
+$x$ first. For a common policy, fix $x$ and follow the $00$ path.
+If it asks both $y,z$, some $x$ bit is missing, so neither
+$00$ copy succeeds. If it asks at most one of them, then in
+at least one setting the other name at this $x$ gives the same
+transcript. At most two of the four cases succeed, even with
+an informed reader. A fixed last test after $x$ attains half.
+This proves the exact criterion at one spare position.
+
+\paragraph{Two spare tests.}
+The seeds below have four tests $x,y,s,t$ in increasing significance.
+An integer denotes a complete word. The primary batch is $x,y$.
+Try all three remaining tests at each answer of each opening to
+obtain the right column.
+\begin{center}
+\begin{tabular}{@{}llcc@{}}
+\toprule
+ & Words & Winning $(x,y)$ & Forced counts\\
+\midrule
+P & $1,2,3,5,6,8,9,12$   & $11$ & $1,1,1,1$\\
+Q & $1,2,3,4,7,8,9,12$   & $01$ & $2,1,1,1$\\
+\midrule
+A & $2,5,6,9,10,13,14,15$ & $11$ & $1,2,1,1$\\
+B & $2,4,7,9,10,13,14,15$ & $00$ & $2,1,1,1$\\
+C & $2,4,7,8,11,13,14,15$ & $10$ & $1,1,1,1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Use P,Q together and A,B,C together. Each move changes a
+diagonal of the $x,y$ square at fixed $s,t$ to its opposite.
+Only $x$ need change by name. All projections omitting either
+primary coordinate agree.
+
+Partition $J$ into groups $U,V$ of sizes $a,b\ge1$. Replace $x,y$
+by the parities of their respective groups. Each seed name has
+$L=2^{h-2}$ extensions. Align the first $a-1,b-1$ shares of each
+name across settings. Only the last $x$ share can change. Any
+projection missing any share agrees, because a proper subset of
+a group's shares is uniform conditional on the original name.
+Only the all-primary batch can have different $h$-way counts.
+Its winners are all $L$ extensions of the indicated pattern.
+
+The optimum multiplies by $L$. For attainment, buy all but one
+share per group before solving the seed. Conversely, use two uniform
+tapes of lengths $a-1,b-1$ for the first requests to each group
+in the order made. On the last request to a group pay a seed query
+for its parity. Each auxiliary also costs a seed query. This
+simulation preserves the law under adaptive ordering. Any successful
+path needs at least $a-1,b-1$ shares respectively, since two unread
+bits in one group could be flipped together. Truncate the seed
+simulation at two paid queries. Every lifted success yields a seed
+success on its tape, as any other compatible seed row has a
+compatible extension. Averaging gives the bound. Equality requires
+an optimal seed policy and the transfer of every seed success
+\emph{on each tape}.
+
+For a missing face take it as $U$ and use P,Q with $b=1$.
+Every winner projection missing a bit of $U$ agrees, since
+$y=1$ on winners and the $x$ parity is hidden. The optimal counts
+are $L,2L$. For an omitted complementary pair take those groups
+as $U,V$ with $a\le b$ and use A,B,C. Every reported subset
+omits at least one bit from each group, giving identical uniform
+winner counts. The optima are $2L,2L,L$. A common policy cannot
+be optimal on A and B. On any fixed pair of tapes its first paid
+query would have to be both $y$ and $x$. Three different messages
+are required for value and policy together.
+
+Even the count and cost pair distinguishes all three. The minimum
+total costs on A and B are
+\[
+                 8hL-2(a-1)L,\qquad 8hL-3(b-1)L
+\]
+respectively, distinct since $b\ge a$ and $b\ge2$. On every tape
+A must buy $y$ first. After one only $x$ can isolate a name among
+the five survivors, so all five pay for every share. After zero
+an auxiliary must isolate a name among three. The winner still
+needs all free shares, but the two misses can each save $a-1$.
+B must buy $x$ first. After zero only $y$ isolates a name among
+four, and after one an auxiliary isolates a name among four.
+The three misses can each save $b-1$. Attain these savings by
+completing the required first parity before touching the other
+group. On an auxiliary branch only its winner needs the other
+group's free shares. Buying even one of those shares at the start
+would cost all the misses on that branch an additional purchase.
+Thus A's minimum-cost optimal openings are exactly $V$ and B's
+exactly $U$, even when their count-optimal opening sets intersect.
+
+\paragraph{A two-bit lower bound for the scalar count.}
+\input{scalar}
+
+\paragraph{Four settings on a single apparatus.}
+With three spare tests we give a second example that has four
+distinct primary winner patterns. For any missed complementary pair
+relabel so $|U|\ge|V|\ge1$. Write $u$ for one bit of $U$,
+$v$ for the parity on the rest of $U$, $p=u\oplus v$,
+and $q$ for the parity on $V$. The spare tests are the three bits
+of a label. Take four settings $d=0,1,4,5$. At each primary word
+use the first $d$ labels of $(5,7,4,2,6)$ when $p=q$ and the
+remaining labels when $p\ne q$. When $p=1$ add a row with label 1
+if $q=1$, otherwise 3 if $u=1$ or 0 if $u=0$.
+
+For each of the five main labels there is a unique completion
+of any one missing primary bit, so every projection omitting
+a primary bit agrees. Align by that bit in $V$. The additions
+are unchanged. The all-primary batch has counts
+$p+d\ind\{p=q\}+(5-d)\ind\{p\ne q\}$. Thus the winning pairs
+$(p,q)$ are $11,00,01,10$ respectively. Every reported subset
+leaves both parities free.
+
+At $h=3$ the forced counts in order $u,v,q$ then the label bits,
+least significant first, are
+\[
+\begin{array}{c|rrrrrr}
+d & u&v&q&0&1&2\\ \hline
+0&4&4&3&2&2&2\\
+1&2&2&2&2&2&2\\
+4&2&2&3&2&2&2\\
+5&4&4&2&2&2&2
+\end{array}
+\]
+The calculation tries $6\cdot5^2\cdot4^4=38{,}400$ complete trees
+per setting. Padding a success preserves it. For general $h$, use
+the same tape argument on $v,q$, with three paid queries allowed.
+The counts are $2^{h-3}(4,2,3,4)$ out of $6\cdot2^{h-1}$
+names. Thus two bits are necessary. Wider instruments may add
+constant tests. This completes the proof.
+
+\paragraph{Scope and checks.}
+The two-bit construction allows the fixed profiles to change.
+Adding even the sum of squared counts of a batch leaves at most
+two offsets, by strict quadratic dependence on $d$. More detailed
+fixed reports are considered next. The formal replay in \file{tools/batchproof} checks the local
+thresholds and the three-value obstruction with two spare tests.
+Both kernels accepted an export from 80 theorem roots. The
+supplementary calculations in \file{tools/batchcheck} include an
+independent solver at both narrow widths through $h=10$. The grating version
+of the 24-name example uses a single detector with four reference
+phases. In the six-stripe construction of Appendix~\ref{app:quartet},
+two adjacent positive settings can be realized by summing two unit
+components along each of their reference directions and a canceling
+pair. In units of squared pitch the powers are 20 and 4, separated
+by a threshold just above 10.\par

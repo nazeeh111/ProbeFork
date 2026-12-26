@@ -1,0 +1,95 @@
+{
+  "previous_files": 47,
+  "previous_catalogs": "fb368faacd82a3ade395bf77b077dbb08da804f7f677ef22656069c88902054d",
+  "previous_systems": 15824,
+  "previous_signatures": 56601,
+  "cohorts": {
+    "fit_circuit": {
+      "catalog": "9f8d30ddd1782fb399d8e9715ef9821ade8d11a0891d933126c9e3def37856de",
+      "physical": "39dbda9bdcd5aba5a0b4612f80adb572ff8a746335616814a30f1868424546fa",
+      "systems": 128,
+      "skipped": {},
+      "distinct_positions": 18432,
+      "saved_positions": 55296,
+      "records": "80675b1eb5a83cd8d440d3320c9901088311db93b5adb10b9c549cc7dfdc4bf1",
+      "selector_nodes": 61290,
+      "histories": 393216,
+      "purchases": 1337143,
+      "distinct_reader_inputs": 183961,
+      "max_abs_logit_error": 1.3504094617644569e-05
+    },
+    "fit_optics": {
+      "catalog": "d0bc7f6608b4a65ffdf4f5a286bc4bb86522c50e412013738838e79d1088aaf7",
+      "physical": "9ce3d71cd4f7b548f816a3ae787b717f1d2055e0809338b66462e64fe9cb900c",
+      "systems": 128,
+      "skipped": {},
+      "distinct_positions": 18432,
+      "saved_positions": 55296,
+      "records": "8f50c145b2ed7859fdff05329989982158f3a298481476cf3d0ec609c6228a01",
+      "selector_nodes": 53184,
+      "histories": 393216,
+      "purchases": 1289151,
+      "distinct_reader_inputs": 142228,
+      "max_abs_logit_error": 1.5327252569363736e-05
+    },
+    "optics": {
+      "catalog": "0774751397ceed8ee8efe9dc1b02789be7088a91f26bdd5fae2eff1a4d30717d",
+      "physical": "fa6374abe6ae8e3c3b82aab57afa602cd34594674cfe02016c61378cb1c0e832",
+      "systems": 320,
+      "skipped": {
+        "collision": 1
+      },
+      "distinct_positions": 46080,
+      "saved_positions": 138240,
+      "records": "376d717a2c9ca66d745dc35219f8aaf37c000f0fa8e8894d12b87d8df51bfd80",
+      "selector_nodes": 133745,
+      "histories": 983040,
+      "purchases": 3230450,
+      "distinct_reader_inputs": 360040,
+      "max_abs_logit_error": 1.716658020001205e-05
+    },
+    "circuit": {
+      "catalog": "80b805eeec5afaec06e6c42e6e329103217f498c8ba329f68c77f4eedbcea6aa",
+      "physical": "8e8eefe0c80bb178f5ba3f5b60c35477a1da1e2d5a984a110e55629b0d106be0",
+      "systems": 160,
+      "skipped": {},
+      "distinct_positions": 23040,
+      "saved_positions": 69120,
+      "records": "f8a4c82bbc2f897e38574c83b6b3bd9f68c82274499edb1b9f827a0c29e16454",
+      "selector_nodes": 77176,
+      "histories": 491520,
+      "purchases": 1673530,
+      "distinct_reader_inputs": 231674,
+      "max_abs_logit_error": 1.366808277225573e-05
+    },
+    "phase": {
+      "catalog": "c6979d219a5439634953706e29993597984a05702ef1717329602aa09f4f50f5",
+      "physical": "61d88962ffbaced93334438e0f1409ef23c4fdd9e275f51708e7c6c4b208d710",
+      "systems": 128,
+      "skipped": {},
+      "distinct_positions": 18432,
+      "saved_positions": 55296,
+      "records": "46173600b61661f0b31873ccf5f63dbe5e1a24f8af0dabcd911fc31b14bfab49",
+      "selector_nodes": 53500,
+      "histories": 393216,
+      "purchases": 1290299,
+      "distinct_reader_inputs": 141611,
+      "max_abs_logit_error": 1.4866844594507711e-05
+    },
+    "homometry": {
+      "catalog": "368d4514029de173b4726ca955575db8e3b823a5dd651906dc6105815a3f8bef",
+      "physical": "b04eb66674225b9e85364cbd1d7cd3255367cbc761e681f3a6575916c7fead4d",
+      "systems": 128,
+      "skipped": {},
+      "distinct_positions": 18432,
+      "saved_positions": 55296,
+      "records": "be3d2d8dd4cabfc36c37139da3c533b4cd13cba4b611d7063de35b00ea555e01",
+      "selector_nodes": 52709,
+      "histories": 393216,
+      "purchases": 1287396,
+      "distinct_reader_inputs": 140426,
+      "max_abs_logit_error": 1.802079922441635e-05
+    }
+  },
+  "source_receipt": "43f0683f1ddf58fcff7a082e56ee07d3c8a38494c4c5c9c1e3cc21edbce9e9fe"
+}

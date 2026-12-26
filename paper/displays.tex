@@ -1,0 +1,143 @@
+\subsection{Repeated responses and the available width}
+\label{app:width-mask}
+
+How many cases does the last display save, and what fraction of
+the population is this? Let $K=2^k$ and keep the one-sided class
+cap of Theorem~\ref{thm:masks}.
+
+\paragraph{An absolute number of cases.}
+At width $m$ and population $N$ the upper bound $C-M=WK$
+can be attained precisely in the range
+\[
+ m\ge k+3,\qquad (W+3)K\le N\le WK(1+2^{m-k-1}).
+\]
+Indeed all $K$ cells must attain a local gain of $W$.
+The masks must agree and the capped setting must have a test
+isolating a class of size $W$ with at least three other classes
+on the opposite branch. That branch has at most $2^{m-k-1}$
+complete words. This gives both ends of the range.
+The constructive converse in \file{tools/feedbackbound/DENSITY.md}
+fills spare labels of a payload conditioned on context parity.
+It attains $R=M=WK$ and $C=2WK$ with the cap tight on both
+sides. For $k\ge1$ omitting any context test leaves the same
+projected multiset, so the names can be paired with only that
+test changing. No higher-order profile or named match is imposed.
+At $k=3,W=1$, width six suffices for all populations from 32 to
+40, while 41 needs seven.
+
+At $k=0$ a single change by name suffices over the same range
+with just one cap. With \emph{both} caps and the single change
+saturation is possible precisely when $m\ge3$, $W\ge2$ and
+$2W+1\le N\le W(2+2^{m-2})$.
+See \file{tools/feedbackbound/edge} for that argument and the
+finite optima off the saturation range.
+
+\paragraph{Two tests left after the prefix.}
+At width $k+2$ and $W\ge2$ the closure over orders is
+\[
+            x,y\ge0,\qquad x+\frac{W+2}{W-1}y\le\tfrac12 .
+\]
+Use the earlier proof with $d\le W-1$ in cells of positive
+counts advantage. For the matching example write $D=W-1$.
+Use the two-bit payload construction of Appendix~\ref{app:masks}
+on a lower range of context weights. On a middle range take
+$10,00$ at $p=0$ and $01,00$ at $p=1$, each of mass $D$.
+On the upper range omit $00$. In each range the difference of
+payload histograms between the two values of $p$ is
+$D(\delta_{10}-\delta_{01})$. Thus the same parity construction
+matches all required labeled counts. The detector is reversed
+globally, preserving all profiles and named diagnoses. On the
+middle range after reading the shares, the mask identifies
+which of the two payload bits varies. It permits full success where
+raw control resolves half. Buying a payload first on a tape
+earns at most $2D$ pooled successes on either answer, giving
+the same upper bound. On the last range the shares already
+suffice. These modes give the three vertices.
+
+As above, prepay all but one of the $k-1$ exchangeable context
+bits. The error in summing the homogeneous scores is confined to
+prefixes within one layer of a transition, with vanishing relative
+mass. Binomial quantiles adjusted for the mass per context give
+the full triangle. At $W=1$ only $y=0$ is possible here. The last
+two modes at unit weight suffice. The finite affine calculation
+in \file{tools/maskcheck/WIDTH.md} also gives the exact
+corrections at a transition.
+
+\paragraph{Three tests left after the prefix.}
+For $W\ge2$, at width $k+3$ the entire triangle in
+\eqref{eq:mask-trade}, omitting the population inequality, is
+the closure over orders. One test changes, the partition into
+full classes is fixed by name, all fixed profiles match, and
+no signed permutation relates the response multisets. We allow
+some fixed diagnoses to change by name here.
+
+Write $c=(a,e)$ for $k$ context tests, $t=k-1$ odd, and
+$p$ for the parity of $c$. At every context add a marker of
+unit mass, with payload $010$ at $p=0$ and $100$ at $p=1$
+in one setting and the opposite in the other. Match markers
+by reversing $e$ and keep all further names unchanged.
+The table lists these additions, subscripted by mass when
+larger than one. The scores are homogeneous totals divided by $K$.
+\[
+\begin{array}{c|ll|r|rrr}
+ &p=0&p=1&N/K&R/K&M/K&C/K\\ \hline
+Y_0 &110_W,000,001&000_W,110,111&W+3&W&W&2W\\
+Y_1 &000_W,110,111&110_W,000,001&W+3&W&W&2W\\
+X   &000&000&2&2&4&4\\
+Z   &\varnothing&\varnothing&1&2&2&2
+\end{array}
+\]
+The signed difference is identical up to context parity,
+so any projection missing a context bit agrees. To verify the
+$Y_0$ row use the two-purchase tape reduction on the contexts.
+After buying parity the counts identify the test isolating the
+heavy class. A common purchase earns at most $\max(W,2)=W$
+pooled on either answer. The masks coincide, since the only
+potentially differing forecasts at depth $k$ involve the full
+context and one payload bit, and both answers occur. After
+opening with a leading payload bit, buying parity, the other
+leading bit or the last bit gives respectively $W,2,2$ pooled
+on either branch. Opening with the last bit earns at most four
+pooled, all on its positive branch. The same calculation with
+the settings and parity exchanged gives $Y_1$. The $X,Z$ rows
+use the preceding two-bit construction at unit weight.
+
+For $r=\min(|a|,t-|a|)$ put $Z$ on $r<b$, $X$ on $b\le r<d$,
+and $Y_0,Y_1$ on the remaining lower and upper halves of
+ordinary weights. Take $1\le b<d\le(t-1)/2$. Add one unchanged
+$101$ for each $e$ at $a=0$. At a batch containing all context
+bits, pair the $Y$ contexts by complementing $a$, pairing the
+other contexts by reversing $e$. This preserves the entire
+payload multiset in each paired cell. If $X,Y$ now count
+contexts in those modes, the column sums in decreasing groups are
+\[
+       N/2,\quad (N-2)/2,\quad (N-2-X)/2+2,\quad
+       (N-2-X)/2,\quad Y+2
+\]
+for $e$, ordinary context bits and the three payload bits in
+order.
+Since $X>4$ the only possible complemented column is
+$e$, and the only possible permutations among tests are
+ordinary context symmetries. Leaving $e$ fixed fails on markers
+and reversing it fails on heavy classes.
+
+Prepay $t-2$ ordinary context bits. Apart from the guard and
+a bounded number of layers around each transition the residual
+table is homogeneous. The normalized error is $O(t^{-1/2})$.
+Use name fractions $2x,2(W+3)y/W,1-2x-2(W+3)y/W$ for $X,Y,Z$,
+converting to context fractions by dividing by $2,W+3,1$
+and normalizing. Quantiles of $r$ give the claimed closure.
+
+\paragraph{Scope of the match.}
+In $Y_0$ at $p=0$ buying every context and the first payload
+bit isolates the heavy class in only one setting. A variant in
+\file{tools/weightedregion/FOUR.md} confines all such
+disagreements to four batches. Requiring none leaves an open
+problem. The obstruction in \file{tools/weightedregion/PREFIX.md}
+uses caps on both settings, a single changed test, and agreement
+of all named certifications. If fixing the first $k$ purchases
+in advance costs $o(N)$ successes under counts, no limit on
+the sloping edge has $0<y<W/[32\max(2W,W+3)]$. This
+argument leaves fully adaptive prefixes open.
+These extensions use mathematical proofs and executable checks
+outside the kernel-checked inequalities.

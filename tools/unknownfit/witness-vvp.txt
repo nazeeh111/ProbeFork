@@ -1,0 +1,11 @@
+193 43 1 53895
+247 43 1 48235
+146 43 1 24617
+112 43 0  2152
+ 95 43 0 60649
+ 93 43 0 60651
+105 42 1 45813
+ 82 42 1 55141
+ 35 47 1 54877
+All nine probes matched for all sixteen specimens.
+witness.sv:105: $finish called at 144000 (1ps)

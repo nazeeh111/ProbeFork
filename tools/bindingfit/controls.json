@@ -1,0 +1,29 @@
+{
+  "early_stops": {
+    "paired_paths": 22,
+    "weight_directions": 12
+  },
+  "literal_witnesses": 7296,
+  "logit_directions": 30,
+  "mapped_logits": 119880,
+  "reject": [
+    "repeated test",
+    "absent opening",
+    "forged success",
+    "stale center",
+    "shifted partner",
+    "wrong Gumbel digest",
+    "permuted input stream",
+    "permuted checkpoint",
+    "damaged first derivative",
+    "wrong count in one cell"
+  ],
+  "toy": {
+    "paired_paths": 456,
+    "weight_directions": 12
+  },
+  "training_pair": {
+    "paired_paths": 49376,
+    "weight_directions": 12
+  }
+}

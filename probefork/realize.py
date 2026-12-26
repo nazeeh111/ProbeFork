@@ -63,6 +63,16 @@ NAMED = {
             178833218220,
         ),
     ),
+    # Even the histogram of the entire vector of fixed diagnoses jointly
+    # with any one reading agrees. The index of the changed test is last.
+    "fixed-value": (
+        34, (13743895338, 972, 13891534896, 17116954608, 4291019760,
+             16106142768, 11453246086, 11430963529),
+    ),
+    "fixed-opening": (
+        34, (3485666533, 13753332522, 15372, 16156459056, 17115922416,
+             17179607088, 3288072240, 11453246134, 11453158777),
+    ),
     **POOLED,
 }
 SEEDS = (
@@ -266,6 +276,24 @@ def construction(name="information", order=None, *, cell_size=2):
     parity = sum(a.full << (a.n * z) for z in range(copies) if z.bit_count() % 2)
     old = [c * replicate for c in a.columns[:-1]]
     extra = [x * replicate ^ parity for x in (a.columns[-1], b.columns[-1], control)]
+    if name == "fixed-opening" and d:
+        # A parity lift alone creates a common optimal first purchase.
+        # Give two new names a private identifying code for each nonzero
+        # codeword. Both have all tags zero, marker one and e=1. These
+        # names are distinguishable on old tests, so the control can also
+        # read one on them without altering the original resolution.
+        offset = a.n * copies
+        pair = sum(3 << (2*i) for i in range(copies - 1))
+        at_57 = pair // 3
+        at_58 = 2 * at_57
+        for j in range(len(old)):
+            extra_sites = at_57 * (((57 | 64) >> j) & 1) | at_58 * (((58 | 64) >> j) & 1)
+            old[j] |= extra_sites << offset
+        codes = [sum(3 << (offset + 2*(z-1)) for z in range(1, copies) if z >> j & 1)
+                 for j in range(d)]
+        return Table(offset + 2*(copies-1), tuple(old + bits + codes + [
+            x | (pair << offset) for x in extra
+        ]))
     return Table(a.n * copies, tuple(old + bits + extra))
 
 

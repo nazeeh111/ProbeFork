@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:">
+<title>ProbeFork · A detector with duplicate labels</title>
+<style>
+:root{color-scheme:light;--ink:#152e3b;--dim:#506470;--line:#cad6d5;--green:#006957;--light:#e6f4ed;--paper:#f7f8f5;--orange:#a53d16;--pale:#fff0e9;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1260px;padding:0 clamp(16px,4vw,52px) 3rem;font:16px/1.55 system-ui,sans-serif;color:var(--ink);background:var(--paper)}
+header,footer,.row,nav,.brand,.pick,.steps,.controls{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header,footer,.row,.controls{justify-content:space-between}
+header{min-height:70px;border-bottom:1px solid var(--line);padding:14px 0;font-size:14px}
+a{color:var(--green);text-underline-offset:3px}
+.brand{font-size:18px;font-weight:720;gap:8px;text-decoration:none;color:var(--ink)}
+.brand svg{width:26px;color:var(--green)}
+h1,h2,h3,p{margin:0}
+h1{max-width:920px;font-size:clamp(30px,4.4vw,50px);line-height:1.13;letter-spacing:-.039em;font-weight:695;margin:34px 0 12px}
+h2{font-size:21px;line-height:1.27;letter-spacing:-.02em}
+h3{font-size:16px;line-height:1.4}
+p{max-width:80ch}
+.lead{max-width:79ch;font-size:clamp(16px,1.5vw,18px);color:var(--dim)}
+.controls{border-top:1px solid var(--line);padding:17px 0;margin-top:24px}
+button,select,input{font:inherit;color:inherit;accent-color:var(--green);cursor:pointer}
+button,select{border:1px solid #acbfbc;min-height:40px;background:white;border-radius:6px;font-size:14px;padding:8px 13px;font-weight:580}
+button:disabled{opacity:.5;cursor:default}button:enabled:hover,select:hover{border-color:var(--green);background:#eff9f4}
+:focus-visible{outline:3px solid #125791;outline-offset:3px}
+button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:white}
+label,.hint,footer,.axis,.key,.foot{color:var(--dim);font-size:14px}
+.pick{gap:8px}
+.pick label{font-weight:650;color:var(--ink)}
+#scene{background:#fff;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);overflow:hidden}
+#graph,.decisions{padding:clamp(15px,2.1vw,26px)}
+.decisions{border-left:1px solid var(--line)}
+.eyebrow,.number,.tabular,output{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow{font-size:12px;letter-spacing:.045em;color:var(--dim);font-weight:bold;text-transform:uppercase}
+.total{font-size:clamp(29px,4vw,46px);line-height:1;color:var(--ink);font-variant-numeric:tabular-nums;letter-spacing:-.035em;font-weight:675}
+.scale{font-weight:480;color:var(--dim);font-size:20px;letter-spacing:0}
+.headline{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:6px}
+#delta{font-size:15px;font-weight:630}
+#bars{display:grid;grid-template-columns:repeat(16, minmax(0,1fr));gap:3px;position:relative;height:202px;border-bottom:1px solid var(--line);margin:30px 0 31px}
+#bars:before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(to top,transparent 0 calc(25% - 1px),#e6ecea calc(25% - 1px) 25%)}
+#bars .bar{display:block;background:transparent;position:relative;border:0;min-width:0;padding:0;border-radius:0;color:var(--ink);min-height:0;font-weight:500}
+.bar i{position:absolute;left:7%;width:86%;bottom:0;border-radius:3px 3px 0 0;background:#a5cec4;box-shadow:inset 0 -2px #7fb4a5;pointer-events:none}
+.bar[aria-pressed="true"] i{background:var(--green);box-shadow:none}
+.bar.drop i{background:#f0c4ae;box-shadow:inset 0 -2px #d29570}
+.bar.drop[aria-pressed="true"] i{background:var(--orange);box-shadow:none}
+.bar:hover i{outline:2px solid var(--ink);outline-offset:-2px}
+.bar b,.bar span{font:12.5px var(--mono);position:absolute;left:50%;transform:translateX(-50%);pointer-events:none}
+.bar span{top:calc(100% + 6px);color:var(--dim)}
+.bar b{margin-bottom:4px;background:#fff;padding:0 1px;z-index:3}
+.bar[aria-pressed="true"] b,.bar[aria-pressed="true"] span{font-weight:720;color:var(--ink)}
+#threshold{position:absolute;left:0;right:0;border-top:1.5px dashed var(--ink);pointer-events:none;z-index:2}
+.key{display:flex;gap:10px 18px;flex-wrap:wrap;align-items:center;font-size:13px}
+.key span:before{content:"";display:inline-block;margin-right:6px;vertical-align:middle;border-top:2px dashed var(--ink);width:23px}
+.key span+span:before{width:10px;height:10px;background:var(--orange);border:0;border-radius:2px}
+#dial{width:100%;min-height:30px;margin:4px 0 0}
+output{font-size:14px;color:var(--ink);font-weight:670}
+#graph .row{margin-top:20px}
+.decisions h2{margin-bottom:4px}
+.decisions>p{margin-bottom:16px}
+.side{border-top:1px solid var(--line);padding:13px 0}
+.side .name{font-weight:690}
+.side .line{display:flex;gap:13px;align-items:center;margin-top:7px}
+.chip{display:inline-grid;place-items:center;width:44px;height:44px;background:var(--light);color:var(--green);border:1px solid #c5e5d8;border-radius:50%;font:650 21px var(--mono)}
+.chip.missed{background:var(--pale);border-color:#f3c8b6;color:var(--orange)}
+.trace{font-size:14px;display:flex;align-items:center;gap:5px;flex-wrap:wrap;padding:12px 0 6px}
+.trace code{font:600 14px var(--mono);background:white;padding:5px 7px;border:1px solid var(--line);border-radius:4px}
+.green{color:var(--green)}
+.rust{color:var(--orange)}
+.explanation{margin-top:12px;border-left:3px solid var(--green);background:var(--light);padding:12px 14px;font-size:14px}
+.explanation.loss{border-color:var(--orange);background:var(--pale)}
+#inspect{margin-top:35px}
+#inspect .controls{margin-top:14px}
+.case{display:grid;grid-template-columns:116px minmax(0,1fr) minmax(0,1fr);gap:22px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:20px 0}
+.case p{font-size:14px}
+#mask svg{width:100%;display:block;border-radius:6px}
+.details{padding:17px 0;border-bottom:1px solid var(--line);margin-bottom:14px}
+summary{cursor:pointer;font-weight:640}
+details p{font-size:15px;margin:16px 0 6px}
+.formula{font:14px/1.5 var(--mono);padding:12px;background:white;overflow:auto}
+footer{gap:10px;margin-top:25px;font-size:13px}
+@media(max-width:900px){#scene{grid-template-columns:1fr}.decisions{border-left:0;border-top:1px solid var(--line)}.sides{display:grid;grid-template-columns:1fr 1fr;gap:15px}.case{grid-template-columns:88px 1fr 1fr}}
+@media(max-width:595px){header{gap:8px}.brand{font-size:16px}.controls{gap:10px}button,select{font-size:13px;padding:8px}h1{margin-top:24px}.case{grid-template-columns:68px 1fr;gap:15px}.case #corrected{grid-column:2}.sides{grid-template-columns:auto;gap:2px}#bars{gap:1px;height:162px}.bar span,.bar b{font-size:10px}.headline{gap:7px}#delta{font-size:13px}.pick{gap:6px}.key{font-size:11px}#graph .row{gap:4px}.axis{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 5v8q0 3 3 3h10q3 0 3 3v4m0-18v3q0 3-3 3H9q-3 0-3 3v9"/><circle cx="6" cy="4" r="2.5"/><circle cx="22" cy="4" r="2.5"/></g></svg>ProbeFork</a>
+<nav><a href="evidence.html">Prove a diagnosis</a><a href="#inspect">Trace a mask</a><a href="index.html">All experiments</a></nav>
+</header>
+<main>
+<h1>Can duplicate labels change the experiment?</h1>
+<p class="lead">Each detector setting has several labels in a catalog. Every copy behaves identically. Change how many copies are listed and watch a circuit-trained planner choose the first measurement.</p>
+<section aria-label="Policy comparison">
+<div class="controls">
+<div class="pick"><label for="pair">Optical pair</label><select id="pair"><option value="0">00298</option><option value="1">00020</option></select></div>
+<div class="pick" role="group" aria-label="Measurement policy">
+<button id="raw" aria-pressed="true">Learned score</button>
+<button id="fixed" aria-pressed="false">Normalize copies</button>
+<button id="exact" aria-pressed="false">Verified sign</button>
+</div>
+</div>
+<div id="scene">
+<section id="graph">
+<div class="eyebrow">Proved mask identities</div>
+<div class="headline" role="status"><span class="total"><span id="total"></span><span class="scale"> / 64</span></span><span id="delta"></span></div>
+<div id="bars" role="group" aria-label="Identifications as copies per setting increase"></div>
+<div class="key"><span id="bound"></span><span>Below common limit</span></div>
+<div class="row"><label for="dial">Labels for each true setting</label><output id="count" for="dial"></output></div>
+<input type="range" id="dial" min="1" max="16" value="2" step="1">
+<p class="hint" id="prior"></p>
+</section>
+<section class="decisions">
+<h2>First measurement</h2>
+<p class="hint">Three purchases per trial. The detector configuration is hidden and fixed.</p>
+<div class="sides" id="sides"></div>
+<div class="explanation" id="finding"></div>
+</section>
+</div>
+</section>
+<section id="inspect">
+<h2>Compare the same mask before and after correction</h2>
+<div class="controls">
+<div class="pick"><label for="setup">Setup</label><select id="setup"><option value="0">A</option><option value="1">B</option></select>
+<label for="setting">True setting</label><select id="setting"><option value="0">First</option><option value="1">Second</option></select>
+<label for="row">Mask</label><select id="row"></select></div>
+<button id="lost">Find a lost diagnosis</button>
+</div>
+<div class="case">
+<div id="mask"></div>
+<div id="current"></div>
+<div id="corrected"></div>
+</div>
+<p class="hint" style="margin:11px 0">The mask and true setting are used only to replay readings. The same model and weights choose measurements for every possible trial in a setup.</p>
+</section>
+<details class="details">
+<summary>How can a harmless label reverse the choice?</summary>
+<p>The learned head assigns a utility to a possible final set of explanations. If that set has <i>s</i> original worlds with <i>n</i> distinct names, the planner counts <i>d × s</i> worlds after duplicating each setting <i>d</i> times. Mask identities and their probabilities do not change.</p>
+<div class="formula" id="formula"></div>
+<p>Within a setup the planner ranks possible terminal outcomes in the same order at every copy count. But it sums the transformed scores of alternative branches when comparing measurements. A nonlinear transformation can reverse the order of those sums.</p>
+<p><strong>Normalize copies</strong> gives each distinct setting its original weight before planning. <strong>Verified sign</strong> also replaces the smooth utility with its positive or nonpositive verdict and minimizes the number of purchases among optimal plans. The two-setting sign check can be made with four cells.</p>
+<p>The bars count all 16 masks under both physical settings of both setups. Extra labels receive no extra weight. The common limit is the highest total if both setups must buy the same test first and can then finish optimally. The dashed line stays fixed. Two illustrative pairs were chosen after the study because the reversal is pronounced. The population result uses all 320 pairs.</p>
+<p><a href="../experiments/refinement/README.md">Population results</a> · <a href="../tools/labelwitness/README.md">Integer bounds for both pairs</a></p>
+</details>
+</main>
+<footer><span>Simulated diffraction · Plan seed 26001 · Computed offline</span><nav><a href="starts.html">Decision trees</a><a href="../output/pdf/probefork.pdf">Read the paper</a></nav></footer>
+<noscript>This experiment requires JavaScript. The paper includes the static results.</noscript>
+<script type="application/json" id="fixture">{"integer":["49509368160991536","7828206367684271","-28666275795616400"],"items":[{"shared":[[{"cut":10,"ref":[0,-2],"u":2,"v":1},0],[{"cut":1,"ref":[1,0],"u":0,"v":1},0],[{"cut":0,"ref":[2,0],"u":0,"v":2},0],[{"cut":5,"ref":[0,3],"u":2,"v":1},1],[{"cut":4,"ref":[0,2],"u":1,"v":2},0],[{"cut":1,"ref":[0,-3],"u":1,"v":3},1]],"sites":[[[-2,0,1],[-1,-2,1],[0,0,1],[1,-1,1],[2,-2,1],[2,-1,1]],[[-2,1,1],[0,-2,1],[0,-1,1],[0,2,1],[2,1,1],[2,2,1]],[[-2,-2,1],[-2,0,1],[0,-2,1],[1,-1,1],[1,1,1],[2,2,1]],[[-2,0,1],[-1,-2,1],[-1,2,1],[0,0,1],[2,-2,1],[2,2,1]],[[-1,-1,1],[-1,0,1],[0,-2,1],[0,-1,1],[1,-2,1],[2,0,1]],[[-2,2,1],[0,-2,1],[0,1,1],[0,2,1],[1,-1,1],[1,1,1]],[[-2,-2,1],[0,1,1],[0,2,1],[1,1,1],[2,-1,1],[2,0,1]],[[-2,0,1],[-1,-1,1],[0,0,1],[1,-2,1],[1,1,1],[2,1,1]],[[-2,-2,1],[-1,-1,1],[-1,1,1],[0,2,1],[2,0,1],[2,2,1]],[[-2,-2,1],[-2,-1,1],[0,-2,1],[0,1,1],[0,2,1],[2,-1,1]],[[-2,-1,1],[-2,0,1],[0,-2,1],[0,0,1],[1,1,1],[2,2,1]],[[-2,1,1],[-1,-2,1],[1,-1,1],[1,2,1],[2,-2,1],[2,2,1]],[[-2,-2,1],[-2,2,1],[-1,-1,1],[1,-2,1],[1,-1,1],[1,1,1]],[[-2,-2,1],[-2,2,1],[0,0,1],[1,-2,1],[1,2,1],[2,0,1]],[[-2,1,1],[-1,-2,1],[0,1,1],[1,-1,1],[1,2,1],[2,-1,1]],[[-1,-1,1],[-1,1,1],[-1,2,1],[1,1,1],[2,-2,1],[2,2,1]]],"slot":6,"x":[{"cut":10,"ref":[2,0],"u":1,"v":3},0],"y":[{"cut":9,"ref":[1,0],"u":1,"v":1},0],"z":[{"cut":8,"ref":[0,2],"u":1,"v":0},0]},{"shared":[[{"cut":2,"ref":[0,1],"u":2,"v":1},0],[{"cut":10,"ref":[0,-3],"u":0,"v":1},1],[{"cut":8,"ref":[0,-3],"u":1,"v":1},0],[{"cut":0,"ref":[-1,0],"u":1,"v":3},0],[{"cut":10,"ref":[0,-1],"u":0,"v":1},0],[{"cut":1,"ref":[2,0],"u":0,"v":1},0]],"sites":[[[-1,-2,1],[-1,0,1],[-1,2,1],[0,-1,1],[0,0,1],[1,0,1],[2,2,1]],[[-1,-2,1],[-1,0,1],[0,0,1],[0,2,1],[1,-1,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[1,0,1],[1,2,1]],[[-2,2,1],[-1,-2,1],[-1,-1,1],[0,-2,1],[0,-1,1],[0,0,1],[2,-2,1]],[[-1,1,1],[-1,2,1],[0,0,1],[0,2,1],[1,2,1],[2,-2,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,2,1],[0,-1,1],[2,1,1],[2,2,1]],[[-2,-1,1],[-1,1,1],[1,-2,1],[1,0,1],[2,-2,1],[2,0,1],[2,1,1]],[[-1,-2,1],[-1,2,1],[0,-2,1],[0,2,1],[1,-2,1],[1,2,1],[2,0,1]],[[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[0,-1,1],[1,-2,1],[2,-1,1]],[[-2,-1,1],[-2,0,1],[-2,2,1],[-1,0,1],[-1,2,1],[1,-1,1],[2,1,1]],[[-1,-1,1],[0,-2,1],[0,0,1],[1,1,1],[1,2,1],[2,0,1],[2,1,1]],[[-1,0,1],[0,1,1],[0,2,1],[1,-1,1],[1,0,1],[2,-2,1],[2,2,1]],[[-2,-1,1],[-2,0,1],[-1,1,1],[0,-2,1],[0,0,1],[1,0,1],[1,2,1]],[[-2,2,1],[0,0,1],[0,1,1],[0,2,1],[1,1,1],[1,2,1],[2,-2,1]],[[-2,-1,1],[-2,2,1],[-1,-1,1],[1,-2,1],[1,0,1],[2,1,1],[2,2,1]],[[-2,-2,1],[-2,2,1],[-1,0,1],[-1,1,1],[1,0,1],[2,-2,1],[2,0,1]]],"slot":4,"x":[{"cut":0,"ref":[-3,0],"u":0,"v":2},0],"y":[{"cut":4,"ref":[1,0],"u":1,"v":2},0],"z":[{"cut":4,"ref":[0,-1],"u":1,"v":3},1]}],"weights":[1.3741610116744112,0.21727637377300854,-0.7956489854637039]}</script>
+<script id="engine">
+"use strict"
+function apparatus(config) {
+  const range=n=>Array.from({length:n},(_,i)=>i)
+  const names=range(16), tests=range(7), all=range(32)
+  function optics(h, [p, invert]) {
+    const phase=[0,0,0,0]
+    for (const [x,y,w] of config.sites[h]) phase[((p.u*x+p.v*y)%4+4)%4]+=w
+    const re=phase[0]-phase[2]+p.ref[0], im=phase[3]-phase[1]+p.ref[1]
+    const intensity=re*re+im*im
+    return {intensity,bit:Number(intensity>p.cut)^invert}
+  }
+  const settings=[config.x,config.y,config.z].map((extra,idx)=>{
+    const table=config.shared.slice()
+    table.splice(config.slot,0,extra)
+    return {name:"XYZ"[idx],probes:table,
+      power:names.map(i=>table.map(p=>optics(i,p).intensity)),
+      bits:names.map(i=>table.map(p=>optics(i,p).bit))}
+  })
+  function device(side) {
+    const models=[settings[0],settings[1+side]]
+    const response=models.flatMap(s=>s.bits)
+    const split=(live,j)=>[0,1].map(b=>live.filter(i=>response[i][j]===b))
+    const separates=(live,j)=>live.some(i=>response[i][j]!==response[live[0]][j])
+    const keep=history=>all.filter(i=>history.every(([j,b])=>response[i][j]===b))
+    const distinct=live=>[...new Set(live.map(i=>i%16))].sort((a,b)=>a-b)
+    function report(live){
+      if(!live.length)throw Error("Impossible transcript")
+      const same=distinct(live)
+      const separator=tests.find(j=>separates(live,j))??null
+      return {live,names:same,public:Number(same.length===1),
+        report:live.length===1?"identified":separator===null?"ambiguous":"unresolved",separator}
+    }
+    function award(live,goal) {
+      if(goal===1){
+        const a=live.filter(i=>i<16).length
+        return Number(a===1)+Number(live.length-a===1)
+      }
+      if(goal===0)return distinct(live).length===1?live.length:0
+      return !tests.some(j=>separates(live,j))?live.length:0
+    }
+    const memo=new Map()
+    function force(live,left,goal,j){
+      let won=0,cost=live.length
+      for(const group of split(live,j)) if(group.length){
+        const [s,c]=best(group,left-1,goal)
+        won+=s;cost+=c
+      }
+      return [won,cost]
+    }
+    function best(live,left,goal=0){
+      const key=goal+"."+left+"."+live.join(",")
+      if(memo.has(key))return memo.get(key)
+      let value=[award(live,goal),0,null]
+      if(left>0&&value[0]<live.length)for(const j of tests) if(separates(live,j)){
+        const [s,c]=force(live,left,goal,j)
+        if(s>value[0]||(s===value[0]&&c<value[1]))value=[s,c,j]
+      }
+      memo.set(key,value);return value
+    }
+    const openings=range(3).map(k=>tests.map(j=>force(all,3,k,j)))
+    return {models,response,keep,report,separates,best,openings}
+  }
+  const devices=[device(0),device(1)]
+  function grade(evidence,claim){
+    if(claim==="tie")return !evidence.public&&evidence.report==="ambiguous"
+    if(claim==="open")return !evidence.public&&evidence.report==="unresolved"
+    return evidence.public===1&&claim==="mask-"+evidence.names[0]
+  }
+  return {settings,devices,tests,names,grade}
+}
+</script>
+<script id="planner">
+"use strict"
+function replicate(fixture) {
+  const [a,b,c]=fixture.weights
+  const integer=fixture.integer.map(BigInt)
+  const positive=(s,r)=>integer[0]+2n*integer[1]*BigInt(r)+integer[2]*BigInt(s)>0n
+  if(!positive(1,0)||!positive(2,1)||positive(2,0)||positive(4,2))throw Error("Head failed the sign test.")
+  const lab=apparatus(fixture.config), tests=lab.tests, all=Array.from({length:32},(_,i)=>i)
+  const totals=lab.devices.map(d=>d.openings[0].map(x=>x[0]))
+  const common=Math.max(...tests.map(j=>totals[0][j]+totals[1][j]))
+  const best=totals.reduce((v,t)=>v+Math.max(...t),0)
+  function rounded(x){
+    const y=x*1e6,q=Math.floor(y)
+    return y-q===.5 ? q+(q%2!==0?1:0) : Math.round(y)
+  }
+  function solve(device,d,mode) {
+    const copies=mode==="raw"?d:1
+    const split=(live,j)=>[0,1].map(b=>live.filter(w=>device.response[w][j]===b))
+    const cache=new Map()
+    function value(live,budget) {
+      const key=budget+":"+live.join(",")
+      if(cache.has(key))return cache.get(key)
+      const n=device.report(live).names.length
+      const s=live.length*copies
+      const terminal=3*s*Math.tanh(4*(a*(1/s)+b*(2*(s-n)/s)+c))
+      let score=-Infinity,test=null,rank=-Infinity
+      if(budget>0)for(const j of tests){
+        if(!device.separates(live,j))continue
+        const kids=split(live,j)
+        const q=value(kids[0],budget-1).score+value(kids[1],budget-1).score
+        score=Math.max(score,q)
+        if(rounded(q)>rank){test=j;rank=rounded(q)}
+      }
+      const out={score:test===null?terminal:score,test}
+      cache.set(key,out)
+      return out
+    }
+    function choose(live,budget){
+      // The four signs imply agreement on every possible two-setting cell.
+      return mode==="exact"?device.best(live,budget,0)[2]:value(live,budget).test
+    }
+    const paths=all.map(world=>{
+      let live=all
+      const path=[]
+      for(let remaining=3;remaining>0;remaining--){
+        const j=choose(live,remaining)
+        if(j===null)break
+        const bit=device.response[world][j]
+        path.push([j,bit])
+        live=split(live,j)[bit]
+      }
+      return {path,...device.report(live)}
+    })
+    return {first:choose(all,3),paths,wins:paths.reduce((z,t)=>z+t.public,0),
+      cost:paths.reduce((z,t)=>z+t.path.length,0)}
+  }
+  const stored=new Map()
+  function play(d,mode="raw"){
+    const key=mode==="raw"?d:mode
+    if(stored.has(key))return stored.get(key)
+    const results=lab.devices.map(t=>solve(t,d,mode))
+    const trial={results,wins:results[0].wins+results[1].wins}
+    stored.set(key,trial)
+    return trial
+  }
+  return {play,common,best,totals,lab}
+}
+</script>
+<script id="app">
+"use strict"
+const byId=id=>document.getElementById(id)
+const fixture=JSON.parse(byId("fixture").textContent)
+const models=fixture.items.map(config=>replicate({config,weights:fixture.weights,integer:fixture.integer}))
+const letters="AB", view={pair:0,copies:2,mode:"raw"}
+const current=()=>models[view.pair]
+const variant=()=>view.mode==="exact"?"exact":"fixed"
+const format=list=>list.join(", ")
+const worlds=Array.from({length:32},(_,i)=>i)
+byId("row").innerHTML=Array.from({length:16},(_,i)=>'<option value="'+i+'">'+i+'</option>').join("")
+byId("row").value="0"
+const controls=["raw","fixed","exact"]
+function findLost(){
+  const x=current().play(view.copies)
+  const y=current().play(view.copies,variant())
+  for(const s of [0,1]){
+    const w=worlds.find(w=>!x.results[s].paths[w].public&&y.results[s].paths[w].public)
+    if(w!==undefined)return {s,w}
+  }
+  return null
+}
+function showMask(i){
+  const sites=fixture.items[view.pair].sites[i]
+  let html='<svg role="img" aria-label="Mask '+i+' aperture geometry" viewBox="0 0 100 100"><rect width="100" height="100" fill="#162e3b"/>'
+  for(let y=-2;y<=2;y++)for(let x=-2;x<=2;x++){
+    const open=sites.some(([a,b,v])=>a===x&&b===y&&v===1)
+    html+='<circle cx="'+(50+17*x)+'" cy="'+(50+17*y)+'" r="'+(open?5.7:1.8)+'" fill="'+(open?"#abedd9":"#75919b")+'"/>'
+  }
+  byId("mask").innerHTML=html+'</svg>'
+}
+function trace(){
+  const s=Number(byId("setup").value)
+  const i=Number(byId("row").value)
+  const w=16*Number(byId("setting").value)+i
+  showMask(i)
+  for(const [key,mode,title] of [["current","raw","Learned score"],["corrected",variant(),variant()==="fixed"?"Normalized copies":"Verified sign"]]){
+    const item=current().play(view.copies,mode).results[s].paths[w]
+    const steps=item.path.map(([j,b])=>'<code>T'+j+' → '+b+'</code>').join("")
+    const outcome=item.public?'Mask '+item.names[0]+' proved':item.report==="ambiguous"?'Permanent tie':'More than one mask remains'
+    byId(key).innerHTML='<h3>'+title+'</h3><div class="trace">'+steps+'</div><p><strong class="'+(item.public?"green":"rust")+'">'+outcome+'</strong></p><p>Compatible masks · '+format(item.names)+'</p>'
+  }
+  byId("lost").disabled=findLost()===null
+}
+function chooseLoss(){
+  const item=findLost()
+  if(!item)return
+  byId("setup").value=String(item.s)
+  byId("row").value=String(item.w%16)
+  byId("setting").value=String(Math.floor(item.w/16))
+  trace()
+}
+
+function render(){
+  const model=current()
+  const d=view.copies
+  const currentPlan=model.play(d,view.mode)
+  const diff=currentPlan.wins-model.play(1,view.mode).wins
+  for(const key of controls)byId(key).setAttribute("aria-pressed",String(key===view.mode))
+  byId("dial").value=String(d)
+  byId("count").textContent=d===1?"1 label":d+" labels"
+  byId("prior").textContent="The catalog lists "+(2*d)+" settings. Each physical configuration still has probability ½."
+  byId("total").textContent=String(currentPlan.wins)
+  byId("delta").textContent=(diff===0?"No change":diff<0?(-diff)+" fewer wins":diff+" more wins")+" vs. one label"
+  byId("delta").className=diff<0?"rust":"green"
+  byId("bound").textContent="Common opening limit · "+model.common
+  for(let j=1;j<=16;j++){
+    const score=model.play(j,view.mode).wins
+    const el=byId("copy"+j)
+    el.setAttribute("aria-pressed",String(j===d))
+    const title=j+(j===1?" label":" labels")+" per setting, "+score+" wins"
+    el.setAttribute("aria-label",title)
+    el.title=title
+    el.className="bar"+(score<model.common?" drop":"")
+    el.innerHTML='<i style="height:'+percent(score)+'"></i><b style="bottom:'+percent(score)+'">'+score+'</b><span>'+j+'</span>'
+  }
+  byId("threshold").style.bottom=percent(model.common)
+  byId("sides").innerHTML=currentPlan.results.map((x,s)=>{
+    const best=Math.max(...model.totals[s])
+    const shortfall=best-model.totals[s][x.first]
+    const description=shortfall?"This opening costs at least "+shortfall+" wins.":"This opening permits all "+best+" wins."
+    return '<div class="side"><div class="row"><span class="name">Setup '+letters[s]+'</span><span class="number">'+x.wins+' / 32</span></div>'+
+      '<div class="line"><span class="chip'+(shortfall?" missed":"")+'">'+x.first+'</span><div><b>Test '+x.first+' first</b><p class="hint">'+x.cost+' readings across 32 trials</p></div></div><p class="hint">'+description+'</p></div>'
+  }).join("")
+  const loss=model.best-currentPlan.wins
+  byId("finding").className="explanation"+(loss?" loss":"")
+  byId("finding").textContent=loss?
+    "These choices leave "+loss+" possible wins unrealized. Normalize the copies to restore the original experiment.":
+    "This plan identifies all "+model.best+" cases that an optimal three-test strategy can cover. The remaining trials count toward the cost."
+  trace()
+}
+const percent=n=>String(100*n/32)+"%"
+byId("bars").innerHTML=Array.from({length:16},(_,i)=>'<button class="bar" id="copy'+(i+1)+'"></button>').join("")+'<i id="threshold" aria-hidden="true"></i>'
+for(let n=1;n<=16;n++)byId("copy"+n).onclick=()=>{view.copies=n;render()}
+byId("dial").oninput=()=>{view.copies=Number(byId("dial").value);render()}
+byId("pair").onchange=()=>{view.pair=Number(byId("pair").value);render();chooseLoss()}
+for(const k of controls)byId(k).onclick=()=>{view.mode=k;render()}
+for(const k of ["setup","row","setting"])byId(k).onchange=trace
+byId("lost").onclick=chooseLoss
+byId("formula").textContent="Per-world score = 3 tanh(4 [a/(ds) + 2b(1 − n/(ds)) + c])\n(a, b, c) ≈ ("+fixture.weights.map(x=>x.toFixed(6)).join(", ")+")"
+render()
+chooseLoss()
+</script>
+</body>
+</html>

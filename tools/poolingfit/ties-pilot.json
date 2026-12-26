@@ -1,0 +1,49 @@
+{
+  "changed_maximizer_sets": 24,
+  "changes_across_unequal_inputs": 0,
+  "coordinates": 7680,
+  "first_difference": {
+    "answer": 0,
+    "batch_index": 2,
+    "coordinate": 10,
+    "mixed_inputs": false,
+    "numpy_values": [
+      "0x1.4c0c4376ded3cp-4",
+      "0x1.4c0c4376ded3dp-4"
+    ],
+    "opening": 1,
+    "seed": 233,
+    "tests": [
+      2,
+      4
+    ],
+    "torch_values": [
+      "0x1.4c0c4376ded3ep-4",
+      "0x1.4c0c4376ded3ep-4"
+    ]
+  },
+  "first_updates": 1,
+  "first_winner_compatible_seeds": [
+    233
+  ],
+  "first_winner_exact_seeds": [],
+  "largest_first_winner_gradient_discrepancy": 5.082197683525802e-20,
+  "largest_message_discrepancy": 1.1102230246251565e-16,
+  "numpy_multiplicity": [
+    0,
+    7143,
+    529,
+    8,
+    0
+  ],
+  "numpy_ties_across_unequal_inputs": 0,
+  "raw_difference_sha256": "f71f18d4b4cdd34cfb732fd4eac606f69f5c99df1537b6719661cebe9efdd290",
+  "torch_multiplicity": [
+    0,
+    7119,
+    552,
+    9,
+    0
+  ],
+  "torch_ties_across_unequal_inputs": 0
+}

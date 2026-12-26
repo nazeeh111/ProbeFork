@@ -1,0 +1,285 @@
+{
+  "clipped_seed_and_step_index": {
+    "joint": [],
+    "marginal": [],
+    "partner": [],
+    "sampled": [
+      [
+        23106,
+        170
+      ],
+      [
+        23106,
+        491
+      ],
+      [
+        23106,
+        508
+      ],
+      [
+        23106,
+        510
+      ],
+      [
+        23112,
+        383
+      ],
+      [
+        23116,
+        334
+      ]
+    ],
+    "total": []
+  },
+  "coverage": {
+    "H_sha256": "0d02e5ee7d88ef19fd4403db5ac5b1b895dd756d289707af053c6f4826fa6d66",
+    "arms_differ": {
+      "joint": [
+        1560,
+        161280
+      ],
+      "marginal": [
+        1560,
+        161280
+      ],
+      "total": [
+        0,
+        0
+      ]
+    },
+    "cell_mass_sha256": "f5df84160efd57d82e673b79fffbdba0a7a0725f92b170ea722a5deca30a3a33",
+    "ordered_pairs": 161280,
+    "representatives": 1560,
+    "training_cells": 249600,
+    "word_order_sha256": "40313e900e98123f5619c2da60f2348a1caf1e9c4ce55a2424cb0708863bd5ee"
+  },
+  "distinct_representatives": 1560,
+  "distinct_sampled_system_name_pairs": 24924,
+  "first_batch_derivatives": 43200,
+  "fits": 80,
+  "integrated_menus": 1572864,
+  "pair_draws": 262144,
+  "population": "76b14e6db48a46d8bae35d440911b4d84ed8ac09c4a5f7beaa2300e614306af7",
+  "protocol": "6dbd636f1e6ffa1382eedfb269940a5e051174aab33dca5d9e598d4916ed2eb6",
+  "sampled": {
+    "partner": {
+      "purchases": 1571162,
+      "stops": [
+        0,
+        1702,
+        522586
+      ],
+      "wins": 102829
+    },
+    "sampled": {
+      "purchases": 1571195,
+      "stops": [
+        0,
+        1669,
+        522619
+      ],
+      "wins": 103094
+    }
+  },
+  "sampled_episodes": 1048576,
+  "scripts": {
+    "data.py": "7aea74c189eef644774d7a6745c41715b09fb0724c10d786e2dd4c9dd78f7a92",
+    "policy.py": "9272e07ef5967a2b2986300ff857d1ba1bc4fa863c0ac76146fdd2edad73e2b4",
+    "train.py": "64942447a1f6d10860891291d419ea1b50cec1d7d10bb57363c7f4d71e69a151"
+  },
+  "seeds": {
+    "23101": {
+      "covered_weight": 161104,
+      "draws": "11afb4d8248dd993a277cb4af42bf2472ba0971dbe55ff089f37988a3ca4778e",
+      "initial": "612c507ebbc638ac60f264b9cce2c12ba9d497e6454bfd88d3fa9cb113361369",
+      "joint": "a409fc7821740989d79851b4e50f39e3f1b7d9742b34443a09713ef447797d95",
+      "marginal": "6c04944f6e813601227a2757c4041db447f1c42e157a8586ef1148485c58b92f",
+      "partner": "a823fc6d044feb22479ab39fb5d6cd8fd31a818b9e1655dda39e9c71e3bc4bd0",
+      "sampled": "b2ccb7ca25e951d07d0f73e95c723caaaf96cd89038d57c2c09a53d7da4d19d9",
+      "sampled_system_name_pairs": 11141,
+      "systems": 1557,
+      "total": "dbb8174d96741159bb3bd4c8b8c236e7a1459aca275e3eda6406e1238ac6d2f3"
+    },
+    "23102": {
+      "covered_weight": 161280,
+      "draws": "4da98b2457c6adef9e15ec2332a0d7c64e09d8b9a44da8cf235679cf427c06a6",
+      "initial": "478e753a7f382b3cbb6c96abaa87be7288dd30c25786f32a73f1fafc25cc2fd6",
+      "joint": "9c088491deb4a8935d44e95c69d2d6f1122a4b05c503ac3daa82ce6fd5993e68",
+      "marginal": "50550c6214e51ff7f0f7a633f321fcdfd1b8a71b05e566514e12ede31d0b2669",
+      "partner": "2a820e6fc982a3a3522550d6e16335a8f7572950dbf0aa5305e27c28d7652bd3",
+      "sampled": "743720ef350e0c831873c8f16b5ce3af71ed16b5e5d7bf1748d7bedb91ed275e",
+      "sampled_system_name_pairs": 11177,
+      "systems": 1560,
+      "total": "bb20aeba16f75b956e0aecd06b261458ac12250c730a6c134b5ed2a1245aa5cc"
+    },
+    "23103": {
+      "covered_weight": 161168,
+      "draws": "3bfcbde6557a7a13875ae04d4ffe415d794d55716a29b87f96a52aa15ad0f548",
+      "initial": "63eb8816f3ace02acc5102de719f071aaeabf7f8369cb6efec871ebea6b3e51b",
+      "joint": "060ba170aee891f822a579bab357d6845951ae5dcf2cd4f8f4edeb79a73d43f5",
+      "marginal": "835dd10d4563bdd7ccde23a5ea117c637a69d97ee1d603fbae5e24cee806eb3b",
+      "partner": "d3b91bdf6df55e9cdec4cb3b37ed2a0339ed69945d55a2ece64a2e67b99a2dcf",
+      "sampled": "1b059ebd302acb81c72f52f8ec066b6e29829bcd3109d49ebbb40b63d65f6158",
+      "sampled_system_name_pairs": 11128,
+      "systems": 1558,
+      "total": "0a7a8cf5ad7c74206dc1edd6d53cf32842d49aad968084b7bad6da14d2d372ea"
+    },
+    "23104": {
+      "covered_weight": 161056,
+      "draws": "40e3df54427393ad3a3e9a6470c3ac872eaed52baf268fc3af080b2bb5ea89ed",
+      "initial": "47915509d92c8c3df85e1b73285d87dd30f36adccee9b3e631734cbd68bd4e92",
+      "joint": "ab317e51128634ce10bfb2b1bdd3cf9580b32d9c5384c6c2cadc1f97edbd1ab8",
+      "marginal": "4e16c35e4aae25584e2dc61e2d84b4b63819530ea2a42a982c4be31a3728ca81",
+      "partner": "2efcde033ac41b64744036a44f1ab4b5593e341cd2f30cc154a952dd9c1685e4",
+      "sampled": "4df07f5a2e304c4c2c3c562814b68c2166b58c87faa4e7f7ba4edd81375bdd69",
+      "sampled_system_name_pairs": 11079,
+      "systems": 1556,
+      "total": "68a93f4e9daa0676a6af7f1b9b4612690344e81eee42fc255dfc97750cdc165a"
+    },
+    "23105": {
+      "covered_weight": 161184,
+      "draws": "ba94e598e6aa1aea31993111b5718609666e83a67a9beabf4e06ab9158084769",
+      "initial": "3b831efd766a588921d14947e1758975b803cbf164c40e98e0b5c71bbcb505ea",
+      "joint": "9f17034b0d104c49b3b6060e6d3222905265f75d13d41dbfcda8bf455b28a539",
+      "marginal": "cb7458f7b048962637898407543fb7264a94ad917e83fed08910b17de622dd48",
+      "partner": "d3162f68e005b05e6cb2e932eb5a37cf03fd686be9100fdf4e92203567496f42",
+      "sampled": "997fbf10638ff69ce049f3f3088d0d6b728b5d94f4046111e965a76c3f53e022",
+      "sampled_system_name_pairs": 11068,
+      "systems": 1558,
+      "total": "63328dc10ed05ba614b4ba3f6af10c2e7ca36f45df4bc4aef6fcf55ef40715fa"
+    },
+    "23106": {
+      "covered_weight": 161280,
+      "draws": "5d0c69c231f25cde4a258bbc7603fbc3e3f226a49f8e7348cc2c7f7a4b9439d2",
+      "initial": "83fadeb4e57d11053e4913cfa1a0e4265662d11dd2b4780659c5a3979a778cc1",
+      "joint": "d9efa89fd9c16a2a5e1933579f48b68d5118c750a5ab3bd454695120d64c5954",
+      "marginal": "58d77334777a2f7fb2f5d08e4a0aa2d1c43d26d0a9b3b865866f205c6c22490d",
+      "partner": "eb906ddac00a7088cf60ab127ea1bd87525f4f3e4a461fd25a38c242a55fb4cc",
+      "sampled": "68c1c95445245ef17ba5b9f9bc66f5ce33599d42d78498e9feb508d067793cd4",
+      "sampled_system_name_pairs": 11167,
+      "systems": 1560,
+      "total": "326791ff92299ccc7e2f961eeb44deb1d8c46d5ed7125164f81b341172df10ae"
+    },
+    "23107": {
+      "covered_weight": 161008,
+      "draws": "2e553d3c92f21c4486c274f986120685c02bed3c4cf613e929854dcf8fe8bf75",
+      "initial": "5f585bd88d94bb5aab9e4aec5bf0b839a74abe69de6d98377665488d05fa697b",
+      "joint": "54008bc1b1b3f854bda2ba4cf4abfaa5c8a93217c932066521b9f4d80638da2a",
+      "marginal": "2ee8f14191a26378b9f3296bcd0c632752c29aa713ae710691f88988c432984c",
+      "partner": "5fc8b0aaa2e791a8762384f53e96cd991db75d12fb496050b1c7c726fc465422",
+      "sampled": "42e2785ffafa8234af0e802829aef877be02e2ce6d83b431994cc831c29cc562",
+      "sampled_system_name_pairs": 11138,
+      "systems": 1555,
+      "total": "f98b8c2e0adf357b3494d80c9810396b845d16fadf39f11bba8d026d3d13b015"
+    },
+    "23108": {
+      "covered_weight": 161072,
+      "draws": "fa44c8fbf68a793a5347e03ee3ea08f102f6399ccc6cd06c683b3f073377cd36",
+      "initial": "cfb4f4b14f69f20336ae9d52da8d7528561ac69791d031e05a3c6eecfd885c8c",
+      "joint": "0b3661c28585c04d696fc1d8657a0e1b24be4d65159e3a51b856e23b301e3f2b",
+      "marginal": "16b55616ff2323d32cde2f74d86fbc2800f5459e15f3f70f6f0a460bcbcfc667",
+      "partner": "8e697dec70b0f4143974f4dfd412e54972ca7d240eb907b0e037be27a9fbe303",
+      "sampled": "b03beec75b776c0dcadb905baee3647c51b0622689e4fef887dc115afddea41b",
+      "sampled_system_name_pairs": 11082,
+      "systems": 1556,
+      "total": "85b68572d8afe105df6bc60eb630c275f70797e19d8d40332f702fb65d273bd2"
+    },
+    "23109": {
+      "covered_weight": 161040,
+      "draws": "4fabad058198efb96bea6c18ae7e346810d54e3ea8b87798d1aa92ccd940cab4",
+      "initial": "fb8ad4d30ee4de8d5cae765c45e11778b9f616c5ba169c98dba45032d164173b",
+      "joint": "9d2f303383f70544c50226f52a2f37f2f6db2629f63c42b72aa86ada01bb6ea0",
+      "marginal": "030d93f013963daf4aacc7c542378c1c0292ac409a7a2cad846957b2c76db568",
+      "partner": "e1ae76dc478d3cc09bdeefa91718238eeeb02c6962c57957b89438603c6a68f3",
+      "sampled": "51546ad132315f0df248dc1333b599499e7bba921d961fd42bc6a2a131af1a94",
+      "sampled_system_name_pairs": 11105,
+      "systems": 1555,
+      "total": "641e34290126af30decc669d955d7136b092244fc006d6eafc9c95886545eeca"
+    },
+    "23110": {
+      "covered_weight": 161232,
+      "draws": "559160935a130e1a73a0d1ab10e6221bc6fb869ec1912835fef766d5e649ff9c",
+      "initial": "ae993e48e5063147b99c06672fa00d4ab696c4ece92d383e960894e59cdc4278",
+      "joint": "4a829c7a01388e224b79915e56c5fd5b099de026541339fbe86cd60be6d848cb",
+      "marginal": "dd3251077b5776e422415dafc5042bfd73b4a4554cdfa418f5a42f4a4cd86a09",
+      "partner": "86fa9f8df542f4f84b5b1ae14e4c326a6a7cf2c55445020368834ea6f2813522",
+      "sampled": "ff076095824bd99827a3920b7ab706be716d6ff8fd42a91f7c26c0dd1a044ba7",
+      "sampled_system_name_pairs": 11176,
+      "systems": 1559,
+      "total": "d500115e52c96ed230fa30ab4c4048539ea1472ff663cc8921e9dc1f05b38ce3"
+    },
+    "23111": {
+      "covered_weight": 161104,
+      "draws": "91c8742466671ee45adef8ef5ec5657c779f01a554cc0af0faea2020988ed146",
+      "initial": "58aeb99567f6656177ead01479b0905f930bd7147783ace994262ceddc97f8f1",
+      "joint": "502c37b3b28cf41ff4926d839300ce4e2ccc704a1b85d7bfda4d69b695f5bb0e",
+      "marginal": "c5c5f620371cbfdb3bc797e2080156702b5452a36ca3b18827d014c758b3e8e2",
+      "partner": "01d565b70448fb2152250ef8cc73c377b6fbb9ef10b5091e982c596f7105ebb3",
+      "sampled": "02583f5b995d6c7dd3432d1468ed6e4712b76227cac0f4352f13dbd885fb50c4",
+      "sampled_system_name_pairs": 11080,
+      "systems": 1557,
+      "total": "37650bce7965528225a0b634755786c872091a5396ff8f2c155ded6e51ff6ef0"
+    },
+    "23112": {
+      "covered_weight": 161120,
+      "draws": "9cc472a07026e5b24001da65f742f42a80fd89be8b5f4d5ad31a8aa77ed27fdb",
+      "initial": "d7aef4b4cf0e37894633b903d883a8f49bfaa1158863d4df0000d6337ca21043",
+      "joint": "f303ee895f1f21a5b52b2341c9915e2731df7d726acf8d8811735b4fdd08b371",
+      "marginal": "f00ae3f23045319b88be65330c02a5081fff7d3ee3fd12d8e4d23d4c693b0188",
+      "partner": "616ff6e7242c170e2d37d04ec0974248c689f115eebe6997e840c6e938316b63",
+      "sampled": "2a087b68b3c3616189c6e9e3d92d729501ff082d181d40093c5a4e38df9d928e",
+      "sampled_system_name_pairs": 11064,
+      "systems": 1557,
+      "total": "071df52bac7080c342a32610b53884e50431bfed19d92e796414698f09ab75f0"
+    },
+    "23113": {
+      "covered_weight": 161008,
+      "draws": "dafaa74d4ca91ebcc0a1993fb1a8719488302e5006c89fc943f069c393320bd7",
+      "initial": "616e83076d4fa5e151cb3f300133162c8088113733ca95396da9dd543de0df14",
+      "joint": "9e2747f2c354f5d52ccb28ac4c475fd2949e76f65cac1506f1c7ebcd701abe5f",
+      "marginal": "bddbf73635aa06376a6d30baa0ebfb1ab6679c070d91dded2a1ba5a0e2ecb6ec",
+      "partner": "89440e66071b1eebe329e851bd6479035143533548217f9fcc86d34bdaf5ab30",
+      "sampled": "fbb509c088c7380fc68e6f1a8aca8a4f2471b677661aae286e157b4b4792cd53",
+      "sampled_system_name_pairs": 11024,
+      "systems": 1555,
+      "total": "47c2f78e0eff206c0648bf4a12fa72e150aa30cd2d28c973ca6e439a5e7b551e"
+    },
+    "23114": {
+      "covered_weight": 160992,
+      "draws": "19d7470859a7cf4d0348348b3d7feca9272d0ac9dbe455939dcd72b5b03f34d3",
+      "initial": "1f6e1b7f24bc2b960bffb8ccdceb77165ef309f8953aa498f296ceca048038ff",
+      "joint": "3f3f0101c7557c341743426e3a1ff1438278e44afa08137c0d6ada611294c2fe",
+      "marginal": "555061130b25dd9446801392def9e9435664819b5d8ba2fec817d18cad84b63a",
+      "partner": "a323035324d7ad230708b4286ffc8d953947a64720a73004f7b3def112c5597d",
+      "sampled": "17a783c6f08998c852f07fe4e7aaf41108b0a6697dbc2a991053fc2481a72ca3",
+      "sampled_system_name_pairs": 11095,
+      "systems": 1555,
+      "total": "a564995ca3866822d5a04c26acdca084500bb4c552f6b2402b3f6b20dcc3dc00"
+    },
+    "23115": {
+      "covered_weight": 161136,
+      "draws": "20ff2b2f5a4dfaac1172966a0a86afd7ccbc94b702b65befc6f602a0fb0c3127",
+      "initial": "49469733d525d7836ba95de71488afc4856a8bda8a2ed03f65a8164cbe09171b",
+      "joint": "a55a4e7cae15e28b4f2c6d5ec765ed59254238e0f3519358968f68515a4e6ba6",
+      "marginal": "e26628c4d64b3fa4b2746ee76f5037a8391245eb89e69a089aa24c0ca7504244",
+      "partner": "0b16426873f935c1918aa291a84596a3dd0bd1bebb377b3fae5a10e40516a58d",
+      "sampled": "ecbe5533dec41abd6c44f191bea4ed2660c070a25c52c0ccb9332a2460d5c393",
+      "sampled_system_name_pairs": 11054,
+      "systems": 1557,
+      "total": "761c6e7d3a9aed43bc7ad29329d931448b7014f4a6da5c30b31a4d9230832191"
+    },
+    "23116": {
+      "covered_weight": 161232,
+      "draws": "d6834082517a0e9ffde6988b625494372ef5bd12dbbc676c6b2d7a1172aea8f7",
+      "initial": "6d47cf219b948390d1909c701a91c596333f5fe02ddc63c870fc3365f40aca05",
+      "joint": "c84d8b8c07c6fa8d3416f0bf57b2b742c0a02110240719067bb0d1656c1821ad",
+      "marginal": "b18e8cfdbbeb75a263702213407888e5ece4b53f33b4bffb91bea0465cb48ec3",
+      "partner": "6740f0147cd396de08b9a567e18c7ef45e2e8bf4fa194a2e779478b6c89589cf",
+      "sampled": "5e3da8c9b246099746200467098bb8614a3a6f3bda1ecc96d457e0fe52639fbe",
+      "sampled_system_name_pairs": 11140,
+      "systems": 1559,
+      "total": "8409ad46d042d89042aa76cf6256aeeaff3c28eede80237440446fe8fbc6f86c"
+    }
+  },
+  "updates": 40960
+}

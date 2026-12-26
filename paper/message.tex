@@ -1,0 +1,173 @@
+\subsection{One uncertain table and a complete code}
+\label{app:code}
+
+There are two different questions about a report. What range of
+values can one missing table conceal? If several tables are missing,
+how many bits in total have to arrive before the first purchase?
+
+\paragraph{The range for one missing table.}
+Give the complete count tables for every $h$-batch except $J$,
+all shorter counts and the total $F$ of winners on $J$. Keep the
+assumptions of Theorem~\ref{thm:clarify}. The range of optimal
+probabilities has sharp supremum $1/5$ over budgets, never attained.
+These data need not preserve the identities of the winners or the
+profiles of cell sizes. The bound for the first unmatched budget in
+Appendix~\ref{app:first-deadline} concerns a different set of controls.
+
+To see the upper bound, write $N$ for the population and $H=2^h$.
+Compare two completions $A,B$ in descending order of the optimal
+counts, with difference $D>0$. Their two $J$-tables differ by an
+integer parity shift. Thus their winner sets are disjoint. Run an
+optimal tree for $A$ on $B$, padding to $h$ distinct purchases
+and reoptimizing the last test at each node. Above the last level
+all path masses agree. A cell of size one, two or three has
+unchanged optimal last yield, respectively one, two or one, by
+distinctness. A loss requires a cell of size at least four where
+completing $J$ yields one winner in $A$ and no test succeeds in $B$.
+The $q$ such cells are disjoint edges of the primary cube, since
+each pair of their paths diverges on an ordinary primary bit.
+One endpoint wins in $A$, the other in neither. All $F$ winners
+of $B$ lie outside the edges. Hence
+\[
+ D\le q\le F,\qquad H\ge 2F+q,\qquad N\ge 4q+F.
+\]
+Equality at $D/N=1/5$ would give $D=q=F$, four names on each edge
+and only the $F$ singletons occupied elsewhere in $B$. For a unit
+shift a vacant vertex outside the edges would be another $A$
+winner, impossible. Thus $H=3q$, impossible for a power of two.
+For a larger shift, orient the parity to increase even counts on
+$B$. All even vertices off the edges would have at least two names
+on $B$, so there could be none. Then $q=H/2$, again impossible.
+
+Here is an approaching sequence with just two auxiliary bits
+encoding labels $0,1,2,3$. Take $h$ odd and $f=(H-2)/3$. Give each
+primary vertex a number $c\in\{0,1,2\}$. Along one coordinate put
+$c=1$ on both endpoints of $f$ edges, zero on $f/2$ edges and two
+on the remaining edge. At parity $p$ add label $2+p$ if $c=1$ and
+both high labels if $c=2$. In the middle setting add label $p$
+everywhere. In either extreme place both low labels on just one
+parity. Moving a low label flips a single primary coordinate by
+name, so all required projections agree. The population is
+$3H-4f$ and each setting has $f$ primary winners.
+
+The middle optimum is $f$. To upper-bound it, put a virtual word
+of label $2+p$ at each zero vertex. Each singleton leaf of a padded
+tree is compatible with at least one such word. A primary-only
+leaf must be at a zero. Reading a low label bit on a primary edge
+requires the vertex of the matching parity to lack its extra label.
+Reading a high label bit requires exactly one extra on the edge,
+so the opposite endpoint is a zero. On a square with both label
+bits read, a singleton must be a high label, and at least one
+of its parity's two vertices must lack that label. Since leaves
+are disjoint this accounts for all successes. At either extreme
+read all but the edge coordinate. Complete the primary batch on
+the one-edges and buy the low label bit on the zero-edges. This
+gives $2f$ wins, optimal since $D\le F$. Thus the difference
+$f/(3H-4f)$ tends to $1/5$.
+
+Four distinct compatible count tables on $J$ imply a sharper
+bound of $1/8$. The singleton supports are disjoint, so $4F\le H$.
+The span of the offsets is at least three. The low extreme's winners
+are all even and the high extreme's all odd. Summing the two minima
+on their respective parities and adding the shift on the other half
+gives $N\ge 3H/2+2F\ge8F$. The supplementary derivations in
+\file{tools/batchcheck} give the finite maxima by parity and the
+width thresholds. With only two spare tests at most three scalar
+values are possible. Four different values first become possible
+at $h\ge4$, $m\ge h+3$, $r<\lfloor h/2\rfloor$. This statement
+fixes every other $h$-table.
+
+\paragraph{Pricing a whole report.}
+Enumerating integer tables from marginal totals, preserving a
+function under distributed encoding and minimizing a discriminating
+set of tests are established problems
+\citep{dobra2009shuttle,doshi2010compression,moret1985tests}.
+We use the following finite procedure for simultaneous local bits.
+For each subset larger than a known face, join possible face tables
+that agree on overlaps. Enumerate their integral extensions using
+the count at the zero vertex and alternating subtraction along
+edges. Check every edge, the cap on cell sizes and all required
+winner counts. At full width every entry is zero or one. This
+enumerates every compatible support up to row labels, since the
+faces of any actual solution survive each step.
+
+For each $h$-batch consider every nonconstant binary question
+on its possible zero-cell counts, up to bit reversal. Two supports
+needing different numerical outputs give a constraint requiring at
+least one question that distinguishes them. For policies, a whole
+message class must admit a common optimal tree. Intersect the
+sets of optimal actions, allowing a stop. A common purchase must
+admit common optimal continuations on both answers. This recursion
+is exact by optimal substructure and the shared path counts
+before the last purchase. If it fails, remove instruments while
+preserving failure, and require some question that splits the
+remaining class. Find a shortest set of questions satisfying all
+accumulated constraints by branching on a smallest unsatisfied
+constraint. Repeat until the returned code works. Each failure
+eliminates the proposed code by a condition necessary for every
+valid code. Thus the first feasible solution is optimal. The
+finite search can be exponential.
+
+For the 16-name, five-test example, there are eight compatible
+supports when only winner totals are supplied. They require nine
+bits under separate local decoding and four in total under this
+optimization. Even the scalar answer alone costs four. For the
+24-name example the corresponding numbers are 699 supports,
+16 bits and five bits. On the weighted six-test census with $r=1$
+the scalar and least expenditure always follow from the report.
+The mean cost of recovering every output, including an executable
+policy, falls from $14/99$ bits to $1/33$. A second implementation
+in \file{tools/codereplay} checks the support sets and prices on
+22,101 records, including repeated reports.
+
+\paragraph{The sum can grow as fast as the number of batches.}
+For $r=0,1$ the worst possible total for the scalar count alone
+is $\Theta_h(m^h)$, even under a promise of two possible values.
+For the upper bound apply Theorem~\ref{thm:clarify}. For the lower
+bound take two groups of $p$ context tests. On eight rows, indexed
+from zero, describe each column by the rows yielding one. Use
+$0123$ in the first group and $1234$ in the second. At one
+position in each group instead use $2345$ and $0235$. Add a test
+$0246$ so the rows are distinct. Each cross-group pair isolates
+one name on each unequal answer. Other pairs isolate none. Replacing
+$2345$ by $1346$ changes only the special pair's table, exchanging
+equal and unequal wins.
+
+Let $t=h-2$. Give each $t$-subset of $p$ additional option tests a
+distinct odd-parity tag on $b\ge h+2$ bits. At its tag, keep all
+unselected options zero. For every assignment to its selected
+options with parity $t\bmod 2$, take the eight context words.
+At the other parity take their complement in the context cube.
+At every even tag include all contexts with at most $t-1$ options
+positive. A success requires $t$ positive options, since otherwise
+two background names still agree. Omitting any selected option
+cancels dependence on the eight-word array. Its columns are
+balanced. All shorter counts and one-reading winner reports thus
+agree even across placements of the special positions.
+
+With the original arrays, only the two context readings can branch
+on successful paths and the first forces the second, giving two
+wins. Switch just one selector's array. Read the two special tests,
+then select the switched options on equal answers and different
+options on unequal answers. All four outcomes now yield wins.
+Switching can be implemented by flipping one selected option on
+the names whose context changes membership. Only the batch of
+that selector and those two tests changes in its $h$-table. Since
+each such field can be pivotal at the same initial report, every
+one must contribute at least a bit. With $b=O_h(\log p)$ this
+forces $\binom{p}{h-2}p^2$ bits. Different placements can use
+different initial arrays. The argument gives no corresponding
+lower bound for requesting one message at a time.
+
+\paragraph{Why check whole classes?}
+The examples in \file{tools/productcheck} give arbitrarily large
+families of $k$ instruments in which every proper subfamily admits
+a common optimum, all forced first prices agree, and sharing over
+the full family can lose a fraction $1/k$ of informed successes.
+The upper bound follows by ignoring a setting with smallest
+prior-weighted contribution. A smaller three-setting case with
+64 faults or masks and twelve tests loses $1/6$ of successes,
+from twelve down to ten among 192 worlds. One bit from a fixed
+triple restores all twelve. All 4,096 fixed subsets preserve named
+diagnoses. The size profiles agree through budget three, with
+69 larger subsets differing.\par

@@ -1,0 +1,22 @@
+[
+  {
+    "by_empty_edges": {
+      "2": 36
+    },
+    "families": 36,
+    "h": 3,
+    "names": 16,
+    "winners": 2
+  },
+  {
+    "by_empty_edges": {
+      "2": 32,
+      "3": 1184,
+      "4": 3684
+    },
+    "families": 4900,
+    "h": 4,
+    "names": 32,
+    "winners": 4
+  }
+]

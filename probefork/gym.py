@@ -238,3 +238,12 @@ class EvidencePriority(gym.Wrapper):
         utility = -2 * n - 1 if info["status"] == "illegal" else priority_reward(n, ready, grade)
         details = dict(info, verified_reward=float(grade), conclusive=ready)
         return obs, float(utility), done, truncated, details
+
+if "ProbeFork-Unknown-v0" not in gym.registry:
+    gym.register(id="ProbeFork-Unknown-v0", entry_point="probefork.unknown_gym:UnknownEnv")
+
+if "ProbeFork-Placement-v0" not in gym.registry:
+    gym.register(id="ProbeFork-Placement-v0", entry_point="probefork.placement_gym:PlacementEnv")
+
+if "ProbeFork-Retest-v0" not in gym.registry:
+    gym.register(id="ProbeFork-Retest-v0", entry_point="probefork.retest_gym:RetestEnv")

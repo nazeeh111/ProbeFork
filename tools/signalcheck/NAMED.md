@@ -67,6 +67,18 @@ reduces the cost while retaining the count. This contradicts the
 minimum flip cost. The proof uses the named match and does not
 need the profile condition.
 
+An integer version records a necessary limitation of near-equality.
+If one-sided cells cover at most $N-1$ names per setting on a
+minimum-cost erasure prefix, the upper bound is
+$G\le\lambda(N-1)/(2N)$. If they cover all $N$, postponing the
+purchase as above saves at least one whole purchase in pooled cost
+relative to flipping on the original prefix. This gives
+$G\le\lambda/2-1/(2N)$, a stronger bound. Thus approaching
+$\lambda/2$ at a fixed positive imperfect strength requires
+$N\to\infty$. At fixed order this forces the success probability
+to zero, since even a known setting permits at most $2^{k+1}$
+successful names.
+
 ## All orders from two onward
 
 Fix $d\ge3$ and put

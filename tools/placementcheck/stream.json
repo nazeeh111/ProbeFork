@@ -1,0 +1,139 @@
+{
+  "adder": {
+    "banks": 5449,
+    "candidates_per_seed": {
+      "0": 3738,
+      "1": 494,
+      "2": 330,
+      "3": 312,
+      "4": 157,
+      "5": 107,
+      "6": 311
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 5119,
+    "feasible_gaps": {
+      "0": 4991,
+      "1": 16,
+      "2": 110,
+      "4": 2
+    },
+    "ledger": "8cd5c4a2ddd66a3b5a261b4c53dc40d81476d810862739d6f8787faed0f10a4b",
+    "logical": "9c99ad1ed484678353f8d00ee4be0452a76a92a1c288db54549078131ae42921"
+  },
+  "aperture": {
+    "banks": 1222,
+    "candidates_per_seed": {
+      "0": 12,
+      "1": 93,
+      "2": 118,
+      "3": 118,
+      "4": 112,
+      "5": 116,
+      "6": 653
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 5629,
+    "feasible_gaps": {
+      "0": 5309,
+      "1": 6,
+      "2": 304,
+      "4": 10
+    },
+    "ledger": "44ba626ac9a945c172ba9572aa6e1929208065449e6d701f287dccd0a08f1537",
+    "logical": "363d0cc34cfa04e8fb41c770e6ac61880a657222fd5cf6e9a570268d357858f8"
+  },
+  "homometry": {
+    "banks": 434,
+    "candidates_per_seed": {
+      "1": 26,
+      "2": 22,
+      "3": 18,
+      "4": 22,
+      "5": 29,
+      "6": 317
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 2259,
+    "feasible_gaps": {
+      "0": 2131,
+      "1": 5,
+      "2": 117,
+      "4": 6
+    },
+    "ledger": "4d95e60e1c9f6c24d8d504b246ac499d43f5ee5114fe2cd6cb3b363679623cec",
+    "logical": "3c81eb1421bfaf1a75508669dfda04f1ca8444398bf1caa93c8ecb73db58088b"
+  },
+  "phase": {
+    "banks": 435,
+    "candidates_per_seed": {
+      "1": 30,
+      "2": 26,
+      "3": 31,
+      "4": 30,
+      "5": 23,
+      "6": 295
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 2180,
+    "feasible_gaps": {
+      "0": 2052,
+      "1": 5,
+      "2": 118,
+      "4": 5
+    },
+    "ledger": "03086948cefe295cfc82bd87012569d005cb07ca9900e883f0869c4a4c68d94b",
+    "logical": "2901abd1c713384d9d15860024331748f4509fa8643adeb900886cfc0f53c84d"
+  },
+  "rewire": {
+    "banks": 2844,
+    "candidates_per_seed": {
+      "0": 2163,
+      "1": 231,
+      "2": 127,
+      "3": 85,
+      "4": 53,
+      "5": 34,
+      "6": 151
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 2028,
+    "feasible_gaps": {
+      "0": 1900,
+      "1": 4,
+      "2": 121,
+      "4": 3
+    },
+    "ledger": "61a90446d59ddf0c3dcabf2290c209139c4cb77e8aab5b803fa2c8c3bf758f37",
+    "logical": "50b88630634fa8c50555fdae1229845a602d9a4394cbb8481dd77cad15094db3"
+  },
+  "train": {
+    "banks": 27982,
+    "candidates_per_seed": {
+      "0": 22455,
+      "1": 1430,
+      "2": 911,
+      "3": 929,
+      "4": 409,
+      "5": 335,
+      "6": 1513
+    },
+    "collision_rows": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+    "collisions": 0,
+    "feasible": 18428,
+    "feasible_gaps": {
+      "0": 17916,
+      "1": 49,
+      "2": 454,
+      "3": 2,
+      "4": 7
+    },
+    "ledger": "28d26e33a2e7b34594327b9c717581e62cb1a1b2b1027523b9e72a6fb21bce00",
+    "logical": "05ac0c343595eeb390adfefc15fba900d6f6b55b2e448136de0a938a8ae50a72"
+  }
+}

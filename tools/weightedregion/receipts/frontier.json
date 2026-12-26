@@ -1,0 +1,78 @@
+{
+  "sample": [
+    {
+      "w": 2,
+      "layout": "ZXABXZ",
+      "n": 246,
+      "raw_mask_count_knownA_knownB": [
+        216,
+        216,
+        254,
+        127,
+        127
+      ],
+      "named_disagreements": {
+        "batches": 5,
+        "peak": 140
+      }
+    },
+    {
+      "w": 3,
+      "layout": "ZXABXZ",
+      "n": 286,
+      "raw_mask_count_knownA_knownB": [
+        256,
+        263,
+        332,
+        167,
+        167
+      ],
+      "named_disagreements": {
+        "batches": 5,
+        "peak": 180
+      }
+    },
+    {
+      "w": 5,
+      "layout": "ZXABXZ",
+      "n": 366,
+      "raw_mask_count_knownA_knownB": [
+        352,
+        359,
+        492,
+        247,
+        247
+      ],
+      "named_disagreements": {
+        "batches": 5,
+        "peak": 260
+      }
+    },
+    {
+      "w": 11,
+      "layout": "ZXABXZ",
+      "n": 606,
+      "raw_mask_count_knownA_knownB": [
+        640,
+        647,
+        972,
+        487,
+        487
+      ],
+      "named_disagreements": {
+        "batches": 5,
+        "peak": 500
+      }
+    }
+  ],
+  "direct_instances": 128,
+  "checks": [
+    "fixed profiles",
+    "through k by class size",
+    "non-equivalence",
+    "named disagreements retained",
+    "full search vs prepaid",
+    "homogeneous values",
+    "two negative controls"
+  ]
+}

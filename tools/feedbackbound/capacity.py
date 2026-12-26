@@ -258,7 +258,7 @@ def run():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     group = parser.add_mutually_exclusive_group()
-    group.add_argument("--case", type=int, nargs=3, metavar=("K", "W", "N"))
+    group.add_argument("--case", type=int, nargs=3, metavar=("ORDER", "W", "N"))
     group.add_argument("--print", action="store_true", help="emit all finite checks in JSON")
     args = parser.parse_args()
     if args.case is not None:

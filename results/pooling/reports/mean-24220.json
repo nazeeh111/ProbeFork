@@ -1,0 +1,14 @@
+{
+  "cpu": 4.8464779999999905,
+  "design": "8bf7e4cc513456b04a2278052d038524a77967fa3e2b1119e1a60f5ae6090ff4",
+  "draws": "1e6b3278f01953248c301d8c0834ec5326e809cc87c6065f290564faaec647b3",
+  "initial": "0d4b6eb3c364f91f9fa4e14ee07616cfa8aff66fe0d0bff2bb61cfdc64ea2515",
+  "mean": 0.21946032970093665,
+  "measurements": null,
+  "mode": "mean",
+  "pool": "mean",
+  "seed": 24220,
+  "trained": "1b532c6ba209c510856acf5345f42a4bc609dac1476516b02e55992a63f565f9",
+  "training": "811c47aa3c1dcd0d062075fa823e6f685647aef5e0a3df142db8731d9f8d3502",
+  "wall": 19.911570582999047
+}

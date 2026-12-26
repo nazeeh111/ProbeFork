@@ -1,0 +1,142 @@
+{
+  "batch_comparisons": 24576,
+  "controls": {
+    "all": {
+      "best_odd": 1217,
+      "best_odd_or_replacement": 1330,
+      "best_shared": 1148,
+      "best_shared_no_replacement_first": 1148,
+      "continuing_purchases": 39151,
+      "direct_odd_then_replacement": 939,
+      "fixed_singleton_count": 758,
+      "forbid_replacement_first": 1235,
+      "forbid_replacement_throughout": 1038,
+      "marginal_candidates_1": 148,
+      "marginal_candidates_2": 186,
+      "marginal_candidates_3": 50,
+      "must_open_elsewhere": 10,
+      "optimal": 1340,
+      "optional_purchases": 34212,
+      "pairs": 192,
+      "replacement_first": 1059,
+      "replacement_first_optimal_arms": 105,
+      "sum_all_openings": 6877,
+      "tied_odd_arms": 196,
+      "twice_productive_odd": 2346,
+      "twice_random_odd": 2174,
+      "twice_screen_then_odd": 2561
+    },
+    "different": {
+      "best_odd": 558,
+      "best_odd_or_replacement": 662,
+      "best_shared": 576,
+      "best_shared_no_replacement_first": 576,
+      "continuing_purchases": 19567,
+      "direct_odd_then_replacement": 465,
+      "fixed_singleton_count": 378,
+      "forbid_replacement_first": 576,
+      "forbid_replacement_throughout": 562,
+      "marginal_candidates_1": 92,
+      "marginal_candidates_2": 80,
+      "marginal_candidates_3": 20,
+      "must_open_elsewhere": 10,
+      "optimal": 672,
+      "optional_purchases": 15916,
+      "pairs": 96,
+      "replacement_first": 576,
+      "replacement_first_optimal_arms": 96,
+      "sum_all_openings": 3629,
+      "tied_odd_arms": 176,
+      "twice_productive_odd": 1046,
+      "twice_random_odd": 1039,
+      "twice_screen_then_odd": 1257
+    },
+    "equal": {
+      "best_odd": 659,
+      "best_odd_or_replacement": 668,
+      "best_shared": 572,
+      "best_shared_no_replacement_first": 572,
+      "continuing_purchases": 19584,
+      "direct_odd_then_replacement": 474,
+      "fixed_singleton_count": 380,
+      "forbid_replacement_first": 659,
+      "forbid_replacement_throughout": 476,
+      "marginal_candidates_1": 56,
+      "marginal_candidates_2": 106,
+      "marginal_candidates_3": 30,
+      "must_open_elsewhere": 0,
+      "optimal": 668,
+      "optional_purchases": 18296,
+      "pairs": 96,
+      "replacement_first": 483,
+      "replacement_first_optimal_arms": 9,
+      "sum_all_openings": 3248,
+      "tied_odd_arms": 20,
+      "twice_productive_odd": 1300,
+      "twice_random_odd": 1135,
+      "twice_screen_then_odd": 1304
+    }
+  },
+  "detected_changes": {
+    "common_test": "misaligned rows",
+    "control": "control convention",
+    "count_label": "wrong forced maximum",
+    "draw_order_naming": "misaligned rows",
+    "duplicate_arm": "repeated distance histogram",
+    "first_arm": "misaligned rows",
+    "ordinary_site": "pairs",
+    "second_arm": "misaligned rows",
+    "switch_mask": "switch orientation"
+  },
+  "devices": {
+    "aperture_sizes": {
+      "11": 6528
+    },
+    "distinct_pin_vectors": 996,
+    "highest_seed": 980,
+    "pairs": 192,
+    "public_slot_histogram": [
+      25,
+      32,
+      28,
+      24,
+      35,
+      28,
+      20
+    ],
+    "response_positions_per_domain": 58752,
+    "role_swaps": 84,
+    "simulated_fault_cases": 33864,
+    "verilog_results": "d254982125d755030dcc8e41db27865ef6c055c2d5e90df5a0d70a8770ea248f",
+    "verilog_source": "a867fc3d738cca0e62d1c2462ca4d647208570a9c284e8b29331b970f0785c47"
+  },
+  "distinct_arms": 384,
+  "draws": {
+    "eligible": 4709358,
+    "proposals": 40000000,
+    "seed": 240029,
+    "selection": {
+      "collision": 93,
+      "drawn_different": 205,
+      "drawn_equal": 5406,
+      "full_stratum": 5326,
+      "kept_different": 96,
+      "kept_equal": 96
+    },
+    "stream": "9b30af795c5289165ba7d7a6bc35eea98fef9dd0d50d4d6853a7efb749e9b41c"
+  },
+  "forced_values": 2688,
+  "ledger": "003e1020ba0f7727861fe7601798529f18fb5d0819411885124a47334526bead",
+  "planner": {
+    "forced": 2688,
+    "ordinary": 384
+  },
+  "positions": 13056,
+  "records": "2a6e6577e82554bde80d686cbf60c0f6bbea3d33a73ff27c4c3b0a26d2f3ab74",
+  "spectra": {
+    "3_3": 50,
+    "3_4": 49,
+    "4_3": 47,
+    "4_4": 46
+  }
+}

@@ -59,7 +59,10 @@ and budgets can approach $1/2$, the sharp upper bound.
 At the first budget beyond the matched orders the corresponding
 supremum over orders is $1/6$ (Theorem~\ref{thm:deadline-tight}). We also
 find the exact width required to change both the optimal count and
-the choice of first test (Theorem~\ref{thm:starts}).
+the choice of first test (Theorem~\ref{thm:starts}). For an experimenter
+working from aggregate counts, we characterize exactly when one bit
+per affordable batch suffices to choose an optimal policy
+(Theorem~\ref{thm:clarify}).
 
 \paragraph{Who is served, and by when?}
 Identical optimal counts can hide large differences in the cost of
@@ -181,6 +184,13 @@ thresholds. The search cannot establish priority.
 
 Neural experimental design and active feature acquisition already amortize sequential
 decisions \citep{foster2021dad,blau2022rlboed,janisch2019,li2026synergy}.
+Learning to build a tree from synthetic tasks \citep{wang2026mother}
+and training budget-specific risk predictions \citep{feng2026brig}
+are related ways to guide test choice. In particular, the CUBE-NM
+experiment in \citet{schutz2025afa} already probes the ability to
+buy context before a measurement becomes useful. We ask how much
+context about the locations of fixed successes can be removed
+before even an optimal controller must lose diagnoses.
 Interactive model-discovery and scientific-agent benchmarks include
 \citet{gandhi2025boxinggym,shetty2026idea,lorup2026openhagen,khanzadeh2026iss,xie2026labgames,yuh2026bayesian}.
 We evaluate the narrower setting in which all mechanisms are executable and all predictions

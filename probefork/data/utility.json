@@ -1,0 +1,13 @@
+{
+  "fit": "31e0939c8ef232d773e0b44c6f5ffc8b134ae45bd4be2fc6c84f0c1a3a5601a2",
+  "policy": "plan",
+  "protocol": "8e36d69a8d840fcb76b1ebd08891cda8dc8606477382f595605f98eec5018007",
+  "seed": 26001,
+  "settings": 2,
+  "version": 1,
+  "weights": [
+    1.3741610116744112,
+    0.21727637377300854,
+    -0.7956489854637039
+  ]
+}

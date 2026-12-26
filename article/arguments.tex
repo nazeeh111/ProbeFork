@@ -1,0 +1,629 @@
+\section{Constructions and proofs}\label{sec:proofs}
+
+Throughout, integer columns encode the set of names with answer one.
+Names and bit positions start at zero. A binary code of length $l$
+contributes $l$ separate ordinary tests. For any finite table a
+direct check of the claims about two scores can use the following
+recursion. At each state include the pair of immediate scores,
+with cost zero. For each legal split form every sum of one child
+pair from either side, adding the current surviving mass to the
+sum of costs. Keep the lowest cost at every pair and then discard
+score pairs dominated coordinatewise. The discarded pairs can
+never improve either nondominated score at an ancestor. To recover
+the \emph{worst} transfer at the top assisted score instead keep
+the entire public range as in Section~\ref{sec:loss}.
+
+\subsection{A growing family with no public wins at the assisted optimum}
+\label{app:large}
+
+Here is a construction for the sharpness assertion of
+Theorem~\ref{thm:full}. Table~\ref{tab:witness} covers $h=3$.
+For $h\ge4$ put $q=2^{h-2}$, $K=4q$, $N=K+8$ and $M=2q-1$.
+Define codes on $0\le i<q$ by
+\[
+ L(i)=i+q(i_0\oplus i_1),\qquad
+ F(0)=M,\qquad F(i)=L(i)\quad(i\ne0).
+\]
+Here $i_j$ denotes bit $j$. The $L$ words and their bitwise
+complements partition all $(h-1)$-bit words, since complementing
+the low bits preserves the parity of the first two. The same is
+true of $F$, which exchanges zero with its complement. Each bit
+of $F$ has $q/2+1$ ones.
+
+Use $4q$ reversed names $(t,y,i)$, with $t,y$ binary, and eight
+aligned names $U$. On the former take $e_0=1-y$, $e_1=y$ and
+control $1-t$. These three answers are zero on $U$. The ordinary
+tests are $t$ and the bits of $B,D,P,W$, followed by three marker
+tests. Here $B$ has $h-2$ bits and the other codes have $h-1$ each.
+
+\begin{center}\small
+\begin{tabular}{@{}lll@{}}
+\toprule
+ & $t=0$ & $t=1$\\
+\midrule
+$B$ & $i$, replacing zero by $q-1$ if $y=1$ &
+          $(q-1)\ind\{(y,i)=(0,1)\}$\\
+$D$ & $F(i)$ & $M-F(i)$\\
+$P$ & $F(i\oplus1)$ if $y=0$, else $M-L(i\oplus1)$ &
+             $M\ind\{(y,i)=(1,1)\}$\\
+$W$ & $0$ & $i+q(y\oplus\mathrm{parity}(i))$\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+On $U$ set all ordinary bits to zero except as follows. Give five
+names $D=M$ and use marker words $1,6,2,5,0$ on them. The other
+three have marker words $1,6,0$. Markers vanish on all reversed
+names. In total there are $4h$ tests including $e$.
+
+\paragraph{Matching.}
+Each ordinary test has the same number of positives on the two
+$y$ groups of reversed names. For $B,P$ the exceptional positive
+at $t=1$ balances the difference at $t=0$. For $W$ each low bit
+and the parity bit are balanced at $t=1$. Within the reversed
+names $D$ determines $(t,i)$. The only ordinary tie is the pair
+at $(t,i)=(0,1)$, split by both versions of $e$ and preserved by
+the control. The $U$ names are distinguished by $D$ and their
+markers and are separate from the reversed names, which have
+$t=1$ or nonzero $P$. All complete words within either setting
+are distinct. Ordinary singletons change answer, ruling out a
+relabeling inside ordinary classes. Distinctness of the ordinary
+cuts follows by restriction to the two $t$ groups and $U$.
+In particular the two exceptional positions of $B,P$ are different
+at $t=1$, $W$ exhausts its code there, and markers alone are
+constant on the reversed names. The control differs from the
+complement of $t$ on $U$. These properties also verify the
+stratified pair-count and control requirements.
+
+\paragraph{Attaining trees.}
+Buy $e$ first. On one read $D$ to recover $(t,i)$, and the
+informed reader supplies $y$. On zero read $t$. If $t=1$, read
+the low bits of $W$. Otherwise read $B$. The latter group loses
+one address to $U$ for $y=0$ and has a duplicated address
+$q-1$ for $y=1$, losing two. This gives $2K-3$ assisted wins.
+A public strategy instead reads $t$ first and uses $W$ on one,
+$P$ on zero. At zero the reversed names occupy all nonzero $P$
+words with just one duplication at $M$. All of $U$ gives zero.
+Thus each setting has $K-2$ public wins.
+
+\paragraph{Why buying $e$ first is forced.}
+A tree with at least $2K-3$ assisted wins must have $K-1$
+in some setting. Call this setting full. Its leaves are singletons
+except for one with nine names. A node of capacity $b$ on the
+path to that leaf has $b+8$ names. Its next split must put
+exactly $b/2$ on one side. The root positive counts of the
+$B,P$ bits are $q+2$, of the $W$ bits $q$, of $D$ bits $2q+5$
+and of markers three. Only $t$ and $e$ can start.
+
+If $t$ comes first, its zero branch has $2q+8$ names and requires
+a split with $q$ on one side. The $B,P$ bits have $q+1$
+positives there, $D$ bits have $q+7$, and $W$ is constant.
+Thus $e$ must follow. Its positive branch has $q$ names per
+setting and must be perfect in both. Indeed the negative branch
+already costs a failure slot on each setting, and a collision
+on a side with exactly as many names as slots loses at least two.
+No remaining test bisects both positive groups. Each $D$ bit
+is biased on both, $B$ on one and $P$ on the other.
+This excludes starting with $t$.
+
+With $e$ first the positive branch must be perfect by the same
+reasoning. At $e=0$ only $t$ can split off $q$ names. The $B,P$
+bits have $q/2+1$ positives each, $W$ has $q/2$ and $D$ has
+$q+5$. The $t=1$ group again needs perfect identification.
+At $e=t=0$ there are $q+8$ names per setting. Only $B$ or $P$
+can split off $q/2$ names. Each of these choices leaves the
+other setting with groups of $q/2+1$ and $q/2+7$ names, each
+exceeding capacity. Thus the assisted total is at most $2K-3$.
+Equality forces all leaves occupied on both settings, since there
+is a failure in each of those two groups and all remaining slots
+there must win. No reversed name can then succeed publicly.
+
+\paragraph{Why the aligned names stay together.}
+Follow $U$ on the full setting after $e=t=0$. Suppose its current
+node has capacity $b\ge2$ and still contains the large leaf and
+all of $U$. There are $b$ reversed names there. Earlier $B,P$
+answers have been zero. On the fixed $y$ branch the corresponding
+indices form an affine binary subspace with at most one point
+deleted. The only exception to affine bits in these two codes
+replaces a zero word by all ones at $i=1$ or $i=0$, according
+to $y$. A deletion is impossible since $b+1$ is not a power of
+two. A remaining $B,P$ or $D$ bit has, on the reversed names,
+one of $0,1,b/2,b/2+1,b$ positives.
+
+A marker cannot split off $b/2$, a power of two. A $D$ bit adds
+five aligned positives to those possibilities, giving neither
+$b/2$ nor $b/2+8$. For a $B$ or $P$ bit the zero side contains
+$U$. If that side has $b/2$ names, the other side must have
+$b/2+8$ reversed names. This is possible only at $b=16$ with
+all sixteen on the positive side. Then $U$ needs a perfect
+subtree on its own, impossible since no test bisects it.
+The induction therefore continues down the zero side until all
+of $U$ reach the large leaf. No aligned name is publicly identified.
+Since $S(T)\le A(T)$, the public strategy with $2K-4$ wins is
+optimal. This proves sharpness.
+
+\subsection{Sharpness with perfect assistance}\label{app:saturated}
+
+We give the other construction promised in
+Theorem~\ref{thm:saturated}. Write $L=N/2$, $R=L-4$,
+$V_i=\{0,\ldots,2^i-1\}$ and $U_i=V_{i+1}\setminus V_i$.
+Use two $(h-1)$-bit codes $a,b$ and a marker $m$. The base table is
+\[
+\begin{array}{c|rrrrrrrr}
+ j&0&1&2&3&4&5&6&7\\\hline
+ a&0&0&1&L-2&2&R&2&R\\
+ b&0&0&R&3&1&2&2&1\\
+ e_0&0&1&0&1&0&0&1&1
+\end{array}
+\]
+On outer names $j\ge8$ put $b=\lfloor j/2\rfloor$, take
+$a=b$ with $R$ replaced by 3, and let $e_0$ be the low bit of $j$.
+Reverse the answer of $e$ in setting one as follows.
+\begin{itemize}
+\item At $N-D\ge6$ reverse $4,5,6,7$ and the first
+$q=(N-D-4)/2$ outer pairs $(8,9),(10,11),\ldots$. On outer
+names $m$ is the low bit of $j\oplus b$. It is zero on $V_3$
+except at 4 when $q$ is odd.
+\item At $N-D=4$ reverse $4,6,8,9$ only. Exchange $b(6)$ and
+$b(7)$ in the table. Complement the outer marker and set $m$ on
+$V_3$ just at 5 and 6.
+\end{itemize}
+Measure the bits of both codes, the shells $U_i$ for $3\le i<h$,
+the flag $F=\{3,5,6,7,8\}$, the marker and $e$. These are $3h-2$
+tests. For the control replace $e$ by $U_{h-1}$ with $L$ removed
+and 5 added.
+
+\paragraph{Matching.}
+Among reversals each code has the same multiset on either
+$e_0$ side. This follows on the first eight from the indicated
+table and on each outer pair separately. Each shell also
+balances. On $F$, name 8 balances the extra positive reversal
+among the first eight. The alternating marker selects one of
+each outer pair. With odd $q$, name 4 compensates for name 9.
+With just four reversals, the marker selects 6 and 8 among
+them. This gives equal marginals and intersections. The only
+ordinary tie is $0,1$. Both settings split it and the control
+preserves it, so the stratification by final class size is
+automatic. Some ordinary singleton reverses.
+
+All columns vanish at 0. Bits of either code are distinct.
+Across codes, corresponding bits differ by the exchange
+$3\leftrightarrow R$ on outer names, since $3$ and $R$ are
+complementary words. Different indices differ on outer ranks
+other than $R$ or on the first eight. Each code bit meets
+$\{2,3\}$ and differs from $F$ on the first eight names.
+Shells and marker vanish at both 2 and 3 and differ on outer
+pairs. The control meets $V_3$ just at 5 and takes both values
+among outer names. It differs also from the marker, which
+splits every outer pair. Only $e$ separates 0 and 1. This
+checks distinct nonconstant cuts.
+
+\paragraph{Assisted perfection.}
+Buy $e$ and read $a$ on zero or $b$ on one. The chosen code
+covers the $L$ values exactly once at that answer on either
+setting. For a perfect tree, every split must exactly bisect
+the survivors on each setting. Suppose such a tree starts with
+an ordinary test. At $V_i$ for $i\ge4$ only $U_{i-1}$ works
+among ordinary tests. Each code bit has odd support, the flag
+has five positives, smaller shells are too small, and the
+marker has at most $2^{i-1}-2$ positives. Follow the negative
+branch to $V_{i-1}$.
+
+If $e$ is purchased at such a proper prefix $V_i$ with
+$3\le i<h$, follow $e=0$. In each setting both code multisets
+are $0,\ldots,2^{i-1}-1$ with 3 replaced by $R$. Lower bits
+are biased and higher ones too rare. On setting zero the marker
+has at most $2^{i-2}-1$ positives, and $F$ has one at $i=3$
+or two for $i\ge4$. Only $U_{i-1}$ can work at $i\ge4$, so
+one can continue descending. At $i=3$ no test works. If $e$
+remains unpurchased on reaching $V_3$, only $F$ bisects that
+set. Its negative child $\{0,1,2,4\}$ admits no ordinary
+bisection and $e_0$ is positive only at 1. This proves $e$
+is forced at the root. Every reversed name then reaches
+different leaves on the two settings. Only the $D$ aligned
+names can succeed publicly at assisted perfection.
+
+\paragraph{A public strategy.}
+Descend by the shells. After locating a shell $U_i$, the low
+$i-1$ bits of $b$ and the marker identify its members. On
+reaching $V_3$ buy $F$. On one take bit 1 of $a$ and bit 0
+of $b$, replacing the latter by the marker in the four-reversal
+case. They distinguish $3,5,6,7$. On zero buy $e$. After a
+one, bit 1 of $a$ separates 1 from 4. After a zero, bit 0
+of $a$ isolates 2. The only failure is the two copies of
+0 with one copy of 4. Thus $S^*=2N-3$ as claimed.
+
+\subsection{The cost of requiring the same first test}\label{app:swaps}
+
+Let $j=4N(V-B)$ and let $t$ be the loss in counts when the two
+arrangements must use a common tree throughout. The argument in
+Section~\ref{sec:placement} gives
+\[
+     0\le j\le t\le4-\delta,\qquad t+\delta\equiv0\pmod 2.
+\]
+For the parity assertion each common tree earns an even sum
+since the difference is even. The sum of the separate optima
+has the parity of $\delta$. To see sharpness of the bound on
+$j$, take $h=3$, six ordinary columns
+$8707,39840,47443,34828,12435,31084$, special versions
+$7882,7737,7734$ and control $255$. The respective forced
+counts are
+\[
+  (8,10,10,12,10,8,8),\qquad (12,10,8,8,10,8,8).
+\]
+Thus $U=W=12$ and $j=t=4$ even allowing separate optimal
+continuations after a common first test. The release contains
+finite examples for all 22 integer triples allowed by these
+inequalities and an independent enumeration. These are
+existence claims for binary response tables.
+
+\subsection{Checking and extending the sign rule}\label{app:sign}
+
+Suppose $M>1$. Put $k=M-1$ and $n=s-r$. Each row below is a
+rule giving the right verdict on every legal cell $1\le n\le
+s\le Mn$ except the indicated one.
+\[
+\begin{array}{c|rrr}
+ (s,n)&a&b&c\\\hline
+ (1,1)&4k&2k+1&-4k\\
+ (M,1)&4k&k-1&-2k\\
+ (2,2)&4k+3&k&-2k-1\\
+ (2M,2)&2k+3&k+1&-2k-1
+\end{array}
+\]
+To check this write the tested numerator as $a+cn+(2b+c)r$
+on $0\le r\le kn$. For the first two rows its slope in $r$
+is $2,-2$ respectively. For $n=1$ the single zero occurs at the
+indicated endpoint. For $n\ge2$ the maximum is $4k-2kn\le0$.
+In the last two rows the slope is $-1,1$ respectively. Both
+minima for $n=1$ are positive, both maxima for $n=2$ are one
+and both maxima for $n\ge3$ are nonpositive. The positive
+verdict at $n=2$ therefore occurs only at the stated endpoint.
+An exact auditor observing just the verdicts must visit each
+cell on a passing path, even with adaptive queries. Otherwise
+it could not distinguish the corresponding row from a correct rule.
+
+For integer coefficients one may also read off the largest
+certified number of settings. It is zero if a one-setting
+check fails. Otherwise, writing $d=2b+c$, the limit is
+\[
+  M_{\max}=
+  \begin{cases}
+   \lfloor(4b-a)/(2d)\rfloor & d>0,\\
+   \lfloor(a-2b-1)/(-d)\rfloor & d<0,\\
+   \infty & d=0.
+  \end{cases}
+\]
+Indeed the contribution of a name with $M$ copies is $dM-2b$.
+Increasing $M$ can violate only the nonpositive two-name test
+for $d>0$ or the strict one-name test for $d<0$. A zero score
+does not assert identity, giving the minus one in the latter
+case. For example $(5,1,-3)$ fails on a name appearing three
+times. The rule $(4,2,-3)$ passes for two settings and falsely
+recognizes one name when two names each appear three times.
+The audit certifies the predicate on a specified population,
+independently of the distribution that produced the coefficients.
+
+\subsection{Why the smooth scores can select zero wins}\label{app:smooth}
+
+Let $h\ge3$, $K=2^h$, $N=2K$. Use $b=1,c=-2$ with either
+$a=4$ or $a=4-1/(4K)$. The signed numerator is $a-2n$ for
+$n$ distinct names, strictly negative at $n\ge2$ in the second
+case. On a two-setting cell with $s$ worlds the total smooth
+utility is
+\[
+      F_a(s,n)=3s\tanh(4(a-2n)/s),\qquad s\le2n.
+\]
+Put $\lambda=3\tanh(4)$. Then $F_a\le F_4\le\lambda(4-s)$.
+For $s=1$ use $F_4<3$, for $s=2$ use $F_4\le2\lambda$, and
+for $s=3,4$ use $F_4\le0$. At $s=4,n>2$ the score is at
+most $-12\tanh(2)<-6$. For $s\ge5$ let $x=(s-4)/s$.
+Then $F_4\le-3s\tanh(4x)$. Concavity on $[1/5,1]$ gives
+\[
+ \tanh(4x)-x\tanh(4)\ge
+ \frac{5(1-x)}4\big(\tanh(4/5)-\tfrac15\tanh(4)\big)
+ >\frac{1-x}2=\frac2s
+\]
+using $\exp(8/5)>4$. Hence such a leaf falls more than six
+below the affine upper bound.
+
+Summing over at most $K$ leaves of total mass $4K$ gives at
+most zero. Unless all $K$ leaves have $(s,n)=(4,2)$, there
+is a leaf of mass above four or one of mass four with more
+than two names. The score is then below $-6$. A tree made of
+these pairs scores $-12K\tanh(4-a)>-3$. If feasible it and
+every other optimizer earn zero public wins.
+
+\paragraph{Feasibility with matched measurements.}
+Take names $X_i,Y_i$ for $0\le i<K/2$ and $U_j$ for
+$0\le j<K$. Offer the $h-1$ bits of $i$ and $h$ bits of $j$,
+with unassigned bits zero. Add the test $t$ for membership
+in $U$ and the mark $\{X_1,Y_2\}$. Use $e$ to indicate $X$
+in one setting, $Y$ in the other. The control selects the $U$
+names where the two low bits differ. This gives $2h+2$
+installed tests. The mark balances its intersections with
+$X,Y$, as do the address bits. The only ordinary ties are
+$X_i,Y_i$ for $i\notin\{1,2\}$. Both settings split each
+such tie and disagree on ordinary singletons. The control
+preserves the ties. All cuts are distinct even up to
+complementation, as seen on the two address sets.
+
+Reading the $h$ bits of $j$ identifies all $U_j$ except $U_0$
+on both settings. This attains $2K-2$, the upper bound from
+the number of leaves. For the smooth objective, buy $t$, then
+either $i$ or the low $h-1$ bits of $j$. This gives the
+required $K$ pairs. Only $t$ bisects the population, so
+\emph{every} smooth optimum takes this opening.
+
+Even optimal continuation after $t$ has just four wins.
+Every $U$ address needs all $h$ bits. In the other group $e$
+is compatible with every name at either reading. Without the
+mark every address has two names. After a negative mark at
+least one address bit is missing and every address still has
+an unmarked name. The two marked names alone can succeed.
+Buying the mark and the lowest address bit suffices. Thus
+the loss can already arise from the first measurement, even
+when the signs of every terminal judgment are correct.
+
+\subsection{The objective identified by optimal trees}\label{app:kernel}
+
+We prove Theorem~\ref{thm:kernel}. Work at a fixed $M\ge2$,
+on every $1\le n\le s\le Mn$. Through depth $k$, the world
+mass at each history is a multiple of $M$ by matching the
+fixed batch along that path. On splitting such a cell the
+two child residues are negatives modulo $M$. Thus the
+$g$ terms in~\eqref{eq:residue} cancel on every tree through
+depth $k+1$, giving sufficiency. At zero mass use zero.
+
+\paragraph{Hiding an arbitrary test.}
+Given any block of names and ordinary responses, replicate
+the block under each binary tag of length $k$, with each
+copy a new name. Include the tag bits as ordinary tests.
+Complement $e$ on odd-parity tags. In any fixed batch of at
+most $k$ tests containing $e$, at least one tag bit is
+unobserved. Parity is fair even conditional on the other
+readings, giving the required matching. A tree can read all
+tags and then buy $e$ in a single block. This lets us impose
+equalities by comparing two public optima differing only in
+that block.
+
+\paragraph{Values on cells that fail.}
+First write $F(Mn,n)=\beta Mn$ for $n\ge2$. To see why, an
+ordinary test dividing a library into groups of sizes $p,q\ge2$
+is no better than stopping when no other tests are available.
+The two trees must tie. Hence $H(n)=F(Mn,n)$ is additive on
+integers at least two. Now $H(2n)=2H(n)=nH(2)$.
+
+Subtract $\beta s$, which contributes a constant total. In a
+tagged block with just $e$ beyond the tag bits, let $t$ names
+have copies on both sides of $e$. Add any numbers of whole
+names to either side, keeping both name counts at least two.
+Every tree fails everywhere. Thus the residual scores of the
+two children must sum to zero, by comparison to stopping at
+the tag. For a first child with $s$ worlds and $n$ names let
+$d=Mn-s$. Exactly $d$ of the second child's worlds come
+from those $t$ split names. For $d>0$ one can always take
+$t=\lceil d/(M-1)\rceil\le n$ and put two extra whole names
+on the second side. This fixes the second child at counts
+$(d+2M,t+2)$, independently of $n$. Consequently the first
+residual depends only on $d$. Call it $G(d)$ with $G(0)=0$.
+Allowing all feasible split counts gives
+\[
+   G(d)=-G(Mt-d),\qquad t\le d\le(M-1)t .
+\]
+For two settings this forces zero. For $M\ge3$, take $t=1$
+for $1\le d<M$ to get antisymmetry, and $t=2$ at $d=M$ to
+obtain $G(M)=0$. For $d>M$, let $t=\lceil d/(M-1)\rceil$.
+Then $t-1\le d-M\le(M-1)(t-1)$. For the lower bound use
+$d-M\ge1$ at $t=2$ and $d-M\ge(M-1)(t-2)$ at $t\ge3$.
+Thus $d$ and $d-M$ have the same partner $Mt-d$ in the
+displayed relation. This proves periodicity. Subtract
+$g(s\bmod M)=G(-s\bmod M)$ as well. This preserves all ties
+through $k+1$. We now have zero residual on every failure.
+
+\paragraph{Values on cells that succeed.}
+Call the remaining total for a single name with $j$ copies
+$L(j)$ and set $L(0)=0$. Take a block with one name per tag.
+Revealing all tag bits identifies the name. Optionally buying
+$e$ can split its copies in any proportion $j$ to $M-j$
+without changing success. Thus $L(j)+L(M-j)=L(M)$.
+
+Fix $1\le j\le M/2$. We show $2L(j)=L(2j)$. Use ordinary
+bits $A,B,P,Q$ and test $e$. In the table $S$ consists of
+the first $j$ settings and $T$ the first $2j$. The left
+block lists five names and the settings where $e$ reads
+one. The right block adds two names on each line with
+constant indicated reading.
+\[
+\begin{array}{cccc@{\qquad\qquad}ccc}
+ \text{Name}&AB&PQ&e=1&AB&PQ&e\\\cline{1-4}\cline{5-7}
+ p&01&10&S&01&10&1\\
+ q&01&01&S^c&01&01&0\\
+ r&11&00&T&11&00&1\\
+ d&01&00&T^c&01&00&0\\
+ w&00&00&\text{all}&01&00&1\\
+ &&&&10&00&1
+\end{array}
+\]
+The total positive count of $e$ is constant across settings.
+Use $k-1$ tag bits and the parity construction, allowing an
+empty tag. A batch containing all tags and $e$ has room for
+no further test. The constant count therefore suffices.
+For a fixed tag call the answer before the parity flip the
+original reading.
+
+Only $p,r$ at original zero, with masses $M-j,M-2j$, and
+$q,w$ at original one, with masses $M-j,M$, can win. Each
+of $p,q,r$ needs $e$ and every tag bit. Its copies at the
+same ordinary word force $e$ and, upon toggling a missing
+tag, mimic its installed answer. One-bit neighbors also
+force $P,Q,A$ respectively. The two neighbors of $w$ with
+constant one force both $A$ and $B$. Distinguishing its tag
+copies takes at least $k-1$ readings of tags or $e$, since
+even knowing it is $w$ the parity reveals at most one bit.
+
+Allocate $M-j$ wins to each pair (tag, original reading).
+Partition these pairs by the history before the first query
+from $A,B,P,Q$. If $e$ is unpurchased, both original readings
+are present per tag. Starting with $A$ or $B$ precludes $p,q$
+by budget, and $P$ or $Q$ precludes $r,w$. Thus at most
+$2(M-j)$ per tag can win. If $e$ and all tag bits are known,
+only one purchase remains and $w$ cannot win. At most $M-j$
+wins are possible. If $e$ is known but some tag bit is missing,
+parity still pairs opposite original readings across tags.
+The same exclusions give at most $2(M-j)$ per such pair.
+Stopping earlier has no wins. This proves the allocation bound.
+
+Two trees attain it. After the tags, buy $e$ then $P$ on
+original zero or $Q$ on original one. This wins $p,q$.
+Alternatively buy $A$ then $B$ on zero or $e$ on one, winning
+$w$ and the available copies of $r$. Thus
+$2L(M-j)=L(M)+L(M-2j)$, giving the claimed doubling.
+Set $D(j)=L(j)-jL(M)/M$. Complementation and doubling yield
+$D(2j\bmod M)=2D(j)$. Iteration is bounded on the finite
+residues. Hence $D=0$. The perfect tag tree must beat
+stopping before any purchases, so $\alpha=L(M)/M>0$.
+This proves necessity in~\eqref{eq:residue}.
+
+\paragraph{The last undetermined values.}
+One more purchase forces additivity on unsuccessful cells.
+In each of two groups choose any $n_i\ge2$ names. Give $e=1$
+to $s_i$ copies in total with at least one per name, where
+$n_i\le s_i\le Mn_i$. Add two extra names per group giving
+zero permanently. Add an ordinary group test and apply the
+$k$-bit tag construction. No complete word certifies a name.
+In the all-zero tag, after $e=1$, buying the group test
+must tie with stopping. Thus
+$g(s_1+s_2)=g(s_1)+g(s_2)$ modulo the arguments. All residues
+occur, so this homomorphism into the reals is zero.
+
+When $M=2$ antisymmetry already forces zero. If one function
+must serve all setting counts from two through $M$, compare
+its two-setting formula with each larger count on $s=n\ge2$.
+Multiples of the larger count force the same $\beta$, and
+all residues then force zero corrections. The same $F(1,1)$
+fixes $\alpha$. To see sharpness through budget $k$, add
+one to the public leaf value at $(1,1)$ only. This has no
+effect there with two or more settings and doubles the full
+score with one. It violates the universal form. At fixed
+$M\ge3$ any nonzero odd residue function supplies the
+additional obstruction through $k+1$, completing the proof.
+
+\paragraph{What the very first purchase determines.}
+For completeness, at a fixed $M$ agreement through one
+purchase is already equivalent to agreement through $k$.
+The only constraint is the affine formula with $g=0$ at
+$(s,n)=(M\ell,n)$ where $\ell\le n\le M\ell$. Exactly these
+counts are possible at those depths since each setting
+contributes $\ell$ distinct names. To prove necessity
+normalize as before on $F(Mn,n)$ for $n\ge2$. For
+$\ell\le n\le2\ell$, $n\ge2$, take $2\ell$ names and only
+test $e$. Put $2\ell-n$ names permanently on each side.
+Divide the remaining names equally, swapping halves in
+setting two. Both answers give $(M\ell,n)$ and fail, forcing
+zero residual. At $2\ell<n\le M\ell$, cycle through $n$ names,
+giving each successive setting the next $\ell$ for its
+positive reading. Each name occurs at least once and at most
+$\lceil M\ell/n\rceil\le M-1$ times on that side. The other
+side has counts $(M(n-\ell),n)$ covered by the first case.
+Again the residual must vanish. For the sole possible
+successful cell $(M,1)$, separating two names by an ordinary
+test gives the strict ordering. This completes the description
+at each positive depth.
+
+\subsection{How long name counts can conceal the opening}\label{app:forecast}
+
+For Theorem~\ref{thm:forecast} let $L=2^k$. For each ordinary
+word $x$ and a fixed answer to $e$, let $f(x)$ be the difference
+between arrangements in the number of distinct names at that
+word capable of this answer. If both answer-specific differences
+vanish identically then every batch has equal name counts, since
+ordinary words separate disjoint sets of names. A conflict
+requires one nonzero $f$.
+
+Every projection of $f$ on at most $k-1$ coordinates vanishes.
+By the support argument for trades
+\citep{ghorbani2020trades,krotov2018gaps}, such a nonzero
+signed array has at least $2^k$ nonzero positions.
+At $k=1$ the entries sum to zero. For larger $k$, choose a
+coordinate varying on the support. Restricting to either value
+gives a nonzero array with vanishing projections through $k-2$.
+Induction doubles the bound. Each affected word needs two or
+more names, since the world counts at both answers agree.
+
+\paragraph{Construction.}
+Use $k$-bit words, with $p$ ranging over even parity and $q$
+over odd. The ordinary tests read two $k$-bit addresses $u,v$
+and a marker $t$. Test $e$ uses $X$ on the first setting
+and either $Y$ on A or $Z$ on B on the remaining $M-1$.
+In the table $i=0,1$ indexes members of a pair and adjacency
+means Hamming distance one.
+\begin{center}
+\begin{tabular}{@{}lcccc@{}}
+\toprule
+Group & $(u,v,t)$ & $X$ & $Y$ & $Z$\\
+\midrule
+Site pair at each $p$ & $(p,p,0)$ & $i$ & $i$ & $1-i$\\
+Site pair at each $q$ & $(q,q,0)$ & $i$ & $1-i$ & $i$\\
+Edge pair for adjacent $q,p$ & $(q,p,0)$ & $i$ & $1-i$ & $1-i$\\
+Marker name for each $q$ & $(q,q\oplus 1,1)$ & 0 & 0 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+On the four edges between $q\in\{1,2\}$ and $p\in\{0,3\}$,
+put $X=\ind\{q=1\}\oplus\ind\{p=0\}$ on both members
+and $Y=Z=1-X$. This changes counts in some ordinary classes
+while preserving the row and column sums of the four-edge
+square. The number of names is $2L+kL+L/2$. The control
+selects all members of half the $(k+2)L/2$ pairs.
+
+All versions have the same weight and intersections with
+ordinary bits, even stratified by final class size. The
+four special pairs stay tied within either setting and
+other pairs split. The ordinary address bits differ from
+one another by their values at sites and on edges, and
+each takes both values on marker names. This also rules
+out agreement with the control up to complementation.
+Only the offered versions split ordinary classes. Their
+distance from $X$ is $(k+1)L$ with $3L/2$ aligned names.
+
+Replacing $Y$ by $Z$ permutes the readings within every
+site pair. Thus all word laws agree, even by setting.
+Without $e$ the same names survive. With $e$ and fewer
+than $k$ ordinary purchases, the remaining sites, if any,
+are a subcube with at least one free coordinate. Parity is
+balanced. Each such site contributes one or two names,
+with opposite assignments on the two arrangements. Their
+total is unchanged. These sites are exactly the $L$ affected
+words.
+
+\paragraph{Values.}
+Only even sites on A, odd sites on B and marker names
+can win. Every edge pair permits both of its members at
+either reading. At even site $p$ on A, test $e$ is necessary.
+The edge pair at $(p\oplus 2^j,p,0)$ can realize either
+reading and differs only in bit $j$ of $u$. Thus all $k$
+bits of $u$ are necessary. They and $e$ suffice. The
+opposite statement holds on B with $v$. Every marker name
+requires $t$ because its address also occurs on an edge
+compatible with reading zero.
+
+On A read $u$, then $e$ on even addresses or $t$ on odd
+ones. On B read $v$, then $e$ on odd addresses or $t$ on
+even ones. Each earns $3ML/2$. If the first test is a bit
+of $u$, B can only win the $ML/2$ marker worlds. The same
+A tree already earns those marker wins on B. The reverse
+holds for $v$. Opening with $t$ precludes site wins on both.
+
+After opening with $e$, fix its reading. At a node reached
+by correct address bits with $a\ge1$ purchases left, there
+are at most $2^{a-1}$ successful leaves. Buying $t$ precludes
+site wins and marker names can use just one child. A wrong
+address bit also precludes site wins, and any marker success
+still requires $t$ with just one useful answer. Suppressing
+$t$ on those paths leaves at most $a-1$ binary decisions.
+A correct bit gives the claim by induction since at the last
+bit only one answer has the required parity. Both $e$ branches
+together thus yield at most $ML$ wins, achieved by completing
+the correct address. Both the shared first test and shared
+whole tree attain $2ML$ combined, proving sharpness.

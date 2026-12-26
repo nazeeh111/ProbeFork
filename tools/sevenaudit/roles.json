@@ -1,0 +1,114 @@
+{
+  "omission_runner_up": {
+    "10": 5,
+    "12": 19,
+    "14": 53,
+    "16": 35,
+    "18": 44,
+    "20": 30,
+    "22": 6
+  },
+  "shared_descriptor_limits": {
+    "marginal": {
+      "optimum_count": "2241/2",
+      "signatures": 55,
+      "stratum_correct": 155
+    },
+    "marginal_omission": {
+      "optimum_count": "1148",
+      "signatures": 189,
+      "stratum_correct": 192
+    },
+    "marginal_slot": {
+      "optimum_count": "1129",
+      "signatures": 55,
+      "stratum_correct": 155
+    },
+    "odd_slot": {
+      "optimum_count": "1087",
+      "signatures": 1,
+      "stratum_correct": 96
+    },
+    "odd_slot_any_pair": {
+      "optimum_count": "2289/2",
+      "signatures": 2,
+      "stratum_correct": 190
+    },
+    "omission": {
+      "optimum_count": "3389/3",
+      "signatures": 162,
+      "stratum_correct": 187
+    }
+  },
+  "two_priority_totals": {
+    "odd": {
+      "all": {
+        "both_optimal": 163,
+        "opening_switches": 188,
+        "purchases": 78281,
+        "wins": 2346
+      },
+      "different": {
+        "both_optimal": 0,
+        "opening_switches": 16,
+        "purchases": 39113,
+        "wins": 1046
+      },
+      "equal": {
+        "both_optimal": 163,
+        "opening_switches": 172,
+        "purchases": 39168,
+        "wins": 1300
+      }
+    },
+    "pair": {
+      "all": {
+        "both_optimal": 163,
+        "opening_switches": 170,
+        "purchases": 78336,
+        "wins": 2452
+      },
+      "different": {
+        "both_optimal": 0,
+        "opening_switches": 0,
+        "purchases": 39168,
+        "wins": 1152
+      },
+      "equal": {
+        "both_optimal": 163,
+        "opening_switches": 170,
+        "purchases": 39168,
+        "wins": 1300
+      }
+    },
+    "screen": {
+      "all": {
+        "both_optimal": 272,
+        "opening_switches": 366,
+        "purchases": 78306,
+        "wins": 2561
+      },
+      "different": {
+        "both_optimal": 105,
+        "opening_switches": 192,
+        "purchases": 39138,
+        "wins": 1257
+      },
+      "equal": {
+        "both_optimal": 167,
+        "opening_switches": 174,
+        "purchases": 39168,
+        "wins": 1304
+      }
+    }
+  },
+  "two_test_winner": {
+    "different": {
+      "pair_winner": 96
+    },
+    "equal": {
+      "no_pair_winner": 94,
+      "pair_winner": 2
+    }
+  }
+}

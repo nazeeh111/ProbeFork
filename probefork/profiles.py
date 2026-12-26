@@ -1,4 +1,4 @@
-"""Draw matched pairs from the five- and six-test disjoint-opening censuses."""
+"""Draw matched pairs from two exact censuses and a seven-test challenge."""
 
 from __future__ import annotations
 
@@ -94,6 +94,36 @@ def named_pair(seed: int, *, n: int | None = 30, domain: str = "circuit") -> Fam
     if rng.getrandbits(1):
         cols[-3], cols[-2] = cols[-2], cols[-3]
     return _present(Table(size, tuple(cols)), rng, domain)
+
+
+@cache
+def _seven_records():
+    raw = decompress(files("probefork").joinpath("data", "seven.tsv.gz").read_bytes())
+    items = tuple(tuple(map(int, line.split())) for line in raw.splitlines())
+    if len(items) != 192 or any(len(t) != 14 for t in items) or sum(
+        t[3] == t[4] for t in items
+    ) != 96:
+        raise ValueError("incomplete seven-test challenge")
+    return items
+
+
+def seven_pair(seed: int, *, subset: str = "all", domain: str = "circuit") -> Family:
+    """Sample a 34-name, seven-test pair with incompatible optimal openings.
+
+    All 128 fixed batches agree on which names they isolate. Select
+    'equal' or 'different' to specify whether the optimal adaptive counts
+    at budget three coincide. Both strata contain 96 designed examples.
+    This finite sample was selected by rejection and is not a census.
+    """
+    if domain not in ("circuit", "optics") or subset not in ("equal", "different", "all"):
+        raise ValueError("use circuit or optics and all, equal or different")
+    rng = Random(seed)
+    pool = [r for r in _seven_records() if subset == "all" or
+            ((r[3] == r[4]) == (subset == "equal"))]
+    columns = list(rng.choice(pool)[5:])
+    if rng.getrandbits(1):
+        columns[-3], columns[-2] = columns[-2], columns[-3]
+    return _present(Table(34, columns), rng, domain)
 
 
 def _present(joint, rng, domain):

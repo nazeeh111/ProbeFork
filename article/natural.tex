@@ -1,0 +1,141 @@
+\section{Training with and without an informed reader}\label{sec:native}
+
+How often does the extremal concern matter in the generators?
+We first select the earliest eligible instruments in independent
+seed streams, without filtering on the optimum, the transfer loss
+or the difficulty of any action. Here and in the next study there
+are 16 names, seven actions and three purchases. We fit on circuits
+only. The primary transfer population has 320 positive-aperture
+systems. Four more populations test other mechanisms or structures.
+The training pool and all five test groups pass the exclusions in
+Appendix~\ref{app:experiments}.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrr@{}}
+\toprule
+& & \multicolumn{2}{c}{Own optimum}
+ &\multicolumn{3}{c}{Public score at $A^*$}
+ &\multicolumn{2}{c}{Conflicts}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-7}\cmidrule(l){8-9}
+Population & Systems & $S^*$ & $A^*$ & Min & Max & Cheap max & Any & Cheap\\
+\midrule
+\readrows{generated/prices}
+\bottomrule
+\end{tabular}
+\caption{\textbf{Exact transfer.} Scores are percentages over all worlds.
+Max is $\Sa$ and cheap max is $\Sa^{\,c}$, normalized per instrument
+before averaging. The last two columns count systems where no
+assisted-optimal tree reaches $S^*$, first with no price restriction
+and then requiring minimum cost.}
+\label{tab:native}
+\end{table}
+
+\paragraph{Access and transfer give different answers.}
+On apertures, out of 10,240 trials, an assisted optimum solves 3,655
+with its reader. Optimizing directly for public evidence solves
+3,367. The access benefit is 288 cases. Even the best transfer
+of the assisted choices yields only 3,159 public identifications,
+a loss of 208 relative to 3,367. Requiring minimum assisted
+expenditure increases the loss to 286. On 278 of the 320 systems
+the assisted maximizers disagree about how many public
+identifications they support (Figure~\ref{fig:reader}).
+Across all 832 systems, 158 have unavoidable transfer loss
+and 219 do under the cost restriction.
+
+\subsection{A local measurement policy}
+
+For each possible reading of a proposed test, compute a vector of
+thirteen statistics. These describe the number of surviving worlds,
+the number of names, the number of distinct complete words,
+the two setting counts in sorted order and the balance of
+possible further tests. A network scores each child. Its purchase
+logit is the sum for the two children. A separate head for each
+remaining budget gives 720 trainable parameters. The policy
+recomputes the features from its current evidence. It sees no
+test index or reference action.
+
+On 1,024 circuit systems we optimize seven conditions with 24 seeds
+each. Public, Assisted and Joint differentiate the expected terminal
+reward for $S,A,J$ respectively, integrating over all worlds and
+action histories. Masked keeps the public reward but replaces the
+number of names in each hypothetical cell by its expectation
+under independent row relabeling between settings. Own and Informed
+use sampled REINFORCE \citep{williams1992} with rewards $S$ and $A$.
+Partner subtracts half the centered return from the other setting
+of the same sampled specimen. Sampled conditions have identical
+episode counts and optimizer schedules. Integration has access to
+more possible outcomes per update. All methods are evaluated on
+$S$ with the same tie priority and an exact reader.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+First & Second & Difference & $98.75\pct$ interval & Positive seeds\\
+\midrule
+\readrows{generated/hidden-contrasts}
+\bottomrule
+\end{tabular}
+\caption{All four planned contrasts on the 320 apertures, in percentage
+points of public identification. Intervals resample optimization seeds
+and complete instruments as crossed factors. Positive seeds counts
+strict wins on the average over instruments, out of 24.}
+\label{tab:main}
+\end{table}
+
+\paragraph{Limited evidence for changing the training reward.}
+Training on the public criterion reaches $28.24\pct$, up from
+$10.96\pct$ at initialization. The two planned comparisons with
+privileged rewards include zero (Table~\ref{tab:main}). This
+uncertainty coexists with a clear difference between the exact
+optima. The learning comparison is between imperfect controllers.
+Joint, which is rewarded for whole response classes, identifies
+far fewer individual specimens but earns $37.74\pct$ on its own
+objective compared with Public's $24.95\pct$. Among sampled
+controllers Partner minus Own is $+0.44$ points, with descriptive
+$95\pct$ interval $[-0.31,1.39]$.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/reader-loss.pdf}
+\caption{\textbf{Two ways to misread a performance gap.}
+Left, the number of aperture systems losing at least the indicated
+number of public wins at $A^*$. Worst and best vary the tie break.
+Best cheap selects the most favorable public score at minimum cost.
+Right, the two learned objectives give similar scores while the
+Masked control improves when the changed test is barred. The two
+classical references are recomputed under the restriction.}
+\label{fig:reader}
+\end{figure}
+
+\subsection{Does correspondence help, or is the policy avoiding a test?}
+
+The $5.64$-point advantage over Masked merits a control. One can
+find test $e$ directly by comparing the two prediction tables.
+The Masked policy buys it on $43.49\pct$ of trials, compared with
+$13.97\pct$ for Public. In a post hoc intervention, prohibit that
+purchase at every step but keep all seven tests in the feature
+calculation. Recompute the legal maximizers with the same weights.
+
+Masked improves by $3.75$ points. Public loses $0.65$.
+The gap contracts by $4.40$ points, or $78\pct$ of its original
+mean. The remaining difference is $1.24$ points, with descriptive
+$95\pct$ interval $[0.65,1.84]$. Until $e$ is used, an ordinary
+branch with $k$ names in either setting has true name count $k$
+and masked count $2k-k^2/16$. Both are determined by the side
+sizes. The residual difference can reflect parameterization or
+fitting. We cannot attribute a percentage of the learned behavior
+to a particular internal strategy.
+
+\paragraph{Classical controls.}
+Public beats an entropy rollout by $1.75$ points. A stronger
+post hoc rule evaluates every opening with a separate best fixed
+pair on each branch. It uses the first test of the chosen pair
+and then reoptimizes the last purchase. This inexpensive
+split-and-replan policy reaches $29.49\pct$, beating Public by
+$1.25$ points, descriptive $95\pct$ interval $[0.65,1.85]$,
+while averaging 2.964 readings against 2.996. It reaches
+$29.18\pct$ even with only the six ordinary tests. Removing
+$e$ lowers the exact optimum on only 31 of 320 systems. The next
+experiment controls this opportunity for shortcuts.

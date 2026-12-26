@@ -1,0 +1,35 @@
+[
+  {
+    "clipped_steps": [],
+    "max_absolute_errors": {
+      "adam_parameters": 2.220446049250313e-15,
+      "clipped_gradient": 1.5331093057395495e-15,
+      "loss": 8.326672684688674e-17,
+      "norm": 3.219646771412954e-15,
+      "raw_gradient": 1.5331093057395495e-15,
+      "reward": 2.0539125955565396e-15
+    },
+    "method": "total",
+    "seed": 23101,
+    "updates": 512
+  },
+  {
+    "clipped_steps": [
+      170,
+      491,
+      508,
+      510
+    ],
+    "max_absolute_errors": {
+      "adam_parameters": 2.220446049250313e-15,
+      "clipped_gradient": 1.7208456881689926e-15,
+      "loss": 2.220446049250313e-16,
+      "norm": 1.4432899320127035e-15,
+      "raw_gradient": 1.7208456881689926e-15,
+      "reward": 0.0
+    },
+    "method": "sampled",
+    "seed": 23106,
+    "updates": 512
+  }
+]

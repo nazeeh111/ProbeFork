@@ -1,16 +1,19 @@
 # Reproduce ProbeFork
 
-Start at the root of the complete repository. The wheel contains the environment, two compact trained components, both finite-population samplers and two recorded datasets. The source checkout also contains the experiment programs, full evidence, paper, formal proofs and demonstration. Unless a command says otherwise, write new work under `work/`. Keep `results/` unchanged for comparison.
+Start at the root of the complete repository. The wheel contains the environment, portable trained policies, finite-population samplers and two recorded datasets. The source checkout also contains the experiment programs, full evidence, both manuscripts, formal proofs and nine offline demonstrations. Unless a command says otherwise, write new work under `work/`. Keep `results/` unchanged for comparison.
 
 | Goal | Entry point | Requirements |
 |---|---|---|
 | Play a scientific example | [Offline lab](../demo/README.md) | A browser with JavaScript |
+| Refit a small hidden-setting pilot | [`make example-public`](#fit-a-small-pilot) | CPU training packages |
+| Replay the hidden-setting studies | [`make replay-public`](#audit-the-two-complete-studies) | CPU training packages |
 | Test all four simulators with a learned policy | `make smoke` | Python 3.11+ |
 | Check the release files | `make verify` | Python 3.11+ |
 | Rerun the Gym tests | `make test` | Python and [optional packages](../pyproject.toml) |
 | Fit two small policies on fresh circuits | `make example` | Training packages and a C++17 compiler |
-| Recompute paper numbers from the saved tables | `python -BS -m paper.tabulate --check` | Python 3.11+ |
-| Audit all main episodes | [Replay the study](#replay-the-study) | NumPy for fingerprints, PyTorch and C++17 for policy execution |
+| Recheck the main paper and archive | `make check-paper` | Python and TeX |
+| Recompute companion numbers from the saved tables | `python -BS -m paper.tabulate --check` | Python 3.11+ |
+| Audit the known-instrument episodes | [Replay the study](#replay-the-study) | NumPy for fingerprints, PyTorch and C++17 for policy execution |
 | Start again from initial weights | [Refit the policies](#refit-the-policies) | Training packages and C++17 |
 | Verify the mathematical claims | [Check finite statements and formal proofs](#check-finite-statements-and-formal-proofs) | Python, with extra tools for some checks |
 
@@ -45,7 +48,101 @@ For the archived learning results the reference CPU was arm64 macOS with Python 
 
 The [numerical bank](smol.md) and [frozen language-model activations](text-policy.md) are included. Training from these inputs works offline after dependency installation. Acquire the specified GGUF files and llama.cpp revision only to rebuild the caches or run the native language-model parity tests. The corresponding tests skip when those external inputs are absent. Inspect the skip summary. A skipped check is not a verified result.
 
+## Main paper on hidden settings
+
+The [paper guide](../article/README.md) links each question to its evidence. The [reader comparison](unknown.md) draws systems before computing optimal values. The [matched-placement study](placement.md) deliberately keeps pairs whose best first purchases conflict. They use different populations. The measurement models, individual readings and learned scores are reproducible locally.
+
+### Fit a small pilot
+
+With the `train` extra installed, this CPU entry point runs all twelve placement conditions for eight optimizer updates, evaluates on twelve training instruments, and writes the resulting tables. It uses the first 64 earlier circuits and the first 32 matched circuit pairs. These training systems test the pipeline. They cannot measure generalization.
+
+~~~sh
+make example-public PYTHON=python OUT=work/quick
+~~~
+
+Look in `work/quick/pilot/` for draws, fits, gradient traces and `tables/summary.csv`. The earliest stage reads the training catalogs. Neither arm of any new evaluation pair enters this small fit. The evaluation additionally loads one frozen earlier controller for the comparison. To reuse the archive format see the [selection code](../experiments/placement/model.py), [optimizer](../experiments/placement/train.py), [evaluation](../experiments/placement/evaluate.py) and [analysis](../experiments/placement/analyze.py).
+
+### Audit the two complete studies
+
+~~~sh
+python -B -m experiments.unknown.data results/unknown --check
+python -B -m experiments.placement.generate results/placement --check --jobs 2
+make replay-public PYTHON=python
+~~~
+
+The first two commands regenerate the cohorts, including rejected banks and comparisons with earlier apparatus fingerprints. They may take considerably longer than replaying the policies. `make replay-public` re-executes the [local policies](../experiments/unknown/PROTOCOL.md) and [planning policies](../experiments/placement/PROTOCOL.md) from their saved fits, checks the aggregate tables and verifies the first prespecified deployment against the portable weights. For just the study tables use
+
+~~~sh
+python -m experiments.unknown.analyze results/unknown --check
+python -m experiments.placement.analyze results/placement --check
+~~~
+
+The [released arrays](../results/README.md) contain all policies and seeds. For a fresh optimization with the same study schedules, choose an unused output root. The full run fits 168 local controllers and 288 planning controllers. It uses the archived training inputs and compares with the **archived** prior controller as specified in the second study. The prior controller is fixed independently of the first run's new output directory.
+
+~~~sh
+make fit-public PYTHON=python OUT=work/refit
+~~~
+
+Within the same environment, rerunning that command checks completed fits before skipping them. For direct verification against old files the training modules support `--refit`. Run them with a scratch copy of each study if you want to retain intermediate files separately. To check the 29 exploratory models used during controller development, run `python -m experiments.placement.development results/placement/development --check --refit`.
+
+The independent implementations rebuild [local fits](../tools/unknownfit/README.md), [local trajectories](../tools/unknownreplay/README.md), [matched fits](../tools/placementfit/README.md) and [matched trajectories](../tools/placementreplay/README.md). [Physical and decision checks](../tools/placementcheck/README.md) separately audit the selected apparatuses, acceptance ledger and best possible openings. These implementations share the model specification, data and local machine.
+
+### Verify the analytic results and stress tests
+
+~~~sh
+python -BS -m tools.readergap
+python -BS -m tools.screencheck
+python -BS -m tools.terminalreward
+python -BS -m tools.terminalreward.shallow
+python -BS -m tools.depthcheck
+python -BS -m tools.depthcheck --devices
+python -BS -m tools.fixedscore
+python -m tools.shallowcheck --episodes
+python -BS -m experiments.refinement.manifest
+python -m experiments.placement.export --check
+~~~
+
+The [sign proof](../tools/leafproof/README.md) uses Lean. The [identical training scores](../tools/fixedscore/README.md) check covers the analytic inequalities and executes two physical implementations for budgets four through seven. The [depth and label replay](../experiments/refinement/README.md) includes the command list for the 72 fitted controllers, a hand rule and post hoc cost checks. The [archive transfer](../experiments/archival/README.md) gives separate checks for the measured airfoil and infrared records. These diagnostics re-use the existing weights.
+
+### Test what transferred from circuit training
+
+The [training input experiment](../experiments/structure/README.md) includes fresh data, 192 fits, two deployments, the complete random streams and all eight comparisons. It conditions on the realized training pools. Use the [separate optimizer reconstruction](../tools/structurefit/README.md) for training and the [measurement and deployment reconstruction](../tools/structurecheck/README.md) to recompute all predictions, purchases and resamples.
+
+~~~sh
+python -m experiments.structure.evaluate results/structure --check
+python -m experiments.structure.analyze results/structure --check
+python -m tools.structurefit --fingerprints
+~~~
+
+The [fixed-setting follow-up](../experiments/extension/README.md) alters one unobserved direction of each fitted utility. Use the [second measurement and analysis implementation](../tools/extensioncheck/README.md) for a separate replay. The last command below prints the subsequent diagnostic.
+
+~~~sh
+python -m experiments.extension.data results/extension --check
+python -m experiments.extension.evaluate results/extension --check
+python -m experiments.extension.analyze results/extension --check
+python -m experiments.extension.diagnose
+~~~
+
+### Compare proof coverage and guess accuracy
+
+On the [same retained specimen](retest.md), repeat one sensor under independent private settings. The first three commands check the [linear programs](../tools/resetlp/README.md), the limiting constant and the smallest attaining budget. The next commands optimize over all actions and subsets on the [two-address controls](../tools/resetcheck/README.md). Use `--orders 2 3` on `tools.resetcheck` for a quick numerical check of the reset optimizer.
+
+~~~sh
+python -BS -m tools.resetlp
+python -BS -m tools.retestbound.limit
+python -BS -m tools.retestbound
+python -BS -m tools.resetcheck.controls
+python -BS -m tools.resetcheck
+python -BS -m tools.resetlp.replay
+~~~
+
+Use `make check-reset` to run the compact constructions, all 24 archived optima, the two population arguments and failure controls on shared measurements. See [exact optimization](../tools/resetlp/README.md#larger-budgets), [independent verification](../tools/packcheck/README.md) and [finite examples](../tools/compactreset/README.md).
+
+With Icarus Verilog on the path, run `python -BS -m tools.retestbound --devices` and `python -BS -m tools.resetcheck.devices` to replay gates and optical fields independently. Run `python -BS -m demo.retest` for the offline agent interface.
+
 ## First training run
+
+The next sections reproduce the known-setting result in the [technical companion](../paper/README.md). It uses a different observation and reward. Every conclusive ambiguity class earns credit. The quick example also exercises the native C++17 batch evaluator.
 
 ~~~sh
 python -m examples.train_transfer work/first-run
@@ -225,6 +322,10 @@ python -BS -m tools.twoleft
 
 The [evaluation](named-transfer.md) needs the original and size-transfer checkpoints. The engine requires C++17, the digital replay Icarus Verilog. Omit `--verilog` for an optical check only. The [second scorer](../tools/transfercheck/README.md) recomputes the inputs, logits, direct and rollout decisions, budget costs, information bounds and all 427 contrasts. Use [the population guide](../tools/namedpopulation/README.md) for orbit enumeration from scratch.
 
+### Learn from the locations of fixed diagnoses
+
+The [two follow-ups](binding.md) vary the information available at the opening and how the learner combines possible follow-up tests. The guide includes commands to replay both evaluations and repeat all 80 and 168 fits. Conditional on the test populations, the two inferences use 16 and 24 optimization seeds respectively.
+
 ### A common hidden case on two instruments
 
 ~~~sh
@@ -282,6 +383,17 @@ python -m experiments.incentives.analyze work/credit-run --check
 ~~~
 
 Each signed control must reproduce its original trajectories exactly. A separate `--smoke` training directory exercises eight updates of each condition for one seed. It is ineligible for full evaluation. Two different projects inside the study used 64 of the same seed **numbers** for the homometric test and a circuit control with independently authored hardware. The [cross-study check](../results/audit/cross-study.json) compares every actual response table and found no matching fingerprint. Neither analysis trains on those samples.
+
+### Change how confidence is calibrated
+
+The [policy and calibration study](../experiments/temperature/README.md) reuses the twelve known-instrument selectors and supervised readers. It uses six fresh populations. Start with the numerical records to check the 20,000 crossed resamples and the secondary verdict-frequency analysis.
+
+~~~sh
+python -m experiments.temperature.analyze results/temperature --check
+python -m experiments.temperature.standardize results/temperature --check
+~~~
+
+For a full replay, see [collection and analysis](../experiments/temperature/README.md#inspect-or-repeat), the [separate physical and neural implementation](../tools/temperatureplay/README.md) and the [statistical reconstruction](../tools/temperaturecheck/README.md). This experiment rescales verdict confidence after measurement. The [instrument calibration task](calibration.md) asks an agent to learn about a physical setting.
 
 ### Recorded data and model failures
 
@@ -413,6 +525,7 @@ The [density audit](../tools/densitycheck/README.md) checks a 3,136-row reductio
 make demo
 python -m demo.agent results/weights/smol-101.safetensors
 python -m tools.check_deployment
+python -BS -m article.build --check
 python -BS -m paper.tabulate --check
 python -BS -m paper.references --check
 python -BS -m paper.metadata --check
@@ -421,4 +534,11 @@ python -BS -m paper.bundle --check
 
 The [demo verifier](../demo/README.md) runs Node 18+ with no JavaScript dependencies. It compares the embedded experiments, state transitions and the handler behavior against Python. The next two commands test the embedded choices against the numerical model and compact deployment.
 
-For a new article build run `make paper` with Matplotlib, NumPy, pdfLaTeX, BibTeX and the packages used by [main.tex](../paper/main.tex). The build uses no shell escape. It flattens the manuscript and compiles the actual submission sources again without BibTeX. It requires the two PDFs to agree byte for byte on the same toolchain. `make check-paper` also compares with the distributed PDF and archive. A different TeX installation can give a different PDF. For a fresh build preserving the originals use `python -BS -m paper.bundle --out work/paper-copy`. The [downloadable PDF](../output/pdf/probefork.pdf) and [source tarball](../output/probefork-arxiv.tar.gz) are local release artifacts.
+The two manuscripts have separate builds. Both use the `paper` extra, pdfLaTeX and BibTeX. The bundler disables shell escape, flattens each source, extracts its submission archive and compiles again using the supplied bibliography. It requires identical PDF bytes for the modular and submission builds on the same toolchain. A different TeX distribution can give different bytes.
+
+| Document | Regenerate figures, tables and submission bundle | Verify the shipped files | Separate build with existing figures |
+| --- | --- | --- | --- |
+| [Main article](../article/README.md) | `make paper` | `make check-paper` | `python -BS -m article.build --out work/paper-copy` |
+| [Technical companion](../paper/README.md) | `make companion` | `make check-companion` | `python -BS -m paper.bundle --out work/companion-copy` |
+
+Use the [main PDF](../output/pdf/probefork.pdf) with its [submission source](../output/probefork-arxiv.tar.gz). The [companion PDF](../output/pdf/fixed-batches.pdf) has a [separate archive](../output/fixed-batches-source.tar.gz).

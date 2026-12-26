@@ -1,0 +1,1789 @@
+{
+  "affine_bounds": {
+    "opening7": {
+      "A": [
+        [
+          42,
+          44
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "B": [
+        [
+          38,
+          40
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ]
+      ]
+    },
+    "pinned8": {
+      "A": [
+        [
+          42,
+          44
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ]
+      ],
+      "B": [
+        [
+          38,
+          40
+        ],
+        [
+          42,
+          44
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          30,
+          32
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ],
+        [
+          34,
+          36
+        ],
+        [
+          38,
+          40
+        ],
+        [
+          14,
+          16
+        ]
+      ]
+    }
+  },
+  "codes": {
+    "opening7-1": {
+      "A": {
+        "forced": [
+          9,
+          8,
+          6,
+          6,
+          8,
+          2,
+          8,
+          2,
+          8
+        ],
+        "purchases": 266,
+        "reachable_prefixes": 195,
+        "success": 9
+      },
+      "B": {
+        "forced": [
+          8,
+          9,
+          6,
+          6,
+          8,
+          2,
+          8,
+          2,
+          8
+        ],
+        "purchases": 266,
+        "reachable_prefixes": 195,
+        "success": 9
+      },
+      "k": 3,
+      "n": 70,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 512,
+        "distinct_vectors": 23,
+        "early_prefixes": 46,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 1386,
+        "matched_through_k": 130
+      },
+      "shared_start": 17,
+      "shared_tree": 17,
+      "width": 9
+    },
+    "opening7-2": {
+      "A": {
+        "forced": [
+          20,
+          18,
+          14,
+          14,
+          18,
+          6,
+          18,
+          18,
+          6,
+          6,
+          18
+        ],
+        "purchases": 642,
+        "reachable_prefixes": 817,
+        "success": 20
+      },
+      "B": {
+        "forced": [
+          18,
+          20,
+          14,
+          14,
+          18,
+          6,
+          18,
+          18,
+          6,
+          6,
+          18
+        ],
+        "purchases": 642,
+        "reachable_prefixes": 817,
+        "success": 20
+      },
+      "k": 4,
+      "n": 142,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 2048,
+        "distinct_vectors": 23,
+        "early_prefixes": 232,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 12012,
+        "matched_through_k": 562
+      },
+      "shared_start": 38,
+      "shared_tree": 38,
+      "width": 11
+    },
+    "opening7-3": {
+      "A": {
+        "forced": [
+          42,
+          38,
+          30,
+          30,
+          38,
+          14,
+          38,
+          38,
+          38,
+          14,
+          14,
+          14,
+          38
+        ],
+        "purchases": 1500,
+        "success": 42
+      },
+      "B": {
+        "forced": [
+          38,
+          42,
+          30,
+          30,
+          38,
+          14,
+          38,
+          38,
+          38,
+          14,
+          14,
+          14,
+          38
+        ],
+        "purchases": 1500,
+        "success": 42
+      },
+      "k": 5,
+      "n": 286,
+      "shared_start": 80,
+      "width": 13
+    },
+    "pinned8-1": {
+      "A": {
+        "forced": [
+          9,
+          8,
+          6,
+          6,
+          8,
+          2,
+          7,
+          8,
+          2,
+          8
+        ],
+        "purchases": 266,
+        "reachable_prefixes": 247,
+        "success": 9
+      },
+      "B": {
+        "forced": [
+          8,
+          9,
+          6,
+          6,
+          8,
+          2,
+          7,
+          8,
+          2,
+          8
+        ],
+        "purchases": 266,
+        "reachable_prefixes": 247,
+        "success": 9
+      },
+      "k": 3,
+      "n": 70,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 1024,
+        "distinct_vectors": 28,
+        "early_prefixes": 56,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 2310,
+        "matched_through_k": 176
+      },
+      "shared_start": 17,
+      "shared_tree": 17,
+      "signed_obstruction": true,
+      "width": 10
+    },
+    "pinned8-2": {
+      "A": {
+        "forced": [
+          20,
+          18,
+          14,
+          14,
+          18,
+          6,
+          16,
+          18,
+          18,
+          6,
+          6,
+          18
+        ],
+        "purchases": 642,
+        "reachable_prefixes": 1045,
+        "success": 20
+      },
+      "B": {
+        "forced": [
+          18,
+          20,
+          14,
+          14,
+          18,
+          6,
+          16,
+          18,
+          18,
+          6,
+          6,
+          18
+        ],
+        "purchases": 642,
+        "reachable_prefixes": 1045,
+        "success": 20
+      },
+      "k": 4,
+      "n": 142,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 4096,
+        "distinct_vectors": 29,
+        "early_prefixes": 299,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 20592,
+        "matched_through_k": 794
+      },
+      "shared_start": 38,
+      "shared_tree": 38,
+      "signed_obstruction": true,
+      "width": 12
+    },
+    "pinned8-3": {
+      "A": {
+        "forced": [
+          42,
+          38,
+          30,
+          30,
+          38,
+          14,
+          34,
+          38,
+          38,
+          38,
+          14,
+          14,
+          14,
+          38
+        ],
+        "purchases": 1500,
+        "success": 42
+      },
+      "B": {
+        "forced": [
+          38,
+          42,
+          30,
+          30,
+          38,
+          14,
+          34,
+          38,
+          38,
+          38,
+          14,
+          14,
+          14,
+          38
+        ],
+        "purchases": 1500,
+        "success": 42
+      },
+      "k": 5,
+      "n": 286,
+      "shared_start": 80,
+      "signed_obstruction": true,
+      "width": 14
+    }
+  },
+  "opening_premises": {
+    "opening7": {
+      "A": {
+        "empty": 0,
+        "minority": [
+          17,
+          17,
+          6,
+          8,
+          14,
+          16,
+          16
+        ],
+        "smallest": 3,
+        "two_choice_cells": 84,
+        "zero_branch": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      },
+      "B": {
+        "empty": 0,
+        "minority": [
+          17,
+          17,
+          6,
+          8,
+          14,
+          16,
+          16
+        ],
+        "smallest": 3,
+        "two_choice_cells": 84,
+        "zero_branch": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          2
+        ]
+      }
+    },
+    "pinned8": {
+      "A": {
+        "empty": 2,
+        "minority": [
+          17,
+          17,
+          6,
+          8,
+          14,
+          16,
+          12,
+          16
+        ],
+        "smallest": 3,
+        "two_choice_cells": 112,
+        "zero_branch": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          1,
+          2
+        ]
+      },
+      "B": {
+        "empty": 2,
+        "minority": [
+          17,
+          17,
+          6,
+          8,
+          14,
+          16,
+          12,
+          16
+        ],
+        "smallest": 3,
+        "two_choice_cells": 112,
+        "zero_branch": [
+          1,
+          0,
+          1,
+          1,
+          1,
+          0,
+          0,
+          2
+        ]
+      }
+    }
+  },
+  "plain": {
+    "marginal6-1": {
+      "A": {
+        "forced": [
+          6,
+          6,
+          4,
+          6,
+          6,
+          6,
+          6
+        ],
+        "purchases": 118,
+        "reachable_prefixes": 110,
+        "success": 6
+      },
+      "B": {
+        "forced": [
+          6,
+          6,
+          4,
+          6,
+          8,
+          8,
+          8
+        ],
+        "purchases": 174,
+        "reachable_prefixes": 110,
+        "success": 8
+      },
+      "k": 3,
+      "n": 48,
+      "reports": {
+        "all_affordable": false,
+        "all_batches": false,
+        "batches": 128,
+        "distinct_vectors": 21,
+        "early_prefixes": 29,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 385,
+        "matched_through_k": 64
+      },
+      "shared_start": 14,
+      "shared_tree": 14,
+      "width": 7
+    },
+    "marginal6-2": {
+      "A": {
+        "forced": [
+          12,
+          12,
+          8,
+          12,
+          12,
+          12,
+          12,
+          12
+        ],
+        "purchases": 248,
+        "reachable_prefixes": 332,
+        "success": 12
+      },
+      "B": {
+        "forced": [
+          12,
+          12,
+          8,
+          12,
+          16,
+          16,
+          16,
+          16
+        ],
+        "purchases": 408,
+        "reachable_prefixes": 332,
+        "success": 16
+      },
+      "k": 4,
+      "n": 96,
+      "reports": {
+        "all_affordable": false,
+        "all_batches": false,
+        "batches": 256,
+        "distinct_vectors": 21,
+        "early_prefixes": 93,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 1456,
+        "matched_through_k": 163
+      },
+      "shared_start": 28,
+      "shared_tree": 28,
+      "width": 8
+    },
+    "opening6-1": {
+      "A": {
+        "forced": [
+          4,
+          6,
+          8,
+          6,
+          4,
+          8,
+          8
+        ],
+        "purchases": 186,
+        "reachable_prefixes": 92,
+        "success": 8
+      },
+      "B": {
+        "forced": [
+          4,
+          6,
+          6,
+          8,
+          4,
+          8,
+          8
+        ],
+        "purchases": 186,
+        "reachable_prefixes": 92,
+        "success": 8
+      },
+      "k": 3,
+      "n": 52,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 128,
+        "distinct_vectors": 21,
+        "early_prefixes": 29,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 385,
+        "matched_through_k": 64
+      },
+      "shared_start": 16,
+      "shared_tree": 14,
+      "width": 7
+    },
+    "opening6-2": {
+      "A": {
+        "forced": [
+          8,
+          12,
+          16,
+          12,
+          8,
+          16,
+          16,
+          16
+        ],
+        "purchases": 432,
+        "reachable_prefixes": 272,
+        "success": 16
+      },
+      "B": {
+        "forced": [
+          8,
+          12,
+          12,
+          16,
+          8,
+          16,
+          16,
+          16
+        ],
+        "purchases": 432,
+        "reachable_prefixes": 272,
+        "success": 16
+      },
+      "k": 4,
+      "n": 104,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 256,
+        "distinct_vectors": 21,
+        "early_prefixes": 93,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 1456,
+        "matched_through_k": 163
+      },
+      "shared_start": 32,
+      "shared_tree": 28,
+      "width": 8
+    },
+    "opening7-1": {
+      "A": {
+        "forced": [
+          8,
+          6,
+          4,
+          4,
+          6,
+          0,
+          8,
+          8
+        ],
+        "purchases": 242,
+        "reachable_prefixes": 92,
+        "success": 8
+      },
+      "B": {
+        "forced": [
+          6,
+          8,
+          4,
+          4,
+          6,
+          0,
+          8,
+          8
+        ],
+        "purchases": 242,
+        "reachable_prefixes": 92,
+        "success": 8
+      },
+      "k": 3,
+      "n": 68,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 256,
+        "distinct_vectors": 21,
+        "early_prefixes": 37,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 770,
+        "matched_through_k": 93
+      },
+      "shared_start": 16,
+      "shared_tree": 14,
+      "width": 8
+    },
+    "opening7-2": {
+      "A": {
+        "forced": [
+          16,
+          12,
+          8,
+          8,
+          12,
+          0,
+          16,
+          16,
+          16
+        ],
+        "purchases": 560,
+        "reachable_prefixes": 272,
+        "success": 16
+      },
+      "B": {
+        "forced": [
+          12,
+          16,
+          8,
+          8,
+          12,
+          0,
+          16,
+          16,
+          16
+        ],
+        "purchases": 560,
+        "reachable_prefixes": 272,
+        "success": 16
+      },
+      "k": 4,
+      "n": 136,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 512,
+        "distinct_vectors": 21,
+        "early_prefixes": 130,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 3276,
+        "matched_through_k": 256
+      },
+      "shared_start": 32,
+      "shared_tree": 28,
+      "width": 9
+    },
+    "pinned8-1": {
+      "A": {
+        "forced": [
+          8,
+          6,
+          4,
+          6,
+          6,
+          0,
+          6,
+          8,
+          8
+        ],
+        "purchases": 242,
+        "reachable_prefixes": 118,
+        "success": 8
+      },
+      "B": {
+        "forced": [
+          6,
+          8,
+          4,
+          6,
+          6,
+          0,
+          6,
+          8,
+          8
+        ],
+        "purchases": 242,
+        "reachable_prefixes": 118,
+        "success": 8
+      },
+      "k": 3,
+      "n": 68,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 512,
+        "distinct_vectors": 22,
+        "early_prefixes": 46,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 1386,
+        "matched_through_k": 130
+      },
+      "shared_start": 16,
+      "shared_tree": 14,
+      "width": 9
+    },
+    "pinned8-2": {
+      "A": {
+        "forced": [
+          16,
+          12,
+          8,
+          12,
+          12,
+          0,
+          12,
+          16,
+          16,
+          16
+        ],
+        "purchases": 560,
+        "reachable_prefixes": 352,
+        "success": 16
+      },
+      "B": {
+        "forced": [
+          12,
+          16,
+          8,
+          12,
+          12,
+          0,
+          12,
+          16,
+          16,
+          16
+        ],
+        "purchases": 560,
+        "reachable_prefixes": 352,
+        "success": 16
+      },
+      "k": 4,
+      "n": 136,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 1024,
+        "distinct_vectors": 22,
+        "early_prefixes": 176,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 6552,
+        "matched_through_k": 386
+      },
+      "shared_start": 32,
+      "shared_tree": 28,
+      "width": 10
+    },
+    "value6-1": {
+      "A": {
+        "forced": [
+          4,
+          4,
+          4,
+          4,
+          4,
+          4,
+          4
+        ],
+        "purchases": 72,
+        "reachable_prefixes": 64,
+        "success": 4
+      },
+      "B": {
+        "forced": [
+          4,
+          4,
+          4,
+          4,
+          6,
+          6,
+          6
+        ],
+        "purchases": 164,
+        "reachable_prefixes": 66,
+        "success": 6
+      },
+      "k": 3,
+      "n": 52,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 128,
+        "distinct_vectors": 22,
+        "early_prefixes": 29,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 385,
+        "matched_through_k": 64
+      },
+      "shared_start": 10,
+      "shared_tree": 10,
+      "width": 7
+    },
+    "value6-2": {
+      "A": {
+        "forced": [
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8,
+          8
+        ],
+        "purchases": 152,
+        "reachable_prefixes": 188,
+        "success": 8
+      },
+      "B": {
+        "forced": [
+          8,
+          8,
+          8,
+          8,
+          12,
+          12,
+          12,
+          12
+        ],
+        "purchases": 384,
+        "reachable_prefixes": 192,
+        "success": 12
+      },
+      "k": 4,
+      "n": 104,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 256,
+        "distinct_vectors": 22,
+        "early_prefixes": 93,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 1456,
+        "matched_through_k": 163
+      },
+      "shared_start": 20,
+      "shared_tree": 20,
+      "width": 8
+    },
+    "value7-1": {
+      "A": {
+        "forced": [
+          8,
+          4,
+          4,
+          4,
+          6,
+          4,
+          8,
+          8
+        ],
+        "purchases": 242,
+        "reachable_prefixes": 92,
+        "success": 8
+      },
+      "B": {
+        "forced": [
+          6,
+          4,
+          4,
+          4,
+          6,
+          4,
+          6,
+          6
+        ],
+        "purchases": 154,
+        "reachable_prefixes": 90,
+        "success": 6
+      },
+      "k": 3,
+      "n": 68,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 256,
+        "distinct_vectors": 20,
+        "early_prefixes": 37,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 770,
+        "matched_through_k": 93
+      },
+      "shared_start": 14,
+      "shared_tree": 14,
+      "width": 8
+    },
+    "value7-2": {
+      "A": {
+        "forced": [
+          16,
+          8,
+          8,
+          8,
+          12,
+          8,
+          16,
+          16,
+          16
+        ],
+        "purchases": 560,
+        "reachable_prefixes": 268,
+        "success": 16
+      },
+      "B": {
+        "forced": [
+          12,
+          8,
+          8,
+          8,
+          12,
+          8,
+          12,
+          12,
+          12
+        ],
+        "purchases": 320,
+        "reachable_prefixes": 264,
+        "success": 12
+      },
+      "k": 4,
+      "n": 136,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 512,
+        "distinct_vectors": 20,
+        "early_prefixes": 130,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 3276,
+        "matched_through_k": 256
+      },
+      "shared_start": 28,
+      "shared_tree": 28,
+      "width": 9
+    }
+  },
+  "rejected": [
+    "named flag mismatch",
+    "repeated word",
+    "expected one changed test and at least one unchanged name",
+    "altered certificate vector",
+    "erased terminal bits"
+  ],
+  "seeds": {
+    "marginal6": {
+      "A": {
+        "branches": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          3,
+          3,
+          2,
+          3,
+          3,
+          3
+        ],
+        "purchases": 56,
+        "reachable_prefixes": 31,
+        "success": 3
+      },
+      "B": {
+        "branches": [
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          3,
+          3,
+          2,
+          3,
+          4,
+          3
+        ],
+        "purchases": 72,
+        "reachable_prefixes": 31,
+        "success": 4
+      },
+      "k": 2,
+      "n": 24,
+      "reports": {
+        "all_affordable": false,
+        "all_batches": false,
+        "batches": 64,
+        "distinct_vectors": 21,
+        "early_prefixes": 7,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 80,
+        "matched_through_k": 22
+      },
+      "shared_start": 7,
+      "shared_tree": 7,
+      "width": 6
+    },
+    "opening6": {
+      "A": {
+        "branches": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          2,
+          3,
+          4,
+          3,
+          2,
+          3
+        ],
+        "purchases": 78,
+        "reachable_prefixes": 27,
+        "success": 4
+      },
+      "B": {
+        "branches": [
+          [
+            2,
+            0
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          2,
+          3,
+          3,
+          4,
+          2,
+          3
+        ],
+        "purchases": 78,
+        "reachable_prefixes": 27,
+        "success": 4
+      },
+      "k": 2,
+      "n": 26,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 64,
+        "distinct_vectors": 21,
+        "early_prefixes": 7,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 80,
+        "matched_through_k": 22
+      },
+      "shared_start": 7,
+      "shared_tree": 7,
+      "width": 6
+    },
+    "opening7": {
+      "A": {
+        "branches": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          4,
+          3,
+          2,
+          2,
+          3,
+          0,
+          3
+        ],
+        "purchases": 102,
+        "reachable_prefixes": 27,
+        "success": 4
+      },
+      "B": {
+        "branches": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          3,
+          4,
+          2,
+          2,
+          3,
+          0,
+          3
+        ],
+        "purchases": 102,
+        "reachable_prefixes": 27,
+        "success": 4
+      },
+      "k": 2,
+      "n": 34,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 128,
+        "distinct_vectors": 21,
+        "early_prefixes": 8,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 140,
+        "matched_through_k": 29
+      },
+      "shared_start": 7,
+      "shared_tree": 7,
+      "width": 7
+    },
+    "pinned8": {
+      "A": {
+        "branches": [
+          [
+            2,
+            2
+          ],
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          4,
+          3,
+          2,
+          3,
+          3,
+          0,
+          3,
+          3
+        ],
+        "purchases": 102,
+        "reachable_prefixes": 34,
+        "success": 4
+      },
+      "B": {
+        "branches": [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            3
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          3,
+          4,
+          2,
+          3,
+          3,
+          0,
+          3,
+          3
+        ],
+        "purchases": 102,
+        "reachable_prefixes": 34,
+        "success": 4
+      },
+      "k": 2,
+      "n": 34,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 256,
+        "distinct_vectors": 22,
+        "early_prefixes": 9,
+        "final_marginal_differences": 2,
+        "matched_completion_records": 224,
+        "matched_through_k": 37
+      },
+      "shared_start": 7,
+      "shared_tree": 7,
+      "width": 8
+    },
+    "value6": {
+      "A": {
+        "branches": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            1
+          ],
+          [
+            1,
+            1
+          ]
+        ],
+        "forced": [
+          2,
+          2,
+          2,
+          2,
+          2,
+          2
+        ],
+        "purchases": 34,
+        "reachable_prefixes": 19,
+        "success": 2
+      },
+      "B": {
+        "branches": [
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            2,
+            1
+          ]
+        ],
+        "forced": [
+          2,
+          2,
+          2,
+          2,
+          3,
+          3
+        ],
+        "purchases": 67,
+        "reachable_prefixes": 20,
+        "success": 3
+      },
+      "k": 2,
+      "n": 26,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": false,
+        "batches": 64,
+        "distinct_vectors": 22,
+        "early_prefixes": 7,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 80,
+        "matched_through_k": 22
+      },
+      "shared_start": 5,
+      "shared_tree": 5,
+      "width": 6
+    },
+    "value7": {
+      "A": {
+        "branches": [
+          [
+            2,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forced": [
+          4,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ],
+        "purchases": 102,
+        "reachable_prefixes": 28,
+        "success": 4
+      },
+      "B": {
+        "branches": [
+          [
+            1,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            2,
+            0
+          ],
+          [
+            2,
+            1
+          ],
+          [
+            0,
+            2
+          ],
+          [
+            1,
+            2
+          ]
+        ],
+        "forced": [
+          3,
+          2,
+          2,
+          2,
+          3,
+          2,
+          3
+        ],
+        "purchases": 74,
+        "reachable_prefixes": 27,
+        "success": 3
+      },
+      "k": 2,
+      "n": 34,
+      "reports": {
+        "all_affordable": true,
+        "all_batches": true,
+        "batches": 128,
+        "distinct_vectors": 20,
+        "early_prefixes": 8,
+        "final_marginal_differences": 1,
+        "matched_completion_records": 140,
+        "matched_through_k": 29
+      },
+      "shared_start": 7,
+      "shared_tree": 7,
+      "width": 7
+    }
+  },
+  "width": {
+    "aligned": 9080183,
+    "covered": 767557632,
+    "disjoint": {
+      "above24": 24,
+      "at24": 0,
+      "below24": 0,
+      "initial": 1608,
+      "joint_affordable": 8,
+      "joint_all": 0,
+      "joint_containing_e": 8,
+      "joint_triples": 8,
+      "marginal": 24,
+      "marginal_triples_and_quartets": 0
+    },
+    "forced": {
+      "above24": 2040,
+      "at24": 480,
+      "below24": 272,
+      "initial": 220456,
+      "joint_affordable": 292,
+      "joint_all": 0,
+      "joint_containing_e": 836,
+      "joint_triples": 292,
+      "marginal": 2792,
+      "marginal_triples_and_quartets": 32
+    },
+    "patterns": 21,
+    "profiles": 68837896,
+    "unequal": {
+      "above24": 848,
+      "at24": 24,
+      "below24": 0,
+      "initial": 32696,
+      "joint_affordable": 188,
+      "joint_all": 0,
+      "joint_containing_e": 212,
+      "joint_triples": 188,
+      "marginal": 872,
+      "marginal_triples_and_quartets": 0
+    },
+    "visited": 152081244
+  }
+}

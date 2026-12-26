@@ -1,0 +1,63 @@
+\subsection{How many more bits does a controller need?}
+\label{sec:clarify}
+
+A laboratory might publish the counts from all short experiments
+and list how many faults each longer batch could identify. What
+would an experimenter need to ask the laboratory before choosing a
+sequence of tests?
+
+Write $h=k+1$ for the budget. Give the labeled counts for every
+$(h-1)$-set. Call a name a \emph{winner} of an $h$-set $J$ if its
+readings on $J$ identify it. Also give the number of $J$ winners
+grouped by their answers on each $r$-subset of $J$. At $r=0$ this
+is just a total. At $r=h-1$ the experimenter can look up the yield
+of any final choice given the observations so far.
+
+A clarification of $J$ is a binary message computed from its full
+count table and those public summaries. All messages arrive before
+the first test. Use a length specified by the summaries or a
+prefix-free code, so silence cannot transmit free information.
+Afterward the controller sees only its own purchases and readings.
+An informed reader still supplies the name at the end.
+
+\begin{theorem}[Clarifying fixed successes]\label{thm:clarify}
+For uniform distinct binary responses and $m\ge h\ge3$, the sharp
+worst-case maximum number of clarification bits per batch is
+\[
+\begin{array}{c|ccc}
+ &0\le r<\lfloor h/2\rfloor & \lfloor h/2\rfloor\le r\le h-2 &r=h-1\\
+\hline
+ m=h   &0&0&0\\
+ m=h+1 &1&1&0\\
+ m\ge h+2 &2&1&0 .
+\end{array}
+\]
+The task is to compute the optimum, its minimum cost, and the values
+of all prescribed openings, and to select an optimal policy. Every
+positive lower bound allows just one test to change. For $m\ge h+2$
+the bounds hold even for the scalar optimum alone. With fewer
+tests the scalar optimum requires no extra bits.
+\end{theorem}
+
+For example, with three purchases and 24 names, four settings
+agree on all two-test counts and the number each triple identifies.
+Even the full count tables of 19 of the 20 triples agree. Yet the
+optimal counts are $4,2,3,4$. Three different values force two
+bits in the worst case. Grouping each triple's winners by single
+readings brings the universal bound down to one bit. These extra
+bits are about the instrument, independent of the sampled target.
+The result does not charge for the initial reports, which can
+themselves exceed the size of the response table.
+
+The proof in Appendix~\ref{app:clarify} also treats arbitrary
+collections of reported subsets. With at least two spare tests the one-bit threshold has a simple
+form. For every partition of a batch into two parts, at least one
+part must have its winner counts reported or obtainable by
+projection. With one spare test all opening values are already
+known, even when executing an optimal policy still requires help.
+In one such pair, either instrument separately permits perfect
+identification but a common strategy succeeds on at most half
+the trials under a fair draw. For $r=0,1$ even the scalar answer
+can require a total of order $m^h$ local bits at fixed $h$.
+Appendix~\ref{app:code} proves this and gives a finite procedure
+for a shortest code on the given report.\par

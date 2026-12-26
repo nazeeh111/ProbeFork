@@ -23,6 +23,115 @@ Cohort & Set & Verdict & Valid & Resolved & Invalid & Raw & Scaled\\
 \end{tabular*}
 \end{table}
 
+\subsection{Whose histories should calibrate a reader?}
+\label{app:calibrationsource}
+
+The historical temperature in Table~\ref{tab:reader} used a
+mixture of random subsets and full readings on circuits. A
+post hoc refit on completed trajectories of the learned policy
+reduced the original optical Brier score to 0.3662. That check
+also changed panels, budgets and sample counts. We therefore
+specified four comparisons and generated fresh populations.
+This was a local follow-up without external registration.
+
+\paragraph{Design.}
+We kept the same twelve pairs of learned selectors and readers.
+Each calibration population comprised 128 new systems, either
+circuits ($C$) or apertures ($O$). We collected histories using
+the paired numerical Smol selector ($S$), uniform random informative
+choices ($R$), entropy and entropy rollout. Each reader saw both
+upgrades, budgets three and four, and all sixteen truths. Within
+each source and policy, we minimized log loss on 8,192 histories
+per reader over 81 logarithmically spaced temperatures between
+0.25 and 4, preferring the smaller value in a tie. We froze
+all 96 scales before test evaluation. No weights or test choices
+changed. Each source includes every outcome of collection,
+whether or not a claim was verified.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Confidence on 320 further simulated apertures.}
+Each row defines one temperature per reader. Columns $S$, $R$,
+Ent.\ and Roll.\ give Brier score under four deployment policies,
+each with 245,760 records. Compare down a column since changing
+the deployment policy can change the correct answer. The final
+three columns refer to $S$ only. ECE uses ten bins. High counts
+predictions at least $95\pct$ confident. Every error among
+them was a refusal. Weighted rows use a common mixture of true
+verdicts on circuits. Dashes mark comparisons outside the design.}
+\label{tab:confidencesource}
+\setlength{\tabcolsep}{2.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}
+\toprule
+Calibration & $S$ & $R$ & Ent. & Roll. & ECE & High & Errors\\
+\midrule
+\readrows{generated/temperature}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{What matching buys.}
+Write $C_S$ for the scale fitted on circuit histories from
+$S$, and similarly for $C_R$ and $O_R$. The first three
+contrasts in Table~\ref{tab:confidenceeffects} use $S$ deployment.
+The fourth subtracts the second contrast under $R$ deployment
+from the same contrast under $S$ deployment. It is positive
+because $C_S$ helps more on $S$ than on $R$. Both policies
+prefer $C_S$ to $C_R$. Access to labeled apertures collected
+by $R$ more than compensates for the mismatch on $S$.
+Even a fixed temperature of two, motivated by older data and
+specified before the new evaluation, improves on every circuit
+fit on $S$ by Brier score. None of the scales changes the
+179,617 correct verdicts, 47 unsupported positive claims or
+66,096 missed resolutions on $S$.
+
+\begin{table}[tbp]
+\centering\small
+\caption{\textbf{Primary Brier contrasts.} A positive value
+in the first three rows favors $C_S$. The last two columns count
+strictly positive and negative paired differences over twelve
+training seeds. One seed tied in the first row.}
+\label{tab:confidenceeffects}
+\begin{tabular*}{0.96\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Comparison & Difference & $98.75\pct$ interval & Positive & Negative\\
+\midrule
+\readrows{generated/temperature-effects}
+\bottomrule
+\end{tabular*}
+\end{table}
+
+Each of 20,000 draws resampled seeds, both calibration
+populations and deployment systems separately with replacement,
+keeping each system's measurements together across policies.
+We refitted the relevant temperatures within each draw.
+Two-sided percentile intervals use a Bonferroni adjustment
+for four comparisons. Inference is approximate and conditional
+on the training pools and generators. In particular, the random
+trees for a system were shared by the twelve readers.
+
+\paragraph{Why the answer depends on the measurement policy.}
+The correct verdict is itself a function of what was measured.
+Before applying the frozen models to these systems, we added
+one secondary contrast. Within each reader, budget and arm on
+circuits, we assigned $S$, $R$ and entropy a common mixture of
+the three true verdicts, averaging the three observed frequency
+vectors. We kept each policy's conditional losses and refitted
+its temperature. We recomputed the mixture and refitted the
+scales on every draw. Each category had common support throughout.
+On $S$ deployment the random-minus-entropy Brier gap moved
+from 0.0456 to $-0.0037$. Its change was $-0.0494$ with
+$95\pct$ interval $[-0.0602,-0.0355]$. This demonstrates
+sensitivity to the mix of conclusions. Conditional differences
+can remain after weighting.
+
+\paragraph{Further test populations.}
+For the learned selector on 128 signed plates and 128 homometric
+systems, $C_S$ gave 0.3977 and 0.3962, compared with 0.3387
+and 0.3365 for $O_S$. On 160 new circuits the order reversed,
+with 0.1330 for $C_S$ and 0.1478 for $O_S$.
+These comparisons and the confidence cutoffs are descriptive.
+
 \input{joint}
 \input{incentives}
 

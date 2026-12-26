@@ -1,0 +1,27 @@
+Two spare tests already suffice for three different optimal counts.
+For $h=3$ let the primary bits be $u,v,q$ in increasing significance,
+and read the two spare bits as a label $\ell$ in $\{0,1,2,3\}$.
+At label zero take primary words $0,1,2$, and at label one
+$1,2,3,4,7$. Of labels two and three let the first $d$ contain all
+even-parity primary words and the rest all odd ones. The 16 names
+give the following table, by trying all $5\cdot4^2\cdot3^4=6{,}480$
+complete trees per setting.
+\[
+\begin{array}{c|c|c|ccccc}
+d & \text{primary winners} & (u\oplus v,q)&u&v&q&\ell_0&\ell_1\\ \hline
+0 &0,3&00&4&4&4&2&2\\
+1 &5,6&11&3&3&2&2&2\\
+2 &4,7&01&2&2&2&2&2
+\end{array}
+\]
+For any missed complementary pair choose $|U|\ge2$, take $u$ in
+$U$ and replace $v,q$ by the parities on $U\setminus\{u\},V$.
+The two varying labels each have exactly one completion at
+any missing primary bit. Thus every other batch of size $h$ agrees,
+and we can align names changing just one bit in $V$. Each
+setting's primary winners have the indicated pair of parities
+on $U,V$. Every reported subset omits a bit of each group, so the
+winner histograms agree. The preceding tape argument, allowing
+three paid queries, gives scalar optima $2^{h-3}(4,3,2)$ out of
+$2^{h+1}$ names. The three values require two bits. Extra
+constant tests allow any larger width.

@@ -1,0 +1,666 @@
+{
+  "designs": 152,
+  "inputs": {
+    "airfoil": "57975d49e53d9033a015e80b73425c031b535ba8580bc189469c71ee095329f4",
+    "airfoil.dat": "10ee06e6cfb27dae6b44213d421d217012fb1f9b697592e73a4e4016b52d425f",
+    "iras": "1d147f2dd3257a3cad07954fc88329671eb5f741c36f1678c926f57fc2c7c4ff",
+    "iras.csv": "76683f33f450be3f092ffcf14cb312e9bfb80ba38efccc7dfe9a300c16a704ae",
+    "plan": "3796bb00d96f7e18527be356e7667cdfa7ab12b2b55053b2389664fd0ceb0402",
+    "weights": "b87376968d4c8bebbe2745a3e869eb5b75100130fbf0c115d84cb45d6c42bc1a"
+  },
+  "methods": 79,
+  "normalized_replay": "c3ba6a83febfc2ff280749c19d9360fd315d11cd4f2ab14881053fc9c7d060c7",
+  "parameters": "f0d4d2186f53c8a6f5014b2245b0934c566671cdf4460918c240c0cd0209fc64",
+  "paths": 768512,
+  "purchases": 2633944,
+  "source_scored": {
+    "airfoil": {
+      "contrasts": [
+        {
+          "delta": 0.21686197916666666,
+          "high": 0.244140625,
+          "left": "plan3",
+          "low": 0.18404947916666667,
+          "omit_max": 0.21866861979166666,
+          "omit_min": 0.21435546875,
+          "right": "initial3"
+        },
+        {
+          "delta": 0.21673177083333334,
+          "high": 0.24401041666666667,
+          "left": "sample3",
+          "low": 0.18391927083333334,
+          "omit_max": 0.21866861979166666,
+          "omit_min": 0.21419270833333334,
+          "right": "initial3"
+        },
+        {
+          "delta": 0.00013020833333333333,
+          "high": 0.00078125,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.00016276041666666666,
+          "omit_min": 0.0,
+          "right": "sample3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "hand3"
+        },
+        {
+          "delta": 0.0640625,
+          "high": 0.0875,
+          "left": "plan3",
+          "low": 0.0453125,
+          "omit_max": 0.0703125,
+          "omit_min": 0.052734375,
+          "right": "rollout3"
+        },
+        {
+          "delta": 0.0375,
+          "high": 0.053125,
+          "left": "plan3",
+          "low": 0.025,
+          "omit_max": 0.04296875,
+          "omit_min": 0.03125,
+          "right": "replan3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "public3"
+        },
+        {
+          "delta": -0.00013020833333333333,
+          "high": 0.0,
+          "left": "sample3",
+          "low": -0.00078125,
+          "omit_max": 0.0,
+          "omit_min": -0.00016276041666666666,
+          "right": "public3"
+        },
+        {
+          "delta": 0.19303385416666666,
+          "high": 0.2548828125,
+          "left": "plan4",
+          "low": 0.1311181640625,
+          "omit_max": 0.19620768229166666,
+          "omit_min": 0.188720703125,
+          "right": "initial4"
+        },
+        {
+          "delta": 0.19283854166666667,
+          "high": 0.25475423177083345,
+          "left": "sample4",
+          "low": 0.13085774739583333,
+          "omit_max": 0.19596354166666666,
+          "omit_min": 0.1884765625,
+          "right": "initial4"
+        },
+        {
+          "delta": 0.0001953125,
+          "high": 0.00078125,
+          "left": "plan4",
+          "low": 0.0,
+          "omit_max": 0.000244140625,
+          "omit_min": 0.0,
+          "right": "sample4"
+        },
+        {
+          "delta": -0.003125,
+          "high": 0.0,
+          "left": "plan4",
+          "low": -0.00625,
+          "omit_max": -0.001953125,
+          "omit_min": -0.00390625,
+          "right": "hand4"
+        },
+        {
+          "delta": 0.034375,
+          "high": 0.0484375,
+          "left": "plan4",
+          "low": 0.0171875,
+          "omit_max": 0.04296875,
+          "omit_min": 0.029296875,
+          "right": "rollout4"
+        },
+        {
+          "delta": 0.0375,
+          "high": 0.059375,
+          "left": "plan4",
+          "low": 0.021875,
+          "omit_max": 0.04296875,
+          "omit_min": 0.02734375,
+          "right": "replan4"
+        },
+        {
+          "delta": -0.003125,
+          "high": 0.0,
+          "left": "plan4",
+          "low": -0.00625,
+          "omit_max": -0.001953125,
+          "omit_min": -0.00390625,
+          "right": "public4"
+        },
+        {
+          "delta": -0.0033203125,
+          "high": -0.00013020833333333333,
+          "left": "sample4",
+          "low": -0.0064453125,
+          "omit_max": -0.002197265625,
+          "omit_min": -0.004150390625,
+          "right": "public4"
+        },
+        {
+          "delta": 0.184375,
+          "high": 0.21875,
+          "left": "plan4",
+          "low": 0.15625,
+          "omit_max": 0.193359375,
+          "omit_min": 0.16796875,
+          "right": "plan3"
+        },
+        {
+          "delta": 0.18430989583333332,
+          "high": 0.21875,
+          "left": "sample4",
+          "low": 0.15651041666666668,
+          "omit_max": 0.19327799479166666,
+          "omit_min": 0.16788736979166666,
+          "right": "sample3"
+        }
+      ],
+      "designs": 20,
+      "groups": 5,
+      "limits": {
+        "3": {
+          "affordable": 337,
+          "assisted": 244,
+          "assisted_cost": 1848,
+          "cheap_conflict": 4,
+          "cheap_high": 222,
+          "cheap_low": 124,
+          "conflict": 3,
+          "costly": 21,
+          "high": 224,
+          "low": 114,
+          "never": 282,
+          "public": 236,
+          "public_cost": 1820,
+          "shared_loss": 101
+        },
+        "4": {
+          "affordable": 356,
+          "assisted": 412,
+          "assisted_cost": 2254,
+          "cheap_conflict": 2,
+          "cheap_high": 354,
+          "cheap_low": 226,
+          "conflict": 1,
+          "costly": 2,
+          "high": 355,
+          "low": 216,
+          "never": 282,
+          "public": 356,
+          "public_cost": 2116,
+          "shared_loss": 0
+        }
+      },
+      "rates": {
+        "assisted3": {
+          "assisted": 244,
+          "public": 170,
+          "spent": 1848,
+          "worlds": 640
+        },
+        "assisted4": {
+          "assisted": 412,
+          "public": 274,
+          "spent": 2254,
+          "worlds": 640
+        },
+        "entropy3": {
+          "assisted": 79,
+          "public": 49,
+          "spent": 1900,
+          "worlds": 640
+        },
+        "entropy4": {
+          "assisted": 380,
+          "public": 262,
+          "spent": 2389,
+          "worlds": 640
+        },
+        "fixed3": {
+          "assisted": 154,
+          "public": 154,
+          "spent": 1756,
+          "worlds": 640
+        },
+        "fixed4": {
+          "assisted": 237,
+          "public": 235,
+          "spent": 2105,
+          "worlds": 640
+        },
+        "hand3": {
+          "assisted": 236,
+          "public": 236,
+          "spent": 1920,
+          "worlds": 640
+        },
+        "hand4": {
+          "assisted": 356,
+          "public": 356,
+          "spent": 2493,
+          "worlds": 640
+        },
+        "initial3": {
+          "assisted": 2634,
+          "public": 2333,
+          "spent": 44782,
+          "worlds": 15360
+        },
+        "initial4": {
+          "assisted": 6209,
+          "public": 5531,
+          "spent": 56706,
+          "worlds": 15360
+        },
+        "plan3": {
+          "assisted": 5664,
+          "public": 5664,
+          "spent": 46080,
+          "worlds": 15360
+        },
+        "plan4": {
+          "assisted": 9568,
+          "public": 8496,
+          "spent": 60609,
+          "worlds": 15360
+        },
+        "public3": {
+          "assisted": 236,
+          "public": 236,
+          "spent": 1820,
+          "worlds": 640
+        },
+        "public4": {
+          "assisted": 356,
+          "public": 356,
+          "spent": 2116,
+          "worlds": 640
+        },
+        "replan3": {
+          "assisted": 212,
+          "public": 212,
+          "spent": 1910,
+          "worlds": 640
+        },
+        "replan4": {
+          "assisted": 346,
+          "public": 330,
+          "spent": 2414,
+          "worlds": 640
+        },
+        "rollout3": {
+          "assisted": 199,
+          "public": 195,
+          "spent": 1908,
+          "worlds": 640
+        },
+        "rollout4": {
+          "assisted": 366,
+          "public": 332,
+          "spent": 2471,
+          "worlds": 640
+        },
+        "sample3": {
+          "assisted": 5662,
+          "public": 5662,
+          "spent": 46080,
+          "worlds": 15360
+        },
+        "sample4": {
+          "assisted": 9422,
+          "public": 8493,
+          "spent": 60626,
+          "worlds": 15360
+        }
+      }
+    },
+    "iras": {
+      "contrasts": [
+        {
+          "delta": 0.23106060606060605,
+          "high": 0.2558398930713384,
+          "left": "plan3",
+          "low": 0.19879409327651515,
+          "omit_max": 0.231964111328125,
+          "omit_min": 0.22980753580729166,
+          "right": "initial3"
+        },
+        {
+          "delta": 0.23106060606060605,
+          "high": 0.2558398930713384,
+          "left": "sample3",
+          "low": 0.19879409327651515,
+          "omit_max": 0.231964111328125,
+          "omit_min": 0.22980753580729166,
+          "right": "initial3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "sample3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "hand3"
+        },
+        {
+          "delta": 0.06818181818181818,
+          "high": 0.0790719696969697,
+          "left": "plan3",
+          "low": 0.05823863636363636,
+          "omit_max": 0.06982421875,
+          "omit_min": 0.0654296875,
+          "right": "rollout3"
+        },
+        {
+          "delta": 0.038825757575757576,
+          "high": 0.045454545454545456,
+          "left": "plan3",
+          "low": 0.032196969696969696,
+          "omit_max": 0.03955078125,
+          "omit_min": 0.03759765625,
+          "right": "replan3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "plan3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "public3"
+        },
+        {
+          "delta": 0.0,
+          "high": 0.0,
+          "left": "sample3",
+          "low": 0.0,
+          "omit_max": 0.0,
+          "omit_min": 0.0,
+          "right": "public3"
+        },
+        {
+          "delta": 0.2630109690656566,
+          "high": 0.3373389658301768,
+          "left": "plan4",
+          "low": 0.18821022727272727,
+          "omit_max": 0.2646586100260417,
+          "omit_min": 0.2612202962239583,
+          "right": "initial4"
+        },
+        {
+          "delta": 0.26067313762626265,
+          "high": 0.3349024917140152,
+          "left": "sample4",
+          "low": 0.18593108822601012,
+          "omit_max": 0.26239013671875,
+          "omit_min": 0.2588094075520833,
+          "right": "initial4"
+        },
+        {
+          "delta": 0.0023378314393939395,
+          "high": 0.003985164141414141,
+          "left": "plan4",
+          "low": 0.0009765625,
+          "omit_max": 0.002410888671875,
+          "omit_min": 0.0018717447916666667,
+          "right": "sample4"
+        },
+        {
+          "delta": -0.00014796401515151516,
+          "high": 0.0,
+          "left": "plan4",
+          "low": -0.0004833491161616162,
+          "omit_max": -1.0172526041666666e-05,
+          "omit_min": -0.000152587890625,
+          "right": "hand4"
+        },
+        {
+          "delta": 0.04246567234848485,
+          "high": 0.055851483585858584,
+          "left": "plan4",
+          "low": 0.02992794152462121,
+          "omit_max": 0.043792724609375,
+          "omit_min": 0.039398193359375,
+          "right": "rollout4"
+        },
+        {
+          "delta": 0.08034446022727272,
+          "high": 0.09327651515151515,
+          "left": "plan4",
+          "low": 0.06793521148989899,
+          "omit_max": 0.082366943359375,
+          "omit_min": 0.077728271484375,
+          "right": "replan4"
+        },
+        {
+          "delta": -0.00014796401515151516,
+          "high": 0.0,
+          "left": "plan4",
+          "low": -0.0004833491161616162,
+          "omit_max": -1.0172526041666666e-05,
+          "omit_min": -0.000152587890625,
+          "right": "public4"
+        },
+        {
+          "delta": -0.0024857954545454545,
+          "high": -0.001094933712121212,
+          "left": "sample4",
+          "low": -0.004152856691919192,
+          "omit_max": -0.0020243326822916665,
+          "omit_min": -0.0025634765625,
+          "right": "public4"
+        },
+        {
+          "delta": 0.29554332386363635,
+          "high": 0.3176491477272727,
+          "left": "plan4",
+          "low": 0.2722537878787879,
+          "omit_max": 0.299896240234375,
+          "omit_min": 0.291595458984375,
+          "right": "plan3"
+        },
+        {
+          "delta": 0.29320549242424243,
+          "high": 0.3154000946969697,
+          "left": "sample4",
+          "low": 0.2700535629734849,
+          "omit_max": 0.2974853515625,
+          "omit_min": 0.2891845703125,
+          "right": "sample3"
+        }
+      ],
+      "designs": 132,
+      "groups": 33,
+      "limits": {
+        "3": {
+          "affordable": 2514,
+          "assisted": 1609,
+          "assisted_cost": 12068,
+          "cheap_conflict": 29,
+          "cheap_high": 1444,
+          "cheap_low": 836,
+          "conflict": 18,
+          "costly": 458,
+          "high": 1498,
+          "low": 759,
+          "never": 1252,
+          "public": 1558,
+          "public_cost": 12032,
+          "shared_loss": 956
+        },
+        "4": {
+          "affordable": 2922,
+          "assisted": 3191,
+          "assisted_cost": 15973,
+          "cheap_conflict": 30,
+          "cheap_high": 2700,
+          "cheap_low": 1908,
+          "conflict": 26,
+          "costly": 50,
+          "high": 2725,
+          "low": 1839,
+          "never": 1252,
+          "public": 2807,
+          "public_cost": 15338,
+          "shared_loss": 115
+        }
+      },
+      "rates": {
+        "assisted3": {
+          "assisted": 1609,
+          "public": 1108,
+          "spent": 12068,
+          "worlds": 4224
+        },
+        "assisted4": {
+          "assisted": 3191,
+          "public": 2221,
+          "spent": 15973,
+          "worlds": 4224
+        },
+        "entropy3": {
+          "assisted": 481,
+          "public": 284,
+          "spent": 12636,
+          "worlds": 4224
+        },
+        "entropy4": {
+          "assisted": 2948,
+          "public": 2118,
+          "spent": 16268,
+          "worlds": 4224
+        },
+        "fixed3": {
+          "assisted": 1060,
+          "public": 1056,
+          "spent": 12242,
+          "worlds": 4224
+        },
+        "fixed4": {
+          "assisted": 1935,
+          "public": 1903,
+          "spent": 15058,
+          "worlds": 4224
+        },
+        "hand3": {
+          "assisted": 1558,
+          "public": 1558,
+          "spent": 12672,
+          "worlds": 4224
+        },
+        "hand4": {
+          "assisted": 2823,
+          "public": 2807,
+          "spent": 16683,
+          "worlds": 4224
+        },
+        "initial3": {
+          "assisted": 16168,
+          "public": 13968,
+          "spent": 297146,
+          "worlds": 101376
+        },
+        "initial4": {
+          "assisted": 45348,
+          "public": 40690,
+          "spent": 380889,
+          "worlds": 101376
+        },
+        "plan3": {
+          "assisted": 37532,
+          "public": 37392,
+          "spent": 304128,
+          "worlds": 101376
+        },
+        "plan4": {
+          "assisted": 72781,
+          "public": 67353,
+          "spent": 402102,
+          "worlds": 101376
+        },
+        "public3": {
+          "assisted": 1558,
+          "public": 1558,
+          "spent": 12032,
+          "worlds": 4224
+        },
+        "public4": {
+          "assisted": 2815,
+          "public": 2807,
+          "spent": 15338,
+          "worlds": 4224
+        },
+        "replan3": {
+          "assisted": 1396,
+          "public": 1394,
+          "spent": 12618,
+          "worlds": 4224
+        },
+        "replan4": {
+          "assisted": 2591,
+          "public": 2467,
+          "spent": 16268,
+          "worlds": 4224
+        },
+        "rollout3": {
+          "assisted": 1312,
+          "public": 1270,
+          "spent": 12572,
+          "worlds": 4224
+        },
+        "rollout4": {
+          "assisted": 2891,
+          "public": 2627,
+          "spent": 16542,
+          "worlds": 4224
+        },
+        "sample3": {
+          "assisted": 37436,
+          "public": 37392,
+          "spent": 304128,
+          "worlds": 101376
+        },
+        "sample4": {
+          "assisted": 71300,
+          "public": 67116,
+          "spent": 402394,
+          "worlds": 101376
+        }
+      }
+    }
+  }
+}

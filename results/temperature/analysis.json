@@ -1,0 +1,21 @@
+{
+  "limits": [
+    0.00625,
+    0.99375
+  ],
+  "products": {
+    "bootstrap.npz": "e912e8cc9e77215abdb3ffd900cfb9632f3421ddc6c4c9b9dd3d80a49f3d867c",
+    "records/circuit.json": "f5d9e1864e866f0f2462b99abf7fb8aba90e164b54026fc86fc7667a90c8d35f",
+    "records/homometry.json": "404b5f527abd9e511858e2f91137cbb0b357af9791be0d1656c66d43718f32b2",
+    "records/optics.json": "e9b152cfaf388391e3e3636b89ea5937d9ac98b1e4b32d6b5011499e1b7f5177",
+    "records/phase.json": "0b899282f447ba6b7acf1f000399c21d74edde072d98dd16dedeef571aca3271",
+    "scales.json": "7b0aa3c7218c2e164bba129b5bd87ab5eee36c76575cea0b6647b4f6602d08b2",
+    "tables/bins.csv": "4623eda0811459e82aaea6145f0cd44622bb507bac1b88cc2f678344983f0eb5",
+    "tables/contrasts.csv": "d924f8dd48a4d0e0290b4296ffc7f3fdb29ccbe92ceaca4be42e81d4400e9460",
+    "tables/per_seed.csv": "3f3b0acb23c7a91c82cf8923d55322e40d32a06b2a1ca796349db703c7d4c6fc",
+    "tables/summary.csv": "b6c542690459fd75c519ea4d8d00bd0f65e654e8087ecbce3e9b02bc86225e55"
+  },
+  "resamples": 20000,
+  "rng": 261303,
+  "script": "6c4cd4d66ca1399c36ae1bd14856d87e8dd96fb8293efcf6af844ad4b45b9ab4"
+}

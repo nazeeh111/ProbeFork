@@ -7,9 +7,11 @@ import json
 from typing import TextIO
 
 from .core import Episode, Observation, Report, Result
-from .fault import FaultObservation
+from .fault import FaultEpisode, FaultObservation
+from .unknown import UnknownEpisode, UnknownObservation
 
 PROTOCOL = "probefork/1"
+SETTINGS_PROTOCOL = "probefork/2"
 MAX_ACTION = 1_000_000
 
 
@@ -41,9 +43,9 @@ def parse_action(line: str) -> int | Report:
     return Report(raw["verdict"], tuple(raw["candidates"]), raw.get("separator"))
 
 
-def message(obs: Observation) -> dict:
-    """Only public predictions, measurements and the declared error allowance."""
-    return dict(
+def message(obs: Observation | FaultObservation | UnknownObservation) -> dict:
+    """Send public evidence, never the true row or the sampled setting."""
+    out = dict(
         protocol=PROTOCOL,
         event="observe",
         predictions=["".join(map(str, row)) for row in obs.table.rows()],
@@ -52,9 +54,13 @@ def message(obs: Observation) -> dict:
         remaining=obs.remaining,
         error_limit=int(isinstance(obs, FaultObservation)),
     )
+    if isinstance(obs, UnknownObservation):
+        out.update(protocol=SETTINGS_PROTOCOL, settings=obs.settings, names=obs.names,
+                   target=obs.target)
+    return out
 
 
-def serve(episode: Episode, source: TextIO, sink: TextIO) -> Result:
+def serve(episode: Episode | FaultEpisode | UnknownEpisode, source: TextIO, sink: TextIO) -> Result:
     """Emit one observation, then consume one action. No second attempt after grading."""
 
     def emit(data):
@@ -62,7 +68,8 @@ def serve(episode: Episode, source: TextIO, sink: TextIO) -> Result:
 
     while True:
         obs = episode.observe()
-        emit(message(obs))
+        packet = message(obs)
+        emit(packet)
         try:
             action = parse_action(source.readline(MAX_ACTION + 1))
             if type(action) is int and action not in obs.available:
@@ -75,5 +82,5 @@ def serve(episode: Episode, source: TextIO, sink: TextIO) -> Result:
             result = episode.submit(action)
             break
         episode.measure(action)
-    emit(dict(protocol=PROTOCOL, event="result", **asdict(result)))
+    emit(dict(protocol=packet["protocol"], event="result", **asdict(result)))
     return result

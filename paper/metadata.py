@@ -19,6 +19,7 @@ def plain(source):
     body = " ".join(match[1].split())
     body = body.replace("\\PF\\ ", "ProbeFork ").replace(r"\%", " percent")
     body = body.replace(r"$k\ge2$", "k >= 2").replace(r"$\max(7,k+4)$", "max(7,k+4)")
+    body = body.replace(r"$b\ge3$", "b >= 3").replace(r"$(7/6)2^{b-3}$", "(7/6) 2^(b-3)")
     body = re.sub(r"\$\[([+-]?\d+\.\d+),\s*([+-]?\d+\.\d+)\]\$", r"[\1, \2]", body)
     if not body.isascii() or any(c in body for c in "\\{}$~") or not 0 < len(body) <= 1920:
         raise ValueError("review formatting and length of the submission abstract")

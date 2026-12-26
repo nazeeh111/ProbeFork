@@ -1,0 +1,8 @@
+{
+  "train": {"domain":"circuit", "mode":"train", "count":1024, "start":105000000},
+  "aperture": {"domain":"optics", "mode":"train", "count":320, "start":106000000},
+  "phase": {"domain":"optics", "mode":"mechanism", "count":128, "start":107000000},
+  "homometry": {"domain":"optics", "mode":"structure", "count":128, "start":108000000},
+  "rewire": {"domain":"circuit", "mode":"mechanism", "count":128, "start":109000000},
+  "adder": {"domain":"circuit", "mode":"structure", "count":128, "start":110000000}
+}

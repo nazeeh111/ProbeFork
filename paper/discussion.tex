@@ -18,7 +18,12 @@ requires incompatible starts, the learned policy underused the
 information its own inputs supplied. Simulating later decisions
 recovered part of that loss. On six tests, reinstating exact final
 choices in a classical planner was more effective than deploying
-any of the learned bases on average. The ordinary-menu control also
+any of the original learned bases on average. Giving a new
+network the locations of the fixed successes improved on its
+coarser controls. Even then it fell short of a classical rollout.
+Combining follow-ups by a maximum helped on the deliberately
+selected seven-test pairs, with little evidence of a corresponding
+benefit on unscreened openings. The ordinary-menu control also
 outperformed conventional training on matched menus on the main
 sample. Its different screening and diversity preclude attributing
 that result to a single factor. Even the positive credit

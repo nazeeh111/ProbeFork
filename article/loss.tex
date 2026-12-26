@@ -1,0 +1,127 @@
+\section{The price of changing the reader}\label{sec:loss}
+
+Use counts out of $2N$ worlds in this section. Write $S(T),A(T)$ for
+the public and assisted counts of a tree $T$, and stars for their
+respective maxima. Public identification implies assisted
+identification. Consider two nonnegative differences
+\begin{equation}
+ \underbrace{A^*-S^*}_{\text{benefit of access}}
+ \quad\text{and}\quad
+ \underbrace{S^*-\Sa}_{\text{loss on transfer}},
+ \qquad \Sa=\max\{S(T):A(T)=A^*\}.
+ \label{eq:gap}
+\end{equation}
+The second gives the assisted objective the most favorable possible
+tie break. A positive value means \emph{every} assisted optimum
+loses public identifications. We also calculate $\Sa^{\,c}$ by
+restricting the maximum to the least expensive assisted optima.
+To obtain either statistic, carry the minimum and maximum public
+counts alongside the assisted value in~\eqref{eq:dp}. Sum endpoints
+over children, discard actions inferior on the specified objective
+and take extrema across all remaining actions, including stopping.
+
+\begin{theorem}[More names than leaves]\label{thm:full}
+Allow at most $h\ge1$ purchases. Put $K=2^h<N$ and take uniform independent settings and
+names, with just one binary test allowed to vary between two
+settings. Suppose the versions have equal totals. Then
+\[
+ 0\le S^*-\Sa\le S^*-\Sa^{\,c}\le 2K-4 .
+\]
+At $N=K+8$ the bound is sharp for every $h\ge3$ with distinct
+complete words in each setting. The attaining examples have
+$A^*=2K-3$, $S^*=2K-4$, and \emph{zero} public identifications
+for every assisted maximizer.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Put $r=N-K$. Each setting needs a failure leaf, so $A^*\le2K-2$.
+If $A^*\le2K-4$ we are done. Otherwise one setting has $K-1$
+successes and a failure. All $K$ leaves must be used, so every
+assisted maximizer costs $h$ on every path. If the optima are
+equal a public optimum is already such a tree. To violate the
+bound under strict inequality requires $A^*=2K-2$, $S^*=2K-3$
+and $\Sa=0$.
+
+Call a name aligned if its two answers to $e$ agree, and let
+$D$ count aligned names. In a public-optimal tree there must be
+$K-2$ two-world wins, one single-world win and one failure.
+The other copy of the single-world winner is in the failure.
+These paths diverge at $e$. The failure holds both copies of
+$r+1$ other names. They all passed through that query and are
+aligned. Hence $D\ge r+1$.
+
+In an assisted-optimal tree each setting has just one nonsingleton
+leaf of size $r+1$. An aligned name follows one path under both
+settings. With no public wins it must therefore reach one of those
+large leaves. If the leaves coincide they accommodate at most
+$r+1$ aligned names. Otherwise each is a singleton on the other
+setting and they accommodate at most two together. Thus $D=r+1$.
+The number of reversals is now $N-D=K-1$, odd. Equal totals
+require reversals in opposite directions to balance, a contradiction.
+\end{proof}
+
+\paragraph{An exact seven-test instance.}
+Take $h=3$. Encode a test as an integer, with its least
+significant bit giving the response of name zero and bit $i$
+the response of name $i$. In order, tests 0 through 5 are
+51, 197, 42769, 55015, 31677 and 18233. Test 6
+uses 15 or 240. The control uses 27. Table~\ref{tab:witness}
+gives the complete calculation. The difference of optimal
+probabilities is just $1/32$, although a change of reader costs
+$12/32$. With a fourth purchase both optima reach 26 in this
+same system and the loss can be zero.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrrrcrr@{}}
+\toprule
+& \multicolumn{7}{c}{Optimal count after buying test $j$ first}
+& \multicolumn{1}{c}{Example tree} & \multicolumn{2}{c}{On that tree}\\
+\cmidrule(lr){2-8}\cmidrule(l){10-11}
+Objective & 0&1&2&3&4&5&6& (level order) & $S$ & $A$\\
+\midrule
+Public    &11&8&\hi{12}&10&\hi{12}&10&6& $2,0,4,4,4,5,1$ &12&12\\
+Assisted  &11&9&12&10&12&12&\hi{13}& $6,0,5,1,2,4,2$ &0&13\\
+\bottomrule
+\end{tabular}
+\caption{A full tree specifies the zero child first. Enumerating
+$7\cdot6^2\cdot5^4=157{,}500$ depth-three trees gives 30 public
+maximizers and two assisted maximizers. Both assisted maximizers
+transfer zero wins. Recursion with early stops agrees.}
+\label{tab:witness}
+\end{table}
+
+Appendix~\ref{sec:proofs} constructs the growing examples.
+The transfer loss in probability is $(K-2)/(K+8)$, tending to one.
+These are existence results. We next give the different limit at
+exactly enough capacity to identify every name.
+
+\begin{theorem}[Perfect assisted identification]\label{thm:saturated}
+Allow at most $h\ge4$ purchases with two settings and a single test
+that may vary between them. Take $N=2^h$ and $A^*=2N$. For each even
+$4\le D\le N-4$, the sharp loss $S^*-\Sa$ at $D$ aligned names
+is $2N-3-2D$. It is attainable with $3h-2$ tests satisfying
+the matching conditions of Section~\ref{sec:game}.
+\end{theorem}
+
+\begin{proof}[Upper bound]
+Each leaf of an assisted-perfect tree must hold one name per
+setting, so both copies of an aligned name are publicly identified.
+Thus $\Sa\ge 2D$. Public perfection would give zero loss.
+Otherwise at least three worlds fail publicly. Indeed if two
+failed, all $N-1$ successful leaves would hold two copies of
+one name each. The last leaf would then hold both copies of
+the remaining name and would itself succeed.
+\end{proof}
+
+In the attaining examples the two undominated $(S,A)$ pairs are
+$(2D,2N)$ and $(2N-3,2N-2)$. To see the second value, a tree
+missing just three public worlds has one single-world win, $N-2$
+two-world wins and a single three-world failure. At that failure
+the informed reader loses just the two worlds sharing a setting.
+Any assisted-imperfect tree loses at least two. All paths at
+either frontier point cost $h$. In particular, for $N=16,D=4$
+changing the reader turns 32 successes into eight, while changing
+the policy recovers 21. Maximizing $(1-\lambda)A+\lambda S$
+switches between the two strategies at $\lambda=2/(2(N-D)-1)$.
+Even a small public weight can alter the optimal experiment.

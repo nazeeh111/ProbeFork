@@ -1,0 +1,39 @@
+[
+  {
+    "edit": "dropped_priority_gradient",
+    "field": "gradient_0",
+    "rejected_by": "manual gradient"
+  },
+  {
+    "edit": "opposite_fit",
+    "field": "reward",
+    "rejected_by": "first step"
+  },
+  {
+    "edit": "reversed_last_gradient",
+    "field": "gradient_7",
+    "rejected_by": "max-233 training"
+  },
+  {
+    "changed": [
+      3,
+      2,
+      4
+    ],
+    "edit": "different_legal_trajectory",
+    "field": "tests",
+    "original": [
+      3,
+      4,
+      2
+    ],
+    "rejected_by": "sampled-233 training",
+    "step_index": 1,
+    "trajectory_index": 0
+  },
+  {
+    "edit": "next_float",
+    "field": "cell.bias",
+    "rejected_by": "partner-233 fit"
+  }
+]

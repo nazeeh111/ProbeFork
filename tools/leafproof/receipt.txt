@@ -1,0 +1,19 @@
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Compiling Decision, LeafRule, LeafPlanning, LeafProbes and LeafChecks
+'ProbeFork.Leaf.four_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.sufficient_iff' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.limit_exact' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.unbounded' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.cell_bounds' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.one_name' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.classify' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.same_scores' depends on axioms: [propext, Classical.choice, Quot.sound]
+'ProbeFork.Leaf.transfer' depends on axioms: [propext, Classical.choice, Quot.sound]
+Verified 9 reports and 977 exported theorem declarations.
+Only Classical.choice, Quot.sound, propext occur as axioms.
+Lean default kernel accepts the solution
+Replaying with the independent Lean4Lean kernel
+checked 1868 declarations
+All four false declarations were rejected.
+Checked 1,682,384 synthetic cells against the Python sign, cap and witness.
+Verified the four isolated errors at each cap from two through sixteen.

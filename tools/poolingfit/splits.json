@@ -1,0 +1,29 @@
+{
+  "ordered_pairs": 161280,
+  "possible_second_splits": 124800,
+  "representatives": 1560,
+  "sizes_after_two_answers": {
+    "1": 6224,
+    "2": 19888,
+    "3": 59096,
+    "4": 81888,
+    "5": 54688,
+    "6": 20592,
+    "7": 7224
+  },
+  "smaller_child": {
+    "1": 6224,
+    "2": 19888,
+    "3": 48124,
+    "4": 40824,
+    "5": 9740
+  },
+  "smaller_child_weighted": {
+    "1": 638976,
+    "2": 2150400,
+    "3": 4896768,
+    "4": 4164096,
+    "5": 1052160
+  },
+  "weighted_possible_second_splits": 12902400
+}

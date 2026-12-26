@@ -1,0 +1,48 @@
+{
+  "early": {
+    "branches": {
+      "empty": 36,
+      "nonterminal": 22,
+      "singleton": 28
+    },
+    "derivatives": 3780,
+    "directions": 21,
+    "mapped_logits": 9030
+  },
+  "first_training_pair": {
+    "branches": {
+      "empty": 20,
+      "nonterminal": 194,
+      "singleton": 8
+    },
+    "derivatives": 3780,
+    "directions": 21,
+    "mapped_logits": 38850
+  },
+  "routing": {
+    "central_differences": 25,
+    "detects_detachment": [
+      "next",
+      "opposite"
+    ]
+  },
+  "ties": {
+    "detects_first_winner": true,
+    "maximizer_counts": [
+      0,
+      8,
+      8,
+      8
+    ]
+  },
+  "toy": {
+    "branches": {
+      "empty": 40,
+      "nonterminal": 78,
+      "singleton": 28
+    },
+    "derivatives": 3780,
+    "directions": 21,
+    "mapped_logits": 20440
+  }
+}

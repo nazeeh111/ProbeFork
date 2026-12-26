@@ -1,0 +1,439 @@
+{
+  "decisions": [
+    {
+      "balanced_three": false,
+      "joint_sha256": "104d92acc914b724e356b0ccda1bc16589f1d0f636f729e911a56182b19ee168",
+      "matched_outcomes": 18,
+      "names": 14,
+      "order": 2,
+      "results": [
+        {
+          "common": 16,
+          "loss": 8,
+          "max_contrasts": [
+            8,
+            8
+          ],
+          "openings": [
+            [
+              12,
+              12,
+              4,
+              4,
+              8
+            ],
+            [
+              4,
+              4,
+              12,
+              12,
+              8
+            ]
+          ],
+          "settings": 2
+        },
+        {
+          "common": 24,
+          "loss": 12,
+          "max_contrasts": [
+            12,
+            12
+          ],
+          "openings": [
+            [
+              18,
+              18,
+              6,
+              6,
+              12
+            ],
+            [
+              6,
+              6,
+              18,
+              18,
+              12
+            ]
+          ],
+          "settings": 3
+        },
+        {
+          "common": 40,
+          "loss": 20,
+          "max_contrasts": [
+            20,
+            20
+          ],
+          "openings": [
+            [
+              30,
+              30,
+              10,
+              10,
+              20
+            ],
+            [
+              10,
+              10,
+              30,
+              30,
+              20
+            ]
+          ],
+          "settings": 5
+        }
+      ],
+      "width": 5
+    },
+    {
+      "balanced_three": false,
+      "joint_sha256": "22f36d4b1853ba3cce49b4d46ff3a7a1711323ad082bb1b6350d8f35bd1fe4e7",
+      "matched_outcomes": 146,
+      "names": 36,
+      "order": 3,
+      "results": [
+        {
+          "common": 32,
+          "loss": 16,
+          "max_contrasts": [
+            16,
+            16
+          ],
+          "openings": [
+            [
+              24,
+              24,
+              24,
+              8,
+              8,
+              8,
+              16
+            ],
+            [
+              8,
+              8,
+              8,
+              24,
+              24,
+              24,
+              16
+            ]
+          ],
+          "settings": 2
+        },
+        {
+          "common": 48,
+          "loss": 24,
+          "max_contrasts": [
+            24,
+            24
+          ],
+          "openings": [
+            [
+              36,
+              36,
+              36,
+              12,
+              12,
+              12,
+              24
+            ],
+            [
+              12,
+              12,
+              12,
+              36,
+              36,
+              36,
+              24
+            ]
+          ],
+          "settings": 3
+        },
+        {
+          "common": 80,
+          "loss": 40,
+          "max_contrasts": [
+            40,
+            40
+          ],
+          "openings": [
+            [
+              60,
+              60,
+              60,
+              20,
+              20,
+              20,
+              40
+            ],
+            [
+              20,
+              20,
+              20,
+              60,
+              60,
+              60,
+              40
+            ]
+          ],
+          "settings": 5
+        }
+      ],
+      "width": 7
+    },
+    {
+      "balanced_three": true,
+      "joint_sha256": "809193c150742183da49f3db88ea51b820b8686c4bf0ee0438bf2507c0940dfe",
+      "matched_outcomes": 146,
+      "names": 40,
+      "order": 3,
+      "results": [
+        {
+          "common": 32,
+          "loss": 16,
+          "max_contrasts": [
+            16,
+            16
+          ],
+          "openings": [
+            [
+              24,
+              24,
+              24,
+              8,
+              8,
+              8,
+              16
+            ],
+            [
+              8,
+              8,
+              8,
+              24,
+              24,
+              24,
+              16
+            ]
+          ],
+          "settings": 2
+        },
+        {
+          "common": 48,
+          "loss": 24,
+          "max_contrasts": [
+            24,
+            24
+          ],
+          "openings": [
+            [
+              36,
+              36,
+              36,
+              12,
+              12,
+              12,
+              24
+            ],
+            [
+              12,
+              12,
+              12,
+              36,
+              36,
+              36,
+              24
+            ]
+          ],
+          "settings": 3
+        },
+        {
+          "common": 80,
+          "loss": 40,
+          "max_contrasts": [
+            40,
+            40
+          ],
+          "openings": [
+            [
+              60,
+              60,
+              60,
+              20,
+              20,
+              20,
+              40
+            ],
+            [
+              20,
+              20,
+              20,
+              60,
+              60,
+              60,
+              40
+            ]
+          ],
+          "settings": 5
+        }
+      ],
+      "width": 7
+    },
+    {
+      "balanced_three": false,
+      "joint_sha256": "afaed82119539209fb83fc85073994afe73be0e9f0552562c5a7c96e04d5e7fb",
+      "matched_outcomes": 1154,
+      "names": 56,
+      "order": 4,
+      "results": [
+        {
+          "common": 64,
+          "loss": 32,
+          "max_contrasts": [
+            32,
+            32
+          ],
+          "openings": [
+            [
+              48,
+              48,
+              48,
+              48,
+              16,
+              16,
+              16,
+              16,
+              32
+            ],
+            [
+              16,
+              16,
+              16,
+              16,
+              48,
+              48,
+              48,
+              48,
+              32
+            ]
+          ],
+          "settings": 2
+        }
+      ],
+      "width": 9
+    },
+    {
+      "balanced_three": false,
+      "joint_sha256": "ef7d2996bfffb596374578364fd51969b3f949f6f7186381fd1246df0bb8aed5",
+      "matched_outcomes": 9042,
+      "names": 144,
+      "order": 5,
+      "results": [
+        {
+          "common": 128,
+          "loss": 64,
+          "max_contrasts": [
+            64,
+            64
+          ],
+          "openings": [
+            [
+              96,
+              96,
+              96,
+              96,
+              96,
+              32,
+              32,
+              32,
+              32,
+              32,
+              64
+            ],
+            [
+              32,
+              32,
+              32,
+              32,
+              32,
+              96,
+              96,
+              96,
+              96,
+              96,
+              64
+            ]
+          ],
+          "settings": 2
+        }
+      ],
+      "width": 11
+    }
+  ],
+  "devices": [
+    {
+      "balanced_three": false,
+      "device": "circuit",
+      "family_check": false,
+      "names": 14,
+      "order": 2,
+      "responses": 112
+    },
+    {
+      "balanced_three": false,
+      "device": "grating",
+      "family_check": false,
+      "names": 14,
+      "order": 2,
+      "responses": 112
+    },
+    {
+      "balanced_three": false,
+      "device": "circuit",
+      "family_check": false,
+      "names": 36,
+      "order": 3,
+      "responses": 360
+    },
+    {
+      "balanced_three": false,
+      "device": "grating",
+      "family_check": false,
+      "names": 36,
+      "order": 3,
+      "responses": 360
+    },
+    {
+      "balanced_three": true,
+      "device": "circuit",
+      "family_check": true,
+      "names": 40,
+      "order": 3,
+      "responses": 400
+    },
+    {
+      "balanced_three": true,
+      "device": "grating",
+      "family_check": true,
+      "names": 40,
+      "order": 3,
+      "responses": 400
+    },
+    {
+      "balanced_three": false,
+      "device": "circuit",
+      "family_check": true,
+      "names": 56,
+      "order": 4,
+      "responses": 672
+    },
+    {
+      "balanced_three": false,
+      "device": "grating",
+      "family_check": true,
+      "names": 56,
+      "order": 4,
+      "responses": 672
+    }
+  ]
+}

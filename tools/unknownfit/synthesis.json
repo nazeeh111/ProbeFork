@@ -1,0 +1,1788 @@
+{
+  "candidate": {
+    "chain": [
+      [
+        "xor",
+        41,
+        43
+      ],
+      [
+        "or",
+        38,
+        44
+      ],
+      [
+        "xor",
+        35,
+        45
+      ],
+      [
+        "and",
+        16,
+        46
+      ]
+    ],
+    "invert": 1,
+    "vector": 35
+  },
+  "original_wire_responses_sha256": "aff61ce48455596159a478bf6e39477f6f517933df26c7c6dc79814a6e0586e1",
+  "proof": [
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 0
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 1
+    },
+    {
+      "equal_rows": [
+        4,
+        5
+      ],
+      "vector": 2
+    },
+    {
+      "equal_rows": [
+        1,
+        3
+      ],
+      "vector": 3
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 4
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 5
+    },
+    {
+      "equal_rows": [
+        4,
+        5
+      ],
+      "vector": 6
+    },
+    {
+      "equal_rows": [
+        1,
+        3
+      ],
+      "vector": 7
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 8
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 9
+    },
+    {
+      "equal_rows": [
+        4,
+        5
+      ],
+      "vector": 10
+    },
+    {
+      "equal_rows": [
+        1,
+        3
+      ],
+      "vector": 11
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 12
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 13
+    },
+    {
+      "equal_rows": [
+        4,
+        5
+      ],
+      "vector": 14
+    },
+    {
+      "equal_rows": [
+        1,
+        3
+      ],
+      "vector": 15
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 16
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 17
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 18
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 19
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 20
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 21
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 22
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 23
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 24
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 25
+    },
+    {
+      "digest": "f287f23792e7bbdb081f1985502cd19eced88c127e8322904d1886bb960ca8dc",
+      "masks": 874,
+      "vector": 26
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 27
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 28
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 29
+    },
+    {
+      "digest": "f287f23792e7bbdb081f1985502cd19eced88c127e8322904d1886bb960ca8dc",
+      "masks": 874,
+      "vector": 30
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 31
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 32
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 33
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 34
+    },
+    {
+      "digest": "cd318124b16e48638fc411bfc24f8b5fec6f4e2156bf0616bb445452da94bdf3",
+      "masks": 2106,
+      "vector": 35
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 36
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 37
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 38
+    },
+    {
+      "digest": "cd318124b16e48638fc411bfc24f8b5fec6f4e2156bf0616bb445452da94bdf3",
+      "masks": 2106,
+      "vector": 39
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 40
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 41
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 42
+    },
+    {
+      "digest": "cd318124b16e48638fc411bfc24f8b5fec6f4e2156bf0616bb445452da94bdf3",
+      "masks": 2106,
+      "vector": 43
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 44
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 45
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 46
+    },
+    {
+      "digest": "cd318124b16e48638fc411bfc24f8b5fec6f4e2156bf0616bb445452da94bdf3",
+      "masks": 2106,
+      "vector": 47
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 48
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 49
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 50
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 51
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 52
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 53
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 54
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 55
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 56
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 57
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 58
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 59
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 60
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 61
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 62
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 63
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 64
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 65
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 66
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 67
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 68
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 69
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 70
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 71
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 72
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 73
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 74
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 75
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 76
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 77
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 78
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 79
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 80
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 81
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 82
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 83
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 84
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 85
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 86
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 87
+    },
+    {
+      "digest": "51309c18b015e2bc0b30bb4fe694381d97f98ad899bdb43b7a203d5208af2bbe",
+      "masks": 1782,
+      "vector": 88
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 89
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 90
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 91
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 92
+    },
+    {
+      "digest": "a6347bed961fd28d891bb3d700e3492e5be270bc9c95b0757ae1083dd7402a9b",
+      "masks": 1814,
+      "vector": 93
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 94
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 95
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 96
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 97
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 98
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 99
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 100
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 101
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 102
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 103
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 104
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 105
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 106
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 107
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 108
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 109
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 110
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 111
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 112
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 113
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 114
+    },
+    {
+      "digest": "287f4b42f6272260d2718aeb8c1b9a10eee4415914e77ac7e9b9634547329b22",
+      "masks": 1806,
+      "vector": 115
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 116
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 117
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 118
+    },
+    {
+      "digest": "287f4b42f6272260d2718aeb8c1b9a10eee4415914e77ac7e9b9634547329b22",
+      "masks": 1806,
+      "vector": 119
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 120
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 121
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 122
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 123
+    },
+    {
+      "equal_rows": [
+        0,
+        7
+      ],
+      "vector": 124
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 125
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 126
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 127
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 128
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 129
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 130
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 131
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 132
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 133
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 134
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 135
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 136
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 137
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 138
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 139
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 140
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 141
+    },
+    {
+      "equal_rows": [
+        1,
+        4
+      ],
+      "vector": 142
+    },
+    {
+      "equal_rows": [
+        3,
+        5
+      ],
+      "vector": 143
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 144
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 145
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 146
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 147
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 148
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 149
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 150
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 151
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 152
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 153
+    },
+    {
+      "digest": "ce0f5e540bfcb924b2127589327447c113a68127e563350af77ad5da5e8e9de0",
+      "masks": 868,
+      "vector": 154
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 155
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 156
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 157
+    },
+    {
+      "digest": "ce0f5e540bfcb924b2127589327447c113a68127e563350af77ad5da5e8e9de0",
+      "masks": 868,
+      "vector": 158
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 159
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 160
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 161
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 162
+    },
+    {
+      "digest": "acdb7651e9ff084ee4484c5c94af1cc0bc1ce1f80d7342d617da68008d6cc57e",
+      "masks": 2081,
+      "vector": 163
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 164
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 165
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 166
+    },
+    {
+      "digest": "acdb7651e9ff084ee4484c5c94af1cc0bc1ce1f80d7342d617da68008d6cc57e",
+      "masks": 2081,
+      "vector": 167
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 168
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 169
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 170
+    },
+    {
+      "digest": "acdb7651e9ff084ee4484c5c94af1cc0bc1ce1f80d7342d617da68008d6cc57e",
+      "masks": 2081,
+      "vector": 171
+    },
+    {
+      "equal_rows": [
+        0,
+        8
+      ],
+      "vector": 172
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 173
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 174
+    },
+    {
+      "digest": "acdb7651e9ff084ee4484c5c94af1cc0bc1ce1f80d7342d617da68008d6cc57e",
+      "masks": 2081,
+      "vector": 175
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 176
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 177
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 178
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 179
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 180
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 181
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 182
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 183
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 184
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 185
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 186
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 187
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 188
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 189
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 190
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 191
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 192
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 193
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 194
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 195
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 196
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 197
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 198
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 199
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 200
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 201
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 202
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 203
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 204
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 205
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 206
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 207
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 208
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 209
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 210
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 211
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 212
+    },
+    {
+      "equal_rows": [
+        0,
+        1
+      ],
+      "vector": 213
+    },
+    {
+      "equal_rows": [
+        0,
+        11
+      ],
+      "vector": 214
+    },
+    {
+      "equal_rows": [
+        0,
+        5
+      ],
+      "vector": 215
+    },
+    {
+      "digest": "584ddcd0d8d7210de9be2c473c4aedbd2cce89dcff8c01b22685215567579769",
+      "masks": 1770,
+      "vector": 216
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 217
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 218
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 219
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 220
+    },
+    {
+      "digest": "ba646811e932e3cb99db5892388918197b483889afb5fe024a8ba9d1c8fb76ee",
+      "masks": 1811,
+      "vector": 221
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 222
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 223
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 224
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 225
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 226
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 227
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 228
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 229
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 230
+    },
+    {
+      "equal_rows": [
+        2,
+        11
+      ],
+      "vector": 231
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 232
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 233
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 234
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 235
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 236
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 237
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 238
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 239
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 240
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 241
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 242
+    },
+    {
+      "digest": "33147bac890e5d6a9509be83f6ea572ca85b1e99c7073c6f9bac286566faa59e",
+      "masks": 1812,
+      "vector": 243
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 244
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 245
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 246
+    },
+    {
+      "digest": "33147bac890e5d6a9509be83f6ea572ca85b1e99c7073c6f9bac286566faa59e",
+      "masks": 1812,
+      "vector": 247
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 248
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 249
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 250
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 251
+    },
+    {
+      "equal_rows": [
+        2,
+        5
+      ],
+      "vector": 252
+    },
+    {
+      "equal_rows": [
+        2,
+        7
+      ],
+      "vector": 253
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 254
+    },
+    {
+      "equal_rows": [
+        1,
+        2
+      ],
+      "vector": 255
+    }
+  ],
+  "screen": {
+    "enumerated": 20,
+    "indistinguishable_rows": 236
+  },
+  "target": 54877
+}

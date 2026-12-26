@@ -1,0 +1,224 @@
+\subsection{A matching exponential order of population growth}
+\label{app:specimens}
+
+How large must the uniform population be to attain the
+\emph{exact} optimum? The direct product used to prove
+attainment in Appendix~\ref{app:reset} can contain
+$2^{\Theta(D^2)}$ tuples of paths. We show that some
+maximizing population has only $2^{O(D)}$ names. Alongside
+the preceding lower bound, this determines the order of the
+logarithm of the minimum population. The leading constant
+in that logarithm remains open.
+
+Two costs need control. The first is clearing the denominators
+of the optimal masses. The second is distributing these masses
+across paths while preserving the probabilities seen by
+affordable lists. All asymptotic statements below are for
+sufficiently large $D$. We retain $L,h,K$ from
+Appendix~\ref{app:saturation}.
+
+\begin{lemma}[Denominators]\label{lem:denom}
+There is an optimal vector of the packing program with a common
+denominator of $O(D)$ bits.
+\end{lemma}
+
+\begin{proof}
+By Lemma~\ref{lem:forced}, only $O(L)$ coordinates remain free.
+Simply bounding every coefficient separately by $O(D)$ bits
+would leave an extra logarithmic factor. We show that the
+few potentially expensive denominators are shared by many
+constraints or occur in a bounded number of independent rows.
+
+\paragraph{Recovery factors.}
+For $0\le j\le D$ we have
+\begin{equation}\label{eq:recoverywindow}
+ \frac{j-L-2}{2}\le m_j\le\frac{j+5}{2}.
+\end{equation}
+For the lower bound when $j\ge L$, take
+$q=\lfloor(j-L)/2\rfloor+1$, leaving at least $L+2$
+draws. For a maximizing size $q$ with $t$ draws,
+$2^t\ge q+1$ by comparing to $q-1$ if $q>1$.
+Now $j=2q-4-\operatorname{popcount}(q-1)+t$ gives the
+upper bound. Also $t\le2L+3$ by the comparison with
+$q+1$ in Lemma~\ref{lem:forced}. Hence the denominators of
+all forced values $n_i/m_{D-i}$ divide
+\[
+ Q_0=\operatorname{lcm}(1,\ldots,D+1)
+          \prod_{a=1}^{2L+3}(2^a-1)=2^{O(D)} .
+\]
+Indeed $\operatorname{lcm}(1,\ldots,2n)$ divides
+$\binom{2n}{n}\operatorname{lcm}(1,\ldots,n)$ by counting
+prime powers in the factorials. Iterating at powers of two
+gives the bound.
+
+\paragraph{The last depth of a tight row.}
+Consider a tight packing constraint with largest selected
+depth $k$. If $k\ge K$, no other selected depth can be at
+least $h$. Otherwise merge all groups of depths $i\ge h$
+into $R$ parents at $k$, as in Lemma~\ref{lem:forced}.
+This saves a purchase. The unscaled contribution from those
+depths cannot decrease, since $x_k=T_k$. The factor on the
+lower terms cannot decrease either. Writing $r=r_k$, its
+old value is at most
+\[
+  \frac{1-r/n_k}{1+2(R-r)/n_k}\le 1-R/n_k
+\]
+by $\prod (1-p_i)\le1/(1+\sum p_i)$ on the other high groups,
+and $n_k\ge 2R$. Spending the saved purchase on the sensor
+would strictly improve the tight row, which is impossible.
+
+Every tight row has $t=O(L)$ sensor draws. When $k\ge K$,
+increase $r$ to $r+1$. Otherwise add one parent at $K$.
+This costs $a\le K$ more purchases. The sum before multiplication
+by $f(t)$ increases by at least $1/(D+1)-2/n_K$ since the
+lower terms on their own are at most two. If $t\ge a+2$,
+\[
+ \frac{1}{2(D+1)}
+ \le \frac1{f(t-a)}-\frac1{f(t)}
+ \le 2^{2-t+a}.
+\]
+The other case is immediate.
+
+For $k\ge K$, put $j=D-k$. Write $c$ for the cost of all
+other groups and $G$ for their unscaled sum. Thus
+\begin{equation}\label{eq:tightcost}
+ \frac1{f(t)}=\frac r{m_j}+(1-r/n_k)G.
+\end{equation}
+Combine the same lower groups with a maximizing pack at
+depth $K$ for slack $q=D-K-c$. With size $r'$ and $t'$
+draws this gives
+\[
+  1-m_{j-c}/m_j\le G
+  \le\frac{1-m_q/m_{D-K}}{f(t')(1-r'/n_K)} .
+\]
+If $c>L^2$, then $k=O(D/L)$. Indeed, for $q<L$ even
+$D-c=O(L)$. Otherwise $r'\ge m_q\ge q/4$ by choosing
+$\lfloor q/2\rfloor+1$ parents, and $2^{t'}\ge r'+1$.
+By~\eqref{eq:recoverywindow},
+\[
+ \frac{c-L-7}{j-L-2}\le G\le
+ \frac{c+L+7}{D-K-L-2}(1+O(1/L)).
+\]
+This forces $j\ge D(1-O(1/L))$. When $c\le L^2$ the upper
+bound alone gives $G=O(L^2/D)$, hence $r/m_j\ge1-o(1)$.
+
+\paragraph{One exceptional pair.}
+The remaining concern is tight rows with $k>K+1$ and
+$c\le L^2$. Put $P=2^\nu$ equal to the largest power of two
+with $j_*=2P+\nu-2\le D-K$. Write $B_*=2P^2$ and
+$k_*=D-j_*$. Then $P\ge D/5$ and $L-\nu\le3$ for large $D$.
+We show that if such a row uses any depth $i\le\nu-12$,
+its last pair must be $(k_*,P)$.
+
+First $m_{j_*}=P(1-1/B_*)$. Smaller sizes give less than
+$P-1$. For $s\ge1$, $E(P+s)-E(P)\ge\nu+s$, and
+$(P+s)2^sP-P\ge 2P^2 s$ prevents any improvement by a
+larger size. Combining this exceptional pair with one parent
+at $i\le\nu-4$ gives
+\begin{equation}\label{eq:smalltest}
+ \frac{x_i}{n_i}\le
+ \frac{(1-2^i/B_*)^{-1}-(1-1/B_*)^{-1}}{1-P/n_{k_*}}
+ \le 1.1\,\frac{2^i-1}{B_*}.
+\end{equation}
+Suppose the row uses $s$ parents at depth $i=\nu-\ell$,
+$\ell\ge12$. Drop them and spend their cost $a=i+E(s)$
+on moving the last group from $k$ to $k+a$, keeping its
+size. This increases the survival factor on the other
+terms. Tightness requires
+\begin{equation}\label{eq:shift}
+ \frac r{m_j}\left(\frac{m_j}{m_{j-a}}-1\right)
+ \le s\,x_i/n_i .
+\end{equation}
+If $s\ge2(\ell+11)$, the parenthesis is at least
+$(a-L-7)/(D+5)\ge s/[2(D+5)]$ by~\eqref{eq:recoverywindow}.
+This contradicts~\eqref{eq:smalltest}. Thus $s<2(\ell+11)$
+and the right side of~\eqref{eq:shift} is below $0.007/P$.
+
+Let $z$ attain $m_{j-a}$ and set $B=2^{j+1-E(z)}$.
+Using the same size at slack $j$ gives
+\[
+     \frac{m_j}{m_{j-a}}-1\ge\frac{2^a-1}{B-2^a}.
+\]
+Since $2^a-1\ge s(2^i-1)$ and $r/m_j\ge1-o(1)$,
+equations~\eqref{eq:smalltest} and~\eqref{eq:shift} rule
+out $B\le B_*/2$. Both numbers are powers of two, so
+$B\ge B_*$. Also $z<2P$ since
+$j\le D-K-2< E(2P)+\log_2 B_*-1$ by maximality of $P$.
+Unless $(z,B)=(P,B_*)$, increasing to $z+1$ at slack $j$
+is feasible and gives
+\[
+   m_j\ge z+1-\frac{(z+1)2^{1+\nu_2(z)}}{B}\ge z+0.2 .
+\]
+Indeed $z=P$ now requires $B\ge2B_*$. For $z=P/2,3P/2$
+the power in the numerator is $P$, and in all other cases
+at most $P/2$. This would give a relative gain of at least
+$0.1/P$, contradicting~\eqref{eq:shift}. Hence $k=k_*$.
+
+Finally if $k=k_*$ but $r\ne P$, then $r=P+O(L^2)$ by
+$r/m_j\ge1-O(L^2/D)$ and $E(r)\le j_*$. Hence
+$\delta=1+\nu_2(r)=O(\log L)$ since $P$ is a power of two.
+If $a\ge\delta$, spend $\delta$ of the freed purchases on
+increasing $r$ by one. The gain before subtracting the lost
+group is at least $1/m_j-2/n_k>0.5/P$, a contradiction.
+Otherwise $i,s\le a<\delta$. Equation~\eqref{eq:smalltest}
+bounds the loss by $L^{O(1)}/P^2$. But the earlier argument
+bounding $t$, now with cost $\delta$, gives
+$2^t\le D L^{O(1)}$. Dropping the small group alone frees
+$a$ draws with $1/f(t)-1/f(t+a)\ge2^{-t}$, greater than
+the loss. This proves the assertion about the exceptional pair.
+
+\paragraph{Clearing the rows.}
+Choose a maximizing vertex after substituting the forced
+coordinates. In a basis of tight rows the order constraints
+are harmless. For $k\ge K$ divide~\eqref{eq:tightcost} by
+the factor $1-r/n_k$ after moving the high term to the left.
+The coefficients of the remaining variables now have a
+common denominator at most $2^{O(L^2)}$, since they use
+only levels below $K$. Rows with $k<K$ already have this
+property. The right sides use $Q_0$, the factors $2^{t-1}-1$
+for $t=O(L)$, and the factors $n_k-r$. The first two groups
+together cost $O(D)$ bits. For $k=O(D/L)$ the last factors
+cost $O(D/L)$ bits per row. The exceptional pair contributes
+one common factor. Every other row needing a large factor
+uses only coordinates $\nu-12<i<h$, a set of bounded size.
+Only a bounded number of these rows can be independent.
+Thus a common right-side denominator costs $O(D)$ bits.
+Scaling the remaining matrix to integers gives entries of
+$O(L^2)$ bits and a determinant of $O(L^3)$ bits. Cramer's
+rule finishes the proof.
+\end{proof}
+
+\paragraph{Distributing the masses.}
+Take an optimal vector as in the lemma and clear denominators
+with $Q=2^{O(D)}$. For each type $i$ use $Q(x_i-x_{i-1})$
+target pairs per seed. Their sum per seed is $Q 2^D$.
+Instead of taking the product of all the address sets, give
+each of the $d-1$ address positions at every depth $d$ a
+binary vector of length $3D+1$. There is an assignment for
+which the vectors in every set of depths summing to at most
+$2D$ are jointly linearly independent over the two-element
+field. Under independent uniform choices, at most $2^D$
+sets and fewer than $2^{2D}$ nonempty sums per set each
+have probability $2^{-3D-1}$ of giving a zero sum.
+
+Use all $2^{3D+1}$ seeds equally and obtain each address bit
+by the dot product with its vector modulo two. All depths
+whose paths a fixed list can afford have independent uniform
+addresses, preserving $h_i$ exactly. Pairwise uniformity at
+all depths preserves the column distinctions. Within each
+type retain the blockers from Appendix~\ref{app:reset}
+flipping path position $a_d$ in each active tree, restricted by
+$\sum_{d\ge i}(a_d-1)\le D$. An incomplete list that misses
+a position in every active tree still admits the blocker
+flipping the first missed position in each tree. All earlier
+positions cost at most $D$ purchases altogether. The number
+of retained vectors per target is at most $\binom{2D}D$ by
+counting nonnegative tuples. Each single desired position is
+still represented by setting all other positions to one.
+With the same four auxiliary tags and neutral pairs, at most
+\[
+     8+4Q\,2^D\,2^{3D+1}\left(2+\binom{2D}D\right)
+       =2^{O(D)}
+\]
+names suffice. This completes the existence argument. It
+makes no claim about a practical simulation at large budgets.

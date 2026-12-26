@@ -1,0 +1,377 @@
+{
+  "circuit_reconstruction": {
+    "binary_predictions": 229376,
+    "changed_slot_counts": [
+      153,
+      139,
+      135,
+      139,
+      153,
+      169,
+      136
+    ],
+    "columns": "148703be2cc17ef8fe13faeae89e82b5037312e8cc71263bdedbac5a58dc496a",
+    "distinct_panel_invariants": 2041,
+    "settings": 2048,
+    "systems": 1024
+  },
+  "clipping_seed_step": {
+    "assisted": [],
+    "informed": [],
+    "joint": [],
+    "masked": [],
+    "own": [],
+    "partner": [],
+    "specimen": []
+  },
+  "distinct_system_specimen_combinations": 16384,
+  "distinct_systems": 1024,
+  "draws": 294912,
+  "first_update_derivatives": 120960,
+  "fits": 168,
+  "integrated_systems": 1179648,
+  "producer": {
+    "cohorts.json": "03d9d8fba0e93a921c972b734f406a0e01053f2dd88e8dca28d974fcce4700c1",
+    "data.py": "38979c9261effc981b69f53c19c7c4acd9465b14c7b5baf31aafecf15b420168",
+    "model.py": "3ecca955ef87b9a31d150fd911325b8bd1f609e4e0691301e52b5a6990352d4c",
+    "train.py": "658844d943ee7adc4b01a688eb2d9cf427ecace892851120de3077a8c3130472"
+  },
+  "sampled": {
+    "informed": {
+      "assisted_depends_on_setting": 10645,
+      "purchases": 1766006,
+      "purchases_after_specimen_proof": 2897,
+      "specimen_assisted_joint": [
+        427740,
+        15001,
+        17624,
+        7328,
+        0,
+        0,
+        27115,
+        95016
+      ],
+      "stop_at": [
+        0,
+        34,
+        3398,
+        586392
+      ],
+      "wins": 147083
+    },
+    "own": {
+      "assisted_depends_on_setting": 7921,
+      "purchases": 1765312,
+      "purchases_after_specimen_proof": 4292,
+      "specimen_assisted_joint": [
+        423323,
+        16289,
+        9848,
+        5493,
+        0,
+        0,
+        32181,
+        102690
+      ],
+      "stop_at": [
+        0,
+        35,
+        4090,
+        585699
+      ],
+      "wins": 134871
+    },
+    "partner": {
+      "assisted_depends_on_setting": 8059,
+      "purchases": 1765318,
+      "purchases_after_specimen_proof": 4304,
+      "specimen_assisted_joint": [
+        423277,
+        16271,
+        9753,
+        5468,
+        0,
+        0,
+        32366,
+        102689
+      ],
+      "stop_at": [
+        0,
+        32,
+        4090,
+        585702
+      ],
+      "wins": 135055
+    }
+  },
+  "sampled_episodes": 1769472,
+  "seeds": {
+    "25101": {
+      "assisted": "a1cba89fb62a94a1d54a7c68e28a547ee679d4632be696ed9de0d6f77be89cc5",
+      "draws": "f1807b23ea86ad823799b2cf254966ee043d7fcddbefac9ce7b35bdc8f079345",
+      "informed": "3bdda79196ce87343311b544c47f58d1bfbe7063c2e2e21df9bae57b104682b7",
+      "initial": "bba3c87a5e8ec98fecb60bc9f7d673100d7906d3dfd5b44f5c6c2a610c461e1b",
+      "joint": "6d68240684b37abb6eca48ef0a5e42c84c29c131b3bbb51819c8794b2ffc6274",
+      "masked": "e9d57821ea64f92d77039a19896a67fd809a1e77bb0f1a4de5da6b25ca5762d2",
+      "own": "4f179e8522a8bb4f3fe2bcea6a8c28073e6d151e28d83dfc16a7a47148b400a2",
+      "partner": "40a6f6dcb466d19afeb4f14150eb16039f0d885b37372c80980127e1e7dd1f99",
+      "specimen": "bd1b03996a02db1f3f8ef13029a2dd961d078452a5b6c5d0c3e406ee30024364"
+    },
+    "25102": {
+      "assisted": "3ffb0c25af1ae67121d0efb329afc03a258e22a0b3bc67b967c3c2ccbb1d7b39",
+      "draws": "dafd3810325678a8a3bfb3ef22b88bb48ecc0347cb0ab0b4452e868fa633cfc0",
+      "informed": "09dd28116d7e1787f181a02300fcb76ffd75252c69800ec84f5122fc55a13479",
+      "initial": "ae0c92373222119fa971e349591f7de27227532e17ba25825aa1f0352acf5c3a",
+      "joint": "5c05b93d097b4e97725b679e94ff2d0413cdcbbba66fe3272aadb503d1252d81",
+      "masked": "13f9a3358372f0e2e8e8145c7c220abf1fbb1b2b7d0d3eec9958837c93621399",
+      "own": "3943f4344915378dd03a928576896f231cf0dbe3f659c3772326115c8d04de94",
+      "partner": "8e02ceddbd6f731f9e831996acd17fc7d4f74fb22f7298998baacb39e4e9eb77",
+      "specimen": "d9ac02949a2d8dc1266da33af143e89caeb47a44568c1406ef071fb270b59a5a"
+    },
+    "25103": {
+      "assisted": "bb078b32fa92c6e8e53ef3a947dc4dcce2d5476c43d5046ac73936c39f3b461f",
+      "draws": "0ccc49f782e57648b5d906519c67d4074de9dfe67ebe02dc4c23ff5c534827fe",
+      "informed": "b0a9af2f25ed34ce8209432fd155a1aa83bce6ce929867dcf81db7ea8f757e00",
+      "initial": "8f73823ad4f6e7eb43940f916d458f3f1e30020d443e8ef4298234ed947ce91a",
+      "joint": "7bca0f3a2850f2bfb4165ad1b80604bb4c6b822501c710b36edf821dd2a15d4d",
+      "masked": "235d8ad96ac06ca06c2de2d8f3dcfba56bccf8288abb42e90d6fe6ec35e00ec3",
+      "own": "f8a4a4d914482dbb1755c81082cce46528185f85c72335aa2b9da493d8cd741d",
+      "partner": "ad8000717d2a291b634d3f21b1e67330655de07fd7c4f0e47fa05c0b271ab4af",
+      "specimen": "4e62168f24aff271bbbe5dd5bbd47d83832ccf719247526549bf7884359b348f"
+    },
+    "25104": {
+      "assisted": "ce0a98d5f6393e99fc82eb00c7cfaef62b74ac86ec19b2b1e14438a01cb68df0",
+      "draws": "c9884f5f85d0ddc458d4359970fda3b9745ab3fc9d1bcdd48458f1fda251db61",
+      "informed": "05f71f1460752cbfdab2f9bc178eca45e39bad1afe4ef3cb138dd6824e8b2dad",
+      "initial": "e504448dfb1e938ba0f989a7923d6f4222caff76e4a1dfc660e73749a2b2f9da",
+      "joint": "8d521cf73bba4c43d2793ae2f447ab84778ec66cf0bbed82747bdc48ab8971aa",
+      "masked": "77d77dbf3b1f776940948d1c8380a82918aaf261fdc29442e509ca2c30d0fc64",
+      "own": "fd24d4e8104b363bbc2b4ceae2be1cc0229599d54efbf0f4a5b5e171bb030c57",
+      "partner": "77c63b7c3538bc3474b4ca3ef457cf60621c289c191636c85dcdb23251c5211d",
+      "specimen": "e903aac971f1ad5d106bc8af1fa76b0b0dd7f4748f95faf89bb236a114cb8940"
+    },
+    "25105": {
+      "assisted": "a072fd47fd33dc016315507a6f13e65a749dc971247fc1a97f5f92791f47d9f3",
+      "draws": "a19a943b7d8ad524c74376cb75f6e35fb2574f2513944a621ea9d9b2a49d28fc",
+      "informed": "c3dda53d6ba10c2947ecc40c8b52e7680460e00a8944e26134b49c403673fc24",
+      "initial": "019da984a91918dc9062232e71c2ce1a503827fb84730f46dad2875fe2bfcc0c",
+      "joint": "b7010c2b1593be383f47919ea5af86f4663b16d3d707b3151f7a2215c50f1641",
+      "masked": "c3e40eff142996b11f4bb909db50d9422f11a751a299b16102b690c6730c15a3",
+      "own": "d4afa7d9ea6e438f4c6f4e30d0a9022e880f792012da4f3c99cad149db62fcc3",
+      "partner": "18c25215c52a283d10cf29ec46b11b8bfa0f258f039d0c0f7ae9931c831460d3",
+      "specimen": "9ed6645c8acbaa76af34dd7e50ade80456f632c94552a69dbb2e57dc911be5d7"
+    },
+    "25106": {
+      "assisted": "0d041a25d87258458a29eca243e38a30a4352d6a05a6be73f414ce965d296118",
+      "draws": "db98bf4e85cebcd74c76f34feb685479d0931d9d92dbfe84ecbafb1dc861c60b",
+      "informed": "ab5259c2a8f55c3a2c1b85c27a348c83768ace22c98d3252b5a600dee7846c9b",
+      "initial": "1c5e2b8c396ce756c15abba8c129eb3e2c3ae827e1b5e0cab71e41c4dc2f49d4",
+      "joint": "f9bb2af8a77b4b371f9e3883f1dbc99da898226882f8e252f8d6669a9f80e301",
+      "masked": "0de52c3f3813e3f21a9afe5ea5e78ff0872d4253e2517c90f75d97f3147ac60e",
+      "own": "ae80e08bc71ef2d13a9aef3dee4005af6c008bb1d43c77dea895fd5c85b2bddb",
+      "partner": "8a37c26f98830fcdd9f627b5110002f41c47a32a2df923fb92817d27c33653aa",
+      "specimen": "2190e3614ceee32d954d67368fd8522f49b2ff1b12c89197085958d04610a370"
+    },
+    "25107": {
+      "assisted": "ec16aeaf21208013051ea305544df25e27a3d0e851d4a529a26a207e6e58de9b",
+      "draws": "06a30d3202ab41c3f9017cb26b83144011a0ad9500e2ae7d44da569c4fb138b5",
+      "informed": "16f85c4a5913a44ec000c00a9be58f05470bf9378945913638aa69f2c2270638",
+      "initial": "3a4ed2c5c35baac461ff258c2b66c4f1425c050393899cd95b32961ee68b12bb",
+      "joint": "28577e7054f798d54a99910681e78732f5804e1b1ec9844352053145eee23498",
+      "masked": "4ae364dff551599178c2f95775e89bfde110c9b9efa1ad9668d641e5842d661b",
+      "own": "8c24034252497a128cf288bb08bdb5813a390848925c02b04ce1a8e456cef093",
+      "partner": "55305b831df2afdce78a16c6ff7f254f3450642f08601c559ffa36bbd7d68052",
+      "specimen": "243a23c593319603674897136e12188b584b9244f5b0b7082aa36ec3d6946a71"
+    },
+    "25108": {
+      "assisted": "83d52e43c35a47d36950a2a25d5aa4d3c903a2e97bde481649b5eb67eb4b6831",
+      "draws": "c62fb9762e1a8ff08d70778ea07983e92a0777aad295e1b94df183a1c756c022",
+      "informed": "964ef55aa801c7bbfbaee3f9c965d78eaa2b9696b5380272ec06887162df2b4e",
+      "initial": "46a9579ac52b48fcc65e7bab409befa259cca86ccd58fdd8a6f1427d938383d7",
+      "joint": "74acbdcd3df0de4b5b80f7458ac01fc79892010152ab4df6fc88069dc72e8982",
+      "masked": "9930ac20b69a48cb52a35d1814a1c0a480d2af423d2db7a026b23a7958a5f5f1",
+      "own": "d4674fb01965efe9faea052a3a36db7a9300364a1728c14a120b39c24ca8b4ed",
+      "partner": "21fe8c25c2449099762b0454472129c680548a269552bb759654844393fa539d",
+      "specimen": "6e0d64a64e636f181b0fb44d9831cb43d08e1ff42a72de5385d73b17d56ca92b"
+    },
+    "25109": {
+      "assisted": "1b260af308f8dd140edd4eab14d2159c7f01c77517909c0b7fa2f893adf11111",
+      "draws": "fd78270b1717085fee99554e9e51d661e7a1042b6cea2db5eb83e65dfe039d73",
+      "informed": "be13d7fe8c82b705b0a6918d4113828bbcd05be6bd7ad9e3c8c392eae6438cd3",
+      "initial": "f9662ba27e8a6686f26a8c438d14a4cc55baa816b25a0efddfb9f80e539c84a5",
+      "joint": "a9682cad2fb10803634bddebc18613d078e3c82f878933ae526195d306899728",
+      "masked": "a5cce5d1ba9e41bc9ff9a44c522d1b3aabfcd030d6263da8323a62776c865af1",
+      "own": "349daaeb8d671c8c124970e596881f7102389e58809765ea014230d8ad48ce54",
+      "partner": "4e32e2954ffc1a4da18f8979991e8faa4899ead3e5da01a8cda9d9c5e243e6f1",
+      "specimen": "c0a4c2cffc76be09d7fef492fcd45990cb7a98ff02984a2d188f26162420c496"
+    },
+    "25110": {
+      "assisted": "216a584ec010802ecfee8546aa78732c53ea008d6a078c02087d9d60d73948ca",
+      "draws": "3b881a39cd1a4e36f0a73c8f7681b2bf00afa2d3c20692bc4eb522b4cbb56d0a",
+      "informed": "41c6fb047483af868a62fa4412a8bca0bf95c1c5b9c94e4a23e67994b71e4665",
+      "initial": "83cbfc8b6a0ffb2ad8e3d06c24397d307e1fef374ffbdca8b1c662c750abe76b",
+      "joint": "aaea7d6c0ce9729ddfba03d53036327d45524c64ce471eeb7985f28fef84a3bb",
+      "masked": "ce86c0c6a1e2fdb91c2f409845fd02e68bcb7eb22b0e96d82c38992b794c0810",
+      "own": "f774cd66d3e438ecfcf4f74a17a9858fda9bcc8ccaac8e367d00c676e0cdb3d9",
+      "partner": "a30b089a76ee2b6e0bc1e6b48e520afed7dfe80aad80a2310b096de8008074a8",
+      "specimen": "e0653fa940da616857dd69c7410d1a69574a3c9fd7bdb2eb0c4cbd0f3849511d"
+    },
+    "25111": {
+      "assisted": "1f38c924bb9a032b79c556c765ab06e14c3539ec7462a6a804121c2e01acb4bc",
+      "draws": "d8bcd393023e0583ed9322b4263065f48237aab3ac8516ab8be448e302bd2096",
+      "informed": "f0060fa69a6b6cadcde584bea55bb3cdfced6daebc57d68dbd505758235b0600",
+      "initial": "09847cbf3877d3ac70257f8f99f969403913fe30ec43492de978e9e57fdee6c0",
+      "joint": "d6d30bbcec90d34fc5fcebb377f23367d508878bb65eee36fda2630800cd7ebc",
+      "masked": "bc951a04b9734814710cee95a433e697cdd426a955dded478e39e37a4793a0e7",
+      "own": "1f9711ab1e7daa74bbfede9c967db11c0408f7c5d35d6254f246052c7d1d4b8a",
+      "partner": "6a1ed42ed41ef2935f16869ef42894d9b764db7ee5e43cf8ab5ed4909704758f",
+      "specimen": "52d942c68991eaaa57df44e24bcbd0173374067cf842ef5293f499a77158d228"
+    },
+    "25112": {
+      "assisted": "7780dbd6899cdc2b6ca599d70dc31e06fa82c3c4fe799308d22213cd186cec88",
+      "draws": "39a60e939e1c81e8069fdb9b8d22cfd5dbf94a150b64b8dac1f7bbf17466dbb5",
+      "informed": "9aad1c51b2d6ebd1a0314d02d21c77d87e662d4a4e00a8203207c77991124200",
+      "initial": "ddc35f0b028989b3da1789fd7e3eadadeff8c7450568c0c61f94c5400d2a9cee",
+      "joint": "41058de2548d326912eb4e12c2e4a01a7c2770fe0cb727cba8bf1f7923d1b5d2",
+      "masked": "83a75b048c94cd0721d8a05a3c8ce2eb27be765b8151ea9317c0f42f352745de",
+      "own": "7e370c500b3a5e86be034f6b3a39143850ee0740814d250893b55f61baa42171",
+      "partner": "d54a0ba17ff933ee9c01b99e98dd8e35ecf1fc9f67e9dd71040adfb8023e77fb",
+      "specimen": "e0e34107000f34e1e1b9d720d7b85adfce6161cc3ca47a74dbe15808a79d3256"
+    },
+    "25113": {
+      "assisted": "4e2faa53781c9c40065e78d5b42c5072ef349bb3a4edb78050331c5bb347e8c5",
+      "draws": "e2b9917c8055e26e27f940ff8e501de9d93a5dd125f3f50de2406d12d0b6c0a4",
+      "informed": "3542514ae5bf8ae6c104776e3f33357463dd5f4a55aaddd03a2a538599ac05a4",
+      "initial": "1b649055a2b018fba93c08b7f17d266e7047af90afbd1243242db07e747f58d4",
+      "joint": "6f6a4c6037cadd99d1440bb13340bd18753b72829a7023c9cd6ab77164850656",
+      "masked": "82fdf2af4ca76b3f235f953416802c19342185d19fc3687a6eea878bbe2a2c49",
+      "own": "3e701781d72bda38a60f988d4b214ffa24af354556a69b27eef8d11de97c73dc",
+      "partner": "53a0b93e89d01bf71d1777eb02378c49e2499bfde55868489c31e5d9a594dea4",
+      "specimen": "a445de2f7675029f0dd2246f8fd7e96bacc4dd13f9ca69aa8820e1bb9e9d07d2"
+    },
+    "25114": {
+      "assisted": "f1bbe41d56a9c8fd94a7d9d43a16395d211b0463f8532405abc3466ce359d737",
+      "draws": "3793b323d7c774e87afccc43e5bb763db553a85bf52fe01bec2b3f67d9011e36",
+      "informed": "40fc04ae5d6a94a3a0c286bb3070653a0a3e92ee6641bbd1516b7ec19866c300",
+      "initial": "4fb3b3d32151963ea3ebab4230a68b3e5461de565272b9599364c777fa67eceb",
+      "joint": "671847281d36232960117de434ae93767f78c5a2ca4901d437bd3ddf67bea8d0",
+      "masked": "bb97b91d25a7243326242d88b4f77b209ec1cafbb292089d5cbfeeceb95ee569",
+      "own": "42b639c32aa6bafdbb3089d0895422a69089d81d0b4863ea5bef74ed7f0c236b",
+      "partner": "7cc3453d3397f76c240d4a5990907e4be50aefcb81751f09ec411034f4d8c3e2",
+      "specimen": "73065b574cfc5d240b1b486a1841a09a4682fde61bdaa6ffb333d9764ae41a25"
+    },
+    "25115": {
+      "assisted": "dfb38076efd80c47ab40f8374d22c68ed43c7a369c837219c73983c737f05555",
+      "draws": "79e6d87462e7fbb0ffd679c2b412f0f8a046a424df890cc5a3cb1ba60d43d310",
+      "informed": "fcabc5dde0a832939827d30984ca77824807219f8109f8406939ed5e34561e8f",
+      "initial": "0ad93f112f25af7bcc1a1500741b4aa5d0e2153254296b127cc3aa55db1be4da",
+      "joint": "f0ab8840196205898af5c73241225cbf116121dd080feac71371a62e36a0346f",
+      "masked": "8ce4cd19a96504976fec08f4d56ce3a0270e3e16808fe96f9e7e5fdcbc707df6",
+      "own": "0a992a3da2f4be2a1cb9e2dea37820b09718db0dd4bbe3559249048d395ec5f2",
+      "partner": "a76453f21eeca4a9c0f0d4d5ea0293a363b6e01f48d772fb52a05e7c556b2b6a",
+      "specimen": "5b2b28656f86f965dd0168841b5abf216dafeec4e4d71c8c8a2b21b00102f4d8"
+    },
+    "25116": {
+      "assisted": "0c3b0f0c42102469505968e7785b9d9652273233915fa2b452de74bdc40cbc95",
+      "draws": "53ac08127b45ffa52daa73ea8b777932aae28b25f8ff1ef995425f10b9e4eedc",
+      "informed": "98ddd4786c1284e22bbb4b3c709be1393bb662a6dc0015722744fab849963247",
+      "initial": "99cd0e48ce2f552255e01f9109620306cd091147a1fb14615cf54f567be28ac1",
+      "joint": "25ec624673ff29fd61eda3f37010b35a17f867ce539965cbd0ea9bc43307e975",
+      "masked": "9982a4e4080d87210388d264a5a67c9f9298b0ffeccde1fccf2e39f5cd50b2b6",
+      "own": "89a50c1ac72252d64f2a5eba4d4878c3c2a632cd4db7c54472d6124015597515",
+      "partner": "b343e8e03aec987bf7a919c2c24bc7224273b847aee6749e5a4bd44d407cf13e",
+      "specimen": "d4142c42a27bdfe38b501ed27c2874114f0dc38f900531d218325c42d1c37ef0"
+    },
+    "25117": {
+      "assisted": "ce73d1b601eb602086527b1618d8470d70f6ba8b8f2159863abef946d039aef2",
+      "draws": "e876251c15473a607c4208a41658bb7274c2872d8bd1d470f20f08b9d1f27752",
+      "informed": "34c576510ff7afa4d188fd198c066d6991d08bd5e188c119326763a016cb9114",
+      "initial": "d7ea26daa5466aca957e8b77ec0a5b8b9f89c9f73e4e9df9b611b3ad1a30523b",
+      "joint": "e23c2b476db441097b31d0f168b232c09f6f44febc06ddfc089b50ea60332ea8",
+      "masked": "f94d3aebecb9db7f211961e6cd62599888807b399f8471b8faec3d9435f9b453",
+      "own": "37dbe87a6e2a27ff1dc3a1a41801f0656b2e3749683ea88293d850cc1626fa44",
+      "partner": "ccb586f099da886c63eb59b0bf355e299738e9e94b07350e617c8ab018ad2c43",
+      "specimen": "cdf3d84c936abe3fd0a453171f81e82852c5c99cd8de88e73776c7a7f7fd5d01"
+    },
+    "25118": {
+      "assisted": "030a244a1eb63eea656f4785e904538b6a6c35bfea8115a4ce144d59ebe41256",
+      "draws": "fcaac1af19dcf0adb9d26bcad981093d0440058d1753d5ecf6c807d22722188c",
+      "informed": "6e77146ef46eb94d30e1f25117625e848ee3334c95c1a1fe45c19916e08aab16",
+      "initial": "4e68bff448535fa296a51e627ff0d3b7de2ad84792514707dbcd7a76fb225c5f",
+      "joint": "f486dde85d8df55a328478dd90ca3ca966f42a16941b20f213911869eea5c857",
+      "masked": "18902a76360d32511bb8de7ec69234b115db7679fb5c6d0fd051b2938153a1a8",
+      "own": "3ae66dc43b0903593ce47615adc82366c937fe04a1a7300e7a6f0b8a95cf8409",
+      "partner": "fb04a6d37b8a72a2af52c4df18a3c2121c007e69844a6f13ae01385e58b6c9c6",
+      "specimen": "b8d38cdb99edb528ca0c19be96cbbc783349a720b1dfda6bbb397df1f48c25ed"
+    },
+    "25119": {
+      "assisted": "17d0298b9a7e7b38387929240945649003931c50c39f62951b49c391ecf31d75",
+      "draws": "0b7663ef839545e06300c61be491873e7ea2b5b6a5f7bf4a29b266c4226193e8",
+      "informed": "f51291af8b9142d33c5f3d98705d4b096f19b802b59515c5ac24bb93eec10b6c",
+      "initial": "61b6f2ff02811fc0e12d29f41c0d129952b5445e7a7131fabc175db381ccbdcd",
+      "joint": "242d978284e8234394209f0490c07b9f4fb8db1b8693d4f7e30f1d43d250d34d",
+      "masked": "16b042916e1b81b9d42ffd5af781304585a876444cdb8245fccfe23fedaf2320",
+      "own": "4018d4fe6f3fe387b2fcec9a2b48ba650893bb9aa1ddbffe2b46080574ff1da9",
+      "partner": "202f1ae31f6d87e15bf1c219e73dbff9c6a51dc8cd92f1ec19c74d6ddb3c5c41",
+      "specimen": "0cf546699433b8b64104c56d7618382c8eaefa07378a27ea21a8f347d420f81b"
+    },
+    "25120": {
+      "assisted": "410f04df0dc220c831f963fb427d5eee257016a4b42e2b07204b710fa0bec05e",
+      "draws": "da0c51d44a56ad51dde12b24c1997851e24d0e54838c3aa9e46528d6c98c208e",
+      "informed": "d294aee4608022860b308ef99da99724de8a17df64a84efa347a46f76eb49b39",
+      "initial": "10445929b5ed2423134231bf16f24b9b19206f501609f731aa507c4385c695fe",
+      "joint": "7c196c66f61cfe836bacd0fde0587165a275d603d4582b68bf2fcf344241664b",
+      "masked": "d21801360891d2dacc8ceb18e0cb7ef98d9cecd87df2fb8d7537953444b9cd28",
+      "own": "b01d5a75387008f99f5249a730f01c6f861c1d70fb97599057010831473e0a6f",
+      "partner": "186f75754e1f24d983e5b8aaa9748a56c1833c78f1d7bac149c8b438c96db6af",
+      "specimen": "2186a5fe7ea89ba2fd5275136a22ba3272bc43fea53e05eb1a0ad9ce155093aa"
+    },
+    "25121": {
+      "assisted": "7d5fa2ac93e9969a656a2ef89ed485d1f35898eaace3533d628b94ca50e75d3c",
+      "draws": "00a8a9987162531dcad1ccf7927a4a170af67b731aecaf2bb2c2249ca723925b",
+      "informed": "453a5c392dd929d7009dca0cc705f927d3aa301fb17e50ef54f5c51bbc2f8b80",
+      "initial": "8da32e1d49fd6a2442883f0449f588ba414918adb4cc0c228abb45493e8278ac",
+      "joint": "edd0538135519ca124c979aa7d1048218c5ce5fc3d67482e2a677de2bcfaf9a9",
+      "masked": "93ad179bb322291c0d559ed2201caf657aebabf4279e7362fcaf895ef5802b65",
+      "own": "f10bd780af1b45fb4eb03d911318149799e9b38897934edea6dccd6a932f89e8",
+      "partner": "347e693841d8012611d53e76203ae5556574af0b7f2159010cd84b830ad996bc",
+      "specimen": "5a598a2afa019954673a767e4b62a0c14d199fec8563836e1bcc46df153d929b"
+    },
+    "25122": {
+      "assisted": "fb293ed86e21c42ce2504ffbae471fdd49fbb8446957151874f8ba01a80f4d47",
+      "draws": "db9df20956c0dd0c262e6f4777e3c1567899d05bf4cbd3af1c9d6cf5b9d5d4b7",
+      "informed": "6bb42533d530e3ff44554c202f01f5f9d2a7c9ceaf3ffb2a839b2cbc302cdd25",
+      "initial": "689a6f85ebaa4abc6dac913e0017f96cd173d035fc9d2edded9136b1c608d6e8",
+      "joint": "8375478089037c7e592dde7fe4f3b34ffd0c48109c412805895c8721368e2aa6",
+      "masked": "704bee133ca188a5fa19b1eeb81aa463871c73db4b0690e864d08a2fc77cab44",
+      "own": "0a60d51e83386a26100b04e9b46902de94b27fe2a1d1c4fb5e01f43b64069eac",
+      "partner": "51173949af70b0efb4465492cae91ebf572081e1bb3efba46711bc2827682baa",
+      "specimen": "b1e910940b0dbe7e6a874c63fcc62ee3ca5b71adbea0526f06084c5660dd58d0"
+    },
+    "25123": {
+      "assisted": "441d749ac8656fae780ddec3832d732e6dc7ab2d0298e2bc6ddeae57e71db374",
+      "draws": "e9f62d9322576a393dea2d5927e398f55b47b47f86ecf01d855db8601f8bc3b9",
+      "informed": "b6232c6ec7c33366f7c532c158d5213f2313888896c26d988fde99400dd3cab2",
+      "initial": "2fc2b7db0e45e217a7f81fb8235b6e1811bcd3da1fe97b3b0d79c9796d805cff",
+      "joint": "4878ec8c4dd56a78926d946443dd06bc01771e090286a65398b94d5a679e92a1",
+      "masked": "5cdcab5635f925203413c4f4b75ef656aa90869d90393611ab3029d389693a83",
+      "own": "cfcd672b0e26f9802b2aacdaa0074d8606e1a5fc23a8e17be2435e6870bdba07",
+      "partner": "e98e4120e723e055be9ea4e7c342fc13c0f83b693b89b501d97e4ee43943e030",
+      "specimen": "510ccc5bb7157756dd5e31abfebd3f97de50ebeb4cf435cc568c74f74c451e2d"
+    },
+    "25124": {
+      "assisted": "e6e523cea935d417f279644bde8ad949b93bb8156ef53b44d81ee6f1f4e611af",
+      "draws": "e348f3a2854a5aeb46430a0f5896cace4f6f025b65a8803661a644290d90223f",
+      "informed": "99a276aa77bfaff50fd32abd955ae5265442525bdc1e824de557a281793bb9ed",
+      "initial": "8f338c1c9c9c0cbc8840f69e390913393240d4f82d5aea8765d1a637c3e5c6eb",
+      "joint": "ecb9015e9828046e5b34dd2d98607131b817d5a4f8584813b108627a024fbca2",
+      "masked": "e5d799b6bcf45ac550a04a6b956fa981644b4ebc22322c1cd9bc6f097b30eaab",
+      "own": "532b51fdbf7c9bd53a4675e2de99b71e101111c154aa2bbe87916d46f35cfb41",
+      "partner": "fa37f6288c000b443e85342770bf927f1bdc8ddfb6a896b56a098783c5700a11",
+      "specimen": "3998dfd9bc82278985985d2af144c0b66d3c62f63ba1827a0b38bcfc99e68f7d"
+    }
+  },
+  "study": "db366f9ac5cf01e2dbf72159bd6ab6d80a8e2aba2b9f1032504d814b4a089192",
+  "training_data": "2326cb749788997ab39ec9c29a0d41a0df9260c0e9f4cbed5feb270e2a4b7c8f",
+  "updates": 64512
+}

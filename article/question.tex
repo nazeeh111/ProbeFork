@@ -1,0 +1,155 @@
+\section{Who gets to read the instrument?}
+\label{sec:question}
+
+An engineer has time for three tests on a faulty circuit. A
+technician can look up the wiring of a test fixture, but only after
+the engineer finishes. Should the engineer choose different
+measurements if the technician will be unavailable?
+
+Figure~\ref{fig:trace} gives the optical version. The third reading
+proves which mask was installed, or leaves a permanent tie,
+depending on the alternatives for the hidden setting. A technician
+who knows that setting can interpret the bit in either case.
+This changes which experiment to run \emph{before} seeing any
+measurements. A controller rewarded for the technician's answer
+may have an excellent score and collect evidence from which its
+own reader can prove very little.
+
+\paragraph{The question is about a policy.}
+It is natural to compare optimal success with and without an
+informed reader. That comparison prices access to the reader.
+It misses a second effect. Take the measurements that maximize
+the informed score and ask what the record proves by itself.
+Even the most favorable choice among equally good strategies can
+leave less public evidence than an experiment designed for that
+purpose. We measure both effects, allowing the controller the
+same information during the experiment.
+
+\paragraph{Contributions.}
+We give sharp bounds on the loss of public identifications when
+the reader changes. At the dimensions of our main simulations,
+one changed binary sensor permits a strategy that wins 13 of
+32 trials with assistance and none in public. Every assisted
+optimum in this example has that property. A publicly optimized
+strategy wins 12. With more measurements the loss in probability
+can approach one even when informed diagnosis is perfect.
+
+We test how often such incompatibility actually occurs in a
+procedural environment. We train on faulty logic circuits and
+transfer measurement selection to simulated diffraction. We find
+that the learned benefit of an objective change is much less
+clear than the separation between the exact optima. A diagnostic
+intervention shows how a controller could benefit simply by
+avoiding a test with an uncertain setting.
+
+We then build paired instruments on which avoiding that test
+cannot suffice. Any fixed sequence of tests, or even a policy
+driven only by past readings, has the same distribution of
+records on both instruments. Yet their best first purchases are
+disjoint. This supplies a numerical ceiling for a class of
+controllers. We test whether policies that simulate future
+evidence clear it. A separate four-case test certifies the
+\emph{thresholded} utility of a fitted planner over populations
+of arbitrary size. Giving an unchanged calibration new labels
+reveals a failure of the smooth score. The order of individual
+terminal outcomes stays fixed while the best experiment under
+that score can reverse twice. We also give two scores that
+agree on every possible training history when each instrument
+has a fixed setting. Both give correct binary verdicts in the
+two-setting task. Their maximizing trees nonetheless recover
+all versus none of the attainable identifications.
+In a follow-up we recover more than 21 percentage points on
+new optical systems by changing how the fitted scores value
+names that survive under only one setting. This intervention
+leaves every fixed-setting training score unchanged.
+
+Finally, we let the experimenter retain a specimen and reset
+one sensor. The question becomes which arrangement is installed.
+A fixed list can be as accurate as an adaptive experiment when
+both have to guess, yet obtain exponentially fewer conclusive
+proofs at the same budget. We give the exact worst-case ratio
+as a linear program and determine its limiting growth constant.
+A linear number of available tests suffices to approach that
+limit. We determine the smallest leading coefficient of this
+linear growth. The minimum population required for exact
+attainment grows exponentially, even without a menu limit.
+
+\subsection{Related work and scope}
+
+\paragraph{Diagnosis and experimental design.}
+Identifying a system from its responses, optimizing decision
+trees and determining a function through costly queries are
+classical problems \citep{moore1956gedanken,hyafil1976trees,cicalese2014}.
+The specimen is a function of the full hidden state. It can
+have several compatible explanations. This is the setting of
+equivalence-class and decision-region approaches
+\citep{golovin2010equivalence,javdani2014regions,chen2017correlated}.
+With a fixed list, the number of successes is the positive
+region size in feature selection under a test-cost limit
+\citep[Problem~8]{min2014test}. Label a world by its specimen,
+or a mixed atom in Appendix~\ref{app:reset} by its arrangement.
+We allow a fixed measurement cap, charge failures and require
+support for every conclusive answer. No procedure can remove
+a tie between worlds with the same complete response word.
+
+Active design with a nuisance parameter already distinguishes
+learning a target from identifying the entire generating process
+\citep{sloman2024nuisance,shen2023vsoed,zhang2025goal}.
+Our comparison fixes the hidden law and gives the setting
+to one reader at submission. The object of interest is the loss
+on transferring the same measurement tree, including the
+range over \emph{all} trees optimizing the original task.
+
+\paragraph{What observations preserve.}
+Comparison of experiments \citep{blackwell1953equivalent} and
+trace equivalence \citep{castro2009equivalence} make the
+conditioning information essential. Predicting observations can
+be insufficient for predicting rewards \citep{baisero2021reconciling}.
+Value equivalence asks which model distinctions affect planning
+\citep{grimm2020value}. Our pairs instantiate the distinction in
+one physical measurement library. They keep the reward definition
+fixed while changing which worlds have a common specimen.
+The public prediction tables reveal this correspondence. The
+records alone cannot. Related work studies privileged information,
+exploration incentives and partially informed evaluators
+\citep{warrington2021asymmetric,cai2024privileged,xie2024rewards,lang2024partial}.
+
+\paragraph{Resetting one sensor.}
+Grouped observations can identify a latent mixture
+\citep{vandermeulen2015grouped}. Controlled sensing compares
+fixed and adaptive error exponents \citep{nitinawarat2013controlled},
+and active tests with an inconclusive decision are established
+\citep{kartik2019fixed}. Our specimen persists across purchases.
+We require a zero likelihood under the rival. The common-support
+assumption of \citet{kartik2019fixed} would preclude that event
+in their model. Decision-region determination studies the cost
+of gathering decisive evidence \citep{javdani2014regions}.
+Addressing is a standard source of query separations
+\citep{mande2022oneway}. In particular, Theorem~7 of
+\citet{hellerstein2022gaps} uses it for an expected-cost gap
+under independent inputs. We use it for a different comparison
+between proof coverage and guess accuracy at a hard deadline.
+The sharp ratio in Theorem~\ref{thm:reset} ranges over all
+finite menus in our reset model. Recent work on correlated
+Boolean certification studies the expected number of probes
+needed to certify a positive result
+\citep{ghuge2026correlations}. A list in our model may run out
+of purchases without a certificate, even if every item on it
+was chosen optimally.
+
+\paragraph{Learning the experiment.}
+Adaptive design policies, feature acquisition and differentiable
+planning have a substantial literature
+\citep{foster2021dad,blau2022rlboed,janisch2019,schutz2025afa,
+tamar2016vin,farquhar2018tree,karkus2017qmdp,kobayashi2025}.
+Some designs allow actions and losses throughout acquisition
+\citep{rossa2026beyond}. Our terminal objective isolates the
+effect of changing the reader.
+Interactive scientific benchmarks also ask agents to select
+informative experiments \citep{gandhi2025boxinggym,xie2026labgames}.
+Our contribution concerns the controls available in a smaller,
+fully specified problem. They distinguish changes to the sensor,
+the information used in choosing it and the interpretation of the
+final answer. We supply the candidate library and a simulator for
+every candidate. Proposing new physical mechanisms is outside
+these experiments.

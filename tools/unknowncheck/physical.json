@@ -1,0 +1,130 @@
+{
+  "cohorts": {
+    "adder": {
+      "archived_positions": 55296,
+      "distinct_measurement_positions": 18432,
+      "folded_digest": "27f34101d5584c63c8bceda64f14f4c926d6a505dfeee238c14e532fd3634f79",
+      "icarus": {
+        "panels": 512,
+        "records": 128,
+        "responses": 55296
+      },
+      "offered_positions": 28672,
+      "panels": 512,
+      "slot_counts": [
+        18,
+        14,
+        19,
+        23,
+        22,
+        19,
+        13
+      ],
+      "source": "d966eb1df55d25321d732400932c46e99a367c852bd75ea1888815cb20727e08",
+      "systems": 128
+    },
+    "aperture": {
+      "archived_positions": 138240,
+      "distinct_measurement_positions": 46080,
+      "folded_digest": "3074fd64bfbc58687f2c8c8a15eaa2e5ffb76b4dddd45c2b4d607ec702e475e7",
+      "offered_positions": 71680,
+      "panels": 1280,
+      "slot_counts": [
+        46,
+        43,
+        43,
+        42,
+        51,
+        46,
+        49
+      ],
+      "source": "f45ea136da75feae1eb084cd8c4e4b0a8f74be34e9bfdc11131a7da7fc30999b",
+      "systems": 320
+    },
+    "homometry": {
+      "archived_positions": 55296,
+      "distinct_measurement_positions": 18432,
+      "folded_digest": "e2959d93e5334a4248cc3c886da10df104eabafd398fb47d98aa86f459ef08f6",
+      "offered_positions": 28672,
+      "panels": 512,
+      "slot_counts": [
+        17,
+        15,
+        21,
+        14,
+        18,
+        22,
+        21
+      ],
+      "source": "a1ecf16a180cdc3a1c6c68f1b30bd1f646d3e91c7acdfa679351e95065fe9c0c",
+      "systems": 128
+    },
+    "phase": {
+      "archived_positions": 55296,
+      "distinct_measurement_positions": 18432,
+      "folded_digest": "0686efc41413bc28515078d5964e853ee2362d8685c10df078f6797eb6c4bc89",
+      "offered_positions": 28672,
+      "panels": 512,
+      "slot_counts": [
+        22,
+        17,
+        19,
+        21,
+        16,
+        16,
+        17
+      ],
+      "source": "91297646df273560bed8fd31aee83c957227ef23689e083221b2bc35da60a888",
+      "systems": 128
+    },
+    "rewire": {
+      "archived_positions": 55296,
+      "distinct_measurement_positions": 18432,
+      "folded_digest": "4270fb27cfd49b8dc97116f82391f2240aa5adc8cd993b4bcc7d3eccc3fb970d",
+      "icarus": {
+        "panels": 512,
+        "records": 128,
+        "responses": 55296
+      },
+      "offered_positions": 28672,
+      "panels": 512,
+      "slot_counts": [
+        12,
+        18,
+        15,
+        19,
+        25,
+        16,
+        23
+      ],
+      "source": "ee3b36e46496bf8f5a00916f42c615a98ca5648cf49724069a3887f0176fc7ac",
+      "systems": 128
+    },
+    "train": {
+      "archived_positions": 442368,
+      "distinct_measurement_positions": 147456,
+      "folded_digest": "447f5235b4fbf92bd246c1216b27e0f3f540e9fa6862cbf4110a4d00e62afff5",
+      "icarus": {
+        "panels": 4096,
+        "records": 1024,
+        "responses": 442368
+      },
+      "offered_positions": 229376,
+      "panels": 4096,
+      "slot_counts": [
+        153,
+        139,
+        135,
+        139,
+        153,
+        169,
+        136
+      ],
+      "source": "224038a16baa384f90d96fb65ca4d22c29785141df68de698ae09e62574c93b9",
+      "systems": 1024
+    }
+  },
+  "exclusion_files": 35,
+  "old_invariants": 43848,
+  "old_systems": 12624
+}

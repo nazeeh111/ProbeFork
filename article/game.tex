@@ -1,0 +1,120 @@
+\section{The environment}\label{sec:game}
+
+\paragraph{One specimen and one uncertain setting.}
+An episode draws a name $i$ from $N$ candidates and a setting $z$
+from a known list, independently and uniformly. Both stay fixed.
+The world $w=(z,i)$ has binary response word $x_w$ of length $m$.
+In the main tasks two settings differ only on test $e$. A controller
+sees both prediction tables with the rows aligned, its purchases,
+the resulting bits and the remaining budget. A reading costs one.
+The controller may submit early. It receives no feedback about its
+interpretation before submission. Environment seeds and the realized
+world are private. Scores below average over every world.
+
+Let $C(t)=\{w:x_w(j)=v\text{ for all }(j,v)\in t\}$ be the
+survivors of transcript $t$. The agent must account for all of them.
+There are three kinds of valid \emph{world report}.
+A single world is identified. Multiple survivors with one complete
+word form a proved ambiguity class. Otherwise the case is unresolved
+and the report must name an unpurchased test that separates two
+survivors. This test is a witness even with no purchases left.
+The verifier reconstructs $C(t)$ from the private record. It rejects
+a wrong list, a repeated entry, a spurious separator or a conclusive
+guess that happens to be right.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}
+\toprule
+\shead{Objective} & \shead{Requirement for a point on a valid report}\\
+\midrule
+Public specimen $S$ & Every world in $C(t)$ has the same name $i$.\\
+Assisted specimen $A$ & Exactly one world in $C(t)$ has the true setting $z$.
+Only the final evaluator knows $z$.\\
+Joint class $J$ & All worlds in $C(t)$ have identical full words.
+They can have different specimen names.\\
+\bottomrule
+\end{tabularx}
+\caption{The evidence and the objective are separate. Each objective scores
+one or zero. An invalid submission earns $-1$. An exact interpreter
+constructs the report in the measurement-selection experiments.}
+\label{tab:objectives}
+\end{table}
+
+For example, after Figure~\ref{fig:trace}'s three readings, setup B
+earns $J=A=1$ and $S=0$. The two possible masks are indistinguishable
+even after all tests. Conversely, on setup B, readings
+$(6,1),(1,0),(4,1)$ leave precisely mask 10 under both settings.
+Test 2 can still distinguish the settings. This is an unresolved
+world report with $S=A=1$ and $J=0$.
+
+\paragraph{What is matched.}
+Remove test $e$ to define the ordinary instrument. The two
+configurations of $e$ refine its partition of names in exactly the
+same way. We also construct a control with the same one-count that
+preserves the original partition. The two offered versions have
+identical single and pair counts with the ordinary tests, even
+within strata of final equivalence-class size. At least one
+ordinary class has different positive counts, excluding a pure
+relabeling inside ordinary classes. We exclude constant, duplicate
+and complementary tests within an instrument. The random generator
+requires at least four changes even after allowing a polarity flip.
+Section~\ref{sec:placement} adds a second, stronger intervention.
+The known-menu tasks discussed later give the controller the
+installed instrument directly.
+
+\subsection{Independent executions of the mechanisms}
+
+\textbf{Fault diagnosis.}
+A candidate holds an internal wire permanently high or low on
+an eight-input logic network. The ordinary tests set the inputs
+and observe the circuit output. The configurable test samples a
+tap. We also evaluate faults that wire a gate input to a different
+upstream signal and circuits built from a five-bit ripple-carry
+adder. Generation uses bit-parallel truth functions, interactive
+trials execute the gates in order, and a separate implementation
+compiles faulty netlists in Icarus Verilog.
+
+\textbf{Diffraction.}
+A mounted aperture has weights $w_{ab}$ at integer positions.
+A detector with spatial frequency $(u,v)/4$, complex reference $R$
+and threshold parameter $c$ measures, up to inversion,
+\begin{equation}
+ Y=\ind\left\{\left|R+\sum_{a,b}w_{ab}(-i)^{ua+vb}\right|^2
+             >c+\tfrac12\right\}.                         \label{eq:power}
+\end{equation}
+All field components are integers. The ordinary positive masks
+have six to eight openings in a $5\times5$ grid. We separately
+test signed phase plates and structures containing homometric
+pairs, which can have identical intensities without a reference
+\citep{grimm2008homometric,averkov2016homometry,barmherzig2019holographic}.
+We replay the installed detectors by separate field summation.
+These are ideal physical simulations. The same numerical response
+interface serves both domains. The transfer question concerns how
+well a policy uses those predictions. The forward laws are supplied.
+
+\subsection{Exact decisions and irreducible uncertainty}
+
+For a nonempty surviving set $C$, let $g_o(C)$ count worlds scoring
+one on immediate submission for objective $o$. For $S$ and $J$ it is
+either $|C|$ or zero. For $A$ count the settings with precisely one
+survivor. Use lexicographic pairs of successful worlds and negative
+total purchases. If $b>0$,
+\begin{equation}
+ V_o(C,b)=\max\left\{(g_o(C),0),\
+ \max_{j\text{ splitting }C}
+ \left[(0,-|C|)+\sum_{v=0}^1 V_o(C_{jv},b-1)\right]\right\}.
+ \label{eq:dp}
+\end{equation}
+Here $C_{jv}$ restricts $C$ to reading $v$ on $j$. At zero budget
+only the stop term remains. Repeated tests and constant readings
+cannot improve the optimum. The environment permits a new constant
+test. The recurrence is exact by conditioning on the next reading.
+It charges failures and can be exponential in the library size.
+
+With unlimited purchases, the irreducible public failures are
+exactly the complete response classes containing different names.
+One can read every test to obtain the class, and no adaptive path
+can divide it. Consequently additional budget and an additional
+measurement capability solve different problems. The package
+distinguishes this limit from failure at the current deadline.

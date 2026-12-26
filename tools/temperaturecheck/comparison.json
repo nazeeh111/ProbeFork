@@ -1,0 +1,83 @@
+{
+  "class_counts": 55296,
+  "fits_at_grid_boundary": 2,
+  "fitted_scales": 96,
+  "fixed_two": {
+    "brier": 0.33733270601168885,
+    "confident": 49760,
+    "confident_errors": 893,
+    "trials": 245760
+  },
+  "maximum_absolute_error": {
+    "bin_sums": 1.1379597708582878e-08,
+    "bin_sums_per_history": 5.5586969858794715e-14,
+    "contrasts": 1.8041124150158794e-16,
+    "fitting_nll": 1.7763568394002505e-15,
+    "per_seed": 1.687538997430238e-14,
+    "primary_draws": 6.106226635438361e-16,
+    "rank_interpolation": 3.469446951953614e-17,
+    "scales": 4.440892098500626e-16,
+    "secondary_gaps": 7.771561172376096e-16,
+    "standardized": 2.992051051364797e-14,
+    "summary": 4.679590048795035e-14,
+    "temperatures": 0.0
+  },
+  "numpy": "2.5.5",
+  "per_system_losses": 995328,
+  "primary": {
+    "circuit_random_minus_matched": [
+      0.035378739568619276,
+      0.021884933868175197,
+      0.04908805205278503
+    ],
+    "interaction": [
+      0.01793930201460069,
+      0.010121991579288035,
+      0.025610124184029946
+    ],
+    "optical_random_minus_matched": [
+      -0.042775154408375475,
+      -0.06734957885556113,
+      -0.022805367112187006
+    ],
+    "raw_minus_matched": [
+      0.05330901086042127,
+      0.024870491607384658,
+      0.08176468527491317
+    ]
+  },
+  "primary_contrast_values": 80000,
+  "python": "3.12.13",
+  "secondary": {
+    "change": [
+      -0.049351883356645365,
+      -0.06021527002080419,
+      -0.03549875773412326
+    ],
+    "gaps": [
+      0.04563787071302566,
+      -0.003714012643619702
+    ],
+    "smol_random_entropy_brier": [
+      0.37301510392410425,
+      0.3755083536013905,
+      0.3792223662450102
+    ]
+  },
+  "secondary_gap_values_including_point": 60003,
+  "secondary_grid_choices_including_point": 1440072,
+  "sha256": {
+    "frozen_python": "8b6539d0929d1928c026792405c52248e15e7761985764a9f5e8a50da74686e4",
+    "replay_inputs": "853c10d38031d382907fd86722fdca006a02cf90125f3f8dbdb41117cb56bdfa",
+    "standardized.json": "5277399696a6f865142923e4d5a4b7d4c2d2bf216563274e15b4854ad6f45980"
+  },
+  "status": "pass",
+  "table_rows": {
+    "bins": 1760,
+    "contrasts": 4,
+    "per_seed": 2112,
+    "scales": 36,
+    "standardized": 15,
+    "summary": 176
+  }
+}

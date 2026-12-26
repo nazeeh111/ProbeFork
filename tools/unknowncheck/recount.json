@@ -1,0 +1,32 @@
+{
+  "adder": {
+    "digest": "6d28ef7e16a024c06b44c0c0b53ecc71faf3271b407c3010f2e94765d136b9bd",
+    "outcome_buckets": 162958,
+    "policies": 42191872,
+    "systems": 128
+  },
+  "aperture": {
+    "digest": "8cf8e899133929ca4abc2a8a8aabfa76807953beb50ab88e51da618bb0367d1c",
+    "outcome_buckets": 480674,
+    "policies": 105479680,
+    "systems": 320
+  },
+  "homometry": {
+    "digest": "7b9e34ace2004b3f154be55d6ed85152836f038929d576652c33afcd6966c7b3",
+    "outcome_buckets": 193721,
+    "policies": 42191872,
+    "systems": 128
+  },
+  "phase": {
+    "digest": "179150f17c9342e0aef06b7f0b7be59c2e12e702b939625218d0e8c76a972313",
+    "outcome_buckets": 197358,
+    "policies": 42191872,
+    "systems": 128
+  },
+  "rewire": {
+    "digest": "e10bb5a378a5fed3bc78a1b10f7898cf2cb05d8002a41fa96ae2316ed45f4130",
+    "outcome_buckets": 188288,
+    "policies": 42191872,
+    "systems": 128
+  }
+}

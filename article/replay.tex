@@ -1,0 +1,231 @@
+\subsection{Follow-up checks at fixed weights}
+
+\paragraph{Replicating the setting labels.}
+The copy diagnostic uses all 320 aperture pairs with the original
+priorities. For each head, multiplicity and original world,
+we compute the greedy purchases and the entire surviving set.
+The projected public identity decision is identical across
+copies for a given path. Resampling uses the original instrument
+and fit axes with 20,000 paired draws and seed 261280.
+The four multiplicities were specified before the copied inputs
+were scored. We selected witness 298 after comparing outcomes,
+and the decomposition below is exploratory.
+
+For a fixed tree with $l$ nonempty leaves, original mass $W$
+and $n_C$ distinct names at leaf $C$, Taylor expansion at $\eta$
+gives
+\begin{align*}
+ \sum_C 3ds_C\tanh(4z_{d,C})
+ &=3dW\tanh(4\eta)\\
+ &\quad+12\operatorname{sech}^2(4\eta)
+       \left(al-2b\sum_C n_C\right)+O(d^{-1}).
+\end{align*}
+The first term is common to every tree. With positive $a,b$,
+the next favors more occupied leaves and fewer names divided
+between them. For two original settings the sum of the name
+counts is $N$ plus the number of names sent to different
+leaves. For Plan that last number averages 0.172, 1.564,
+1.487 and 0.049 per tree at one, two, four and sixteen
+copies. This limit need not determine the order of trees
+tied at first order. It does not by itself predict the
+intermediate dip.
+
+For an example of a reversal with just one action remaining,
+take the first Plan seed on arrangement A of aperture pair
+6. Readings $(1,0),(4,0)$ leave names $6,8,11$ under both
+settings. An ordinary split gives terminal counts $(s,n)$ of
+$(2,1),(4,2)$, winning two original worlds. A split using
+test 0 gives $(1,1),(5,3)$, winning one. The first minus
+second total smooth score at the four multiplicities is
+$3.936,-1.330,-0.506,0.793$. For the overall reduction of
+45,999 Plan wins at two copies, the change in regret at the
+opening accounts for 28,190 wins. At purchases two and
+three the corresponding changes are 14,959 and 2,850.
+These are sums of differences in optimal continuation values
+before and after each action. They telescope without assigning
+each particular lost trial to a single cause.
+
+\paragraph{Testing planning depth.}
+At each stage truncate the recursion for predicted utility
+at two, $k$, or all $k+1$ simulated purchases, limited by the
+remaining budget. At each visited state average the two child
+totals summed for each tied maximizing purchase, giving the
+same weight to each maximizing purchase. Add current surviving
+mass for the cost. Replacing that average by a minimum or
+maximum gives the extrema over arbitrary ties. The release also
+checks the equality of opening sets at every intermediate
+depth. At order five, the two arrangements together require
+83,596 distinct states indexed by arrangement, survivor set
+and number of tests used. The hand score matches the learned
+counts even on these larger cases.
+
+\paragraph{Archive reconstruction.}
+The airfoil data contain ten common recorded frequencies for
+80 operating conditions. The six ordinary tests use differences
+from 800 to 2,500 Hz. The installed extra comparator uses
+frequencies from 3,150 to 6,300 Hz. For the astronomical spectra,
+we use the archived normalized fluxes, taking differences
+between adjacent channels of the 44-channel blue array and
+the 49-channel red array, respectively. The bands overlap.
+The older design study shuffled each archive once, partitioned
+it into groups of 16 and omitted the final three ungrouped
+spectra. Four paired designs per group had already been
+selected for the original known-instrument study. All were
+used here. Plan and Sample share the 24 frozen circuit-fit
+seeds. We used a single common priority per design at both
+budgets from seed 261201. The recorded comparisons depend on
+the chosen groups, comparators and normalization.
+
+\paragraph{Known-instrument study.}
+The original paired learner used 1,536 circuit systems and
+the ordinary control used 3,072 unconditioned menus. The 12
+optimization seeds each had 384 updates, alternating horizons
+three and four, with 48 pairs per update. The paired and
+conventional runs used identical system and hidden name draws,
+model dimensions, random action streams and update counts,
+including 36,864 sampled episodes each. Use the sum of log
+probabilities on the path, an exponential baseline with update
+rate 0.05, a local entropy bonus of 0.005 and Adam with learning
+rate 0.005. The two main contrasts use crossed resampling of
+training seeds and whole optical systems. The reader analysis
+uses a separate supervised estimate of the survivor mask and
+three-way verdict. A fitted scalar temperature transforms the
+verdict probabilities. Brier score sums squared deviations
+from the one-hot verdict. Calibration error weights the
+absolute accuracy--confidence differences in ten bins by
+their trial counts.
+
+In a follow-up we fitted each temperature by minimizing log
+loss on 8,192 histories per seed, using 81 logarithmically
+spaced choices from 0.25 to 4. We locked the scales before
+testing. We refitted them within 20,000 draws resampling
+seeds, both calibration populations and test instruments
+separately, preserving each instrument's 64 histories.
+Four primary contrasts use $98.75\pct$ percentile intervals.
+The benefit of collecting circuit calibration histories
+with the learned selector, relative to random collection, was
+0.0179 larger under learned deployment than under random
+deployment $[0.0101,0.0256]$. Both deployments favored the
+same calibration source. In a separate check, equalizing
+the true verdict frequencies across three acquisition
+policies moved the circuit random-minus-entropy Brier gap
+from 0.0456 to $-0.0037$ on learned deployment.
+The technical companion, \emph{When Every Fixed Batch Agrees}, reports the
+full training design, controls and separate five-test census.
+
+\subsection{Computation and verification}
+
+\paragraph{Compute accounting.}
+We used a shared arm64 CPU with PyTorch 2.15.0 and NumPy
+2.5.5 for the two hidden-setting studies. The 168 local-policy
+fits used 2,064,384 presentations and 463 summed process
+seconds. The 288 planning fits used 3,538,944 presentations
+and 652 summed process seconds. The sampled conditions in
+each study used 1,769,472 episodes. They made 5,296,636
+and 5,299,339 purchases, respectively. The medians per
+planning fit for Plan, Sample and Network are 2.18, 1.91
+and 3.91 CPU seconds. Fit times cover optimization and tracing
+on precomputed arrays. They exclude candidate generation,
+preprocessing, all evaluations and independent checks. They
+are neither elapsed end-to-end times nor guarantees for a
+different machine.
+
+The additional 192 training-input fits used 2,359,296 total
+presentations. Plan took 284.24 summed CPU seconds and Sample
+251.23. Sample used 2,359,296 episodes and 7,069,147 purchases.
+These are matched schedules within each optimizer. Cross-optimizer
+differences in cost remain. The input and optical seed streams
+begin at 145 and 146 million. After excluding the previous 53
+catalogs and adding the new training pools, the first 1,134
+optical banks supplied 320 eligible pairs. Deployment used
+one permutation of the seven tests per pair, shared across
+conditions. The independent physical and decision checks matched
+both sets of 4,464,640 policy trajectories, including all three
+purchase positions, terminal sets, signs and costs. A separate
+training implementation reproduced the 576 coefficients and
+logged arrays over 73,728 updates. It shares NumPy and CPU
+PyTorch, including automatic differentiation and Adam.
+
+For Section~\ref{sec:extended} we screened 1,244 optical
+banks from seed 147,000,000, excluding all 55 earlier catalogs
+and the control tables. The first 320 eligible pairs supplied
+20,480 worlds per head. We used one copy per setting, common
+priorities and the same crossed resampling scheme with
+percentile endpoints $1/240$ and $239/240$. All 48 fitted
+extensions preserve the per-world score on all 16 nonempty
+Fixed sizes within $1.67\times10^{-15}$. The largest change
+in $b-c$ from initialization to the end of training was below
+$2.78\times10^{-13}$. The first and last logged gradients for
+the two coordinates differed by at most $1.37\times10^{-14}$.
+The original fits and the follow-up share the training draws.
+Our uncertainty estimates condition on those training pools.
+A second implementation reconstructed the entire screening
+stream, all 3,973,120 trajectories of 194 policies, the
+invariance checks and all 20,000 resamples.
+
+On the five paired evaluation cohorts the primary runner
+records 0.71 CPU seconds for projection, 24.05 for reference
+planning including the hand score, 46.42 for learned decisions
+and tree assembly, and 14.11 for verification. These totals
+aggregate different numbers of policies and exclude writing
+archives. A simulated observation consumes computation,
+including search across alternative outcomes. The measurement
+budget charges only a real branch of the simulation.
+
+\paragraph{Implementation checks.}
+We re-executed gates and summed optical fields independently.
+For the paired study this included 122,880 unique digital and
+92,160 unique optical responses. A separate search replayed
+all 38,366 bank trials with shared device-bank constructors.
+Independent optimization agreed on all 18,816 forced openings.
+The training reconstruction matched 2,472 arrays byte for byte
+for the 288 fits, using the same numerical libraries.
+A separate policy replay reconstructed 21,299,200 trajectories
+and compared all 170 arrays and the summary tables. It
+rejected 39 deliberate changes to the evidence. Another
+implementation reproduced 768,512 archive trajectories
+and all 2,633,944 purchases. These are checks within one
+project. They do not supply independent field observations.
+
+The reset verifier priced all packing costs and checked
+matching dual bounds at 24 budgets through 128. Of the
+272 coordinates fixed by Lemma~\ref{lem:forced} in these
+records, 104 occur at budget 128. All agreed with the
+predicted values. At budget six we separately enumerated
+fixed lists and optimized ordinary trees for a compact
+824-name population, obtaining proof rates $2/103$ and
+$18/103$. For the larger block construction we checked
+20,992 traversals of paths altered at one required bit.
+These finite checks complement the general arguments.
+They do not simulate an entire population at budget 128.
+
+\paragraph{Numerical certificates.}
+In the archived failures and the selected label-duplication
+examples we bound the smooth scores using exact integer
+ratios for the parameters. Write $\tanh x$ in terms of
+$\exp(2|x|)$, truncate its positive exponential series
+and enclose the remaining terms by a geometric upper bound
+on successive ratios. Propagate outward bounds through sums
+and maxima. For a possible rounded tie retain each action
+whose upper bound comes within $10^{-6}$ of the largest
+lower bound. Recurse on these sets for both extremal public
+counts. The general sign certificate instead uses integer
+arithmetic with no transcendental evaluation. Its formal
+development in Lean 4.36.0 covers the four tests, the cap,
+their necessity and transfer to tree values. It starts from
+integer coefficients. It does not verify Python inference,
+floating-point conversion, experiment logs or physical laws.
+
+\paragraph{Availability and authorship.}
+The accompanying \PF\ source distribution contains a Python
+environment, Gymnasium adapters, interactive offline examples,
+numerical policy weights, data, proof checkers and scripts
+for rebuilding both manuscripts. The study plans are the \file{PROTOCOL.md} files in
+\file{experiments/unknown}, \file{experiments/placement},
+\file{experiments/structure} and \file{experiments/extension}. The evidence index
+\file{results/README.md} links each study to its files.
+See \file{docs/reproduce.md} for commands. Code and archived measurement
+data carry separate license and attribution terms. No live
+deployment or independent external replication is claimed.
+AI assistants contributed to research, implementation,
+execution, verification and drafting.\par

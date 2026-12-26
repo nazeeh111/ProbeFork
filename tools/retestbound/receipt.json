@@ -1,0 +1,49 @@
+{
+  "aligned": {
+    "adaptive": "1/8",
+    "best_guess": "3/4",
+    "fixed": "3/56",
+    "fixed_guess_at_optimum": "5/7",
+    "guess_at_optimum": "3/4",
+    "identified": 56,
+    "names": 28,
+    "ratio": "7/3",
+    "worlds": 448
+  },
+  "bound": "7/6",
+  "flags": [
+    {
+      "adaptive": "1/8",
+      "best_guess": "11/16",
+      "budget": 5,
+      "fixed": "1/32",
+      "horizon": 8,
+      "names": 16,
+      "order": 2,
+      "ratio": "4",
+      "readings": "bae2e478db25ecae994248f579fafdab0a2d4fef402eb94b63b1b9b063841240"
+    },
+    {
+      "adaptive": "1/8",
+      "best_guess": "11/16",
+      "budget": 6,
+      "fixed": "1/64",
+      "horizon": 9,
+      "names": 32,
+      "order": 3,
+      "ratio": "8",
+      "readings": "908bcb94df69cd0698018f93e8efdf2044fcaf2fe70e656b5b782cfaf90e9d36"
+    }
+  ],
+  "sharp": {
+    "adaptive": "7/48",
+    "best_guess": "3/4",
+    "fixed": "1/16",
+    "fixed_guess_at_optimum": "2/3",
+    "guess_at_optimum": "23/32",
+    "identified": 56,
+    "names": 24,
+    "ratio": "7/3",
+    "worlds": 384
+  }
+}

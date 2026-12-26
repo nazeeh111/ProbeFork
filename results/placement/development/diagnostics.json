@@ -1,0 +1,382 @@
+{
+  "178-1-1": {
+    "pair_training": {
+      "purchases": 97540,
+      "wins": 7664,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12222,
+      "wins": 1068,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.258001366544648,
+    "sha256": "7014dce0ada114b47d059c143c281d96a9b2e56a6bf8ac6536d1c97afeea1c4d",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "178-2-1": {
+    "pair_training": {
+      "purchases": 98050,
+      "wins": 9750,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12278,
+      "wins": 1320,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.31987662824318175,
+    "sha256": "f6818fc5fe7924ad317c34f6436a3d56f55cf54c11b3ab74ccfd818cf83b53a9",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "178-3-0": {
+    "pair_training": {
+      "purchases": 98222,
+      "wins": 11361,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12276,
+      "wins": 1450,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.3526711730084187,
+    "sha256": "8e3ab6c5e5f24bf60ff33f82aa2e5b832e9f1456aa453d9b24d7a4b00edd759d",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "178-3-1": {
+    "pair_training": {
+      "purchases": 98268,
+      "wins": 11406,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12280,
+      "wins": 1450,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.3535317495159082,
+    "sha256": "50887c6d657af86abf510e3e942cbcfca46d9fec4a785d4b9854ceb791e68225",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "199-1-1": {
+    "pair_training": {
+      "purchases": 97474,
+      "wins": 7701,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12212,
+      "wins": 1062,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.25510136764713043,
+    "sha256": "b8da3edf8e513dc1aae6683ab13831d5927c39c9439fa75dd592b1227a22a419",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "199-2-1": {
+    "pair_training": {
+      "purchases": 98002,
+      "wins": 9690,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12266,
+      "wins": 1308,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.31970676064426856,
+    "sha256": "934a0c5906e9ce99b81962f10d61314213d16ade3d2bf4683f87140de8fb8ff5",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "199-3-0": {
+    "pair_training": {
+      "purchases": 98210,
+      "wins": 11333,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12272,
+      "wins": 1450,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.35224544509710015,
+    "sha256": "02d4d59db6325ca0a1be2869f0f7fa117e11b5181f685691598ceb9513e95328",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "199-3-1": {
+    "pair_training": {
+      "purchases": 98262,
+      "wins": 11344,
+      "worlds": 32768
+    },
+    "reserve": {
+      "purchases": 12278,
+      "wins": 1450,
+      "worlds": 4096
+    },
+    "reward_last_24": 0.3537448909145036,
+    "sha256": "025f3c142812002c23086c86325f04fe08f2edd30d47fa979c24d9f8fd84a8dc",
+    "trained_on": "partial",
+    "updates": 384
+  },
+  "scalar-178-4.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.35129346660238836,
+    "sha256": "322dd2e6592d6a733b17f3a1fcf579586fa3a41fba9b6acfdb8b8cd8828f1cb7",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-178-4.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.3489810251621937,
+    "sha256": "d9b01e9f63d41a9cce0ca0772c6ed80bb4c823108343c716800c599884b38776",
+    "sign_cap": 2,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "scalar-178-8.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.354478395847671,
+    "sha256": "6b0e109d5c4aa7f950f8e87da211a4d0e10e42eb9366896e0e5a81d19c62990f",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-178-8.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.3527063991940096,
+    "sha256": "7b77892a6eeb4cfae03bea7f553679754d9ca2f23f02542b741a20f819fefec5",
+    "sign_cap": 2,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "scalar-199-4.0-natural": {
+    "pair_training": {
+      "purchases": 95708,
+      "wins": 6608,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.21563338957917402,
+    "sha256": "5b3868e2631274ccc90829d99ff5a33daa302a21e05bb5ea2d3ce71cd224a8b3",
+    "sign_cap": 0,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-199-4.0-switch": {
+    "pair_training": {
+      "purchases": 95752,
+      "wins": 6595,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.21547375630541232,
+    "sha256": "27db1e5495b4013f453e5364dc83a41bec7de5756870f95c72c5421ae9322be0",
+    "sign_cap": 0,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "scalar-199-8.0-natural": {
+    "pair_training": {
+      "purchases": 95760,
+      "wins": 6635,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.21914293343961988,
+    "sha256": "e1b83f3ffd7498cce6e1385d14713a0612efe0aecfd4d3e7d0b3675d18c05e07",
+    "sign_cap": 0,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-199-8.0-switch": {
+    "pair_training": {
+      "purchases": 95762,
+      "wins": 6625,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.2172550969780396,
+    "sha256": "23f74277b98481cfbef1b2822ad81eefc04c182b2420c233666e30a822999af4",
+    "sign_cap": 0,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "scalar-203-4.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 2622,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.2076138955352084,
+    "sha256": "fd6d617829c02afa528be69196d6900a8ee979d1692986332aec7440e414d1fc",
+    "sign_cap": 1,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-203-4.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 2622,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.19505123544438965,
+    "sha256": "18a1fb5c8ae75084a47323e57117de53089c5ba44cb5f3d387c1e9a98e5a55c3",
+    "sign_cap": 1,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "scalar-203-8.0-natural": {
+    "pair_training": {
+      "purchases": 94202,
+      "wins": 2750,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.2028428141165118,
+    "sha256": "7973f7759f8df56d025f7f9b3cf03c31cdd55ef2ae6e44d4f80646686b5fae8b",
+    "sign_cap": 0,
+    "trained_on": "natural",
+    "updates": 384
+  },
+  "scalar-203-8.0-switch": {
+    "pair_training": {
+      "purchases": 94210,
+      "wins": 2726,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.19086951272554428,
+    "sha256": "d86948afee125bcaf1d6e6ea2d4ec78860da5d5570854c1ca738cf122d86be90",
+    "sign_cap": 0,
+    "trained_on": "switch",
+    "updates": 384
+  },
+  "small-178-4.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.35059838241576075,
+    "sha256": "a5e560e475e90582300c65da621dc85bf2e46e0f23c39fbf22f478c818fc0b0d",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-178-4.0-own": {
+    "pair_training": {
+      "purchases": 98304,
+      "wins": 11592,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.330078125,
+    "sha256": "8358a8860243c77ba9f9e75b031658801b63ead275037a174e6278e69da15de2",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-178-4.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.34749206728489196,
+    "sha256": "c122400969489ff53071faaf237c01b89acb4eb8834aff6f227f6bbc2af4d484",
+    "sign_cap": 2,
+    "trained_on": "switch",
+    "updates": 320
+  },
+  "small-199-4.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.35142101687358523,
+    "sha256": "82fca40f6a864b6681ceb16fb46297a9b8222a2c25f2184903c924ce189c2edf",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-199-4.0-own": {
+    "pair_training": {
+      "purchases": 98304,
+      "wins": 11548,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.2630208333333333,
+    "sha256": "c7ed6fb818e33517901def0e927e499120a572ef9a56ec82fa4d1f6316e231cc",
+    "sign_cap": 1,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-199-4.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.34969849686027316,
+    "sha256": "21d0727d840298ddb4db8020d489a16ac43f2f8dea18b177028ed75a65136306",
+    "sign_cap": 2,
+    "trained_on": "switch",
+    "updates": 320
+  },
+  "small-203-4.0-natural": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.3491796178836615,
+    "sha256": "6b3627bb7e4cb6c469e62a22c7ab5c8472051c1f32bd6b8dd965114e53c66c96",
+    "sign_cap": 2,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-203-4.0-own": {
+    "pair_training": {
+      "purchases": 98304,
+      "wins": 11555,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.2760416666666667,
+    "sha256": "ec0385cf5ea72349412ea1bbe5781352bc3b9850c3c7864a9bf833b8ee728e5a",
+    "sign_cap": 1,
+    "trained_on": "natural",
+    "updates": 320
+  },
+  "small-203-4.0-switch": {
+    "pair_training": {
+      "purchases": 98300,
+      "wins": 11603,
+      "worlds": 32768
+    },
+    "reward_last_24": 0.3483797485708533,
+    "sha256": "0951d9c76de3aa5a8b94454a5b03ceef24e5f21f87cffb87848e53419cfcc39e",
+    "sign_cap": 2,
+    "trained_on": "switch",
+    "updates": 320
+  }
+}

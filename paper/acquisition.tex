@@ -1,0 +1,59 @@
+\subsection{Can a learned policy exploit where the fixed successes occur?}
+\label{sec:acquisition}
+
+At three purchases, consider a possible first test and one follow-up.
+For each of their four possible answer cells give the network its
+size $n$ and the total $H$ of pairs (name in the cell, third test)
+that a fixed triple could certify. Count a name once for each
+successful completion. These are computed from predictions alone.
+They are a strong prior. In a cell with $n\le2$ the optimal last
+choice can certify $n$ cases. For $n>2$ it can certify one
+exactly when $H>0$. This already gives an exact algorithm.
+
+We trained a 540-parameter network on five-test pairs to use these
+statistics. On six tests it certified $8.67\pct$ using the full
+association between $H$ and the two readings (Joint), $6.56\pct$
+using single-reading margins at the opening (Marginal) and
+$6.06\pct$ with only totals and cell sizes (Total). An independent
+finite calculation gives optimal opening ceilings with perfect
+continuation of $10.854\pct$, $10.796\pct$ and $9.128\pct$,
+respectively. Thus the observed advantage over Marginal far
+exceeds the difference in available information. Most of the loss
+from the optimum occurs at the opening (Figure~\ref{fig:acquisition}).
+Even Joint fell short of the best strategy forced to make a
+common first choice.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/acquisition.pdf}
+\caption{\textbf{Two tests of what transferred.}
+Left, direct certification and the value with optimal continuation
+after each policy's first choice. The dashed line is the best shared
+opening with optimal continuation. Right, changing the aggregation of
+possible follow-ups on new seven-test systems. The diamond uses a
+$99.17\pct$ interval over 24 optimization seeds on a fixed sample of
+192 pairs. Circles give $95\pct$ intervals over seeds and the newly
+generated single instruments. Combined pools the 128 circuits and
+128 optical systems. The two panels use different training runs.}
+\label{fig:acquisition}
+\end{figure}
+
+This motivated a second comparison. Instead of averaging the
+representations of all possible follow-ups, take their coordinatewise
+maximum (Max) or weight them by the policy's own predicted next
+action probabilities (Next). On 192 new seven-test pairs with
+incompatible openings, Max gained $0.73$ points over averaging
+$[0.24,1.22]$. Next gained $0.56$ $[-0.03,1.16]$.
+Neither cleared the shared-opening ceiling. The pair template
+has detectable shortcuts. For example, omitting the changed
+test uniquely leaves six names identified in every instrument.
+
+On 256 further seven-test instruments generated without requiring
+a conflict, Max gained $0.18$ points over averaging $[-0.31,0.66]$
+and trailed classical rollout by $6.18$ points $[5.64,6.74]$.
+These studies separate which details of the batch records are
+available from how well this particular learner uses them. They
+provide no general advantage over planning from the same measurements.
+Appendices~\ref{app:binding} and~\ref{app:pooling} give the
+controls, interventions on the first choice and all primary
+comparisons.\par

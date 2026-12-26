@@ -1,0 +1,374 @@
+{
+  "cumulative_values": [
+    {
+      "auxiliary_feedback": "5/16",
+      "specimen_feedback": "5/16",
+      "visits": 1
+    },
+    {
+      "auxiliary_feedback": "5/8",
+      "specimen_feedback": "81/128",
+      "visits": 2
+    },
+    {
+      "auxiliary_feedback": "15/16",
+      "specimen_feedback": "983/1024",
+      "visits": 3
+    },
+    {
+      "auxiliary_feedback": "5/4",
+      "specimen_feedback": "10593/8192",
+      "visits": 4
+    },
+    {
+      "auxiliary_feedback": "5/2",
+      "specimen_feedback": "89650881/33554432",
+      "visits": 8
+    },
+    {
+      "auxiliary_feedback": "5",
+      "specimen_feedback": "3129457674386817/562949953421312",
+      "visits": 16
+    },
+    {
+      "auxiliary_feedback": "10",
+      "specimen_feedback": "1823352165502323685297816156929/158456325028528675187087900672",
+      "visits": 32
+    }
+  ],
+  "frontier": [
+    [
+      18,
+      6
+    ],
+    [
+      20,
+      4
+    ]
+  ],
+  "information_by_budget": [
+    {
+      "adaptive": 0,
+      "budget": 1,
+      "first_best_batch": [],
+      "fixed": 0,
+      "optional_stop": 0
+    },
+    {
+      "adaptive": 2,
+      "budget": 2,
+      "first_best_batch": [
+        0,
+        6
+      ],
+      "fixed": 2,
+      "optional_stop": 2
+    },
+    {
+      "adaptive": 6,
+      "budget": 3,
+      "first_best_batch": [
+        0,
+        1,
+        2
+      ],
+      "fixed": 4,
+      "optional_stop": 6
+    }
+  ],
+  "mandatory_trees": 13512,
+  "optional_trees": 42885,
+  "source": "train-00890",
+  "terminal_statistics": [
+    {
+      "distinguished": 0,
+      "mandatory": 152,
+      "optional": 5270,
+      "wins": 0
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 522,
+      "optional": 2331,
+      "wins": 2
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 558,
+      "optional": 3931,
+      "wins": 2
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 1080,
+      "optional": 6420,
+      "wins": 4
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 824,
+      "optional": 1708,
+      "wins": 4
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 830,
+      "optional": 2654,
+      "wins": 4
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 484,
+      "optional": 1232,
+      "wins": 6
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 1618,
+      "optional": 5083,
+      "wins": 6
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 307,
+      "optional": 416,
+      "wins": 6
+    },
+    {
+      "distinguished": 6,
+      "mandatory": 41,
+      "optional": 72,
+      "wins": 6
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 1040,
+      "optional": 3675,
+      "wins": 8
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 726,
+      "optional": 1039,
+      "wins": 8
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 2111,
+      "optional": 3517,
+      "wins": 8
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 153,
+      "optional": 285,
+      "wins": 10
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 1016,
+      "optional": 1932,
+      "wins": 10
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 59,
+      "optional": 66,
+      "wins": 10
+    },
+    {
+      "distinguished": 6,
+      "mandatory": 55,
+      "optional": 71,
+      "wins": 10
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 415,
+      "optional": 1070,
+      "wins": 12
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 214,
+      "optional": 241,
+      "wins": 12
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 809,
+      "optional": 1137,
+      "wins": 12
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 11,
+      "optional": 12,
+      "wins": 14
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 122,
+      "optional": 189,
+      "wins": 14
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 3,
+      "optional": 3,
+      "wins": 14
+    },
+    {
+      "distinguished": 6,
+      "mandatory": 32,
+      "optional": 37,
+      "wins": 14
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 122,
+      "optional": 249,
+      "wins": 16
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 132,
+      "optional": 159,
+      "wins": 16
+    },
+    {
+      "distinguished": 2,
+      "mandatory": 58,
+      "optional": 67,
+      "wins": 18
+    },
+    {
+      "distinguished": 6,
+      "mandatory": 2,
+      "optional": 2,
+      "wins": 18
+    },
+    {
+      "distinguished": 0,
+      "mandatory": 11,
+      "optional": 12,
+      "wins": 20
+    },
+    {
+      "distinguished": 4,
+      "mandatory": 5,
+      "optional": 5,
+      "wins": 20
+    }
+  ],
+  "witnesses": [
+    {
+      "distinguished": 0,
+      "specimen_wins": [
+        10,
+        10
+      ],
+      "tree": [
+        3,
+        [
+          0,
+          [
+            4,
+            null,
+            null
+          ],
+          [
+            4,
+            null,
+            null
+          ]
+        ],
+        [
+          1,
+          [
+            4,
+            null,
+            null
+          ],
+          [
+            2,
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "distinguished": 4,
+      "specimen_wins": [
+        12,
+        8
+      ],
+      "tree": [
+        4,
+        [
+          2,
+          [
+            3,
+            null,
+            null
+          ],
+          [
+            6,
+            null,
+            null
+          ]
+        ],
+        [
+          0,
+          [
+            3,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null
+          ]
+        ]
+      ]
+    },
+    {
+      "distinguished": 6,
+      "specimen_wins": [
+        10,
+        8
+      ],
+      "tree": [
+        4,
+        [
+          6,
+          [
+            0,
+            null,
+            null
+          ],
+          [
+            5,
+            null,
+            null
+          ]
+        ],
+        [
+          0,
+          [
+            3,
+            null,
+            null
+          ],
+          [
+            3,
+            null,
+            null
+          ]
+        ]
+      ]
+    }
+  ]
+}

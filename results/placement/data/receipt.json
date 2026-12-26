@@ -1,0 +1,91 @@
+{
+  "cohorts": "05cf28f3b14e315ca4e080da09ab23b4c17f11bd3b30a219fb816df7b6de99b6",
+  "exclude": {
+    "results/contexts/challenge/challenge3.jsonl.gz": "7cd2808df97f06edc1ebe702524a30dd730077ad980c26d911f500ca73be10ba",
+    "results/contexts/challenge/challenge4.jsonl.gz": "4d3fe48440755cc5739d0bfc344ddb6ee6c1e6c6999af404fe605c0526464ba4",
+    "results/contexts/data/test3.jsonl.gz": "e7740cfcdf1be5e37375721df02ba744d8d23128363137d3b7d85977f1759252",
+    "results/contexts/data/test4.jsonl.gz": "c0ce4ba464c32be5d8ee0644bea83876ca8a94fedd3f38edd690b169d6649889",
+    "results/contexts/data/train3.jsonl.gz": "af735d02a470be6010f5a0fc16fb331901fdabca9db609e6d8e9303976dc8f21",
+    "results/contexts/data/train4.jsonl.gz": "00ad39b25078f8feef2411f537abd32dc3dfcfcc7ee751a351ed2a0bc6230fa1",
+    "results/correspondence/data/aperture.jsonl.gz": "b661ccff53d173b9874bff8b79acf4ecd4cfdab6796ba69fa47d8dcf30ae01b4",
+    "results/correspondence/data/signed.jsonl.gz": "01dea0597480a3e3fd1a63050c4e00428c188a0f12d23904268fc0561d0c4516",
+    "results/datasets/adder.jsonl.gz": "307c060d5274565a28ee211f59b58e95f1a81a23227f78e6e0abf9464130728c",
+    "results/datasets/circuit.jsonl.gz": "29533d6c568da9307a507143f7b413369ab50e3de56c2cfea4398d2c9a21c616",
+    "results/datasets/homometry.jsonl.gz": "fa8b7ceeadb833001cb5e537aa3420e1e8bd4a3a87be4293f55d9d2287884311",
+    "results/datasets/matched.jsonl.gz": "08e0d6c3f4215b4cff267cfb6b8d020eadfa11b2dbc3ab3e7515dc83a680cebc",
+    "results/datasets/optics.jsonl.gz": "3e7bf21a61315567e9c420d0c1dbc8f88136d72bb71c436ab44b383a382b75bd",
+    "results/datasets/phase.jsonl.gz": "e867ea17165559fb98781dac268d27ac24c999df3e29498b680da1118123f356",
+    "results/datasets/raw-circuit.jsonl.gz": "cf7b91396d776e85763daa3ad9d83664c8c0eb6867a628b7dffb6b279f14cb39",
+    "results/datasets/raw-optics.jsonl.gz": "4bc686cefdf8ef9f76da62d7c75d68d760a2a0eef6a83210d45a8d1b19ffce4c",
+    "results/datasets/repoptics.jsonl.gz": "1084cbd078bcc93c786281220b39abd6c8c2baea45bc48c044080a7f4c15fde8",
+    "results/datasets/reptrain.jsonl.gz": "bd7a51357bb9c2721371d093ecf03d0feefcf334f977dad1b237299a0dad04ca",
+    "results/datasets/rewire.jsonl.gz": "fd5ad68abd3a08c86316f589db3ff058c18a82718055514a6fd8d9597d600fac",
+    "results/datasets/stress-circuit.jsonl.gz": "8f22d36449e61b2af50bd9e616d5f8df048760edfd0b5b53fdf46a078fbb0c39",
+    "results/datasets/stress-optics.jsonl.gz": "eecef2ffc268f35bb6c6b94ccfddb39c5eea3a86e477fe0000cd1d4d01cc4d11",
+    "results/datasets/unconditioned.jsonl.gz": "06217b736a22fbbfa82e8e87569e99f624421fff630e7c4e0f12e61e207e604d",
+    "results/datasets/validation.jsonl.gz": "d12de7e2e9eba3125ae3d1632477256dabb3a666112733298b8e17e4e3d971a0",
+    "results/datasets/wide.jsonl.gz": "04c14e995d06560f79f0f4ae86e111574b1b5be05ea732fa2237ecce6d3204e2",
+    "results/development/pilot.jsonl.gz": "ff47712dfad15c3d52a68cc8ce1199323db2bbabca44585c10da1f42b0d8f7db",
+    "results/handoff/data/adder.jsonl.gz": "ff5b14fbe1d9bc8d196d403eb43a299512d28e2dd8c8e9718fbf29f99987c505",
+    "results/handoff/data/aperture.jsonl.gz": "c64058b90be4156fc8773ae609ea45ff284fca7a539d7204811946a25b314de3",
+    "results/handoff/data/phase.jsonl.gz": "ddfbfb840c48cc1a9b5f31827ce15f38ea3d2fbf2c629027829361174bc6bd41",
+    "results/incentives/data/fresh.jsonl.gz": "0d4782f6531fbdd96d5e730b52f6b585b85a4f91f331af5cc38cd5f65ad0a70d",
+    "results/incentives/data/homometric.jsonl.gz": "216bd3daa172c9dfbceea55a47f8cfadf97a32ff5f53ceb35f9db16820986d10",
+    "results/incidence/data/adder.jsonl.gz": "551a46fd4c351fd15da0fa89129eb8aab690825bb8430a1549eb94c3e6949e0e",
+    "results/incidence/data/aperture.jsonl.gz": "537bfa80ca66184572f3d37c412ac8f8e89a796ccd38e491ca3429f710d3e3fd",
+    "results/incidence/data/phase.jsonl.gz": "0d33ca99a1323e39a8fc91656747fbbcbd3578353985c3d49d07c28a746fd1cd",
+    "results/pooling/data/circuit.jsonl.gz": "9ce672106e4296aecb0e233105143f6e0d491cf12f781cfc15a67807bd532dcb",
+    "results/pooling/data/optics.jsonl.gz": "d61faef11b37fb22149d5b4ee31060b03a07732de0018ce8fcf26fde8698d91f",
+    "results/unknown/data/adder.jsonl.gz": "338534bb77b748997a0d40badab9631b04f26e2b743e9e0b9349be216a701d78",
+    "results/unknown/data/aperture.jsonl.gz": "838439942ab32399b06629662386354a678920dcf995090a80f952b492c187cd",
+    "results/unknown/data/homometry.jsonl.gz": "8f23c685f8698a4e0f09b0420c8ee7ce9eba0d46df7a8c39382971e7f4911dec",
+    "results/unknown/data/phase.jsonl.gz": "602117756eb5752a659550b7ea06568a9df6d02aa6a34383c89e88a6254d6352",
+    "results/unknown/data/rewire.jsonl.gz": "54d8da03050e20cf9fb0835ce663fadad944df80c33b6ca1f9bfe84f510c7017",
+    "results/unknown/data/train.jsonl.gz": "2326cb749788997ab39ec9c29a0d41a0df9260c0e9f4cbed5feb270e2a4b7c8f"
+  },
+  "generated": {
+    "adder": {
+      "banks": 5449,
+      "collisions": 0,
+      "feasible": 5119,
+      "ledger": "8cd5c4a2ddd66a3b5a261b4c53dc40d81476d810862739d6f8787faed0f10a4b",
+      "logical": "9c99ad1ed484678353f8d00ee4be0452a76a92a1c288db54549078131ae42921"
+    },
+    "aperture": {
+      "banks": 1222,
+      "collisions": 0,
+      "feasible": 5629,
+      "ledger": "44ba626ac9a945c172ba9572aa6e1929208065449e6d701f287dccd0a08f1537",
+      "logical": "363d0cc34cfa04e8fb41c770e6ac61880a657222fd5cf6e9a570268d357858f8"
+    },
+    "homometry": {
+      "banks": 434,
+      "collisions": 0,
+      "feasible": 2259,
+      "ledger": "4d95e60e1c9f6c24d8d504b246ac499d43f5ee5114fe2cd6cb3b363679623cec",
+      "logical": "3c81eb1421bfaf1a75508669dfda04f1ca8444398bf1caa93c8ecb73db58088b"
+    },
+    "phase": {
+      "banks": 435,
+      "collisions": 0,
+      "feasible": 2180,
+      "ledger": "03086948cefe295cfc82bd87012569d005cb07ca9900e883f0869c4a4c68d94b",
+      "logical": "2901abd1c713384d9d15860024331748f4509fa8643adeb900886cfc0f53c84d"
+    },
+    "rewire": {
+      "banks": 2844,
+      "collisions": 0,
+      "feasible": 2028,
+      "ledger": "61a90446d59ddf0c3dcabf2290c209139c4cb77e8aab5b803fa2c8c3bf758f37",
+      "logical": "50b88630634fa8c50555fdae1229845a602d9a4394cbb8481dd77cad15094db3"
+    },
+    "train": {
+      "banks": 27982,
+      "collisions": 0,
+      "feasible": 18428,
+      "ledger": "28d26e33a2e7b34594327b9c717581e62cb1a1b2b1027523b9e72a6fb21bce00",
+      "logical": "05ac0c343595eeb390adfefc15fba900d6f6b55b2e448136de0a938a8ae50a72"
+    }
+  },
+  "plan": "1f97f613963cef82c682d0a3eacecaa39378ebe4301d06061a62790df4c49ce8"
+}

@@ -1,0 +1,128 @@
+{
+  "cohorts": {
+    "adder": {
+      "archived": 69632,
+      "banks": 5449,
+      "collisions": 0,
+      "distinct": 20480,
+      "feasible": 5119,
+      "ledger": "8cd5c4a2ddd66a3b5a261b4c53dc40d81476d810862739d6f8787faed0f10a4b",
+      "logical": "9c99ad1ed484678353f8d00ee4be0452a76a92a1c288db54549078131ae42921",
+      "measured_digest": "b35d1f358cec1e0821ff81f2899d9ea9a312661fcc26b88743fd600384da9ae9",
+      "placement_slots": {
+        "0": 13,
+        "1": 20,
+        "2": 17,
+        "3": 14,
+        "4": 21,
+        "5": 22,
+        "6": 21
+      },
+      "systems": 128
+    },
+    "aperture": {
+      "archived": 174080,
+      "banks": 1222,
+      "collisions": 0,
+      "distinct": 51200,
+      "feasible": 5629,
+      "ledger": "44ba626ac9a945c172ba9572aa6e1929208065449e6d701f287dccd0a08f1537",
+      "logical": "363d0cc34cfa04e8fb41c770e6ac61880a657222fd5cf6e9a570268d357858f8",
+      "measured_digest": "bc0fb55e428d4ba2ae267f3bfa935cbf94cbb61d4bcfeb46049ae9dd4affa138",
+      "placement_slots": {
+        "0": 55,
+        "1": 41,
+        "2": 41,
+        "3": 38,
+        "4": 40,
+        "5": 61,
+        "6": 44
+      },
+      "systems": 320
+    },
+    "homometry": {
+      "archived": 69632,
+      "banks": 434,
+      "collisions": 0,
+      "distinct": 20480,
+      "feasible": 2259,
+      "ledger": "4d95e60e1c9f6c24d8d504b246ac499d43f5ee5114fe2cd6cb3b363679623cec",
+      "logical": "3c81eb1421bfaf1a75508669dfda04f1ca8444398bf1caa93c8ecb73db58088b",
+      "measured_digest": "fb6c031b871fa00a6721199950af87c5f98390c47a5dd9b7544980f8360a4151",
+      "placement_slots": {
+        "0": 20,
+        "1": 17,
+        "2": 17,
+        "3": 21,
+        "4": 22,
+        "5": 13,
+        "6": 18
+      },
+      "systems": 128
+    },
+    "phase": {
+      "archived": 69632,
+      "banks": 435,
+      "collisions": 0,
+      "distinct": 20480,
+      "feasible": 2180,
+      "ledger": "03086948cefe295cfc82bd87012569d005cb07ca9900e883f0869c4a4c68d94b",
+      "logical": "2901abd1c713384d9d15860024331748f4509fa8643adeb900886cfc0f53c84d",
+      "measured_digest": "e8496e3df7c8bb91cc5b1e386df35d166be18ecbce32e083d4fd9916c5897f23",
+      "placement_slots": {
+        "0": 22,
+        "1": 18,
+        "2": 14,
+        "3": 15,
+        "4": 16,
+        "5": 25,
+        "6": 18
+      },
+      "systems": 128
+    },
+    "rewire": {
+      "archived": 69632,
+      "banks": 2844,
+      "collisions": 0,
+      "distinct": 20480,
+      "feasible": 2028,
+      "ledger": "61a90446d59ddf0c3dcabf2290c209139c4cb77e8aab5b803fa2c8c3bf758f37",
+      "logical": "50b88630634fa8c50555fdae1229845a602d9a4394cbb8481dd77cad15094db3",
+      "measured_digest": "3df9f42f6ce4e7655acced5c959a74ce81986c11ccfc8af525851f72e5bb896a",
+      "placement_slots": {
+        "0": 24,
+        "1": 15,
+        "2": 20,
+        "3": 18,
+        "4": 24,
+        "5": 8,
+        "6": 19
+      },
+      "systems": 128
+    },
+    "train": {
+      "archived": 278528,
+      "banks": 27982,
+      "collisions": 0,
+      "distinct": 81920,
+      "feasible": 18428,
+      "ledger": "28d26e33a2e7b34594327b9c717581e62cb1a1b2b1027523b9e72a6fb21bce00",
+      "logical": "05ac0c343595eeb390adfefc15fba900d6f6b55b2e448136de0a938a8ae50a72",
+      "measured_digest": "49498336511153f1ddb8b0363cbdacc87a2a27d1837976a5d19b77147413f096",
+      "placement_slots": {
+        "0": 64,
+        "1": 58,
+        "2": 85,
+        "3": 78,
+        "4": 70,
+        "5": 80,
+        "6": 77
+      },
+      "systems": 512
+    }
+  },
+  "prior_devices": 14480,
+  "prior_signatures": 51245,
+  "total_devices": 15824,
+  "total_signatures": 56601
+}

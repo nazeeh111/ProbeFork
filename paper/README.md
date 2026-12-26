@@ -2,7 +2,7 @@
 
 *Adaptive diagnosis and verifiable uncertainty in ProbeFork*
 
-[Read the paper](../output/pdf/probefork.pdf) · [Download the submission sources](../output/probefork-arxiv.tar.gz) · [Read the plain abstract](abstract.txt) · [See the evidence](../docs/claims.md)
+[Focused paper](../article/README.md) · [Read the technical companion](../output/pdf/fixed-batches.pdf) · [Download the submission sources](../output/fixed-batches-source.tar.gz) · [Read the plain abstract](abstract.txt) · [See the evidence](../docs/claims.md)
 
 The [opening figure](../demo/starts.html) compares two diffraction instruments on the same 38 masks. The 16-mask example in Figure 2 changes which optimization objective benefits from adaptation. The [opening section](opening.tex) distinguishes three information conditions. The [main result](halfgap.tex) asks how far apart optimal adaptive diagnosis can be if the same named cases are identifiable on every fixed batch. The [experimental section](findings.tex) asks what the trained policies actually do. The [appendix guide](guide.tex) links each finite witness, proof, implementation check and secondary analysis to its location in the PDF.
 
@@ -18,8 +18,8 @@ Use Python 3.11+, the `paper` optional dependencies, a TeX distribution with pdf
 
 ~~~sh
 python -m pip install '.[paper]'
-make paper PYTHON=python
-make check-paper PYTHON=python
+make companion PYTHON=python
+make check-companion PYTHON=python
 ~~~
 
 The [table generator](tabulate.py) uses the released CSVs and exact JSON summaries. [Plot generation](plots.py) uses the source data, without downloading images. The [reference builder](references.py) selects the cited records from the [source audit](../docs/research/novelty.md) and [manuscript entries](sources.bib). Use `python -BS -m paper.bundle --out work/local-paper` to compile a separate copy using the released figures and tables.

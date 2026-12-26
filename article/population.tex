@@ -1,0 +1,107 @@
+\subsection{The cost of attaining the exact ratio}
+\label{app:population}
+
+The approximation in Theorem~\ref{thm:width} matters.
+Under the same assumptions, a polynomial multiple of $2^D$
+names suffices to approach the limiting coefficient. Even
+with no restriction on the menu size, this many names cannot
+attain the exact extremal ratio for any sufficiently large $D$.
+We first give a bound for near optima. The following appendix
+strengthens its consequence for exact optima.
+
+\begin{proposition}\label{prop:population}
+Write $S=A_b/(F_b n_D)$. For integers $D\ge H$ with $H$
+sufficiently large, if $S\ge\gamma-2^{-H}$ then
+\[
+ N\ge S n_D\,\frac{2^{H/9}}{2H^3}.
+\]
+In particular, attaining $R_b$ requires
+$N\ge2^{10D/9-O(\log D)}$ names.
+\end{proposition}
+
+\begin{proof}
+The near-limit condition excludes $V_0>0$ for sufficiently
+large $H$ since that case gives $S=1/n_D$.
+The mixed masses are integer multiples of $1/(2N)$. Put
+$Z=2NF_b$ and $W=N U_D$. The parity argument in
+Appendix~\ref{app:width} applied at every pure mixed leaf
+shows that $W$ is an integer, and $W\le Z$ by reserving two
+sensor draws. We will show that many integers must divide
+$W$ when the ratio is very close to its limit.
+
+\paragraph{Nearly tight packs.}
+Take $j<D/2$, $d=D-j$ and a maximizing pack size $r$
+in the definition of $m_j$. Set $t=j+2-E(r)$, so that
+$m_j=r f(t)$. In a depth-$d$ optimal ordinary tree, pad
+early stops by free tests giving only zero. Each successful
+mixed atom reaches exactly one terminal parent. Apply a
+uniform bitwise exclusive-or mask to the addresses of the
+leftmost $r$ parents. This preserves prefix lengths and
+hence the bound $d+E(r)$ on the number of ordinary tests
+used by the union of paths.
+
+Let $z$ be the number of successful mixed atoms under those
+parents. The corresponding fixed list can cover these atoms
+after a switch among $t$ draws, so $f(t)z\le Z$. Every
+parent has probability $r/n_d$ of selection. Hence
+\[
+  \theta_j=\frac{\mathbb E[f(t)z]}{Z}
+           =\frac{m_j V_d}{n_d F_b}\le1 .
+\]
+Put $a_j=2^{-1-2j}/m_j$. The terms for $j<D/2$ in
+$S$ are $a_j\theta_j$ by~\eqref{eq:stopping}. The remaining
+terms sum to at most $(4/3)2^{-D}$. Since
+$\gamma=\sum_{j\ge0}a_j$, for each such $j$
+\[
+ 0\le Z-\mathbb E[f(t)z]\le (7/3)Z\,2^{-H}/a_j .
+\]
+At $j=0$ the expectation is at most $W$, and $a_0=1$.
+Thus $W>0$ and $Z-W\le(7/3)Z\,2^{-H}$.
+
+\paragraph{Choosing the pack sizes.}
+Let $L=\lfloor H/9-\log_2 H\rfloor$ and assume $Z<2^L$,
+since otherwise the desired bound follows from $N\ge S n_D Z$.
+For every even $r$ between $2$ and $2L$ put
+\[
+ B=2^{\lceil\log_2 r\rceil},\qquad t=1+\log_2 B,\qquad
+ j=E(r)+t-2 .
+\]
+This $r$ maximizes $m_j$. Its value $r(1-1/B)$ is at least
+$r-1$, excluding improvement by any smaller choice. For
+$h>0$, $E(r+h)-E(r)\ge h+1$, since every increment is at
+least one and the first is at least two for even $r$.
+An affordable larger pack therefore scores at most
+$(r+h)(1-2^{h+1}/B)\le r(1-1/B)$, using
+$hB\le r(2^{h+1}-1)$.
+
+Here $B\le4L$, $j\le4L+\log_2 L<H/2$ and
+$1/a_j\le4L^3 2^{8L}$. Both $Z-W$ and
+$Z-\mathbb E[f(t)z]$ are at most
+$(28/3)L^3 2^{9L-H}<1/B^2$ for large $H$.
+
+\paragraph{Integer consequences.}
+Group the masks according to their high bits, varying the
+low $\log_2 B$ bits. Each parent in one block of $B$ parents
+appears $r$ times in its group of masks. The group average
+of $f(t)z$ is therefore $r(B-1)T/B^2$ for an integer $T$,
+the number of successful mixed atoms in that block. The
+largest average lies between $\mathbb E[f(t)z]$ and $Z$.
+It is within strictly less than $1/B^2$ of $W$, hence equals
+$W$. Since $B$ is a power of two, the odd part of $r$
+divides $W$.
+
+Applying this for $r=2,4,\ldots,2L$ shows that the odd part
+of $\operatorname{lcm}(1,\ldots,L)$ divides $W$.
+The central binomial coefficient at $L$ divides that least
+common multiple. Indeed, in the factorial formula each prime
+power at most $L$ contributes zero or one to the prime's
+exponent. The coefficient is at least $2^L/(L+1)$ and the
+largest power of two in the multiple is at most $L$.
+Consequently
+\[
+ Z\ge W\ge 2^L/[L(L+1)]\ge2^{H/9}/(2H^3).
+\]
+Use $Z=2NA_b/(S n_D)$ and $A_b\le1/2$ to conclude.
+For exact maximizers the tail estimate in
+Appendix~\ref{app:reset} permits $H=D-1$.
+\end{proof}

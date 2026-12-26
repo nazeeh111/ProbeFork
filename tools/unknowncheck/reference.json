@@ -1,0 +1,217 @@
+{
+  "adder": {
+    "physical": {
+      "assisted": 3528,
+      "changed": 774,
+      "individual": 1164,
+      "new": 226,
+      "no_proof": 944,
+      "old": 2926,
+      "specimen": 3152,
+      "structural": 376,
+      "tie": 2932
+    },
+    "row_digest": "7309b9aa1a0b4a0e4552ea3eadf01dca24e4e328c4367cd7dc9c7b96ee37a286",
+    "strict": {
+      "avoidable_transfer_loss": 113,
+      "avoidable_transfer_loss_at_low_cost": 103,
+      "benefit_adaptation": 118,
+      "hidden_erases_full_proof": 78,
+      "informative_tie_break": 24,
+      "mandatory_transfer_loss": 13,
+      "mandatory_transfer_loss_at_low_cost": 21,
+      "planning_value": 9,
+      "reader_value": 27
+    },
+    "systems": 128,
+    "values": {
+      "assisted": 1513,
+      "assisted_cost": 11632,
+      "cheap_high": 1410,
+      "cheap_low": 850,
+      "fixed": 1094,
+      "full_specimen": 3152,
+      "high": 1442,
+      "joint": 1461,
+      "joint_cost": 11330,
+      "known": 1524,
+      "known_cost": 11593,
+      "low": 774,
+      "specimen": 1468,
+      "specimen_cost": 11452
+    },
+    "worlds": 4096
+  },
+  "aperture": {
+    "physical": {
+      "assisted": 5666,
+      "changed": 2306,
+      "individual": 2602,
+      "new": 380,
+      "no_proof": 5380,
+      "old": 4480,
+      "specimen": 4860,
+      "structural": 806,
+      "tie": 7638
+    },
+    "row_digest": "7dd4022aad9234dd27ef0cc7be9b8daec48e35a5ba6c5670a1b7b415287499b3",
+    "strict": {
+      "avoidable_transfer_loss": 278,
+      "avoidable_transfer_loss_at_low_cost": 263,
+      "benefit_adaptation": 301,
+      "hidden_erases_full_proof": 152,
+      "informative_tie_break": 48,
+      "mandatory_transfer_loss": 75,
+      "mandatory_transfer_loss_at_low_cost": 91,
+      "planning_value": 24,
+      "reader_value": 124
+    },
+    "systems": 320,
+    "values": {
+      "assisted": 3655,
+      "assisted_cost": 29182,
+      "cheap_high": 3081,
+      "cheap_low": 1567,
+      "fixed": 2304,
+      "full_specimen": 4860,
+      "high": 3159,
+      "joint": 4885,
+      "joint_cost": 29046,
+      "known": 3690,
+      "known_cost": 29110,
+      "low": 1475,
+      "specimen": 3367,
+      "specimen_cost": 28246
+    },
+    "worlds": 10240
+  },
+  "homometry": {
+    "physical": {
+      "assisted": 2306,
+      "changed": 912,
+      "individual": 1040,
+      "new": 160,
+      "no_proof": 2114,
+      "old": 1822,
+      "specimen": 1982,
+      "structural": 324,
+      "tie": 3056
+    },
+    "row_digest": "b570e525420b23dd9698d57603502591a6124c1d4ea93f63d2e18159e600ec0b",
+    "strict": {
+      "avoidable_transfer_loss": 113,
+      "avoidable_transfer_loss_at_low_cost": 104,
+      "benefit_adaptation": 115,
+      "hidden_erases_full_proof": 61,
+      "informative_tie_break": 26,
+      "mandatory_transfer_loss": 21,
+      "mandatory_transfer_loss_at_low_cost": 33,
+      "planning_value": 14,
+      "reader_value": 45
+    },
+    "systems": 128,
+    "values": {
+      "assisted": 1459,
+      "assisted_cost": 11670,
+      "cheap_high": 1222,
+      "cheap_low": 625,
+      "fixed": 914,
+      "full_specimen": 1982,
+      "high": 1276,
+      "joint": 1950,
+      "joint_cost": 11522,
+      "known": 1485,
+      "known_cost": 11660,
+      "low": 576,
+      "specimen": 1345,
+      "specimen_cost": 11174
+    },
+    "worlds": 4096
+  },
+  "phase": {
+    "physical": {
+      "assisted": 2266,
+      "changed": 940,
+      "individual": 1068,
+      "new": 132,
+      "no_proof": 2154,
+      "old": 1810,
+      "specimen": 1942,
+      "structural": 324,
+      "tie": 3028
+    },
+    "row_digest": "c9de63c6790abf8e9698dbf31d93f4bb31968507b4c74e8b68eeea37aed6bc4f",
+    "strict": {
+      "avoidable_transfer_loss": 109,
+      "avoidable_transfer_loss_at_low_cost": 101,
+      "benefit_adaptation": 121,
+      "hidden_erases_full_proof": 64,
+      "informative_tie_break": 33,
+      "mandatory_transfer_loss": 27,
+      "mandatory_transfer_loss_at_low_cost": 46,
+      "planning_value": 4,
+      "reader_value": 45
+    },
+    "systems": 128,
+    "values": {
+      "assisted": 1475,
+      "assisted_cost": 11620,
+      "cheap_high": 1209,
+      "cheap_low": 677,
+      "fixed": 900,
+      "full_specimen": 1942,
+      "high": 1271,
+      "joint": 1997,
+      "joint_cost": 11480,
+      "known": 1481,
+      "known_cost": 11563,
+      "low": 611,
+      "specimen": 1368,
+      "specimen_cost": 11290
+    },
+    "worlds": 4096
+  },
+  "rewire": {
+    "physical": {
+      "assisted": 2950,
+      "changed": 626,
+      "individual": 1072,
+      "new": 294,
+      "no_proof": 1318,
+      "old": 2484,
+      "specimen": 2778,
+      "structural": 172,
+      "tie": 3024
+    },
+    "row_digest": "59daca236dc1d160f25de0927f205754a88bf14abb71cb8cd65327de8f304bd6",
+    "strict": {
+      "avoidable_transfer_loss": 116,
+      "avoidable_transfer_loss_at_low_cost": 107,
+      "benefit_adaptation": 119,
+      "hidden_erases_full_proof": 42,
+      "informative_tie_break": 14,
+      "mandatory_transfer_loss": 22,
+      "mandatory_transfer_loss_at_low_cost": 28,
+      "planning_value": 5,
+      "reader_value": 41
+    },
+    "systems": 128,
+    "values": {
+      "assisted": 1619,
+      "assisted_cost": 11918,
+      "cheap_high": 1458,
+      "cheap_low": 845,
+      "fixed": 1120,
+      "full_specimen": 2778,
+      "high": 1480,
+      "joint": 1710,
+      "joint_cost": 11424,
+      "known": 1628,
+      "known_cost": 11799,
+      "low": 806,
+      "specimen": 1540,
+      "specimen_cost": 11710
+    },
+    "worlds": 4096
+  }
+}

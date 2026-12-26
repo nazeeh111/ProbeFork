@@ -1,0 +1,71 @@
+{
+  "different-starts": {
+    "arms": 2,
+    "bit_count_0": 2,
+    "exact_actions": 2,
+    "exact_count": 2,
+    "exact_value": 2,
+    "histories": 194,
+    "orientation_bits": 0,
+    "pairs": 1,
+    "representatives": 1
+  },
+  "five": {
+    "arms": 712704,
+    "bit_count_0": 668160,
+    "bit_count_1": 26112,
+    "bit_count_2": 7680,
+    "bit_count_3": 6144,
+    "bit_count_5": 4608,
+    "exact_actions": 686592,
+    "exact_count": 698880,
+    "exact_value": 698880,
+    "histories": 340460,
+    "identical_representatives": 24,
+    "indistinguishable": 4608,
+    "orientation_bits": 82944,
+    "pairs": 356352,
+    "representatives": 3338
+  },
+  "fixed-opening": {
+    "arms": 2,
+    "bit_count_2": 2,
+    "exact_actions": 0,
+    "exact_count": 0,
+    "exact_value": 0,
+    "histories": 248,
+    "identical_representatives": 1,
+    "indistinguishable": 1,
+    "orientation_bits": 4,
+    "pairs": 1,
+    "representatives": 1
+  },
+  "fixed-value": {
+    "arms": 2,
+    "bit_count_1": 2,
+    "exact_actions": 0,
+    "exact_count": 0,
+    "exact_value": 0,
+    "histories": 190,
+    "identical_representatives": 1,
+    "indistinguishable": 1,
+    "orientation_bits": 2,
+    "pairs": 1,
+    "representatives": 1
+  },
+  "six": {
+    "arms": 3041280,
+    "bit_count_0": 2872320,
+    "bit_count_2": 76800,
+    "bit_count_3": 92160,
+    "exact_actions": 2872320,
+    "exact_count": 2872320,
+    "exact_value": 2872320,
+    "histories": 21830,
+    "identical_representatives": 5,
+    "indistinguishable": 46080,
+    "orientation_bits": 430080,
+    "pairs": 1520640,
+    "representatives": 150
+  }
+}

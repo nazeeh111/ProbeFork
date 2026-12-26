@@ -1,0 +1,23 @@
+{
+  "after": -0.003714012643619924,
+  "before": 0.04563787071302555,
+  "change": -0.049351883356645476,
+  "draws": 20000,
+  "files": {
+    "analysis.json": "2a566266e72834376db04bc5a6c394b0f277199748f270064625f7a435b1e350",
+    "bootstrap.npz": "e912e8cc9e77215abdb3ffd900cfb9632f3421ddc6c4c9b9dd3d80a49f3d867c",
+    "records/optics.npz": "376d717a2c9ca66d745dc35219f8aaf37c000f0fa8e8894d12b87d8df51bfd80",
+    "scales.json": "7b0aa3c7218c2e164bba129b5bd87ab5eee36c76575cea0b6647b4f6602d08b2",
+    "standardized.npz": "43e95a53b5b20169793d6e708f9eb4e2cdca2e8120a4277d35bcb2fd778e2a71",
+    "tables/scales.csv": "ba69c844af3a9bd526851ae10a23e03cbd1b48b6b3ac1f804d2e722d044b5141",
+    "tables/standardized.csv": "358a54b8d61616e5fb941741e8b527597bdbf2b89a336deadd0b92718e33bf35"
+  },
+  "interval": [
+    -0.06021527002080398,
+    -0.0354987577341231
+  ],
+  "missing_including_refits": 0,
+  "original_missing": 0,
+  "plan": "a1083674d143b02b6519115629391df51f227920ee863e873f6e91a7ef4b8f10",
+  "script": "f1a8f3b4dd35d9f11a0536c5a98d5a65b7a01856728bcf1eba315527b7dea5e3"
+}

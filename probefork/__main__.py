@@ -5,12 +5,14 @@ from __future__ import annotations
 import argparse
 import json
 import sys
-from dataclasses import asdict
+from dataclasses import asdict, replace
 from fractions import Fraction
 from pathlib import Path
 from random import SystemRandom
 
+from .binding import BindingSelector
 from .certificates import check_optimum
+from .completions import EnumerationLimit
 from .core import Episode, Panel, Report, prove
 from .diagnostics import check_coverage, coverage, coverage_proof
 from .fault import FaultEpisode, FaultPlanner
@@ -75,13 +77,32 @@ def play(panel, policy, budget, row, flip=None, reader="exact"):
         if flip is not None:
             raise ValueError("--flip requires --policy robust")
         ep = Episode(panel, row, budget)
-        actor = Planner(ep.observe().table, policy, budget)
+        if policy == "coded":
+            from .batches import BatchMargins
+            from .coding import Clarification
+
+            table = ep.observe().table
+            summary, _ = BatchMargins.collect(table, budget, resolution=0)
+            code = Clarification(summary).solve()
+            actor = code.read(code.send(table))
+        elif policy == "batch":
+            from .batches import BatchDecoder, BatchMargins
+
+            summary, bits = BatchMargins.collect(ep.observe().table, budget, resolution=budget//2)
+            actor = BatchDecoder(summary).policy(bits)
+        elif policy == "binding":
+            if budget != 3:
+                raise ValueError("binding requires three purchases")
+            actor = BindingSelector(ep.observe().table)
+        else:
+            actor = Planner(ep.observe().table, policy, budget)
     while True:
         obs = ep.observe()
         if policy == "robust":
             action = actor(obs)
         else:
-            action = actor.choose(obs.live, obs.remaining)
+            action = (actor.choose(obs.history) if policy in ("batch", "coded") else
+                      actor.choose(obs.live, obs.remaining))
             if action is None:
                 action = interpreter(obs) if interpreter else prove(obs.table, obs.history)
         if type(action) is Report:
@@ -90,12 +111,119 @@ def play(panel, policy, budget, row, flip=None, reader="exact"):
         ep.measure(action)
 
 
+def _unknown(args):
+    from .unknown import (TARGETS, UnknownEpisode, UnknownOracle, label_groups,
+                          label_panels, label_tables)
+
+    if args.input:
+        family = Family.from_dict(json.loads(args.input.read_text(encoding="utf8"),
+                                             object_pairs_hook=_one_of_each))
+        family.check()
+        panels = (family.left, family.right)
+        tables = tuple(p.compile() for p in panels)
+        if args.bits not in (0, 1):
+            raise ValueError("one bit specifies either setting of a matched pair")
+        groups = ((0,), (1,)) if args.bits else ((0, 1),)
+    else:
+        tables = label_tables(args.budget)
+        groups = label_groups(args.bits)
+        panels = label_panels(args.budget, device=args.device)
+    if args.setting not in range(len(tables)):
+        raise ValueError("setting outside menu")
+    totals = {}
+    solvers = {}
+    for criterion in TARGETS:
+        success = spent = 0
+        for group in groups:
+            oracle = UnknownOracle(tuple(tables[s] for s in group), target=criterion)
+            v = oracle.value(args.budget)
+            success += v.solved
+            spent -= v.neg_cost
+            if args.setting in group:
+                solvers[criterion] = oracle
+        totals[criterion] = dict(solved=success, cost=spent)
+    possible = next(g for g in groups if args.setting in g)
+    trial = UnknownEpisode(panels, args.setting, args.row, args.budget, allowed=possible,
+                           target=args.target)
+    obs = trial.observe()
+    policy_info = {}
+    if args.plan in ("learned", "verified"):
+        from .acquisition import Utility
+
+        model = Utility.shipped()
+        failure = model.sign.counterexample(len(possible))
+        if args.plan == "verified" and failure is not None:
+            raise ValueError(
+                f"unverified rule for {len(possible)} settings, failing (worlds, repeats) "
+                f"cell {failure}. Use --plan specimen for the exact public rule."
+            )
+        policy_info["utility"] = dict(seed=26001, settings_limit=model.sign.limit(),
+                                      sign_valid=failure is None,
+                                      thresholded=args.plan == "verified")
+        # Choose for a public reader, then grade the resulting report under
+        # the requested objective, exactly as with the specimen baseline.
+        public = replace(obs, target="specimen")
+        planner = (model.planner(public) if args.plan == "learned"
+                   else model.sign.planner(public))
+    else:
+        planner = solvers[args.plan]
+    while (j := planner.choose(obs.remaining, obs.live)) is not None:
+        obs = trial.measure(j)
+    claim = obs.prove()
+    return dict(worlds=len(tables)*tables[0].n, totals=totals, settings=possible,
+                policy=args.plan, target=args.target, history=obs.history,
+                compatible_worlds=obs.worlds(), possible_names=obs.specimens(),
+                ever_identifiable=obs.identifiables(), report=asdict(claim),
+                result=asdict(trial.submit(claim)), **policy_info)
+
+
 def _cli():
     p = argparse.ArgumentParser(
         prog="probefork", description="Choose probes and certify the surviving mechanisms."
     )
     s = p.add_subparsers(dest="op", required=True)
+    missing = s.add_parser("unknown", help="measure with the instrument setting hidden")
+    missing.add_argument("input", type=Path, nargs="?", help="optional matched pair JSON")
+    missing.add_argument("--budget", type=int, default=3,
+                         help="nonnegative with an input pair, 3 to 7 for the built-in example")
+    missing.add_argument("--bits", type=int, help="public calibration bits (default 0 for a pair,"
+                                                  " 1 for the six-setting example)")
+    missing.add_argument("--setting", type=int, default=0, help="private setting for replay")
+    missing.add_argument("--row", type=int, default=0, help="private specimen for replay")
+    missing.add_argument("--target", choices=("specimen", "joint", "assisted"), default="specimen")
+    missing.add_argument("--plan", choices=("specimen", "joint", "assisted", "learned", "verified"),
+                         help="policy to replay (default optimizes the specified target). "
+                              "learned uses the circuit-trained public score. verified uses "
+                              "its certified sign with at most two possible settings.")
+    missing.add_argument("--device", choices=("circuit", "grating"), default="circuit",
+                         help="physical device on the built-in six-setting example")
+    again = s.add_parser("retest", help="diagnose the arrangement by resetting one sensor")
+    again.add_argument("--design", choices=("depth", "flags"), default="depth")
+    again.add_argument("--order", type=int, default=4, help="bits per address")
+    again.add_argument("--budget", type=int, default=8)
+    again.add_argument("--frozen", action="store_true", help="disable independent sensor resets")
+    again.add_argument("--arrangement", choices=("A", "B"), default="B", help="private replay truth")
+    again.add_argument("--row", type=int, default=0, help="private specimen held throughout")
+    again.add_argument("--seed", type=int, default=4, help="referee's setting stream")
+    again.add_argument("--device", choices=("circuit", "grating"), help="use a physical simulator")
+    depth = s.add_parser("depth", help="vary how far instrument name counts agree")
+    depth.add_argument("--order", type=int, default=2,
+                       help="number of readings through which all counts agree")
+    depth.add_argument("--device", choices=("circuit", "grating"), default="circuit")
+    depth.add_argument("--arrangement", choices=("A", "B"),
+                       help="export two-setting measurements for unknown")
+    pair = s.add_parser("placement", help="generate two setups with identical reading laws")
+    pair.add_argument("--domain", choices=("circuit", "optics"), default="optics")
+    pair.add_argument("--mode", choices=("train", "mechanism", "structure"), default="train")
+    pair.add_argument("--seed", type=int, help="start of the deterministic instrument stream")
+    pair.add_argument("--arrangement", choices=("A", "B"), help="export one pair for unknown")
     s.add_parser("guide", help="read the offline quickstart included with the package")
+    clarify = s.add_parser("clarify", help="choose a policy from aggregate batch counts")
+    clarify.add_argument("--budget", type=int, choices=range(3, 7), default=3)
+    clarify.add_argument("--resolution", type=int, default=0, help="readings grouping fixed wins")
+    clarify.add_argument("--device", choices=("grating", "circuit"), default="circuit")
+    clarify.add_argument("--compact", action="store_true", help="use just two spare tests")
+    clarify.add_argument("--panel", type=int, help="emit setting 0,1,4,5 (compact 0,1,2)")
     calibrate = s.add_parser(
         "calibrate", help="price calibration readings on an unknown instrument"
     )
@@ -168,6 +296,10 @@ def _cli():
     named.add_argument("--seed", type=int, default=17)
     named.add_argument("--n", type=int, choices=(26, 28, 30, 32, 34), default=30)
     named.add_argument("--domain", choices=("circuit", "optics"), default="circuit")
+    seven = s.add_parser("seven", help="sample one of 192 matched seven-test challenges")
+    seven.add_argument("--seed", type=int, default=17)
+    seven.add_argument("--subset", choices=("all", "equal", "different"), default="all")
+    seven.add_argument("--domain", choices=("circuit", "optics"), default="circuit")
     quartet = s.add_parser("quartet", help="choose two of four matched settings")
     quartet.add_argument("left", type=int, choices=range(4))
     quartet.add_argument("right", type=int, choices=range(4))
@@ -199,6 +331,7 @@ def _cli():
     g.add_argument("--disjoint-at", type=int, help="require disjoint optimal first actions")
     for name, help_text in [
         ("solve", "compute fixed and adaptive optima"),
+        ("bits", "find a shortest local code for aggregate reports on small panels"),
         ("pooled", "bound success for independent devices under one shared budget"),
         ("explain", "price the cost of solving or missing each candidate"),
         (
@@ -218,9 +351,15 @@ def _cli():
         parser.add_argument("input", type=Path, help="panel or matched family JSON")
         parser.add_argument("--budget", type=int, default=3)
         if name != "compare":
-            parser.add_argument(
+            menus = parser.add_mutually_exclusive_group() if name == "interact" else parser
+            menus.add_argument(
                 "--arm", choices=("base", "left", "right", "control"), default="left"
             )
+            if name == "interact":
+                menus.add_argument(
+                    "--unknown", choices=("specimen", "joint", "assisted"),
+                    help="hide the installed upgrade and grade this target (family input only)",
+                )
         if name in ("explain", "check-explanation"):
             parser.add_argument(
                 "--reading",
@@ -238,6 +377,12 @@ def _cli():
             )
         if name in ("solve", "explain", "retain"):
             parser.add_argument("--proof", type=Path, help="create a checkable Bellman DAG")
+        if name == "bits":
+            parser.add_argument("--resolution", type=int, default=0)
+            parser.add_argument("--limit", type=int, default=250000)
+            parser.add_argument("--task", default="joint",
+                                choices=("count", "value", "openings", "policy", "joint"))
+            parser.add_argument("--supports", action="store_true", help="list response word sets")
         if name == "objectives":
             parser.add_argument("--guesses", type=int, default=1, help="maximum list length")
         if name == "pooled":
@@ -257,11 +402,12 @@ def _cli():
             parser.add_argument(
                 "--one-error",
                 action="store_true",
-                help="allow one wrong bit, with a 90% clean prior",
+                help="allow one wrong bit, with a 90%% clean prior",
             )
         if name == "play":
             parser.add_argument("--reader", choices=("exact", "witness"), default="exact")
-            parser.add_argument("--policy", choices=(*Planner.methods, "robust"), default="rollout")
+            parser.add_argument("--policy", choices=(*Planner.methods, "binding", "batch", "coded", "robust"),
+                                default="rollout")
             parser.add_argument("--flip", type=int, help="single faulty test index for robust play")
             parser.add_argument("--row", type=int, default=0, help="hidden row for replay")
     a = p.parse_args()
@@ -269,6 +415,99 @@ def _cli():
         from importlib.resources import files
 
         print(files("probefork").joinpath("USAGE.md").read_text(encoding="utf8"), end="")
+        return
+    if a.op == "unknown":
+        if a.budget < 0:
+            p.error("negative budget")
+        if not a.input and not 3 <= a.budget <= 7:
+            p.error("the built-in example requires a budget of 3 to 7")
+        if a.bits is None:
+            a.bits = 0 if a.input else 1
+        if a.plan is None:
+            a.plan = a.target
+        _dump(_unknown(a))
+        return
+    if a.op == "retest":
+        from random import Random
+        from .retest import RetestEpisode
+
+        rng = Random(a.seed)
+        bits = tuple(rng.randrange(2) for _ in range(a.budget))
+        episode = RetestEpisode(a.order, a.budget, a.arrangement, a.row, bits,
+                                redraw=not a.frozen, device=a.device, design=a.design)
+        obs = episode.observe()
+        best, batches = obs.optima()
+
+        def scores(value):
+            return dict(identified=str(value.identified), guessing=str(value.guessing),
+                        variation=str(value.variation))
+
+        while (j := obs.choose()) is not None:
+            obs = episode.measure(j)
+        report = obs.prove()
+        _dump(dict(order=a.order, budget=a.budget, design=obs.design, redraw=obs.redraw, sensor=obs.e,
+                   adaptive=scores(best), fixed=[dict(tests=t, **scores(v)) for v, t in batches],
+                   history=obs.history, report=asdict(report), result=asdict(episode.submit(report))))
+        return
+    if a.op == "depth":
+        from .depth import DepthChallenge
+
+        challenge = DepthChallenge(a.order)
+        if a.arrangement:
+            family = challenge.families(a.device)[int(a.arrangement == "B")]
+            _dump(family.as_dict())
+        else:
+            _dump(challenge.prices())
+        return
+    if a.op == "placement":
+        from .placement import generate_placement, regret
+
+        seed = a.seed
+        if seed is None:
+            seed = 126000002 if a.domain == "optics" else 125000069
+        p = generate_placement(seed, domain=a.domain, mode=a.mode)
+        f = p.initial
+        if a.arrangement:
+            right = f.right if a.arrangement == "A" else p.alternate
+            _dump(Family(f.base, f.left, right, f.control, f.slot).as_dict())
+        else:
+            forced = p.check()
+            best = sum(map(max, forced))
+            _dump(dict(start_seed=seed, domain=a.domain, mode=a.mode, worlds=64, budget=3,
+                       changed=f.slot, forced=dict(zip("AB", forced, strict=True)),
+                       shared=best-regret(*forced), separate=best))
+        return
+    if a.op == "clarify":
+        from .batches import BatchDecoder, BatchMargins
+        from .clarify import COMPACT_SETTINGS, SETTINGS, clarification_panels
+
+        if not 0 <= a.resolution < a.budget:
+            p.error("--resolution must be zero through budget minus one")
+        settings = COMPACT_SETTINGS if a.compact else SETTINGS
+        if a.panel is not None and a.panel not in settings:
+            p.error(f"the available settings are {settings}")
+        panels = clarification_panels(a.budget, device=a.device, compact=a.compact)
+        if a.panel is not None:
+            _dump(panels[settings.index(a.panel)].as_dict())
+            return
+        entries, reports = [], []
+        for setting, panel in zip(settings, panels, strict=True):
+            table = panel.compile()
+            margins, bits = BatchMargins.collect(table, a.budget, resolution=a.resolution)
+            reports.append(margins)
+            decoder = BatchDecoder(margins)
+            policy = decoder.policy(bits)
+            forced = tuple(policy.q().values())
+            if forced != Oracle(table).q(a.budget):
+                raise RuntimeError("decoder failed to reproduce every forced action")
+            result = policy.value()
+            entries.append(dict(setting=setting, extra_bits=len(bits),
+                                max_bits_per_batch=max(decoder.bit_widths, default=0),
+                                certified=result.solved, total_cost=-result.neg_cost,
+                                forced=[v.solved for v in forced], action=policy.choose()))
+        _dump(dict(names=panels[0].compile().n, budget=a.budget, device=a.device,
+                   resolution=a.resolution, changed_test=a.budget-1,
+                   identical_summaries=all(r == reports[0] for r in reports), settings=entries))
         return
     if a.op == "calibrate":
         from .calibration import calibration_value
@@ -447,6 +686,11 @@ def _cli():
             )
         )
         return
+    if a.op == "seven":
+        from .profiles import seven_pair
+
+        _dump(seven_pair(a.seed, subset=a.subset, domain=a.domain).as_dict())
+        return
     if a.op in ("profiles", "named"):
         from .profiles import named_pair, profile_pair
 
@@ -500,8 +744,45 @@ def _cli():
             }
         )
         return
+    if a.op == "interact" and a.unknown is not None:
+        from .unknown import UnknownEpisode
+
+        if a.one_error:
+            p.error("--one-error requires a known instrument")
+        obj = json.loads(a.input.read_text(encoding="utf-8"), object_pairs_hook=_one_of_each)
+        if type(obj) is not dict or "arms" not in obj:
+            p.error("--unknown requires a family with two aligned upgrades")
+        family = Family.from_dict(obj)
+        family.check()
+        rng = SystemRandom()
+        run = UnknownEpisode((family.left, family.right), rng.randrange(2),
+                             rng.randrange(family.left.compile().n), a.budget, target=a.unknown)
+        serve(run, sys.stdin, sys.stdout)
+        return
     panel = _panel(a.input, a.arm)
     t = panel.compile()
+    if a.op == "bits":
+        from .batches import BatchMargins
+        from .coding import Clarification
+
+        margins, direct = BatchMargins.collect(t, a.budget, resolution=a.resolution)
+        problem = Clarification(margins, limit=a.limit)
+        code = problem.solve(a.task, limit=a.limit)
+        message = code.send(t)
+        result = dict(
+            task=a.task, budget=a.budget, resolution=a.resolution,
+            compatible_supports=len(problem.family.supports),
+            possible_counts=sorted({v.solved for v in problem.values}),
+            possible_opening_vectors=len(set(problem.openings)),
+            direct_bits=len(direct), minimum_bits=len(code.questions),
+            questions=[asdict(q) for q in code.questions],
+            answer_bits=message, decoded=asdict(code.read(message)),
+        )
+        if a.supports:
+            result["supports_hex"] = [hex(x) for x in problem.family.supports]
+            result["conflicts"] = code.conflicts
+        _dump(result)
+        return
     if a.op == "pooled":
         from .pooled import Completion, PooledOracle
 
@@ -636,7 +917,7 @@ def _cli():
 def main():
     try:
         _cli()
-    except (ValueError, OSError, KeyError, TypeError, IndexError, LookupError) as exc:
+    except (EnumerationLimit, ValueError, OSError, KeyError, TypeError, IndexError, LookupError) as exc:
         print(f"probefork: {exc}", file=sys.stderr)
         raise SystemExit(2) from exc
 

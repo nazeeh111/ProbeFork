@@ -75,18 +75,15 @@ In 182 of 1,018 menu--budget cases, a policy attaining optimal nominal
 coverage and always detecting $z$ must falsely declare $z$ for at least
 one omitted function on the single-output instrument.
 
-For the two-pin detector zero false rival declarations are always
-compatible with that same optimal coverage in this study. By exhaustive
-evaluation, the detector returns the nominal bit on all 964 arithmetic
-stuck cases across the four respective devices, and the opposite on
-each designated rival. Take a tree attaining the optimal nominal count.
-Find the first measurement on the rival path after which no declared
-nominal survives. Every remaining nominal must answer that measurement
-oppositely to the rival. At this node substitute the detector, sending
-its nominal answer to the old nominal child and declaring $z$ on its
-other answer. A previous detector purchase on this path would already
-have isolated $z$. Later detector queries on nominal branches have
-known outcomes and can be removed. No other branch needs to declare
-$z$. This preserves all nominal verdicts and the hard budget. It
-protects the one rival declaration. Errors among other nominal labels
-remain possible.
+The two-pin detector preserves optimal nominal coverage with
+zero false rival declarations in this study. It returns the nominal
+bit on all 964 arithmetic stuck cases across the four devices and
+the opposite bit on each designated rival. In an optimal tree find
+the first test on the rival path that eliminates every remaining
+declared nominal. Replace it by the detector. Send the nominal
+answer to the original nominal child and declare $z$ on the other
+answer. An earlier detector purchase would already have isolated
+$z$. Remove any later detector queries on nominal branches since
+their outcomes are known. The resulting tree preserves all nominal
+verdicts and the budget. Only the declaration of $z$ is protected.
+Confusion among nominal labels remains possible.

@@ -1,0 +1,196 @@
+\section{Can a policy recognize when to switch?}\label{sec:results}
+
+On the 320 selected aperture pairs the best shared opening
+is worth 6,693 identifications across 20,480 worlds. Separate
+choices are worth 7,347. All 320 pairs have conflicting optimal
+openings. No particular opening is required across different
+instruments. Two arrangements of the \emph{same} instrument
+impose the constraint. The comparison credits the complete
+measurement sequence produced by each actor.
+
+\paragraph{Training conditions.}
+Plan and Sample use the original 1,024 circuits without the
+conflict screen. Plan integrates the expected final reward
+over trajectories. Sample uses sampled REINFORCE. We fit
+separate controls for horizon, features, initialization, reward
+and architecture. Four further conditions use the 512 new
+training pairs. Together puts the two arrangements of each
+sampled pair in one batch. Apart puts them in successive
+batches, keeping the same examples over each block of two
+updates. The RL suffix denotes sampled returns. All 12
+conditions use the same 24 optimization seeds and 384 updates.
+Appendix~\ref{app:experiments} specifies the sampling and
+objectives.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+First & Second & Difference & $99\pct$ interval & Positive seeds\\
+\midrule
+\readrows{generated/new-contrasts}
+\bottomrule
+\end{tabular}
+\caption{All five primary contrasts on the selected aperture
+pairs, in percentage points. The first two compare a complete
+learned strategy with a bound that permits optimal follow-up.
+The final three assess the training pool or its presentation.
+Extra digits distinguish small differences from zero.}
+\label{tab:contrast}
+\end{table}
+
+\paragraph{Clearing the ceiling.}
+Plan makes 176,260 public identifications over 491,520 trials.
+Sample makes 175,658. Both exceed the shared-opening ceiling
+for every seed (Table~\ref{tab:contrast}). Averaged over the
+320 systems, the respective gains are 3.18 and 3.06 points.
+The first purchase alone must depend on arrangement information
+missing from the original local features. Indeed, over 7,680
+seed--instrument pairs Plan changes its opening on 7,673.
+It selects two optimal openings on $99.65\pct$ of pairs and
+realizes both optima on $99.62\pct$. Replacing its subsequent
+choices by optimal continuation adds less than 0.01 points.
+
+\paragraph{How much is learned?}
+The untrained scalar model averages $13.03\pct$ but its best
+seed reaches $35.60\pct$. The original-scale ablation reaches
+only $27.17\pct$ on average, with a range from $8.52\pct$
+to $35.86\pct$. The 240-parameter Network reaches
+$34.77\pct$. Potential, which can detect the change by counting
+eventually identifiable worlds, switches frequently but chooses
+two optimal openings on just $10\pct$ of pairs. Full search
+with the simple hand score reaches the optimal public count
+on every pair. Neither this result nor the fitted head improves
+on the cost of the exact public planner. Plan takes 2.999 readings
+per trial compared with 2.806 at the count optimum with cost
+minimized. The reported success rate includes these additional
+purchases.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Policy & Public & Follow-up & Switch & Both first & Both final & Cost\\
+\midrule
+\readrows{generated/openings}
+\bottomrule
+\end{tabular}
+\caption{Performance on selected apertures. Public is direct
+success and follow-up replaces all decisions after the first
+with optimal ones. Switch counts different first tests. Both
+first requires an optimal opening on each arrangement, both
+final requires optimal final counts on each. These are
+percentages. Cost is mean actual purchases.}
+\label{tab:openings}
+\end{table}
+
+\paragraph{A shallow countercheck.}
+After seeing the results, we tried an untrained rule. Mark
+every world whose full word identifies its name. If $p$
+marked worlds remain, a final test can prove at most $p$ cases.
+When more than two names remain, replace the bound by
+$\min(p,2)$. Only one binary branch can then succeed and
+one name accounts for at most two worlds. Choose two adaptive
+ordinary tests to maximize the sum of these bounds, skipping
+the second if no ordinary split remains. Only on the branch
+reached, select a final test maximizing actual success, stopping
+if no purchase helps. This gives 6,894 wins ($33.66\pct$)
+at 2.660 purchases and changes the opening on 248 pairs.
+It exceeds the common-opening limit on all five cohorts.
+The limit tests use of arrangement information. Neither
+training nor full-depth opening search is necessary to clear it.
+
+\paragraph{Where the evidence stops.}
+Together and Apart differ by two wins over 491,520 trials.
+Their aggregate rates are tied on 21 of 24 seeds. With
+sampling, Together RL loses 254 wins to Apart RL in total
+but has a positive difference on 12 seeds. Both intervals
+include zero. Together versus Plan changes selection and
+training diversity in addition to presentation. It also
+shows no clear gain. These near-ceiling comparisons cannot
+rule out a benefit with other architectures or data budgets.
+
+\begin{figure}[ht]
+\centering
+\includegraphics[width=\linewidth]{figures/placement.pdf}
+\caption{\textbf{Sensitivity to meaningful and irrelevant changes.}
+Left, a first test and an optimal continuation can differ
+substantially from a controller's actual choices. Right,
+each setting is replaced by equally probable copies with
+identical predictions. The interval from common opening to
+separate optimum (shading) stays fixed. The trained choices
+change sharply. The lines connect measured points.}
+\label{fig:placement}
+\end{figure}
+
+\paragraph{Sign and search depth.}
+None of the 24 small initializations passes the two-setting
+sign certificate. Every Plan and Sample head passes and has
+maximum certified setting count exactly two. The Two steps
+condition passes just as often but reaches only $27.71\pct$
+with its trained planning horizon. The wrong horizon can
+conceal information even with a correct terminal classifier.
+Conversely, for a separate synthetic matched circuit the smooth
+hand score chooses between two inferior openings under every
+tie choice. The four inequalities apply to its sign alone.
+
+\subsection{A control that changes no evidence}\label{sec:copies}
+
+The placement intervention calls for a different first choice.
+Here we test the converse in an exploratory follow-up. Replace
+each setting by $d$ equally likely copies with identical
+predictions, for $d=1,2,4,16$. This is a special case of
+state refinement and equivalence in decision processes
+\citep{givan2003equivalence,winterer2024strong}. The joint law
+of names and readings is unchanged. Every name proof,
+test price and optimal opening is unchanged. Each history
+with $s$ worlds and $n$ names now has $ds$ worlds and $n$
+names. Recompute the smooth scores from that input, holding
+the learned parameters and priorities fixed.
+
+\paragraph{Even the ranking of individual outcomes is unchanged.}
+Put $\eta=2b+c$. The argument inside the gain in
+\eqref{eq:utility} is now
+\[
+   z_d=\eta+\frac{a-2bn}{ds}
+       =\eta+\frac{z_1-\eta}{d}.
+\]
+This preserves the ordering of \emph{all} terminal per-world
+utilities. But the controller compares sums after a nonlinear
+transformation. Such an ordering does not preserve preferences
+over alternative experiments. A zero threshold at the original
+scale also moves to $\eta(1-1/d)$ at the new scale.
+
+\paragraph{A drop and recovery.}
+Plan falls from $35.86\pct$ to $26.50\pct$ with two copies
+and reaches $26.60\pct$ with four. At 16 it recovers to
+$35.64\pct$. The specified 16-copy minus original contrast
+is $-0.223$ points, with descriptive $95\pct$ interval
+$[-0.317,-0.139]$. The larger intermediate contrast at two
+copies is $-9.36$ points $[-10.13,-8.54]$. At this multiplicity
+the policy changes 10,837 of 15,360 opening decisions. The
+comparison moves 68,601 successful trials to failure and
+22,602 failures to success. It includes all original trials
+and gives no extra weight to copies. Sample shows the same
+qualitative pattern (Figure~\ref{fig:placement}).
+
+In a selected example, aperture pair 298, the first Plan
+seed attains $26,10,10,26$ wins out of 64 at the four
+multiplicities. Interval arithmetic verifies these exact
+counts for every maximizing tree, including when stops are
+permitted. Rounding and arbitrary tie preferences cannot
+explain this reversal. At 16 copies the unadjusted sign
+rejects every one of Plan's 175,166 successful trials across
+the population. The exact evidence interpreter still recognizes
+them.
+
+\paragraph{Correction.}
+Group identical prediction tables with aligned rows, then
+divide the frequencies by their greatest common divisor
+\emph{for planning}. This preserves the relative prior weights
+even if some frequencies differ. In the equal-copy control
+it restores exactly the original scores, actions and prices
+in units of the original population. The final report is
+still verified against every original world. This correction
+is exact for redundant labels. It offers no guarantee when
+a new calibration changes an actual prediction.

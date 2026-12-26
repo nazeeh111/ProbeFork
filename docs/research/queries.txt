@@ -597,3 +597,206 @@ Web mask "action mask" "leak" information imperfect information game mask invali
 Web mask "action mask" "partial observability" masking leaking unobserved information hidden position game actions "leakage" reinforcement learning games
 Web mask "action masking" reveals information under partial observability "valid actions" agent reinforcement learning  arxiv
 Web mask "kL5F9sRssn" openreview
+
+Learning to use fixed successes, 24 December 2026.
+Web acquisition "decision tree" reinforcement learning policy optimization generalize unseen datasets exact induction tests impurity MetaTree transformer decision tree learning
+Web acquisition "active feature acquisition" "Deep Sets" RL order invariant sequential selection observed features policy gradient set information gain
+Web acquisition budgeted "equivalence class determination" adaptive submodular maximization decision region determination neural network witness covers policy
+Web acquisition "adaptive diagnosis" decision trees "test cover" certificate subset isolation hypergraph pairwise splitting tests diagnosis optimal
+Web acquisition "equivalence class determination" adaptive decision regions cover hyperedges tests cutting greedily expected cost diagnosis proof all tests
+Web acquisition "certificate complexity" randomized decision tree greedy algorithm influence leaf DNF best possible cover query complexity adaptivity identification
+Web acquisition "active feature acquisition" "reinforcement learning" missing features per-instance uncertainty acquisition policy greedy learning arxiv
+Web acquisition test cover diagnosis fault isolation pair separations set system optimal constrained measurements adaptive sequential diagnosis minimal tests
+Web acquisition "optimal decision tree" "certificate" sets contingent tests adaptive subset classification greedy oracle lower bound decision region unknown diagnosis
+Web acquisition "decision tree" "meta-learning" guiding greedy features "reinforcement learning" Gumbel hypergraph test selection induction
+Web acquisition "reinforcement learning" "active diagnosis" fault "test selection" minimal diagnosis adaptive measurement decisions neural network policy diagnosis Bayesian deterministic
+Web acquisition "test cover" "adaptive" distinguishing test sets decision trees diagnostic classification "separating" algorithm experiment
+Web acquisition "adaptive" "test" "decision tree" sequential optimal dynamic programming "Bellman" active feature acquisition policy learned nonmyopic
+Web acquisition "Randomized Adaptive Test Cover" Damaschke DOI binary tests Sweden site:link.springer.com
+Web acquisition "AFABench" "Schütz" 2508.14734 published ICML site:proceedings.mlr.press OR site:neurips.cc OR site:openreview.net
+Web acquisition "Randomized Adaptive Test Cover" Damaschke 2006 2007 2009 Peter test number hypergraphs site:chalmers.se
+GitHub MachineLearning-DecisionMaking/AFABench search CubeNonMyopic, cube_nm language:Python, CubeDataset language:Python
+GitHub MachineLearning-DecisionMaking/AFABench read README, dataset generator, unmasker, example test at 8ebf5e9f0287a7dac09218e1c3c9684b546faddb
+GitHub Stanwang218/Mother-Tree read README, example/breast_cancer.py and prediction/mothertree.py at a636a2971e3c24d111709339f897716ca8d29f71
+
+
+Fixed batches, count tables and clarification bits, 24 December 2026.
+Web clarification "minimum trades" "parity" binary orthogonal trades minimal t-trades 2^t unitrades characterisation Ghorbani Krotov
+Web clarification "marginals" "binary" 2^k records uniqueness reconstruct contingency tables trade minimal examples k binary projections reconstruction threshold
+Web clarification Boolean hypercube functions minimum support Fourier degree discrete uncertainty principle affine Boolean functions {0,1} eigenfunction subcube trade parity orthogonal arrays
+Web clarification "contingency tables" "cell counts" singleton marginals recovery lower order partial Fourier binary table privacy statistical disclosure
+Web clarification "binary contingency tables" all marginals one degree of freedom three way checkerboard algebraic statistics higher order interactions Fréchet bounds
+Web clarification "global uniqueness" "sample uniques" cell frequencies k-way marginal tables disclosure risk estimates minimal samples
+Web clarification "adaptive test" optimal decision trees "contingency" marginal information sufficient statistics value of information partial branches diagnosis
+Web clarification "cell entries" "bounds" multiway contingency tables all k-1 dimensional marginals Dobra Fienberg sharp bounds primary singleton
+Web clarification binary contingency tables no k-factor interaction 2x...x2 integer kernel saturated k-way margins Teich
+Web clarification "unique" "marginal tables" reconstruction Boolean Fourier smallest databases binary vectors k wise projection distribution trade reconstruction subset sums
+Web clarification "identifying" from marginals sparse distributions unknown boolean tables 2^k logarithmic k wise independent learning k-sparse
+Web clarification "Algebraic Statistics and Contingency Table Problems" "Dobra" IMA 2009 2008 site:link.springer.com
+Primary sources revisited arXiv 1810.02296 Lemma 4, 1811.00015, author PDF IMA_final at stat.cmu.edu, 10.3233/SJU-2001-18411.
+
+Follow-up choices, 24 December 2026.
+Web pooling policy weighted differentiable multi-step planning reinforcement learning expected transition soft attention TreeQN ATreeC policy rollouts planning modules value iteration networks
+Web pooling "planning" "softmax" pooling over actions differentiable planning reinforcement learning value prediction network predictron tree search policy networks
+Web pooling reinforcement learning neural architecture learning algorithm experimental design amortized policy aggregation counterfactual query test decision tree combinations
+Web pooling pointnet learned symmetric max aggregation versus mean pooling sets Deep Sets multiple instance prediction bags neural networks
+Checked the backup in arXiv 1710.11417 v2 equation 9, max pooling in arXiv 1612.00593 v2 and the NeurIPS 2021 paper by Bueno and Hylton.
+
+Follow-up on public evidence, 24 December 2026.
+Web enumeration of all binary contingency tables with given marginals Dobra sequential bounds multiway fiber exact reconstruction
+Web enumeration binary tables low order marginals reconstruction orthogonal arrays extension joining projections classification
+Web distributed computation function zero error characteristic hypergraph multiple encoders one shot chromatic graph source coding Witsenhausen Orlitsky Roche
+Web minimum test collection test cover problem test set decision tables distinguish pair NP hard test cover Moret Shapiro de Bontridder
+Web sufficient message optimal adaptive decision tree from all fixed outcomes partially known tests queries number zero error distributed sensors
+Web "functional compression" "Doshi" dimensions via graph coloring distributed zero error source metadata information theory individual bits sum rate hypergraph non-interactive computation
+Web diagnostic testing active Bayesian decision region determination overlapping regions noisy tests equivalence class adaptive submodular surrogate objectives Golovin Chen Krause
+Web privileged information terminal verifier private labels partial observability reward shaping ambiguity offline supervised policy hidden state reward policy suboptimality
+Web partial observability hidden state reward evaluator humans agents exploit information asymmetry RLHF preferences belief learning partial observation 2024 2025
+Primary pages consulted for the extension include Cambridge 10.1017/CBO9780511642401.009, SIAM 10.1137/0906067, MIT archive 10.1109/TIT.2010.2050835, PMLR v235/xie24a, NeurIPS 2024 paper a995960dd0193654d6b18eca4ac5b936, and the earlier EC2 and decision region papers.
+
+Follow-up on the identity target and nuisance parameters, 24 December 2026.
+Web active hypothesis testing hidden persistent nuisance parameter unknown context experiment design sensor calibration hidden type adaptive diagnosis zero error decision trees
+Web optimal decision tree test selection state identification active classification side information available only at decoder adaptive queries
+Web known only at decoder noisy twenty questions with side information at decoder zero error channel adaptive queries decoder side information decision trees
+Web "decision trees" optimal test selection partial cover with persistent noise equivalence classes cost decision regions hidden inputs
+Web adaptive sensing "nuisance parameters" design target information adaptive goal oriented Bayesian experimental design hidden parameter
+Web mismatched objective adaptive test selection diagnosing uncertain sensor known decoder hypothesis testing observations value information equivalence class policies
+Full-text goal oriented sequential Bayesian optimal experimental design learning policies nuisance parameters target hidden variables
+Full-text active learning test selection decision region nuisance latent adaptive test cover equivalence persistent noise
+Web Yuxin Chen Hassani Near-optimal Bayesian Active Learning with Correlated and Noisy Tests proceedings site:proceedings.neurips.cc
+Web site:sciencedirect.com Shen Huan 118068 volume sequential optimal experimental design nuisance
+Web site:proceedings.mlr.press goal oriented sequential Bayesian experimental design for causal learning Dong
+Primary text https://proceedings.mlr.press/v244/sloman24a.html
+Primary text https://arxiv.org/abs/2306.10430
+Primary text https://arxiv.org/abs/2507.07359
+Primary text https://arxiv.org/abs/1605.07334
+Primary text https://arxiv.org/abs/2508.03948
+
+Observation equivalence and planning, 26 December 2026.
+Full text model-based reinforcement learning learning reward function known dynamics differentiable planning task policy gradient value iteration learning to plan with approximate reward
+Full text learned policy planning adaptive test selection decision trees rewards acquisition exact leaf utilities active classification dynamic programming differentiable planner
+Full text formal verification decision policy neural loss terminal reward equivalent symbolic rewards sufficient integer inequalities policy equivalence
+Web "active learning" "decision region" test selection utility threshold-equivalent classifiers hidden objects conditional observations surrogate criteria adaptive sampling EC2
+Web "indistinguishable" sensor observations different optimal policy POMDP reward ambiguity observational equivalence partially observable exact policy
+Web value equivalence model based reinforcement learning models same predictions different optimal policies decision focused planning reward mismatch site:proceedings.neurips.cc
+Web "value iteration networks" Tamar site:papers.nips.cc
+Web POMDP observationally equivalent observation history controlled process rewards predictive state rewards predictions insufficiency state PSRs planning rewards
+Web "same observations" "reward" optimal policy different aliased POMDP active inference reward model hidden observation law
+Web "reward" predictive state representations possible values reward accurate observations reward-predictive representations insufficiency predictions
+Primary text https://ijcai.org/proceedings/2021/299
+Primary text https://www.ijcai.org/proceedings/2009/276
+Primary text https://papers.nips.cc/paper/2016/hash/c21002f464c5fc5bee3b98ced83963b8-Abstract.html
+Primary text https://proceedings.neurips.cc/paper/2020/hash/3bb585ea00014b0e3ebe4c6dd165a358-Abstract.html
+Web goal directed active learning hidden class equivalence class budgeted test selection exact identification fixed budget correlated tests decision region persistent noise theorem
+Web optimal decision trees adaptive Bayesian active learning few tests class determination finite budget error discounts Bellman leaf criterion
+Web active acquisition cost saving decision trees tests same observation law different diagnosis root "decision region" EC2 cutting edges
+Primary text https://proceedings.mlr.press/v54/chen17b.html
+Primary text https://proceedings.mlr.press/v32/cicalese14.html
+Primary text https://ijcai.org/proceedings/2009/276
+
+Terminal reward invariance and the information in optimal ties, 26 December 2026
+Web reward transformations preserves set of optimal policies only affine across all environments Skalse Ng partial policy preferences identifiability optimality preserving invariant reward MDP deterministic
+Web policy invariance under reward transformations decision trees optimality terminal affine reward utility Bayes experimental design partial observability all dynamics same optimal policies arxiv
+Literature universal policy invariance transformation terminal reward decision trees adaptive diagnostic test selection ambiguity matched marginals positive affine equivalence
+Literature partial identifiability reward function equivalent policies optimality all environments policy preferences deterministic POMDP decision maker distortion
+Primary text https://people.eecs.berkeley.edu/~russell/papers/icml99-shaping.pdf
+Primary text https://proceedings.mlr.press/v202/skalse23a.html
+Primary text https://proceedings.mlr.press/v202/skalse23a/skalse23a.pdf
+
+Repeat labels, 26 December 2026
+POMDP duplicated states bisimulation state splitting planner identical belief reward policies invariant duplicate hypotheses Bayesian experiment design nuisance variable splitting representation
+decision tree diagnosis active learning hypothesis replication splitting equivalence classes duplicates greedy edge cut invariance same posterior rewards active test selection
+"Strong Simple Policies for POMDPs" arXiv bisimilar splitting authors theorem
+state abstraction value equivalences MDP bisimulation minimization Givan Dean Greig POMDP belief state homomorphisms policies primary text pdf
+state splitting under state refinement decision theory invariance decision weights Savage splitting coalescing choice under risk Birnbaum primary
+Primary text https://d-nb.info/134164443X/34
+Primary text https://ics.uci.edu/~dechter/courses/ics-295/fall-2019/papers/givan-dean-greig.pdf
+
+Measurement policy, calibration and synthetic training controls, 26 December 2026
+calibration "active feature acquisition" prediction confidence calibration class probability policy arxiv
+"calibration" "active feature acquisition" uncertainty classifier acquisition order temperature scaling missing values
+probability calibration under adaptive test acquisition measurements selective prediction full information features confidence
+temperature scaling adaptive data acquisition predictor calibration distribution shift calibration under policy shift classification neural networks
+"active feature acquisition" calibration of predicted confidence selection acquisition policy distribution training prediction
+"temperature scaling" "early exits" calibration overconfident selection predictors
+"adaptive acquisition" "conformal" acquisition policy prediction sets missing data
+synthetic random tasks training active experimental design policy adaptive testing decision tree transferable tests artificial tables random features reinforcement learning acquisition
+learning adaptive decision trees artificial synthetic data train algorithms test real data "MetaTree" corpus random tabular feature selection
+synthetic "active feature acquisition" pretrained policies synthetic tasks "deployment" data
+"active feature acquisition" "synthetic" pretrained policy transfer real data
+"random" "policies" active feature acquisition transfer synthetic data contexts training
+artificial training data mechanism random permuted controls tabular reinforcement learning decision tree algorithms training synthetic diagnostics pretraining
+Primary text https://arxiv.org/abs/2608.15520
+Primary text https://arxiv.org/abs/2607.26887
+Primary text https://arxiv.org/abs/2610.07406
+Primary text https://arxiv.org/abs/2006.16405
+Primary text https://proceedings.mlr.press/v70/guo17a.html
+Primary text https://arxiv.org/abs/1906.02530
+Primary text https://arxiv.org/abs/2510.12624
+Primary text https://arxiv.org/abs/2501.15458
+Primary text https://arxiv.org/abs/2611.26598
+Primary text https://arxiv.org/abs/2511.04000
+Primary text https://arxiv.org/abs/2402.03774
+
+Identical training scores and transfer regret, 26 December 2026
+reward transfer partial reward identifiability conditions equivalent rewards ambiguous at training can prefer different decisions in other environments regret bounds inverse reinforcement learning optimal policy rewards linear span
+"margin" "reward" "regret" surrogate calibration objective reward hacking true reward optimizer binary classification sign policy guarantees worst case
+"experimental design" diagnosis uncertainty transfer reward identification calibrated terminal scoring regret acquisition policies decision-theoretic utilities
+policy transfer reward learning rewards indistinguishable new dynamics worst case regret reward ambiguity multiple environments "generalizability" inverse reinforcement learning
+"reward hacking" sign "regret" proxy reward bounds misspecification transfer "unhackable" Skalse
+"partial identifiability" reward new dynamics "zero" regret indistinguishable transfer reward learning generalization Cao
+Primary text https://arxiv.org/abs/2612.11654
+Primary text https://papers.neurips.cc/paper_files/paper/2022/hash/03bdba50e3741ac5e3eaa0e55423587e-Abstract-Conference.html
+Primary text https://proceedings.mlr.press/v202/schlaginhaufen23a.html
+Primary text https://arxiv.org/abs/2411.15951
+Primary text https://arxiv.org/abs/2607.08647
+Primary text https://arxiv.org/abs/2409.18051
+
+26 December 2026. Retained specimen and independent setting resets
+Web grouped observations mixture models identical latent source groups identifiability 2m-1 Vandermeulen Scott
+Web binary controlled sensing fixed sample size open loop adaptive optimal discrimination error exponent causal
+Web fixed budget adaptive vs non-adaptive stochastic boolean function evaluation probability determining output adaptivity gaps
+Web address function nonadaptive decision tree query complexity adaptive address function exponential separation deterministic boolean address problem site:arxiv.org
+Web "adaptivity gap" optimal hard-budget binary decision tree adaptive versus nonadaptive hypothesis testing sharp ratio stochastic maximum coverage dependent states experimental design
+ArXiv "nonadaptive" "fixed budget" decision region determination testing hypotheses maximization identification probability adaptive noiseless stochastic evaluation correlated scenarios
+ArXiv zero-error abstention budgeted decision tree repeated latent type mixture active hypothesis testing finite horizon active information acquisition unambiguous decision
+Web site:github.com active hypothesis testing experiment selection Bayesian control zero error diagnosis decision region determination tests dataset code
+Web site:github.com stochastic boolean function evaluation adaptivity cost tests DNF adaptive decision tree scripts test selection budget code
+Primary text https://arxiv.org/abs/1502.06644
+Primary text https://arxiv.org/abs/1607.00071
+Primary text https://arxiv.org/abs/1205.0858
+Primary text https://arxiv.org/pdf/1911.06912 Assumption 1
+Primary text https://arxiv.org/abs/1402.5886
+Primary text https://proceedings.mlr.press/v139/ghuge21a.html
+Primary text https://arxiv.org/pdf/2105.01963 Definition 2.4
+Primary text https://arxiv.org/pdf/2208.03810 Theorem 7
+
+Compact experiment libraries, 26 December 2026
+Primary text https://arxiv.org/pdf/2604.02611
+Primary text https://neilsloane.com/doc/Me153.pdf
+Primary text https://arxiv.org/pdf/0903.0544
+Web "Lower bounds for constant weight codes" Graham Sloane 1980 IEEE constant weight Gilbert bound DOI
+Web "Stochastic Function Certification with Correlations" adaptivity gap theorem D.1 Ghuge Moondra Singh
+Web "adaptivity gap" fixed budget certification binary tests probability nonadaptive conclusive decision tree exponential
+Web adaptive fixed batch budget zero error certification "positive region" binary ordinary tests one reset likelihood equivalent hypotheses setting cost learner decisiveness
+Web "binary tree" embedding "Boolean lattice" subsets path lengths root distinct vertex subsets hypercube labels adaptive nonadaptive decision tree
+Web uniformly assigned sensors adaptive versus non-adaptive exponential proof zero error hypotheses budget "certificate" correlated inputs decision tree stochastic Boolean function evaluation
+Primary text https://fanchunggraham.ucsd.edu/ron/papers/80_05_constant_weight.pdf
+Primary text https://doi.org/10.1109/TIT.1980.1056141
+Web adaptivity gap certification probability optimal identification budget nonadaptive exponential stochastic Boolean function evaluation positive region
+Web addressing tree direction sequences distinct root-to-leaf subsets full binary tree embedding hypercube adaptivity gap fixed budget
+Web exponential adaptive nonadaptive zero error certificate coverage finite hypothesis identification decision regions
+
+Population size and fixed-list optimization, 26 December 2026
+Web "Polyhedral Characterization of Discrete Dynamic Programming" Martin Rardin Campbell linear programming optimization DOI 1990
+Web stochastic certification correlations fixed budget adaptive query exponent proof nonadaptive sensor decision tree Ghuge Moondra Singh active testing
+Primary text https://ideas.repec.org/a/inm/oropre/v38y1990i1p127-138.html
+Primary text https://arxiv.org/abs/2604.02611
+Primary text https://www.isical.ac.in/~sourav/papers/COLT23.pdf
+Primary text https://johanhastad.se/almostindep.pdf
+Web Dynamic programming linear programming equivalent formulation Martin Rardin Campbell 1990 polyhedral characterization discrete dynamic programming original paper DOI integral solutions
+Web polynomial-size formulation knapsack dynamic programming separation optimization inequalities decision trees exact adaptivity gaps stochastic boolean evaluation fixed budget non-adaptive cost adaptive
+Web fixed budget correlated stochastic boolean function certificate probability adaptivity gap fixed list maximization zero-error test selection budget hard deadline hypothesis testing 2026
+Web deterministic adaptive vs nonadaptive query complexity exponential gap positive certificate best fixed budget measurements decision region optimal probing objective structural results
+Web limited independence random binary variables uniform vectors rank Schmidt Siegel Srinivasan Alon Goldreich Hastad Peralta simple construction almost k wise independent variables exact binary bound small sample spaces paper
+Web adaptive measurements search decision tree binary diagnosis sharp finite budget ratio analysis packed root to node union cost paths upper probability fixed measurements primaries

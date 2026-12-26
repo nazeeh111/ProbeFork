@@ -2,8 +2,9 @@
 
 import os
 
-import numpy as np
 import pytest
+
+np = pytest.importorskip("numpy")
 
 torch = pytest.importorskip("torch")
 
