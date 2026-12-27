@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · The first measurement</title>
+<style>
+:root {
+  --ink:#142f3b;--muted:#49606b;--paper:#f8f8f4;--line:#cbd4d1;--green:#006b5b;--warm:#a54422;
+  --wash:#e2f2ec;--mono:ui-monospace,SFMono-Regular,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1280px;padding-inline:clamp(16px,4vw,56px);margin:auto}
+header,footer,.flex,.brand,.gear,.toolbar,.score,.pillars,.choices{display:flex;align-items:center;gap:12px}
+header,footer,.flex,.toolbar,.score,.pillars{justify-content:space-between}
+header{min-height:70px}
+.brand{font-weight:700;font-size:18px}
+.brand svg{width:27px;color:var(--green)}
+header small{color:var(--muted)}
+a{color:var(--green);text-underline-offset:3px}
+main{padding-bottom:44px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,4.8vw,62px)/1.08 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.02em}
+h3{font-size:16px}
+p{color:var(--muted);text-wrap:pretty}
+p+p{margin-top:10px}
+h2+p,h3+p{margin-top:6px}
+.intro{padding:30px 0 25px;border-top:1px solid var(--ink)}
+.intro p{max-width:75ch;margin-top:13px}
+button,select{font:inherit;color:inherit;background:white;border:1px solid #a4b3b5;border-radius:6px;padding:9px 14px;min-height:42px;cursor:pointer}
+button{font-weight:550}
+button:not(:disabled):hover,select:hover{background:var(--wash);border-color:var(--green)}
+button:disabled{opacity:.42;cursor:default}
+button[aria-pressed=true],button[aria-pressed=true]:hover{color:white;background:var(--ink);border-color:var(--ink)}
+button:focus-visible,a:focus-visible,summary:focus-visible,select:focus-visible{outline:3px solid #0862b2;outline-offset:4px}
+button,summary,a,select{touch-action:manipulation}
+small,.note,footer{font-size:14px;color:var(--muted)}
+.mono{font:14px/1.5 var(--mono)}
+.gear,.toolbar,.choices,footer{flex-wrap:wrap}
+.gear,.choices{gap:8px}
+.toolbar{border-top:1px solid var(--line);padding:16px 0}
+.toolbar button,aside button,.options button{font-size:14px}
+#undo{display:flex;align-items:center;gap:7px}
+#undo svg{width:16px}
+.board{display:grid;grid-template-columns:minmax(0,1.85fr) minmax(350px,1fr);background:white;border:1px solid var(--line);border-radius:12px}
+.draw{padding:24px 28px 22px}
+aside{padding:24px;background:#f0f4f1;border-radius:0 12px 12px 0;border-left:1px solid var(--line)}
+.flex{flex-wrap:wrap}
+.routes{margin-top:22px;display:grid;grid-template-columns:repeat(8,1fr);grid-template-rows:repeat(3,91px) 52px;position:relative}
+.routes>svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.routes button{position:relative;padding:0;align-self:start;justify-self:center;border-radius:50%;width:48px;height:48px;color:white;background:var(--ink);border:3px solid white;box-shadow:0 0 0 1.5px var(--ink);font:600 20px var(--mono)}
+.routes .different{background:var(--warm);box-shadow:0 0 0 1.5px var(--warm)}
+.routes button.active{box-shadow:0 0 0 3px var(--green),0 0 0 7px #cfede2}
+.routes button:not(:disabled):hover{color:var(--green)}
+.edge{position:absolute;font:600 13px/18px var(--mono);background:white;color:var(--muted);text-align:center;width:20px;transform:translate(-50%,-50%);pointer-events:none}
+.routes .ending{width:calc(100% - 6px);max-width:68px;height:52px;border-radius:5px;box-shadow:none;background:#eef1f1;color:var(--muted);font:14px/22px var(--mono);border:1px solid transparent}
+.routes .ending span{display:block}
+.routes .ending span+span{border-top:1px solid #d7dede}
+.routes .ending .won{color:var(--green);background:var(--wash);font-weight:700}
+.routes .ending.active{box-shadow:0 0 0 2px var(--green)}
+.routes .ending:hover{border-color:var(--green)}
+.key{display:flex;gap:18px;align-items:center;margin-top:17px;font-size:13px;color:var(--muted);flex-wrap:wrap}
+i{display:inline-block;background:var(--ink);width:.75em;aspect-ratio:1;border-radius:50%;margin-right:5px}
+i.rust{background:var(--warm)}
+#path{font:14px/1.5 var(--mono);color:var(--green);margin-bottom:9px}
+.picks{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin:15px 0 12px}
+.picks button{padding:0;min-height:43px;font:600 17px var(--mono)}
+.picks .six{color:var(--warm)}
+.picks button[aria-pressed=true]{color:white}
+#selection{padding-bottom:16px;border-bottom:1px solid var(--line)}
+#comparison{padding-top:4px}
+.score{margin-top:12px;align-items:start;gap:10px}
+.score b{font-size:25px;line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.score span:last-child{white-space:nowrap}
+.names{display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin-top:5px;min-height:30px}
+.names button{padding:2px 8px;min-height:32px;display:flex;align-items:center;gap:5px;background:white}
+.names svg{width:21px;color:var(--green)}
+.names button[aria-pressed=true] svg{color:#a5e9d1}
+#frequency{border-top:1px solid var(--line);margin-top:18px;padding-top:14px}
+.lens,.notes{display:grid;gap:32px;border-top:1px solid var(--ink);margin-top:34px;padding-top:23px}
+.lens{grid-template-columns:minmax(235px,1fr) minmax(0,2.1fr)}
+.notes{grid-template-columns:1fr 1fr}
+.notes p,.lens p{font-size:15px}
+table{border-collapse:collapse;width:100%;font:14px/1.5 var(--mono);text-align:center}
+th,td{padding:7px 2px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left;font:500 14px/1.4 system-ui,sans-serif;white-space:nowrap;padding-right:6px}
+td:last-child,th:last-child{background:#f8eae3;color:#963810}
+.check{color:var(--green);font-weight:700}
+#chooser{display:flex;align-items:center;gap:16px;margin:13px 0 12px}
+#chooser svg{width:70px;color:var(--green);background:#e1e9e6;flex-shrink:0}
+#mask{width:114px}
+#readout{padding-top:2px;min-width:0}
+#readout .trace{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:15px 0 0}
+.trace span{display:block;font-size:14px}
+.trace b{font:500 15px/1.8 var(--mono)}
+details{margin-top:24px;border-top:1px solid var(--line);padding-top:18px}
+summary{cursor:pointer;font-weight:600;width:fit-content}
+details>p{margin-top:12px;max-width:84ch}
+#triples{margin:15px 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:6px}
+#triples button{display:flex;align-items:center;justify-content:space-between;padding:7px 12px;font:14px var(--mono)}
+footer{padding-bottom:32px}
+footer a{margin-right:16px}
+.signal-strip,.signal-result{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:18px}
+.signal-strip{justify-content:space-between}
+#signal-total{font-weight:680;color:var(--green)}
+.signal-result>div{background:#fff;border:1px solid var(--line);border-radius:9px;flex:1 1 315px;padding:14px 16px}
+.signal-result h3{color:var(--ink)}
+.signal-result p{margin-top:4px;font-size:15px}
+.signal-result button{margin-top:12px;font-size:14px}
+#signal-mode button{font-size:14px}
+#signal-mode .enabled{background:var(--green);border-color:var(--green)}
+@media(max-width:960px){
+  .board{grid-template-columns:1fr}
+  aside{border-left:0;border-top:1px solid var(--line);border-radius:0 0 12px 12px;display:grid;grid-template-columns:1fr 1fr;gap:28px}
+  #selection{border:0;padding:0}
+  #comparison{padding:0}
+  .score:first-child{margin-top:0}
+  .lens{grid-template-columns:1fr}
+}
+@media(max-width:660px){
+  .notes,aside,#readout .trace{grid-template-columns:1fr}
+  .board{margin-inline:-6px}
+  aside,.draw{padding:17px 14px}
+  aside{gap:16px}
+  #selection{border-bottom:1px solid var(--line);padding-bottom:16px}
+  .key{gap:10px}
+  .toolbar{align-items:start}
+  .toolbar,.gear{gap:6px}
+  .toolbar button{padding:8px 10px}
+  .gear span{display:none}
+  header small{font-size:12px}
+  h2{font-size:18px}
+  .picks{gap:4px}
+  .routes .ending{width:calc(100% - 3px)}
+  .routes button:not(.ending){width:44px;height:44px}
+  .routes{margin-top:19px}
+  .draw .flex{gap:4px}
+  .lens,.notes{gap:15px}
+  #readout .trace{gap:8px}
+  table,th:first-child{font-size:12px}
+  th:first-child{max-width:74px;white-space:normal}
+  .intro{padding-block:24px}
+  .edge{font-size:12px;width:15px}
+}
+@media(forced-colors:active){
+  button[aria-pressed=true],.routes .active{outline:3px solid Highlight}
+  .routes .different{border-style:dashed}
+  .routes .ending .won{text-decoration:underline}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 24V13L15 5 25 13V24M15 5V20" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="5" cy="24" r="3.5"/><circle cx="15" cy="20" r="3.5"/><circle cx="25" cy="24" r="3.5"/></g></svg>ProbeFork</div>
+  <small>Interactive figure 1</small>
+</header>
+<main>
+  <div class="intro">
+    <h1>Which measurement comes first?</h1>
+    <p>Use three readings to identify one of 38 aperture masks. Change a single detector and the best strategy shifts, even though every fixed batch still identifies exactly the same masks.</p>
+  </div>
+  <noscript>Enable JavaScript for the offline simulation.</noscript>
+  <div class="toolbar">
+    <div class="gear"><span>Load a strategy</span>
+      <button id="fixed" data-command="fixed">Fixed batch</button>
+      <button id="best-a" data-command="best" data-id="0">Best for A</button>
+      <button id="best-b" data-command="best" data-id="1">Best for B</button>
+    </div>
+    <button id="undo" data-command="undo" disabled><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M8 4 2 10l6 6M2 10h10q5 0 5 6" fill="none" stroke="currentColor" stroke-width="2"/></svg>Undo</button>
+  </div>
+  <div class="board">
+    <section class="draw" aria-labelledby="strategy">
+      <div class="flex"><h2 id="strategy">One strategy, two instruments</h2><small>0 goes left · 1 goes right</small></div>
+      <div class="routes" id="routes" aria-label="Measurement tree"></div>
+      <div class="key"><span><i></i>Shared detector</span><span><i class="rust"></i>Test 6 changes</span></div>
+      <p class="note" style="margin-top:12px">Each final box counts the remaining masks on A (top) and B (bottom). A single survivor proves a diagnosis. Choose a box to inspect its path.</p>
+    </section>
+    <aside aria-label="Edit and compare">
+      <section id="selection"></section>
+      <section>
+        <div id="comparison"></div>
+        <p id="frequency" class="note" role="status" aria-live="polite"></p>
+      </section>
+    </aside>
+  </div>
+  <section class="lens" aria-labelledby="lens">
+    <div>
+      <h2 id="lens">Trace a mask</h2>
+      <div id="chooser"><span id="tile"></span><select id="mask" aria-label="Mask number"></select></div>
+      <p>Open sites are green. Only test 6 changes its reference wave, from +2i on A to −2i on B.</p>
+    </div>
+    <div id="readout"></div>
+  </section>
+  <section class="notes">
+    <div>
+      <h2>Why the opening matters</h2>
+      <p>Load <b>Best for B</b> and trace mask 36. A zero on detector 6 groups it with mask 0, so test 5 helps both. With the other reference wave, 36 moves to the other branch. Its next two tests have nothing in common with the pair needed by mask 29.</p>
+    </div>
+    <div>
+      <h2>Keep the first test</h2>
+      <p>Pick the top circle and choose a detector. Keep that opening and optimize the remaining decisions for either instrument. The numbers give the most masks you can identify on that instrument with this start.</p>
+      <div id="complete" class="choices" style="margin-top:14px"></div>
+    </div>
+  </section>
+  <details id="context">
+    <summary>Can one bit of context change the opening?</summary>
+    <p>Before buying a reading, this rule scores each detector from the masks on either side of its split. It sees how many masks on that side share each reading. The records for detector 4 stay the same across instruments. So do those for 6. Scoring each independently cannot reverse their order.</p>
+    <div class="signal-strip">
+      <div class="choices" id="signal-mode" role="group" aria-label="Context available to the scoring rule"></div>
+      <div id="signal-total" role="status" aria-live="polite"></div>
+    </div>
+    <div class="signal-result" id="signal-result"></div>
+    <p><b>Where the bit comes from.</b> Detector 3 has a branch of 21 masks. For each mask in that branch, count the tests on which exactly 10 of those masks give its answer. Multiply by the count for 14 and add the products over the branch. The sum changes by one. Sharing whether it is below 13 lets the rule use this clue without spending a reading.</p>
+    <p class="note">The score totals two runs of the same rule, one per instrument. Each button loads a single tree into the editor above. The rule is constructed for this example. You can inspect <a href="https://github.com/nazeeh111/ProbeFork/blob/main/tools/incidencescope/README.md">the proof and code</a>.</p>
+  </details>
+  <details>
+    <summary>Try all 35 fixed triples</summary>
+    <p>Each button lists three test numbers and the mask it identifies on both instruments. A dash means none. Choose a triple to load it into the tree. The page compares the identities and cell sizes for all 128 subsets, including those too large to buy.</p>
+    <div id="triples"></div>
+    <p id="different"></p>
+  </details>
+  <details>
+    <summary>How the calculation works</summary>
+    <p>The simulator adds one complex wave per open site (x, y) with phase −π(ux + vy)/2, then adds the reference field. The reading is one when the squared magnitude exceeds the listed cutoff. The seven frequencies (u, v) are (0, 2), (2, 0), (2, 2), (1, 0), (1, 1), (1, 2) and (0, 1). Coordinates range from −2 to 2. This is an ideal discrete model.</p>
+    <p>Each depth-three strategy chooses a test at seven decision points. A test may occur on different branches, once per path. We enumerate all 7 × 6² × 5⁴ complete trees. A shorter strategy can be extended without losing any singleton. The score counts all masks that would be the only survivor, assuming a uniform hidden mask and an exact reader.</p>
+  </details>
+</main>
+<footer><div><a href="index.html">Experiment bench</a><a href="evidence.html">Prove a diagnosis</a><a href="deadline.html">Shared deadline</a><a href="calibration.html">Calibration</a><a href="clarify.html">Lab reports</a></div><span>Runs locally with no network requests.</span></footer>
+<script id="masks" type="application/json">
+{"detectors":[[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0},{"cut":5,"ref":[0,0],"u":1,"v":1},{"cut":1,"ref":[0,0],"u":1,"v":2},{"cut":10,"ref":[0,2],"u":0,"v":1}],[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0},{"cut":5,"ref":[0,0],"u":1,"v":1},{"cut":1,"ref":[0,0],"u":1,"v":2},{"cut":10,"ref":[0,-2],"u":0,"v":1}]],"sites":[[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,0,1],[1,1,1]],[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]],[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,0,1],[1,1,1]],[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-1,1],[1,0,1],[1,1,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,1,1],[1,-2,1],[1,0,1],[1,1,1]],[[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,0,1],[2,-1,1]],[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,0,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-1,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[1,-2,1],[2,-2,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,2,1],[2,-1,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[0,2,1],[1,-2,1],[1,1,1],[2,1,1]],[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,0,1],[1,-2,1],[1,1,1],[1,2,1],[2,0,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[1,0,1],[2,-1,1],[2,0,1]],[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1],[1,2,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-1,1],[1,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,2,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-1,1],[1,1,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[2,1,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[2,1,1]],[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-1,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[2,-2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-2,1],[2,-1,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,-2,1],[2,-2,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[2,-2,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[2,-2,1],[2,-1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[2,-2,1],[2,0,1],[2,2,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-2,1],[2,1,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-2,1],[2,-1,1]],[[-2,-2,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[2,-2,1],[2,0,1],[2,2,1]]]}
+</script>
+<script id="engine">
+"use strict"
+const Trees = (() => {
+  const tests = [0,1,2,3,4,5,6]
+  const range = n => Array.from({length:n}, (_,i) => i)
+  const ancestor = i => (i - 1) >> 1
+  function path(i) {
+    const nodes = []
+    while (i > 0) {
+      nodes.unshift({node:ancestor(i), answer:(i-1)%2})
+      i = ancestor(i)
+    }
+    return nodes
+  }
+  function change(plan, node, test) {
+    if (plan.length!==7 || !tests.includes(node) || !tests.includes(test) ||
+        path(node).some(p => plan[p.node]===test)) throw Error("A path cannot repeat a measurement")
+    // Preserve unaffected paths. If necessary swap the displaced test
+    // into every descendant that used the incoming test.
+    return plan.map((old,i) => i===node ? test :
+      old===test && path(i).some(p => p.node===node) ? plan[node] : old)
+  }
+  function table(sites, probes) {
+    if (sites.length!==38 || probes.length!==7) throw Error("Unexpected apparatus")
+    const power = sites.map(mask => probes.map(p => {
+      let [real,imaginary] = p.ref
+      for (const [x,y,w] of mask) {
+        const phase = (x*p.u+y*p.v)&3
+        real += [1,0,-1,0][phase]*w
+        imaginary += [0,-1,0,1][phase]*w
+      }
+      return real*real+imaginary*imaginary
+    }))
+    const bits = power.map(row => row.map((v,j) => Number(v>probes[j].cut)))
+    if (new Set(bits.map(row => row.join(""))).size!==38) throw Error("Repeated signature")
+    return {power, bits, cuts:probes.map(p=>p.cut)}
+  }
+  function batch(t, indices) {
+    const hits = new Map()
+    t.bits.forEach((row,i) => {
+      const key = indices.map(j => row[j]).join("")
+      if (!hits.has(key)) hits.set(key,[])
+      hits.get(key).push(i)
+    })
+    const list = [...hits.values()]
+    return {
+      names:list.filter(s => s.length===1).flat().sort((a,b)=>a-b),
+      profile:list.map(s=>s.length).sort((a,b)=>a-b),
+      law:[...hits.keys()].sort().map(k=>[k,hits.get(k).length])
+    }
+  }
+  function inspect(t, plan) {
+    if (plan.length!==7 || tests.some(i=>!tests.includes(plan[i]) ||
+        path(i).some(p=>plan[p.node]===plan[i]))) throw Error("Invalid tree")
+    const buckets = range(15).map(()=>[])
+    t.bits.forEach((row,i) => {
+      let k = 0
+      while (k < 7) {
+        buckets[k].push(i)
+        k = 2*k+1+row[plan[k]]
+      }
+      buckets[k].push(i)
+    })
+    const names = buckets.slice(7).filter(b=>b.length===1).flat().sort((a,b)=>a-b)
+    return {buckets, names}
+  }
+  function catalogue(tables) {
+    const same = (a,b) => JSON.stringify(a)===JSON.stringify(b)
+    let fixed = [], changed = [], count = 0
+    for (let mask=0; mask<128; mask++) {
+      const subset = tests.filter(j=>mask>>j&1)
+      const [a,b] = tables.map(t=>batch(t,subset))
+      if (!same(a.names,b.names) || !same(a.profile,b.profile)) throw Error("Failed batch match")
+      if (!same(a.law,b.law)) {
+        if (subset.length<3) throw Error("Failed pair match")
+        if (subset.length===3) changed.push(subset)
+      }
+      if (subset.length===3) fixed.push({tests:subset,names:a.names})
+    }
+    const best = [null,null], openings = [], frequencies = {}
+    for (const root of tests) {
+      const sides = [0,1].map(y=>{
+        const candidates = []
+        for (const j of tests) if (j!==root) {
+          const rest = tests.filter(k => k!==j && k!==root)
+          const pools = tables.map(t=>t.bits.filter(row=>row[root]===y))
+          for (const k of rest) for (const l of rest) {
+            const values = pools.map(rows=>{
+              const bins = [0,0,0,0]
+              for (const r of rows) bins[2*r[j]+r[r[j]?l:k]]++
+              return bins.filter(n=>n===1).length
+            })
+            candidates.push({j,k,l,values})
+          }
+        }
+        return candidates
+      })
+      const record = [null,null]
+      for (const a of sides[0]) for (const b of sides[1]) {
+        const x = a.values[0]+b.values[0], y = a.values[1]+b.values[1]
+        const key = x+","+y
+        frequencies[key]=(frequencies[key]||0)+1
+        count++
+        for (let i=0;i<2;i++) {
+          const score = i ? y : x
+          if (!record[i] || record[i].score<score) {
+            const entry = {score,plan:[root,a.j,b.j,a.k,a.l,b.k,b.l]}
+            record[i] = entry
+            if (!best[i] || best[i].score<score) best[i]=entry
+          }
+        }
+      }
+      openings.push(record)
+    }
+    return {count,frequencies,best,openings,fixed,changed}
+  }
+  // Compute the signal and all three purchases from the public matrix.
+  // No arm label or optimized plan enters this function.
+  function contextual(t, shared) {
+    const view = (rows,j) => [0,1].map(bit=>{
+      const group = rows.filter(r=>r[j]===bit)
+      const size = group.length
+      const piles = tests.map(k=>group.filter(r=>r[k]===1).length)
+      const records = group.map(r=>piles.map((n,k)=>r[k]?n:size-n))
+      const has = k => records.some(a=>a.includes(k))
+      return {size,records,has}
+    })
+    const root = tests.map(j=>view(t.bits,j))
+    const options = root.flat().filter(x=>x.size===21 && x.has(18))
+    if (options.length!==1) throw Error("Unexpected context")
+    const clue = options[0].records.reduce((sum,a)=>
+      sum+a.filter(x=>x===10).length*a.filter(x=>x===14).length,0)
+    if (![12,13].includes(clue)) throw Error("Unexpected signal")
+    const signal = shared && clue<13
+    const plan = []
+    function visit(rows,node,left,used) {
+      let chosen=-1, best=-1
+      for (const j of tests) if (!used.includes(j)) {
+        const outcomes=left===3 ? root[j] : view(rows,j)
+        const small=outcomes[0].size<outcomes[1].size ? outcomes[0] : outcomes[1]
+        let merit=0
+        if (left===3) merit=Number(signal ? small.size===18 && small.has(15) : small.size===10)
+        else if (left===2) merit=outcomes.reduce((s,x)=>s+(x.size<=2 ? x.size : Number(x.has(1))),0)
+        else merit=outcomes.filter(x=>x.size===1).length
+        if (merit>best) {best=merit;chosen=j}
+      }
+      plan[node]=chosen
+      if (left>1) for (const bit of [0,1]) {
+        visit(rows.filter(r=>r[chosen]===bit),2*node+1+bit,left-1,[...used,chosen])
+      }
+    }
+    visit(t.bits,0,3,[])
+    return {plan,clue,signal,solved:inspect(t,plan).names.length}
+  }
+  return {range,tests,table,batch,inspect,catalogue,change,path,contextual}
+})()
+</script>
+<script id="app">
+"use strict"
+const Editor = (() => {
+  const byId = id => document.getElementById(id)
+  const data = JSON.parse(byId("masks").textContent)
+  const sides = ["A","B"]
+  const tables = data.detectors.map(ps => Trees.table(data.sites,ps))
+  const book = Trees.catalogue(tables)
+  let shareBit = false, controllers = []
+  function showContext() {
+    controllers = tables.map(t=>Trees.contextual(t,shareBit))
+    const total = controllers.reduce((n,r)=>n+r.solved,0)
+    byId("signal-mode").innerHTML=["Score separately","Share one bit"].map((name,i)=>
+      '<button id="scope-'+i+'" data-command="scope" data-id="'+i+'" aria-pressed="'+
+      (shareBit===Boolean(i))+'" class="'+(shareBit && i===1?"enabled":"")+'">'+name+'</button>'
+    ).join("")
+    byId("signal-total").textContent=total+" of 76 cases identified"
+    byId("signal-result").innerHTML=controllers.map((c,i)=>
+      '<div><h3>Instrument '+sides[i]+' · '+c.solved+' of 38</h3>'+
+      '<p>Sum '+c.clue+' · '+(shareBit?"Bit "+Number(c.signal):"Bit withheld")+
+      ' · First test '+c.plan[0]+'</p>'+
+      '<button id="load-signal-'+i+'" data-command="signal" data-id="'+i+'">Load tree for '+
+      sides[i]+'</button></div>'
+    ).join("")
+  }
+  showContext()
+  const format = n => n.toLocaleString("en-US")
+  const undo = []
+  let plan = book.best[1].plan, node = 0, mask = 36
+  function grid(i) {
+    const marks = data.sites[i].map(([x,y])=>`<rect x="${(x+2)*6}" y="${(2-y)*6}" width="5" height="5"/>`).join("")
+    return `<svg role="img" aria-label="Geometry of mask ${i}" viewBox="0 0 29 29" fill="currentColor">${marks}</svg>`
+  }
+  let nameId = 0
+  function names(rows) {
+    return rows.map(i=>`<button id="name-${nameId++}" data-command="trace" data-id="${i}" aria-label="Trace mask ${i}" aria-pressed="${mask===i}">${grid(i)}${i}</button>`).join("")
+  }
+  const pathLabel = i => Trees.path(i).map(({node,answer})=>`${plan[node]} → ${answer}`).join("  /  ")
+  function tree(stats) {
+    const text = [], lines = []
+    const layout = Trees.range(15).map(i=>{
+      const level = Math.floor(Math.log2(i+1))
+      const cells = 8>>level
+      const start = (i+1-2**level)*cells
+      return {level,start,cells,x:(start+cells/2)*12.5,y:91*level+24}
+    })
+    const chosen = new Set(Trees.path(node).map(p=>p.node).concat([node]))
+    layout.forEach(({level,start,cells,x,y},i)=>{
+      if (i) {
+        const parent=layout[(i-1)>>1], bit=(i-1)%2
+        const color = chosen.has(i) ? "#006b5b" : "#9babad"
+        lines.push(`<line x1="${parent.x}" y1="${parent.y}" x2="${x}" y2="${y}" stroke="${color}" stroke-width="${chosen.has(i)?2.6:1.6}" vector-effect="non-scaling-stroke"/>`)
+        text.push(`<span class="edge" aria-hidden="true" style="left:${(x+parent.x)/2}%;top:${y-45.5}px">${bit}</span>`)
+      }
+      const sizes = stats.map(s=>s.buckets[i].length)
+      const leaf = i>=7, j=plan[i]
+      const label = leaf ? `Final branch. ${pathLabel(i)}. A has ${sizes[0]}, B has ${sizes[1]} remaining.` :
+        `Edit test ${j}${i ? " after "+pathLabel(i) : " at the start"}`
+      const body = leaf ? sizes.map(n=>`<span class="${n===1?"won":""}">${n}</span>`).join("") : j
+      text.push(`<button id="node-${i}" class="${leaf?"ending":j===6?"different":""} ${node===i?"active":""}" aria-label="${label}" aria-pressed="${node===i}" style="grid-column:${start+1} / span ${cells};grid-row:${level+1}" data-command="node" data-id="${i}">${body}</button>`)
+    })
+    byId("routes").innerHTML=`<svg aria-hidden="true" viewBox="0 0 100 325" preserveAspectRatio="none">${lines.join("")}</svg>`+text.join("")
+  }
+  function edit(stats) {
+    const tag = `<p id="path">${node ? pathLabel(node) : "First reading"}</p>`
+    if (node>=7) {
+      byId("selection").innerHTML=tag+"<h2>Masks still possible</h2>"+stats.map((s,k)=>{
+        const v = s.buckets[node]
+        return `<h3 style="margin-top:9px">${sides[k]} · ${v.length===1?"Identified":v.length ? "Unresolved":"No such path"}</h3><div class="names">${names(v)||"No masks"}</div>`
+      }).join("")+`<button id="back" data-command="node" data-id="${(node-1)>>1}" style="margin-top:12px">Edit last test</button>`
+      return
+    }
+    const taken=Trees.path(node).map(p=>plan[p.node])
+    const buttons=Trees.tests.map(j=>`<button id="test-${j}" class="${j===6?"six":""}" aria-label="Use test ${j}" data-command="change" data-id="${j}" aria-pressed="${plan[node]===j}" ${taken.includes(j)?"disabled":""}>${j}</button>`)
+    byId("selection").innerHTML=tag+`<h2>Choose a detector</h2><div class="picks">${buttons.join("")}</div>
+      <p class="note">Select a circle to edit its test. If the new test appears below it, the two swap places so no path repeats a test.</p>`
+  }
+  function compare(stats) {
+    byId("comparison").innerHTML=stats.map(({names:cases},i)=>
+      `<div class="score"><strong>Instrument ${sides[i]} · ${i?"−":"+"}2i</strong><span><b>${cases.length}</b> / 38</span></div>
+       <div class="names">${names(cases)||"<small>No masks identified</small>"}</div>`
+    ).join("")
+    const [a,b] = stats.map(s=>s.names.length)
+    const count = book.frequencies[a+","+b]
+    byId("frequency").textContent=`${format(count)} of ${format(book.count)} strategies ${count===1?"scores":"score"} ${a} on A and ${b} on B.`
+    byId("complete").innerHTML = book.openings[plan[0]].map(({score},i)=>
+      `<button id="complete-${i}" data-command="complete" data-id="${i}">${plan[0]} first on ${sides[i]} · ${score} of 38</button>`
+    ).join("")
+  }
+  function trace(stats) {
+    byId("mask").value=String(mask)
+    byId("tile").innerHTML=grid(mask)
+    const cells = (name,row) => `<tr><th scope="row">${name}</th>${row.map(n=>`<td>${n}</td>`).join("")}</tr>`
+    const paths = tables.map((t,i)=>{
+      const tags = []
+      let k=0
+      while (k<7) {
+        const j=plan[k], bit=t.bits[mask][j]
+        tags.push(j+"→"+bit)
+        k=2*k+1+bit
+      }
+      const n = stats[i].buckets[k].length
+      return `<div><b>${sides[i]} · ${tags.join(" / ")}</b><span class="${n===1?"check":""}">${n===1?"Mask "+mask+" identified":n+" masks remain"}</span></div>`
+    }).join("")
+    byId("readout").innerHTML=`<table aria-label="Power and readings for mask ${mask}">
+      <thead><tr><th scope="col">Test</th>${Trees.tests.map(j=>`<th scope="col">${j}</th>`).join("")}</tr></thead>
+      <tbody>${cells("Cutoff",tables[0].cuts)}${tables.map((t,i)=>cells("Power "+sides[i],t.power[mask])+cells("Bit "+sides[i],t.bits[mask])).join("")}</tbody></table>
+      <div class="trace">${paths}</div>`
+  }
+  function draw(focus) {
+    nameId=0
+    const stats=tables.map(t=>Trees.inspect(t,plan))
+    tree(stats)
+    edit(stats)
+    compare(stats)
+    trace(stats)
+    byId("undo").disabled=!undo.length
+    if (focus) byId(focus)?.focus({preventScroll:true})
+  }
+  function set(newPlan,selected) {
+    if (plan.some((v,i)=>v!==newPlan[i])) undo.push({plan,node})
+    plan = newPlan
+    node = selected
+  }
+  function use(cmd,i,focus) {
+    if (cmd==="scope") {
+      shareBit=Boolean(i)
+      showContext()
+      byId(focus)?.focus({preventScroll:true})
+      return
+    }
+    if (cmd==="signal") {
+      set(controllers[i].plan,0)
+      draw("node-0")
+      byId("routes").scrollIntoView?.({block:"center"})
+      return
+    }
+    if (cmd==="undo" && undo.length) {
+      const previous=undo.pop()
+      plan=previous.plan
+      node=previous.node
+      if (!undo.length) focus="node-"+node
+    } else if (cmd==="node") {
+      node=i
+      focus="node-"+node
+    } else if (cmd==="change") set(Trees.change(plan,node,i),node)
+    else if (cmd==="best") set(book.best[i].plan,0)
+    else if (cmd==="complete") set(book.openings[plan[0]][i].plan,0)
+    else if (cmd==="trace") mask=i
+    else if (cmd==="triple" || cmd==="fixed") {
+      const [a,b,c]=cmd==="fixed"?[3,4,6]:book.fixed[i].tests
+      set([a,b,b,c,c,c,c],0)
+    }
+    draw(focus)
+  }
+  byId("mask").innerHTML=Trees.range(38).map(i=>`<option value="${i}">Mask ${i}</option>`).join("")
+  byId("triples").innerHTML=book.fixed.map((r,i)=>
+    `<button id="triple-${i}" data-command="triple" data-id="${i}" aria-label="Load tests ${r.tests.join(", ")}"><b>${r.tests.join(" ")}</b><span>${r.names.length?"M"+r.names[0]:"—"}</span></button>`
+  ).join("")
+  byId("different").textContent="The same masks can be identified. The frequencies of reading patterns differ on just two triples, "+book.changed.map(js=>js.join(" / ")).join(" and ")+"."
+  byId("mask").addEventListener("change",e=>use("trace",Number(e.target.value),"mask"))
+  document.addEventListener("click",e=>{
+    const target = e.target.closest("button[data-command]")
+    if (!target || target.disabled) return
+    use(target.dataset.command,Number(target.dataset.id),target.id)
+  })
+  draw()
+  return {state:()=>({plan:[...plan],node,mask})}
+})()
+</script>
+</body>
+</html>

@@ -1,0 +1,475 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>ProbeFork · When does a retest prove the setup?</title>
+<style>
+:root{color-scheme:light;--ink:#152e3b;--dim:#506470;--line:#cad6d5;--green:#006957;--light:#e6f4ed;--paper:#f7f8f5;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:auto;max-width:1240px;padding:0 clamp(16px,4vw,52px) 36px;font:16px/1.5 system-ui,sans-serif;color:var(--ink);background:var(--paper);font-variant-numeric:tabular-nums}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(27px,3.5vw,40px);font-weight:670;line-height:1.15;letter-spacing:-.034em;margin:24px 0 8px}
+h2{font-size:20px;line-height:1.3;letter-spacing:-.02em}
+h3{font-size:16px;line-height:1.4}
+p{max-width:80ch}
+header,footer,.row,.pick,nav,.brand{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header,footer{padding:16px 0;font-size:14px}
+header{border-bottom:1px solid var(--line)}
+a{color:var(--green);text-underline-offset:3px}
+.brand{font-size:18px;font-weight:720;text-decoration:none;color:var(--ink);gap:8px}
+.brand svg{width:26px;color:var(--green)}
+.pick{gap:8px}
+button,select,input{appearance:auto;font:inherit;color:inherit;cursor:pointer;min-height:40px;background:white;font-size:14px;font-weight:580;border-radius:6px;padding:8px 12px;border:1px solid #a5b9b5}
+input{width:74px;cursor:text;padding:8px}
+button:enabled:hover,select:hover{background:var(--light);border-color:var(--green)}
+:focus-visible{outline:3px solid #125791;outline-offset:3px}
+button:disabled{cursor:default;color:var(--dim);border-color:var(--line);background:#f3f6f5}
+button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:white}
+button[aria-pressed=true]:hover{background:#284a55}
+.hint,small,footer,#guide{font-size:14px;color:var(--dim)}
+.lead{color:var(--dim);max-width:92ch}
+label,.setting{font-size:14px;font-weight:610}
+#controls{margin:20px 0 12px;border-top:1px solid var(--line);padding-top:16px}
+#controls button{min-width:44px}
+#guide{margin-bottom:12px}
+#bench{background:white;border:1px solid var(--line);border-radius:10px;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);scroll-margin-top:12px}
+#device,#evidence{padding:clamp(16px,2vw,24px);min-width:0}
+#evidence{border-left:1px solid var(--line)}
+#sensor{margin:16px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;background:#eef6f2;border-radius:6px;padding:12px}
+#trace svg{width:100%;display:block}
+#read,#advance{background:var(--green);border-color:var(--green);color:white}
+#read:enabled:hover,#advance:enabled:hover{background:#005244}
+#read:disabled,#advance:disabled{color:var(--dim);background:#f3f6f5;border-color:var(--line)}
+#settingNote{grid-column:1/-1;font-size:13px;color:#374f55}
+#address,#flags{display:grid;gap:8px;margin:8px 0 16px;grid-template-columns:repeat(var(--cols),minmax(0,1fr))}
+#flags{grid-template-columns:repeat(var(--flags),minmax(0,1fr))}
+.contact{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:54px;font:600 14px/1.3 var(--mono);padding:4px}
+.contact span{font-size:12px;color:var(--dim)}
+.contact b{font-size:16px}
+.contact[disabled].spent{color:var(--ink);background:#f1f5f4}
+.contact.match{border:2px solid var(--green);color:var(--green);background:var(--light)}
+.contact.match span{color:var(--green)}
+#addressLabel{font:600 14px var(--mono);color:var(--green)}
+#credit{font-size:15px}
+#guide,#tape,#verdict{overflow-wrap:anywhere}
+#tape{margin:12px 0 16px;display:grid;grid-template-columns:repeat(var(--length),minmax(0,1fr));gap:4px;list-style:none;padding:0}
+#tape li{display:grid;place-items:center;border:1px solid var(--line);border-radius:4px;padding:6px 0;font:13px/1.4 var(--mono);color:var(--dim)}
+#tape li.empty{border-style:dashed}
+#tape b{font-size:18px;color:var(--green);font-weight:650}
+#tape .empty b{color:#65777d;font-weight:400}
+#verdict{font-size:clamp(21px,2.2vw,28px);font-weight:650;letter-spacing:-.03em;line-height:1.2}
+#why{font-size:15px;margin:8px 0 16px;min-height:3em}
+#likelihood{border-top:1px solid var(--line);padding:12px 0}
+#mass{display:grid;grid-template-columns:1fr 1fr;margin:8px 0 10px}
+#mass div+div{text-align:right}
+#mass b{font-size:22px}
+#mass small{display:block;font:13px/1.45 var(--mono)}
+#balance{display:flex;gap:0;border-radius:3px;overflow:hidden;height:10px;background:var(--green)}
+#fractionA{display:block;background:#526b76}
+#mass div+div b{color:var(--green)}
+#explain{font-size:14px;color:var(--dim);margin:8px 0}
+#verifier{margin:8px 0 12px;font-size:14px}
+#truth{padding-top:16px;margin-top:16px;border-top:1px solid var(--line);font-size:14px}
+#truth code{display:block;margin-top:8px;background:var(--paper);padding:12px;overflow-wrap:anywhere}
+#replay{padding:12px 0}
+#comparison{margin-top:20px;scroll-margin-top:12px}
+#comparison p{max-width:90ch;margin-top:8px}
+#plans{margin:16px 0 4px}
+.plan{display:grid;grid-template-columns:minmax(0,1fr) 130px 130px 108px;gap:16px;align-items:center;border-top:1px solid var(--line);padding:12px 0}
+.plan>div:not(:first-child),.plan>span{text-align:right}
+.plan strong{font-size:17px;font-weight:630}
+.plan small{display:block;margin-top:2px}
+.plan .rate{font:600 16px var(--mono)}
+.plan .prob{color:var(--green)}
+.plan button{width:100%}
+details{margin-top:24px;padding:16px 0;border-block:1px solid var(--line)}
+summary{cursor:pointer;font-weight:630}
+details p{margin:12px 0 4px;font-size:15px}
+code{font-family:var(--mono)}
+@media(max-width:950px){
+  #bench{grid-template-columns:1fr}
+  #evidence{border-top:1px solid var(--line);border-left:0}
+  #why{min-height:auto}
+  .plan{grid-template-columns:minmax(0,1fr) 104px 104px 90px;gap:12px}
+}
+@media(max-width:660px){
+  header,nav{gap:8px 12px}
+  button,input,select{min-height:44px;padding:8px}
+  #controls{gap:8px}
+  .pick{gap:6px}
+  #flags{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .plan{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 80px;gap:8px}
+  .plan>div:first-child{grid-column:1/-1}
+  .plan>div:not(:first-child){text-align:left}
+  #sensor{gap:8px;padding:8px}
+  #sensor button{padding-inline:10px}
+  #tape{gap:3px}
+  #tape li,#mass small{font-size:12px}
+  .contact{min-height:52px;padding:4px 0}
+  #device,#evidence{padding:14px}
+  #credit{font-size:14px}
+}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 5v8q0 3 3 3h10q3 0 3 3v4m0-18v3q0 3-3 3H9q-3 0-3 3v9"/><circle cx="6" cy="4" r="2.5"/><circle cx="22" cy="4" r="2.5"/></g></svg>ProbeFork</a>
+<nav><a href="#comparison">Compare plans</a><a href="#method">How it works</a><a href="index.html">All experiments</a></nav>
+</header>
+<main>
+<h1>When does a retest prove the setup?</h1>
+<p class="lead">One specimen stays in place. Every test costs one credit. Can you rule out setup A or B before you run out?</p>
+<div class="row" id="controls">
+<div class="pick" role="group" aria-label="Sensor setting"><span class="setting">Setting</span>
+<button id="frozen">Frozen</button><button id="fresh">Redraw each time</button></div>
+<div class="pick" role="group" aria-label="Budget in credits"><span class="setting">Budget</span>
+<button id="limit1"></button><button id="limit2"></button><button id="limit3"></button></div>
+<div class="pick"><label for="order">Address</label><select id="order"><option value="2">2 bits</option><option selected value="3">3 bits</option><option value="4">4 bits</option></select></div>
+</div>
+<p id="guide"></p>
+<div id="bench">
+<section id="device" aria-labelledby="measurements">
+<div class="row"><h2 id="measurements">Choose a test</h2><strong id="credit"></strong></div>
+<div id="sensor">
+<div id="trace" role="img"></div><button id="read">Read e</button>
+<p id="settingNote"></p>
+</div>
+<div class="row"><h3>Address bits and auxiliary bit</h3><span id="addressLabel"></span></div>
+<div id="address" role="group" aria-label="Read an ordinary bit"></div>
+<div class="row"><h3>Address flags</h3><span class="hint" id="flagHint"></span></div>
+<div id="flags" role="group" aria-label="Test a flag"></div>
+<div class="row">
+<button id="advance"></button>
+<div class="pick"><button id="undo">Undo</button><button id="clear">Clear</button></div>
+</div>
+</section>
+<section id="evidence" aria-labelledby="record">
+<div class="row"><h2 id="record">Paid readings</h2><span class="hint" id="source"></span></div>
+<ol id="tape"></ol>
+<div role="status" aria-atomic="true">
+<h3 id="verdict"></h3>
+<p id="why"></p>
+<div id="likelihood">
+<h3>Odds with equal priors</h3>
+<div id="mass"><div>Setup A &nbsp;<b id="pa"></b><small id="countA"></small></div><div>Setup B &nbsp;<b id="pb"></b><small id="countB"></small></div></div>
+<div id="balance" aria-hidden="true"><span id="fractionA"></span></div>
+<p id="explain"></p>
+</div>
+</div>
+<p id="verifier"></p>
+<button id="reveal">End and reveal</button>
+<div id="truth" hidden><p id="answer"></p><p>Replay the adaptive plan from the start in Python.</p><code id="command"></code></div>
+</section>
+</div>
+<div class="row" id="replay">
+<div class="pick"><label for="seed">Replay seed (0–127)</label><input type="number" id="seed" min="0" max="127" step="1" value="10"><button id="next">Next seed</button><button id="example">Teaching example</button></div>
+<span class="hint">Change seed or address size to start a fresh trial.</span>
+</div>
+<section id="comparison" aria-labelledby="compare">
+<h2 id="compare">What each plan can prove</h2>
+<p id="finding"></p>
+<div id="plans"></div>
+<p class="hint" id="population"></p>
+</section>
+<details id="method">
+<summary>Why can a single flag settle it?</summary>
+<p>Each address holds four specimens. Two have all flags off. The other two are distractors with their address flag on. Only one distractor has its auxiliary bit on. Getting a zero from the auxiliary test still leaves a distractor.</p>
+<p>For a specimen with every flag off, count the ones in the address. At an even count, A always gives the same sensor value and B can vary. At an odd count their roles reverse. A distractor can vary in either setup. A constant sequence always has another explanation.</p>
+<p>The sensor has two equally likely settings. A uses X or Y, B uses X or Z. Freezing chooses once. Redrawing chooses independently on every purchase of <code>e</code>, so a setting can repeat. In either mode the setup and specimen stay fixed.</p>
+<p>For an address of <i>k</i> bits, through <i>k</i> + 1 readings the setups give identical odds. With redraws, <i>k</i> + 2 readings can shift the odds. At <i>k</i> + 3 a complete address, its flag off and two different sensor readings can prove the setup.</p>
+<p>A proof requires zero compatible cases on one side. The verifier also accepts a correct report that the laws coincide or that proof is impossible at this budget. These reports earn one reward point but identify no setup. An unresolved report earns zero. Guess accuracy measures the best choice when forced to pick a side.</p>
+<p>Changing the setting rule or budget replays the same test order, up to the new limit. Undo edits that replay. A new purchase replaces any steps beyond the limit. Seed 10 was selected to illustrate the last flag. The seed menu is for repeatable examples. All probabilities use the full model.</p>
+</details>
+</main>
+<footer><span>ProbeFork · Simulated flag instrument · Runs offline</span><nav><a href="evidence.html">Prove a diagnosis</a><a href="https://github.com/nazeeh111/ProbeFork/blob/main/article/reset.tex">Mathematical model</a></nav></footer>
+<noscript>This experiment requires JavaScript. The mathematical model describes all three budget regimes.</noscript>
+<script type="application/json" id="seeds">[[1,45,"1101111"],[1,26,"0010111"],[0,4,"0001011"],[1,29,"0011001"],[0,2,"0101100"],[0,47,"1101000"],[1,40,"0110001"],[0,27,"1010001"],[0,31,"0110000"],[1,10,"1110001"],[1,20,"0110011"],[0,57,"1110010"],[1,35,"1110101"],[0,9,"1100000"],[1,59,"0011101"],[0,47,"0000000"],[0,52,"1111101"],[0,31,"1111010"],[1,23,"0011001"],[1,13,"0001110"],[1,9,"0101001"],[0,30,"0111101"],[0,29,"0001001"],[0,24,"1001111"],[0,36,"1000000"],[0,39,"1001101"],[0,54,"0010010"],[1,32,"1110001"],[0,27,"0000011"],[0,4,"0110111"],[0,10,"1001011"],[0,29,"0101000"],[0,12,"0001010"],[1,36,"0011011"],[1,39,"1000110"],[0,35,"1010111"],[0,34,"1001000"],[1,54,"0011011"],[0,21,"1100111"],[0,32,"0110001"],[1,56,"1001001"],[1,1,"1100111"],[0,54,"0010000"],[1,2,"0101101"],[0,14,"1001010"],[0,9,"1111011"],[0,40,"0100000"],[1,5,"1011111"],[0,63,"1010100"],[1,19,"0110100"],[1,28,"1110110"],[1,46,"0000111"],[0,52,"1011100"],[0,44,"0111100"],[1,42,"0111110"],[0,45,"0001001"],[0,43,"0111001"],[1,48,"0100111"],[1,36,"0000011"],[0,62,"0010010"],[1,5,"1101011"],[1,45,"1001110"],[0,20,"0001110"],[0,9,"1111101"],[0,10,"1010010"],[1,55,"1110111"],[0,63,"0110111"],[1,35,"0011111"],[1,46,"1001111"],[1,54,"0000111"],[0,27,"0111010"],[0,7,"1010010"],[0,48,"0011101"],[1,51,"1010110"],[0,56,"0101001"],[1,10,"1110110"],[0,36,"1110101"],[1,30,"1100001"],[1,24,"0011100"],[0,8,"0110001"],[0,49,"1111111"],[1,0,"1111000"],[0,55,"0110010"],[0,24,"1100100"],[1,46,"1010101"],[0,48,"0010011"],[0,52,"0100110"],[1,1,"0001110"],[1,17,"1010001"],[1,26,"0101001"],[1,62,"0011111"],[1,32,"0001111"],[0,5,"1101001"],[1,15,"1100100"],[1,39,"0011101"],[0,5,"0100001"],[0,21,"1110010"],[1,47,"0110000"],[0,63,"1011011"],[0,32,"1100000"],[0,15,"0110111"],[1,27,"0110001"],[0,23,"0100111"],[0,62,"1000111"],[0,21,"0001100"],[1,21,"1001110"],[1,46,"1010100"],[1,37,"0111010"],[1,27,"0011100"],[1,38,"1011000"],[1,5,"1011101"],[0,53,"0110110"],[1,3,"1111010"],[0,8,"0101101"],[0,47,"0010001"],[1,61,"1000111"],[1,52,"1000110"],[0,42,"0000101"],[1,3,"0101101"],[0,32,"1010010"],[1,41,"0010100"],[0,54,"0010011"],[0,38,"0101010"],[1,42,"0101100"],[0,40,"1000111"],[0,9,"0010101"],[0,17,"0100110"],[0,38,"0000101"]]</script>
+<script id="engine">
+"use strict"
+const range=n=>Array.from({length:n},(_,i)=>i)
+function instrument(k){
+  const sites=1<<k, names=4*sites, e=k+1+sites
+  const bits=range(k)
+  function read(row,j,version){
+    const address=row>>2, kind=row%4
+    if(j<k)return (address>>j)&1
+    if(j===k)return Number(kind===3)
+    if(j<e)return Number(kind>=2 && j===k+1+address)
+    const parity=bits.reduce((p,i)=>p^((address>>i)&1),0)
+    if(kind>=2)return parity^(kind&1)^Number(version!==0)
+    return [kind,kind^parity,kind^parity^1][version]
+  }
+  const label=j=>j===e?"e":j===k?"Aux":j<k?"b"+j:"F"+(j-k-1)
+  function address(history){
+    const done=new Map(history)
+    return bits.every(j=>done.has(j))?bits.reduce((a,j)=>a+(done.get(j)<<j),0):null
+  }
+  function sensor(history){return history.filter(([j])=>j===e).map(([,v])=>v)}
+  // Count compatible setting sequences directly for every candidate specimen.
+  function prove(history,budget,redraw){
+    const readings=sensor(history)
+    const changed=new Set(readings).size===2
+    const counts=[0,0]
+    for(let row=0;row<names;row++){
+      if(history.some(([j,v])=>j!==e && read(row,j,0)!==v))continue
+      for(const side of [0,1]){
+        const outputs=[read(row,e,0),read(row,e,side+1)]
+        const matches=v=>outputs.filter(x=>x===v).length
+        counts[side]+=redraw?readings.reduce((n,v)=>n*matches(v),1)
+          :!readings.length?1:changed?0:matches(readings[0])
+      }
+    }
+    if(!counts[0]&&!counts[1])throw Error("Impossible record")
+    const denominator=names<<(redraw?readings.length:Math.min(1,readings.length))
+    const verdict=!redraw||budget<k+2?"equivalent":budget===k+2?"no-proof"
+      :!counts[0]?"B":!counts[1]?"A":"unresolved"
+    return {counts,denominator,verdict}
+  }
+  function choose(history,budget,redraw){
+    if(!redraw||budget<k+2||history.length>=budget)return null
+    const readings=sensor(history), done=new Map(history)
+    const changed=new Set(readings).size===2
+    if(!changed&&readings.length<budget-k)return e
+    for(const i of bits)if(!done.has(i))return i
+    const flag=k+1+address(history)
+    return changed&&!done.has(flag)?flag:null
+  }
+  function optima(budget,redraw){
+    // Only the three displayed budgets. At most one flag fits with two sensor reads.
+    const draws=budget-k
+    const varied=t=>redraw&&t>=2?1-2**(1-t):0
+    const guessing=.5+varied(draws)/4
+    const adaptive={identified:varied(draws-1)/4,guessing}
+    const tests=varied(draws)?[...bits,...Array(draws).fill(e)]:[]
+    const fixed=[{identified:0,guessing,tests}]
+    if(adaptive.identified)fixed.push({identified:adaptive.identified/sites,
+      guessing:.5+varied(draws-1)/4,tests:[...bits,k+1,e,e]})
+    return {adaptive,fixed}
+  }
+  function replay(trial,tests,redraw){
+    let used=0
+    return tests.map(j=>{
+      const setting=j===e?Number(trial.draws[redraw?used++:0]):0
+      return [j,read(trial.row,j,setting*(trial.side+1))]
+    })
+  }
+  function adaptive(trial,budget,redraw){
+    const tests=[]
+    for(;;){
+      const j=choose(replay(trial,tests,redraw),budget,redraw)
+      if(j===null)return tests
+      tests.push(j)
+    }
+  }
+  return {k,sites,names,e,bits,read,label,address,sensor,prove,choose,optima,replay,adaptive}
+}
+function specimen(seedBank,seed,names){
+  const [side,row,draws]=seedBank[seed]
+  return {side,row:row%names,draws}
+}
+</script>
+<script id="app">
+"use strict"
+const el=id=>document.getElementById(id)
+const seeds=JSON.parse(el("seeds").textContent)
+const pct=p=>Number((100*p).toFixed(2))+"%"
+const fraction=p=>{
+  let d=1
+  while(!Number.isInteger(p*d))d*=2
+  return d===1?String(p):p*d+"/"+d
+}
+let model,trial,seed,budget,redraw,tests,ended,source
+function begin(k,n,example=false){
+  model=instrument(k)
+  seed=n
+  trial=specimen(seeds,n,model.names)
+  el("seed").value=String(seed)
+  el("order").value=String(k)
+  ended=false
+  source=example?"Teaching example":"Manual"
+  tests=example?[model.e,model.e,...model.bits]:[]
+  const contact=j=>'<button class="contact" id="test'+j+'"></button>'
+  // On resizing, an old flag index can become an address bit.
+  el("flags").innerHTML=""
+  el("address").style.setProperty("--cols",k+1)
+  el("address").innerHTML=[...model.bits].reverse().concat(k).map(contact).join("")
+  el("flags").style.setProperty("--flags",Math.min(model.sites,8))
+  el("flags").innerHTML=range(model.sites).map(i=>contact(i+k+1)).join("")
+  for(const j of range(model.e))el("test"+j).onclick=()=>measure(j)
+  render()
+}
+function teaching(){
+  budget=6
+  redraw=true
+  begin(3,10,true)
+}
+function measure(j){
+  const paid=tests.slice(0,budget)
+  if(ended||paid.length===budget||j===null||(j!==model.e&&paid.includes(j)))return
+  tests=[...paid,j]
+  source="Manual"
+  render()
+}
+function trace(readings){
+  const step=280/budget, y=v=>v?14:50
+  let path=""
+  for(const [i,v] of readings.entries()){
+    const x=26+i*step
+    path+=(i?"V"+y(v):"M26 "+y(v))+"H"+(x+step)
+  }
+  const lines=range(budget+1).map(i=>"M"+(26+i*step)+" 4v56").join("")
+  const dots=readings.map((v,i)=>'<circle cx="'+(26+(i+.5)*step)+'" cy="'+y(v)+'" r="4"/>').join("")
+  el("trace").setAttribute("aria-label",readings.length?"Sensor e returned "+readings.join(", "):"No sensor readings")
+  el("trace").innerHTML='<svg viewBox="0 0 312 64" aria-hidden="true">'+
+    '<path stroke="#bed6ce" d="M26 14H306M26 50H306'+lines+'"/>'+
+    '<g fill="#374f55" font-size="16"><text x="4" y="19">1</text><text x="4" y="55">0</text></g>'+
+    (path?'<path fill="none" stroke="#006957" stroke-width="3" d="'+path+'"/>'+
+      '<g fill="#006957">'+dots+'</g>':'<text x="36" y="38" fill="#506470" font-size="16">Sensor e</text>')+'</svg>'
+}
+function controls(history){
+  const {k,e,bits,label}=model
+  const done=new Map(history), a=model.address(history), readings=model.sensor(history)
+  const closed=history.length===budget||ended
+  el("fresh").setAttribute("aria-pressed",String(redraw))
+  el("frozen").setAttribute("aria-pressed",String(!redraw))
+  for(const i of [1,2,3]){
+    const button=el("limit"+i)
+    button.textContent=String(k+i)
+    button.setAttribute("aria-label",(k+i)+" credits, k plus "+i)
+    button.setAttribute("aria-pressed",String(k+i===budget))
+  }
+  el("guide").textContent=ended?"This replay is complete. Clear the record or run a plan to start again."
+    :source==="Teaching example"&&history.length===5&&redraw&&budget===6
+    ?"Five readings are in. Try the flag that matches the address, or spend the last credit on another test."
+    :"Changing the budget or setting replays these tests on the same specimen. Only sensor e can be repeated."
+  el("credit").textContent=history.length+" / "+budget+" spent"
+  el("source").textContent=source
+  trace(readings)
+  el("settingNote").textContent=redraw?"Each read of e draws a setting independently. It may repeat."
+    :"Every read of e uses the first setting."
+  el("read").disabled=closed
+  const digits=[...bits].reverse().map(i=>done.get(i)??"·").join("")
+  el("addressLabel").textContent=digits+(a===null?"":" = "+a)
+  el("flagHint").textContent=a===null?"Read the address to find its flag":"Address "+a+" uses F"+a
+  for(const j of range(e)){
+    const button=el("test"+j), spent=done.has(j)
+    const match=a!==null&&j===a+k+1
+    const name=j<k?"Bit "+j+" (weight "+(1<<j)+")":j===k?"Auxiliary bit":"Flag "+(j-k-1)
+    button.disabled=spent||closed
+    button.className="contact"+(spent?" spent":"")+(match?" match":"")
+    button.setAttribute("aria-label",name+(spent?", returned "+done.get(j):"")+(match?", matches address":""))
+    button.innerHTML="<span>"+label(j)+"</span><b>"+(spent?done.get(j):"–")+"</b>"
+  }
+  const j=model.choose(history,budget,redraw)
+  el("advance").disabled=ended||j===null
+  el("advance").textContent=ended?"Replay ended":closed?"Budget spent":j===null?"Plan complete":"Adaptive step · "+label(j)
+  el("undo").disabled=ended||!history.length
+  el("clear").disabled=!ended&&!tests.length
+  el("reveal").disabled=ended
+}
+function evidence(history){
+  const {counts:[a,b],denominator,verdict}=model.prove(history,budget,redraw)
+  const address=model.address(history)
+  const most=Math.max(a,b), proof=!a||!b, side=a>b?"A":"B"
+  const different=new Set(model.sensor(history)).size===2
+  const distractor=history.some(([j,v])=>j>=model.k&&j<model.e&&v===1)
+  el("tape").style.setProperty("--length",budget)
+  el("tape").innerHTML=range(budget).map(i=>i<history.length?
+    '<li aria-label="'+model.label(history[i][0])+" returned "+history[i][1]+'">'+model.label(history[i][0])+"<b>"+history[i][1]+"</b></li>"
+    :'<li class="empty" aria-label="Unused credit '+(i+1)+'">'+(i+1)+"<b>–</b></li>").join("")
+  el("verdict").textContent=proof?"Setup "+side+" proved":a===b?"Both setups fit equally well"
+    :"Setup "+side+" is more likely"
+  el("why").textContent=proof?"Both sensor values occurred and F"+address+" ruled out the distractors. Setup "+(a?"B":"A")+" has no way to produce this record."
+    :!redraw?"The frozen setting gives identical probabilities under A and B, even if you read every test."
+    :budget===model.k+1?"This budget cannot buy every address bit and two sensor readings. Every possible record is equally likely under A and B."
+    :distractor?"A distractor is certain. Its sensor behaves the same way under both setups."
+    :address===null?"An unread address bit leaves two opposite parities in play. Their evidence cancels."
+    :different?"The sensor changed, but either setup could have a distractor at address "+address+". Its flag is still untested."
+    :a===b?"You need at least two sensor readings to change the odds."
+    :"The sensor stayed constant. Repeated fair draws can agree by chance, so both setups still fit."
+  el("pa").textContent=pct(a/(a+b))
+  el("pb").textContent=pct(b/(a+b))
+  el("fractionA").style.width=(100*a/(a+b))+"%"
+  el("countA").textContent=a+" / "+denominator+" cases"
+  el("countB").textContent=b+" / "+denominator+" cases"
+  const sequences=denominator/model.names
+  el("explain").textContent="Each setup starts with "+model.names+" specimens × "+sequences+
+    (sequences===1?" setting sequence. ":" setting sequences. ")+
+    (a===b?"The "+(a+b)+" matching cases split evenly."
+      :"Of the "+(a+b)+" matching cases, "+most+" support "+side+".")
+  el("verifier").textContent=verdict==="equivalent"?"Equal laws at this budget · +1 for the certificate"
+    :verdict==="no-proof"?"Proof impossible at this budget · +1 for the certificate"
+    :proof?"Verified setup · +1 for identification":"Unresolved · 0 for this report"
+  el("truth").hidden=!ended
+  el("answer").textContent=ended?"Setup "+"AB"[trial.side]+", specimen "+trial.row+", address "+(trial.row>>2)+".":""
+  el("command").textContent=ended?"python -m probefork retest --design flags --order "+model.k+
+    " --budget "+budget+" --arrangement "+"AB"[trial.side]+" --row "+trial.row+
+    " --seed "+seed+(redraw?"":" --frozen"):""
+}
+function compare(){
+  const {adaptive,fixed}=model.optima(budget,redraw)
+  const gap=fixed.length===2
+  const same=fixed[0].tests.length===0
+  el("finding").textContent=same?"Both strategies can certify equal laws without buying a test. Even the best guess is a coin flip."
+    :gap?"With "+budget+" credits the adaptive rule proves the setup "+model.sites+" times as often as the best fixed list. It waits for the address before picking a flag."
+    :"With "+budget+" credits either plan can improve on chance, but every possible record still fits both setups."
+  const plans=[{title:"Adaptive",...adaptive,description:same?"Certify equal laws immediately."
+    :"Read e until it changes or only "+model.k+" credits remain. Read the address, then its flag if e changed and a credit remains."}]
+  for(const [i,p] of fixed.entries()){
+    plans.push({title:gap?(i?"Fixed for proof":"Fixed for guessing"):"Best fixed list",...p,
+      description:p.tests.length?p.tests.map(model.label).join(" → "):"Empty list. Certify equal laws immediately."})
+  }
+  el("plans").innerHTML=plans.map((p,i)=>'<div class="plan"><div><strong>'+p.title+
+    '</strong><small>'+p.description+'</small></div><div><span class="rate prob">'+fraction(p.identified)+
+    '</span><small>Proof chance</small></div><div><span class="rate">'+fraction(p.guessing)+
+    '</span><small>Guess accuracy</small></div><button id="run'+i+'" aria-label="Run '+p.title+
+    ' from the start">Run</button></div>').join("")
+  for(const [i,p] of plans.entries())el("run"+i).onclick=()=>{
+    tests=p.tests??model.adaptive(trial,budget,redraw)
+    ended=false
+    source=p.title
+    render()
+    el("evidence").scrollIntoView({block:"nearest"})
+  }
+  el("population").textContent="Run replaces the current record using this same specimen. Fractions average over both setups, all "+
+    model.names+" specimens and fair setting draws. Proof counts setup identifications only."
+}
+function render(){
+  const history=model.replay(trial,tests.slice(0,budget),redraw)
+  controls(history)
+  evidence(history)
+  compare()
+}
+function replay(){
+  source=tests.length?"Replay":"Manual"
+  render()
+}
+el("fresh").onclick=()=>{if(!redraw){redraw=true;replay()}}
+el("frozen").onclick=()=>{if(redraw){redraw=false;replay()}}
+for(const i of [1,2,3])el("limit"+i).onclick=()=>{
+  if(budget!==model.k+i){budget=model.k+i;replay()}
+}
+el("read").onclick=()=>measure(model.e)
+el("advance").onclick=()=>measure(model.choose(model.replay(trial,tests.slice(0,budget),redraw),budget,redraw))
+el("undo").onclick=()=>{tests=tests.slice(0,budget).slice(0,-1);source="Manual";render()}
+el("clear").onclick=()=>{tests=[];source="Manual";ended=false;render()}
+el("reveal").onclick=()=>{ended=true;render()}
+el("seed").onchange=()=>{
+  const value=el("seed").value, n=Number(value)
+  if(value!==""&&Number.isInteger(n)&&n>=0&&n<seeds.length&&n!==seed)begin(model.k,n)
+  else el("seed").value=String(seed)
+}
+el("next").onclick=()=>begin(model.k,(seed+1)%seeds.length)
+el("order").onchange=()=>{
+  const k=Number(el("order").value)
+  budget+=k-model.k
+  begin(k,seed)
+}
+el("example").onclick=teaching
+teaching()
+</script>
+</body>
+</html>

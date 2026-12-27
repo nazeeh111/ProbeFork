@@ -1,0 +1,1511 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="Run a noiseless one-bit experiment on a hidden optical mask or circuit fault. Compare two instruments that differ by a single measurement.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src data:; base-uri 'none'; form-action 'none'">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M1 16H13L24 5H31M13 16L24 27H31' stroke='%236ae1ce' stroke-width='4' fill='none'/%3E%3C/svg%3E">
+<title>ProbeFork · Experiment bench</title>
+<style>
+:root {
+  color-scheme: dark;
+  --ground: #171719;
+  --surface: #131316;
+  --raised: #212124;
+  --line: #303034;
+  --edge: #49494d;
+  --ink: #f5f5f6;
+  --muted: #bdbdc3;
+  --faint: #9999a2;
+  --accent: #72e0cc;
+  --warn: #ff9c95;
+  --font: "Public Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --gutter: 24px;
+  --pad: 32px;
+  --side: 224px;
+  --inset: 24px;
+  --ease: 150ms cubic-bezier(.22,1,.36,1);
+}
+* { box-sizing: border-box }
+body { margin: 0; background: var(--ground); color: var(--ink); font: 14px/1.45 var(--font); font-variant-numeric: tabular-nums }
+h1,h2,h3,p,figure,ol,fieldset,dl,dd { margin: 0 }
+h1,h2,h3,strong,b,th { font-weight: 600 }
+h1 { font-size: 26px; line-height: 32px; letter-spacing: -.5px }
+h2 { font-size: 16px; line-height: 24px }
+h3 { font-size: 14px; line-height: 20px }
+p { color: var(--muted); text-wrap: pretty }
+small,.small { font-size: 12px; line-height: 18px }
+small,.faint { color: var(--faint) }
+code,.mono { font-family: var(--mono); font-size: 1em; font-variant-numeric: tabular-nums }
+button,select,input { font: inherit; color: inherit; font-variant-numeric: tabular-nums }
+button,select,summary { cursor: pointer; touch-action: manipulation }
+button,select { min-height: 36px; padding: 0 16px; border-radius: 999px; border: 1px solid var(--edge); background: transparent; line-height: 20px; transition: background-color var(--ease),color var(--ease),border-color var(--ease) }
+button { display: inline-flex; align-items: center; justify-content: center; gap: 8px; font-weight: 500 }
+button:hover:enabled,select:hover { background-color: var(--raised); border-color: var(--faint) }
+button:disabled { cursor: default; color: var(--faint); border-color: var(--line) }
+button.primary { background: var(--ink); border-color: var(--ink); color: var(--surface); font-weight: 600 }
+button.primary:hover:enabled { background: #dadadd; border-color: #dadadd }
+button.primary:disabled { background: var(--raised); border-color: var(--raised); color: var(--muted) }
+button.plain { border: 0; border-radius: 4px; color: var(--muted); padding: 0 8px }
+button.plain:hover:enabled { color: var(--ink) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px }
+:disabled { opacity: 1 }
+select { padding: 0 32px 0 12px; appearance: none; background: transparent url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m4 6 4 4 4-4' fill='none' stroke='%23bbbbc1' stroke-width='1.5'/%3E%3C/svg%3E") right 10px center / 16px no-repeat }
+select:hover { background-color: var(--raised) }
+option { color: var(--ink); background: var(--raised) }
+[hidden] { display: none !important }
+.sr { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap }
+.row,.between,.stack,.tabs { display: flex; align-items: center; gap: 12px }
+.between { justify-content: space-between }
+.stack { align-items: stretch; flex-direction: column }
+.tabs { gap: 20px }
+.tabs button { position: relative; padding: 0; border: 0; border-radius: 0; min-height: 36px; color: var(--faint) }
+.tabs button:hover:enabled { background: transparent; color: var(--ink) }
+.tabs [aria-pressed=true] { color: var(--ink) }
+.tabs [aria-pressed=true]::after { content: ""; height: 1px; background: var(--accent); position: absolute; bottom: 0; left: 0; right: 0 }
+.icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.5 }
+.brand { display: inline-flex; gap: 12px; align-items: center; font-size: 19px; font-weight: 600; line-height: 32px; letter-spacing: -.3px }
+.mark { width: 32px; height: 32px; color: var(--accent) }
+.side { position: fixed; inset: 0 auto 0 0; width: var(--side); padding: 28px 20px; border-right: 1px solid var(--line); display: flex; flex-direction: column; gap: 32px; overflow: auto }
+.side .brand { margin-left: 8px }
+.navset { display: grid; gap: 4px }
+.navset h2 { color: var(--faint); font-size: 13px; font-weight: 400; padding-left: 8px; margin-bottom: 4px }
+.navset button { justify-content: flex-start; gap: 12px; font-size: 14px; line-height: 20px; min-height: 36px; font-weight: 400 }
+.navset button[aria-current=true] { color: var(--ink); background: var(--raised) }
+.navset button[aria-current=true] span { border-bottom: 1px solid var(--accent) }
+.navset button[aria-current=true] svg { color: var(--ink) }
+.navset .icon { color: var(--faint) }
+.navset a { display: flex; align-items: center; min-height: 36px; padding-inline: 8px; color: var(--muted); font-size: 14px; text-decoration: none }
+.navset a:hover,.navset a:focus-visible { color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.menu .navset a { min-height: 44px }
+.side .foot { margin-top: auto }
+.mobile { display: none }
+main { margin-left: var(--side); padding: 28px var(--pad) 32px; max-width: 1544px }
+main:focus { outline: none }
+.title { display: grid; grid-template-columns: minmax(0, 1fr) 278px; align-items: center; gap: 16px; margin-bottom: var(--gutter) }
+.title p { margin-top: 8px }
+.title h1 span { font-weight: 400; color: var(--faint); font-size: 18px; letter-spacing: 0; margin-left: 12px }
+.title button { flex: none }
+.panel { min-width: 0; padding: var(--inset); border-radius: 6px; background: var(--surface); box-shadow: 0 12px 28px rgb(0 0 0 / 14%) }
+/* At 1440px the canvas spans 1440 - 224 - 64 = 1152px.
+   Its matrix and workbench share one gutter. 752 + 24 + 376 = 1152. */
+.workspace { display: grid; grid-template-columns: minmax(0, 2fr) minmax(332px, 1fr); gap: var(--gutter); align-items: start }
+.rail { display: grid; min-width: 0; gap: var(--gutter) }
+@media(max-width: 1299px) {
+  :root { --side: 200px; --pad: 24px; --inset: 20px; --gutter: 20px }
+  .side { padding-inline: 12px }
+}
+@media(max-width: 1120px) {
+  :root { --side: 0px; --pad: 20px; --gutter: 16px; --inset: 16px }
+  .side { display: none }
+  .mobile { display: flex; min-height: 56px; align-items: center; justify-content: space-between; padding-inline: var(--pad); border-bottom: 1px solid var(--line) }
+  .mobile .brand { font-size: 17px; gap: 8px }
+  .mobile .mark { width: 24px; height: 24px }
+  main { padding-top: 20px }
+  .workspace { grid-template-columns: minmax(0, 1fr) 316px }
+}
+@media(max-width: 900px) {
+  .workspace { grid-template-columns: minmax(0, 1fr) }
+  .rail { grid-template-columns: repeat(2, minmax(0, 1fr)) }
+}
+@media(max-width: 640px) {
+  :root { --pad: 16px; --inset: 16px }
+  main { padding-top: 16px }
+  h1 { font-size: 22px; line-height: 28px }
+  .title { align-items: flex-start; gap: 8px }
+  .title h1 span { display: block; margin: 0; font-size: 14px; line-height: 20px }
+  .title p { margin-top: 4px }
+  .rail { grid-template-columns: minmax(0, 1fr) }
+  button,select,.navset button,.tabs button { min-height: 44px }
+}
+@media(prefers-reduced-motion: reduce) {
+  *, *::after { transition: none !important }
+}
+#navigation,.menu { gap: 28px }
+.side .foot { border-top: 1px solid var(--line); padding-top: 16px }
+.side .foot button { font-size: 13px }
+.mode-actions { display: grid; grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 16px }
+.mode-actions .tabs { display: grid; grid-template-columns: 54px 80px; width: 100% }
+.mode-actions button { height: 38px; width: 100%; padding-inline: 0 }
+.mode-actions > button { justify-content: center; padding-inline: 8px }
+.mode-actions,.tools .row,.title .tabs { min-width: 0 }
+.title .tabs,.tools .tabs,.tools .row > * { flex-shrink: 0 }
+.title > :first-child { min-width: 0 }
+.tabs button,.tools .plain { white-space: nowrap }
+.mode-actions .tabs { justify-content: flex-start }
+.measure > *,.evidence > * { flex-shrink: 0 }
+.error-test { width: fit-content; text-decoration: underline; text-underline-offset: 4px }
+.evidence button.error-test { min-height: 32px; color: var(--muted); font-size: 13px }
+.mode-actions .tabs { gap: 16px }
+.mode-actions button { white-space: nowrap }
+.tools { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px 24px; border-block: 1px solid var(--line); margin-bottom: var(--gutter) }
+.tools .tabs button { min-height: 48px }
+.tools .tabs { gap: 16px; font-family: var(--mono) }
+.tools .label { color: var(--muted) }
+.tools .plain,.tip .plain { padding: 0 }
+.tools .plain:hover:enabled,.tip .plain:hover:enabled { background: transparent; text-decoration: underline }
+.tools small { margin-left: auto }
+.board-title { font-size: 16px; font-weight: 500; line-height: 28px }
+.board-title b { font-size: 24px; margin-right: 4px; font-weight: 500; vertical-align: -1px }
+.legend { gap: 16px; color: var(--muted); font-size: 13px }
+.legend span,.choice { display: inline-flex; align-items: center; gap: 8px }
+.bit { display: inline-block; border-radius: 50%; width: 11px; height: 11px; border: 1px solid #777780; vertical-align: middle; flex: none }
+.bit.on { border-color: var(--accent); background: var(--ink) }
+.scroll { width: 100%; overflow: auto; overscroll-behavior-inline: contain }
+.matrix { border-collapse: separate; border-spacing: 0; width: 100%; table-layout: fixed; font-family: var(--mono); font-size: 13px; font-variant-numeric: tabular-nums }
+.matrix-frame { margin-top: 12px }
+.matrix th,.matrix td { position: relative; height: 32px; text-align: center; padding: 0; font-weight: 400; line-height: 1 }
+.matrix thead th,.matrix tfoot th,.matrix tfoot td { color: var(--muted); height: 40px }
+.matrix thead th { border-bottom: 1px solid var(--line) }
+.matrix tfoot th,.matrix tfoot td { border-top: 1px solid var(--line) }
+.matrix tr > :first-child { width: 96px; text-align: left }
+.matrix.electrical tr > :first-child { width: 152px }
+.matrix thead tr > :first-child,.matrix tfoot tr > :first-child { font-family: var(--font); padding-left: 4px }
+.matrix button { min-height: 28px; width: 100%; background: transparent; font-weight: 400; border: 0; color: inherit; padding: 0; border-radius: 0 }
+.matrix thead button { min-height: 36px }
+.matrix button:focus-visible { outline-offset: -2px }
+.matrix .identity { position: relative; display: block; padding-left: 4px; text-align: left; white-space: nowrap; height: 28px }
+.identity .id { position: absolute; left: 4px; top: 4px; line-height: 20px; width: 2ch; text-align: right }
+.identity .mask { position: absolute; left: 33px; top: 2px }
+.identity .fault { position: absolute; left: 32px; top: 4px; line-height: 20px }
+.mask { width: 24px; height: 24px; flex: none }
+.fault { color: var(--muted); white-space: nowrap; font-size: 12px }
+.matrix tbody td { cursor: pointer }
+.matrix tr:hover .identity,.matrix thead button:hover:enabled { color: var(--ink); background: var(--raised) }
+.matrix tr:hover td:not(.scan) { background-color: #1c1c20 }
+.matrix .scan { background: var(--raised); box-shadow: inset 1px 0 var(--accent), inset -1px 0 var(--accent) }
+.matrix thead .scan { border-top: 1px solid var(--accent); color: var(--ink) }
+.matrix tfoot .scan { border-bottom: 1px solid var(--accent) }
+.matrix tbody .scan .bit { width: 14px; height: 14px; border-color: var(--accent) }
+.matrix .read { color: var(--ink); font-weight: 600 }
+.matrix .ref { text-decoration: underline; text-underline-offset: 5px }
+.matrix .out .identity,.matrix .out .fault { color: var(--faint); text-decoration: line-through }
+.out .mask,.out .bit { opacity: .24 }
+.matrix .out td.reject .bit { opacity: .8; border-color: var(--warn) }
+.matrix td.reject::after { content: ""; position: absolute; width: 16px; height: 1px; left: calc(50% - 8px); top: 50%; transform: rotate(-45deg); background: var(--warn) }
+.board-note { margin-top: 12px; display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 13px; line-height: 20px }
+.board-note button { font-size: 13px; white-space: nowrap; min-height: 32px }
+.measure { gap: 12px; font-size: 13px }
+.measure select { font-size: 15px; color: var(--ink); font-weight: 600; line-height: 20px; padding-left: 12px }
+.measure > .between { display: grid; grid-template-columns: minmax(0,1fr) 80px; column-gap: 12px }
+#probe { display: block; width: 100%; max-width: 218px; min-width: 0; height: 38px }
+.budget { width: 80px; display: block; text-align: right; color: var(--muted); line-height: 16px; white-space: nowrap }
+.budget .meter { margin-top: 4px }
+.meter { width: 100%; height: 4px; gap: 4px; display: flex }
+.meter span { flex: 1; background: var(--edge) }
+.meter .unspent { background: var(--muted) }
+.probe-info { color: var(--muted); font-size: 13px; line-height: 20px }
+.measure figure { display: grid; gap: 4px }
+.plot { display: block; width: 100%; height: 124px; overflow: visible; color: var(--muted); font: 12px var(--font) }
+.plot text { fill: currentColor }
+.plot .label { fill: var(--ink) }
+.plot .axis { stroke: var(--edge); stroke-width: 1px }
+.plot .trace { stroke: var(--accent); stroke-width: 1px }
+.plot .light { fill: var(--ink); stroke: var(--accent) }
+.plot .dark { fill: var(--surface); stroke: var(--muted) }
+.outcomes { min-height: 62px }
+.measure .outcomes .branches { height: 58px }
+.branches { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.branches button { width: 100%; min-width: 0; height: 58px; display: block; text-align: right; color: var(--muted); font-size: 13px; border: 0; border-radius: 4px; padding: 8px 3px 4px; position: relative }
+.branches button strong { position: absolute; right: 3px; top: 8px; color: var(--ink); font-weight: 500 }
+.branches button small { position: absolute; right: 3px; top: 30px; line-height: 18px }
+.branches .choice { position: absolute; left: 3px; top: 8px }
+.branch-line { display: flex; justify-content: space-between; gap: 4px; height: 4px }
+.branch-line span { background: #7f7f86 }
+.branch-line .yes { background: var(--ink) }
+.measure .primary,.report .primary { min-height: 40px; height: 42px; width: 100%; font-size: 14px }
+.tip { border-top: 1px solid var(--line); padding-top: 12px; gap: 8px }
+.tip .plain { color: var(--ink); font-size: 13px; min-height: 28px }
+.tip label { display: grid; grid-template-columns: 90px minmax(0,1fr); align-items: center; gap: 8px; color: var(--muted) }
+.tip label select { display: block; width: 100%; min-width: 0; padding-left: 8px; border-radius: 6px; height: 32px; font-size: 13px; font-weight: 400; max-width: none }
+.log { list-style: none; padding: 0; font-size: 13px }
+.log li { display: flex; justify-content: space-between; min-height: 28px; gap: 12px; align-items: center; color: var(--muted) }
+.log li + li { border-top: 1px solid var(--line) }
+.log b { color: var(--ink) }
+.log code { min-width: 4ch; text-align: right }
+.evidence { font-size: 13px; gap: 12px }
+.evidence .summary { color: var(--muted); line-height: 20px }
+.evidence .summary strong { color: var(--ink) }
+.evidence button { font-size: 14px; width: 100% }
+.footnote { margin-top: var(--gutter); color: var(--faint); font-size: 12px }
+.warn { color: var(--warn) }
+.positive { color: var(--accent) }
+.tight { gap: 8px }
+.desk-note { color: var(--faint); font-size: 13px }
+dialog { overflow: auto; border: 1px solid var(--edge); color: var(--ink); border-radius: 8px; background: var(--ground); padding: 0; width: min(592px, calc(100vw - 32px)); max-width: none; max-height: min(90vh, 960px); max-height: min(90dvh, 960px); overscroll-behavior: contain }
+dialog.wide { width: min(776px, calc(100vw - 32px)) }
+dialog::backdrop { background: rgb(0 0 0 / 65%) }
+dialog header { display: flex; gap: 12px; align-items: center; justify-content: space-between; background: var(--ground); border-bottom: 1px solid var(--line); padding: 12px var(--inset); position: sticky; top: 0; z-index: 1 }
+dialog h2 { font-size: 18px; line-height: 24px }
+dialog header button { height: 36px; width: 36px; flex: none }
+dialog .body { display: flex; flex-direction: column; gap: 16px; padding: var(--inset) }
+dialog details { min-width: 0 }
+.audit-controls { display: flex; flex-wrap: wrap; gap: 6px }
+.audit-controls button { padding: 0; width: 42px; min-height: 40px; border-radius: 6px; font-family: var(--mono) }
+.audit-controls button[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: #112828; font-weight: 600 }
+.audit-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(226px, 100%), 1fr)); gap: 12px }
+.audit-cards .note { align-content: start; min-width: 0 }
+.audit-cards strong { font-size: 18px }
+.audit-cards .picked { color: var(--accent) }
+.audit-link { align-self: start; text-align: left; padding: 8px 16px; border-radius: 8px }
+summary { font-weight: 500; color: var(--ink); line-height: 24px; padding: 4px 0 }
+summary:hover { color: var(--muted) }
+dialog p strong { color: var(--ink) }
+dialog .matrix { min-width: 460px }
+dialog .matrix td { cursor: default }
+dialog .matrix tr > :first-child { width: 56px; padding-left: 4px }
+dialog .matrix tbody th { color: var(--ink) }
+dialog .matrix .bit { width: 10px; height: 10px }
+dialog li { line-height: 22px }
+dialog ol { display: grid; gap: 12px; padding-left: 20px; color: var(--muted) }
+dialog ol strong { color: var(--ink) }
+dialog .note { padding: 16px; background: var(--surface); border-radius: 4px; display: grid; gap: 8px }
+dialog .note code { overflow-wrap: anywhere }
+.data { width: 100%; border-collapse: collapse; font-size: 13px }
+.data :is(td,th) { text-align: right; padding: 6px 4px; font-variant-numeric: tabular-nums; font-weight: 400; border-bottom: 1px solid var(--line) }
+.data :is(td,th):first-child { text-align: left; padding-left: 0 }
+.data :is(td,th):last-child { padding-right: 0 }
+.data thead th { color: var(--muted) }
+.data tbody tr:last-child > * { border-bottom: none }
+.data .winner { color: var(--ink); text-decoration: underline 1px var(--accent); text-underline-offset: 4px }
+.comparison { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 16px }
+.comparison h3 { color: var(--muted); font-weight: 400 }
+.comparison strong { font-size: 18px; font-weight: 500 }
+.comparison .note { gap: 4px }
+.bars { display: grid; grid-template-columns: 1fr 6ch; align-items: center; gap: 12px; font-family: var(--mono) }
+.bars i { display: block; height: 2px; background: var(--muted) }
+.winner .bars i { height: 1px; background: var(--accent) }
+.report fieldset { display: grid; gap: 4px; padding: 0; border: 0 }
+.report legend { margin-bottom: 8px; padding: 0; font-weight: 600 }
+.report label { min-height: 44px; display: flex; gap: 12px; align-items: center; cursor: pointer }
+.report label span { display: grid; gap: 2px }
+.report input { accent-color: var(--ink); margin: 0; width: 16px; height: 16px; flex: none }
+.report select { border-radius: 6px }
+.report label[for=separator] { display: grid; grid-template-columns: auto 1fr }
+.proof { font-size: 14px; overflow-wrap: anywhere }
+.inspection { display: flex; gap: 24px; align-items: center }
+.inspection .mask { width: 112px; height: 112px }
+.inspection code { overflow-wrap: anywhere }
+.inspection h3 { margin-bottom: 4px }
+.inspection > div { min-width: 0 }
+@media(min-width: 901px) {
+  .title { margin-bottom: 16px }
+  .tools { margin-bottom: 20px }
+  .tools .tabs button { min-height: 44px }
+  .rail { gap: 16px }
+  .measure { padding-block: 20px }
+  .evidence { padding-block: 16px; gap: 8px }
+}
+@media(max-width: 1299px) {
+  .matrix tr > :first-child { width: 80px }
+  .matrix.electrical tr > :first-child { width: 128px }
+}
+@media(max-width: 1120px) {
+  .tools { gap: 8px 16px }
+  .tools .tabs { gap: 12px }
+  .board-note { gap: 8px }
+  .mode-actions { gap: 12px }
+  .desk-note { font-size: 12px }
+}
+@media(max-width: 900px) {
+  .workspace { display: flex; flex-direction: column; align-items: stretch }
+  .workspace > * { width: 100%; min-width: 0 }
+  .rail { display: flex; flex-direction: column; order: -1; align-items: stretch }
+  .workspace > *,.rail > * { flex-shrink: 0 }
+  .title { margin-bottom: 12px }
+  .title { grid-template-columns: minmax(0, 1fr) 152px }
+  .mode-actions { grid-template-columns: 1fr; justify-items: end; gap: 8px }
+  .mode-actions > button { width: 112px }
+  .title p { max-width: 52ch }
+  .tools small { display: none }
+  .board-note { font-size: 14px }
+  .matrix tr > :first-child { width: 100px }
+}
+@media(min-width: 641px) and (max-width: 900px) {
+  .measure { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 12px 24px; align-items: center }
+  .measure > .between { grid-column: 1; grid-row: 1 }
+  .measure > .probe-info { grid-column: 2; grid-row: 1 }
+  .measure > figure { grid-column: 1; grid-row: 2 / 4 }
+  .measure > .outcomes { grid-column: 2; grid-row: 2; min-height: 68px }
+  .measure > .primary { grid-column: 2; grid-row: 3 }
+  .measure > .tip,.measure > p { grid-column: 1 / 3 }
+  .measure > .tip { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); column-gap: 24px }
+  .measure > .tip > :first-child { grid-column: 1; grid-row: 1 }
+  .measure > .tip > .between { grid-column: 1; grid-row: 2 }
+  .measure > .tip p { grid-column: 2; grid-row: 1 / 3; align-self: center }
+  .evidence > button { max-width: 340px; align-self: center }
+}
+@media(max-width: 640px) {
+  .title { grid-template-columns: minmax(0, 1fr); gap: 8px; margin-bottom: 8px }
+  .title h1 span { display: inline; margin-left: 8px }
+  .mode-actions { grid-template-columns: minmax(0, 1fr) 112px; align-items: center; gap: 8px }
+  .mode-actions .tabs { gap: 12px }
+  .mode-actions > button { padding-inline: 8px }
+  .mode-actions button { height: 44px }
+  .tools { gap: 4px 8px; font-size: 13px }
+  .tools .tabs { gap: 12px }
+  .tools .plain .icon { display: none }
+  .tools .tabs button { min-height: 44px }
+  .measure,.evidence,.branches button,.probe-info { font-size: 14px }
+  .measure .primary,.measure .tip .plain,.measure .tip label select { min-height: 44px }
+  .measure .tip label { grid-template-columns: minmax(0,1fr) }
+  .measure .plot { height: 108px }
+  .measure figure { gap: 8px }
+  .matrix th,.matrix td { height: 28px; font-size: 12px }
+  .matrix .identity { min-height: 28px }
+  .matrix thead button { min-height: 44px }
+  .matrix tr > :first-child { width: 56px }
+  .matrix.electrical tr > :first-child { width: 116px }
+  .matrix .identity { padding-left: 0 }
+  .identity .id { left: 0 }
+  .identity .mask { left: 22px }
+  .identity .fault { left: 23px }
+  .measure #probe,.tip label select { min-height: 44px; font-size: 16px }
+  .matrix-frame .bit { width: 8px; height: 8px }
+  .matrix tbody .scan .bit { width: 10px; height: 10px }
+  .matrix thead tr > :first-child,.matrix tfoot tr > :first-child { padding-left: 0 }
+  .matrix-frame .matrix { min-width: var(--touch-width) }
+  .matrix-frame tr > :first-child { position: sticky; left: 0; background: var(--surface); z-index: 1 }
+  .matrix-frame .matrix .identity { overflow: hidden }
+  .matrix-frame:focus-visible { outline-offset: 2px }
+  .board-note { flex-wrap: wrap; gap: 8px; font-size: 13px }
+  .board-note button { padding-inline: 0; border: 0 }
+  .board-title { font-size: 14px }
+  .board-title b { font-size: 20px }
+  .legend { font-size: 12px; gap: 12px }
+  .legend span { gap: 4px }
+  .inspection { gap: 12px; align-items: start }
+  .inspection .mask { width: 76px; height: 76px }
+  .comparison { gap: 8px }
+  .comparison .note { padding: 12px }
+  .comparison strong { font-size: 16px }
+  .bars { gap: 4px }
+  .report label[for=separator] { display: flex; flex-wrap: wrap }
+}
+@media(max-width: 390px) {
+  .tools .label .optional,.mode-actions .icon { display: none }
+  .matrix { min-width: 270px }
+  .matrix.electrical { min-width: 268px }
+  .legend { gap: 8px }
+  .panel.board { padding-inline: 12px }
+  .mode-actions .tabs,.mode-actions > button { font-size: 13px }
+  .mode-actions { grid-template-columns: minmax(0, 1fr) 98px }
+  .mode-actions > button { width: 98px }
+  .mode-actions .tabs { grid-template-columns: 50px 74px }
+  .tools .row { flex-wrap: wrap; gap: 4px 8px }
+  .tools .tabs { gap: 12px }
+}
+</style>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" class="sr" aria-hidden="true">
+  <symbol id="logo" viewBox="0 0 32 32">
+    <path d="M2 16h9L22 5h4M11 16l11 11h4M2 11h7m-7 10h7" stroke="currentColor" stroke-width="2" fill="none"/>
+    <g fill="currentColor"><circle cx="27" cy="5" r="3"/><circle cx="27" cy="27" r="3"/></g>
+  </symbol>
+</svg>
+<div class="mobile">
+  <span class="brand"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>ProbeFork</span>
+  <button class="plain" id="menu" data-act="menu" aria-haspopup="dialog">Experiments
+    <svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 4h12M2 8h12M2 12h12"/></svg>
+  </button>
+</div>
+<aside class="side">
+  <span class="brand"><svg class="mark" aria-hidden="true"><use href="#logo"/></svg>ProbeFork</span>
+  <nav class="stack" id="navigation" aria-label="Experiments"></nav>
+  <div class="foot navset" id="utilities"></div>
+</aside>
+<main id="lab" tabindex="-1" aria-labelledby="heading">
+  <noscript>
+    <h1>ProbeFork requires JavaScript</h1>
+    <p>The experiment runs entirely in this file. Enable JavaScript to measure a hidden mask or circuit fault.</p>
+  </noscript>
+</main>
+<div class="sr" id="announce" role="status" aria-live="polite" aria-atomic="true"></div>
+<dialog id="popup" aria-labelledby="popup-title"></dialog>
+<script id="fixtures" type="application/json">
+{"checker":{"arms":[[{"vector":72841,"wire":49},0],[{"vector":123014,"wire":49},0]],"base":{"apparatus":{"gates":[["and",0,16],["and",1,16],["and",2,16],["and",3,16],["and",4,16],["and",5,16],["and",6,16],["and",7,16],["and",8,16],["and",9,16],["and",10,16],["and",11,16],["and",12,16],["and",13,16],["and",14,16],["and",15,16],["xor",18,19],["xor",34,20],["xor",35,21],["xor",36,22],["xor",37,23],["xor",38,24],["xor",39,25],["xor",40,26],["xor",41,27],["xor",42,28],["xor",43,29],["xor",44,30],["xor",45,31],["xor",46,32],["xor",47,33],["xor",48,17]],"inputs":18,"out":49},"domain":"circuit","hypotheses":[{"site":18,"stuck":0},{"site":19,"stuck":0},{"site":20,"stuck":0},{"site":21,"stuck":0},{"site":22,"stuck":0},{"site":23,"stuck":0},{"site":24,"stuck":0},{"site":25,"stuck":0},{"site":26,"stuck":0},{"site":27,"stuck":0},{"site":28,"stuck":0},{"site":29,"stuck":0},{"site":30,"stuck":0},{"site":31,"stuck":0},{"site":32,"stuck":0},{"site":33,"stuck":0}],"invert":[0,0,0,0],"probes":[{"vector":93962,"wire":49},{"vector":112476,"wire":49},{"vector":130736,"wire":49},{"vector":66170,"wire":49}]},"budget":3,"slot":4},"crossing":{"arms":[[{"cut":8,"ref":[0,2],"u":0,"v":1},0],[{"cut":8,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-2,1],[-2,0,1],[-2,1,1],[0,1,1],[1,1,1],[2,-2,1],[2,1,1],[2,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,0,1],[-1,2,1],[1,2,1],[2,-1,1]]},{"sites":[[-2,-1,1],[-2,2,1],[-1,1,1],[0,0,1],[0,2,1],[1,0,1],[2,-1,1],[2,2,1]]},{"sites":[[-2,1,1],[-2,2,1],[-1,2,1],[0,0,1],[1,0,1],[1,2,1],[2,1,1],[2,2,1]]},{"sites":[[-2,-1,1],[-1,0,1],[0,-1,1],[0,0,1],[0,1,1],[1,-2,1],[1,-1,1],[2,0,1]]},{"sites":[[-2,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[0,0,1],[0,1,1],[1,0,1],[2,1,1]]},{"sites":[[-2,-1,1],[-1,-1,1],[-1,1,1],[1,-2,1],[1,0,1],[1,1,1],[1,2,1],[2,-1,1]]},{"sites":[[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[1,-1,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-1,1],[0,-2,1],[0,0,1],[0,2,1],[1,-1,1],[1,1,1],[1,2,1],[2,-1,1]]},{"sites":[[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,0,1],[0,2,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,1,1],[-1,2,1],[0,-1,1],[0,1,1],[2,-1,1]]},{"sites":[[-2,1,1],[0,-1,1],[0,1,1],[1,-2,1],[1,-1,1],[1,2,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,1,1],[-2,2,1],[-1,-2,1],[0,0,1],[1,2,1],[2,-2,1],[2,0,1]]},{"sites":[[-2,1,1],[-2,2,1],[0,-2,1],[0,-1,1],[1,-1,1],[2,-2,1],[2,1,1],[2,2,1]]},{"sites":[[-2,1,1],[-1,-2,1],[-1,1,1],[-1,2,1],[0,-1,1],[0,0,1],[1,-1,1],[2,2,1]]},{"sites":[[-2,1,1],[-1,-1,1],[0,-2,1],[0,0,1],[1,-1,1],[1,2,1],[2,0,1],[2,1,1]]},{"sites":[[-2,1,1],[-2,2,1],[-1,-2,1],[0,-2,1],[0,1,1],[0,2,1],[2,-2,1],[2,1,1]]}],"invert":[0,0,0,0,0,0,0,0,0,0],"probes":[{"cut":4,"ref":[0,0],"u":0,"v":2},{"cut":4,"ref":[0,0],"u":1,"v":1},{"cut":16,"ref":[0,0],"u":1,"v":0},{"cut":0,"ref":[0,0],"u":2,"v":2},{"cut":20,"ref":[0,0],"u":1,"v":2},{"cut":10,"ref":[0,0],"u":1,"v":0},{"cut":18,"ref":[0,0],"u":2,"v":1},{"cut":0,"ref":[0,0],"u":0,"v":1},{"cut":4,"ref":[0,0],"u":1,"v":2},{"cut":20,"ref":[0,0],"u":0,"v":1}]},"budget":4,"slot":10},"feature-tie":{"arms":[[{"cut":10,"ref":[0,2],"u":0,"v":1},0],[{"cut":10,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-1,1],[1,1,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-2,1],[1,1,1],[1,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-1,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,1,1],[1,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-2,1],[1,-1,1],[1,1,1]]}],"invert":[0,0,0,0],"probes":[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0}]},"budget":3,"slot":4},"fork":{"arms":[[{"cut":8,"ref":[0,2],"u":0,"v":1},0],[{"cut":8,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-1,1],[-2,1,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-2,1],[1,-1,1],[2,-2,1]]},{"sites":[[-2,-1,1],[-1,0,1],[0,0,1],[1,-1,1],[1,1,1],[1,2,1],[2,-1,1],[2,2,1]]},{"sites":[[-2,0,1],[-1,1,1],[-1,2,1],[0,0,1],[0,2,1],[1,1,1],[1,2,1],[2,2,1]]},{"sites":[[-2,0,1],[-2,1,1],[-1,-1,1],[0,-2,1],[0,2,1],[2,0,1],[2,1,1],[2,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,2,1],[0,0,1],[1,-2,1],[1,1,1],[2,0,1],[2,2,1]]},{"sites":[[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-2,1],[1,-2,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-1,2,1],[0,-1,1],[0,1,1],[1,-2,1],[1,-1,1],[2,-1,1]]},{"sites":[[-2,0,1],[-2,1,1],[-1,1,1],[0,-1,1],[0,2,1],[1,0,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-1,-2,1],[-1,-1,1],[0,-2,1],[0,0,1],[1,-2,1],[1,-1,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,2,1],[-1,0,1],[0,2,1],[1,-2,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,2,1],[-1,0,1],[-1,1,1],[1,-1,1],[1,0,1],[1,2,1],[2,2,1]]},{"sites":[[-2,0,1],[-1,2,1],[0,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1],[2,-1,1]]},{"sites":[[-2,0,1],[-1,-1,1],[-1,0,1],[0,2,1],[1,0,1],[1,2,1],[2,0,1],[2,1,1]]},{"sites":[[-2,0,1],[-2,1,1],[-1,-1,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,0,1],[2,-1,1]]},{"sites":[[-2,-1,1],[-2,1,1],[-2,2,1],[1,-2,1],[1,1,1],[2,-2,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[1,-1,1],[1,0,1],[2,-2,1],[2,2,1]]}],"invert":[0,0,0,0,0,0,0,0,0,0,0,0],"probes":[{"cut":10,"ref":[0,0],"u":1,"v":0},{"cut":0,"ref":[0,0],"u":2,"v":2},{"cut":4,"ref":[0,0],"u":1,"v":3},{"cut":4,"ref":[0,0],"u":0,"v":1},{"cut":0,"ref":[0,0],"u":1,"v":2},{"cut":16,"ref":[0,0],"u":1,"v":3},{"cut":4,"ref":[0,0],"u":1,"v":0},{"cut":4,"ref":[0,0],"u":2,"v":1},{"cut":10,"ref":[0,0],"u":2,"v":1},{"cut":0,"ref":[0,0],"u":1,"v":3},{"cut":0,"ref":[0,0],"u":0,"v":2},{"cut":10,"ref":[0,0],"u":1,"v":2}]},"budget":4,"slot":12},"information":{"arms":[[{"cut":10,"ref":[0,2],"u":0,"v":1},0],[{"cut":10,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-1,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,2,1]]},{"sites":[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[2,-1,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[1,-2,1],[1,-1,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[1,-2,1],[2,-2,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,2,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-1,1],[-1,1,1],[1,-1,1],[2,-1,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,2,1],[1,-2,1],[1,2,1],[2,-2,1],[2,-1,1]]}],"invert":[0,0,0,0],"probes":[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0}]},"budget":3,"slot":4},"mux":{"arms":[[{"vector":59,"wire":12},0],[{"vector":26,"wire":12},0]],"base":{"apparatus":{"gates":[["xor",0,1],["and",4,6],["xor",0,7],["xor",2,3],["and",4,9],["xor",2,10],["xor",8,11],["and",5,12],["xor",8,13]],"inputs":6,"out":14},"domain":"circuit","hypotheses":[{"pin":1,"site":6,"source":5},{"pin":0,"site":10,"source":5},{"pin":1,"site":6,"source":2},{"pin":0,"site":7,"source":0},{"pin":1,"site":14,"source":7},{"pin":0,"site":10,"source":7},{"pin":1,"site":14,"source":6},{"pin":0,"site":8,"source":2},{"pin":1,"site":9,"source":0},{"pin":1,"site":12,"source":7},{"pin":0,"site":12,"source":9},{"pin":1,"site":8,"source":4}],"invert":[0,0,0,0,0,0,0,0],"probes":[{"vector":21,"wire":14},{"vector":33,"wire":14},{"vector":49,"wire":14},{"vector":57,"wire":14},{"vector":55,"wire":14},{"vector":39,"wire":14},{"vector":36,"wire":14},{"vector":53,"wire":14}]},"budget":3,"slot":8},"parity":{"arms":[[{"vector":163,"wire":42},0],[{"vector":124,"wire":42},0]],"base":{"apparatus":{"gates":[["or",2,6],["or",0,6],["and",1,7],["xor",0,2],["and",8,5],["or",9,4],["xor",3,12],["and",8,14],["and",15,12],["or",1,11],["or",17,3],["or",8,10],["xor",19,2],["and",5,3],["xor",21,11],["or",12,7],["and",23,3],["or",2,14],["or",25,0],["xor",10,8],["or",27,11],["or",4,13],["or",29,12],["or",14,10],["or",31,10],["xor",3,4],["or",33,12],["xor",28,34],["xor",35,16],["xor",30,24],["xor",26,36],["xor",20,22],["xor",18,38],["xor",39,32],["xor",37,41],["xor",40,42]],"inputs":8,"out":43},"domain":"circuit","hypotheses":[{"site":33,"stuck":1},{"site":25,"stuck":1},{"site":41,"stuck":1},{"site":34,"stuck":0},{"site":8,"stuck":0},{"site":10,"stuck":0},{"site":37,"stuck":0},{"site":13,"stuck":0},{"site":40,"stuck":1},{"site":30,"stuck":1},{"site":17,"stuck":0},{"site":33,"stuck":0},{"site":42,"stuck":1},{"site":27,"stuck":0},{"site":35,"stuck":0},{"site":39,"stuck":0}],"invert":[1,0,1,1,1,1],"probes":[{"vector":8,"wire":43},{"vector":200,"wire":43},{"vector":148,"wire":43},{"vector":207,"wire":43},{"vector":206,"wire":43},{"vector":213,"wire":43}]},"budget":3,"slot":2},"regret":{"arms":[[{"cut":10,"ref":[0,2],"u":0,"v":1},0],[{"cut":10,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,1,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1]]},{"sites":[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[0,1,1],[1,-2,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[0,-1,1],[1,-2,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[-1,2,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,0,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,-1,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,2,1],[1,-2,1],[2,-2,1],[2,-1,1],[2,1,1]]}],"invert":[0,0,0,0],"probes":[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0}]},"budget":3,"slot":4},"same-rows":{"arms":[[{"cut":10,"ref":[0,2],"u":0,"v":1},0],[{"cut":10,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,1,1],[1,-2,1],[1,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,0,1],[-1,1,1],[0,-2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[1,-1,1],[1,0,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[1,-2,1],[1,-1,1],[1,0,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[0,2,1],[1,-2,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,1,1],[1,2,1]]},{"sites":[[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-1,1],[1,-2,1],[1,-1,1],[1,0,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[-1,2,1],[0,-2,1],[1,-2,1],[1,-1,1],[1,0,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,0,1],[-2,1,1],[-1,-2,1],[-1,0,1],[0,-2,1],[0,-1,1],[1,-2,1],[1,0,1],[1,1,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,0,1],[-2,1,1],[-1,-1,1],[-1,0,1],[-1,1,1],[0,-2,1],[0,-1,1],[1,-1,1],[1,1,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,0,1],[-1,1,1],[1,-2,1],[1,-1,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,1,1],[1,-2,1],[2,-2,1],[2,-1,1],[2,1,1],[2,2,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,0,1],[1,-2,1],[1,-1,1],[1,2,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,-1,1],[2,-2,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,0,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,-2,1],[2,-2,1],[2,-1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,1,1],[1,-1,1],[2,-2,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,0,1],[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[1,-2,1],[1,2,1],[2,-2,1],[2,1,1]]}],"invert":[0,0,0,0,0],"probes":[{"cut":1,"ref":[0,0],"u":0,"v":2},{"cut":1,"ref":[0,0],"u":2,"v":0},{"cut":1,"ref":[0,0],"u":2,"v":2},{"cut":5,"ref":[0,0],"u":1,"v":0},{"cut":5,"ref":[0,0],"u":1,"v":1}]},"budget":3,"slot":5},"switch":{"arms":[[{"cut":5,"ref":[0,2],"u":0,"v":1},0],[{"cut":5,"ref":[0,-2],"u":0,"v":1},0]],"base":{"apparatus":{"period":4,"radius":2},"domain":"optics","hypotheses":[{"sites":[[-2,-1,1],[-2,2,1],[-1,-1,1],[-1,2,1],[0,-1,1],[0,2,1],[2,0,1]]},{"sites":[[-2,0,1],[-1,2,1],[0,0,1],[1,0,1],[1,1,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-1,1],[-1,0,1],[-1,1,1],[-1,2,1],[1,0,1],[2,0,1],[2,1,1]]},{"sites":[[-2,-1,1],[-2,1,1],[-1,-1,1],[0,0,1],[1,-1,1],[1,1,1],[2,0,1]]},{"sites":[[-2,-1,1],[0,-1,1],[0,1,1],[1,1,1],[2,-1,1],[2,0,1],[2,1,1]]},{"sites":[[-1,-1,1],[0,1,1],[1,-1,1],[1,0,1],[1,1,1],[2,-1,1],[2,1,1]]},{"sites":[[-2,-2,1],[-2,-1,1],[-2,1,1],[0,-1,1],[1,0,1],[2,1,1],[2,2,1]]},{"sites":[[-1,2,1],[0,2,1],[1,-2,1],[1,-1,1],[1,0,1],[1,2,1],[2,2,1]]},{"sites":[[-2,-2,1],[-2,2,1],[0,0,1],[0,1,1],[2,-2,1],[2,-1,1],[2,0,1]]},{"sites":[[-2,-2,1],[-2,0,1],[0,-2,1],[1,0,1],[2,-2,1],[2,0,1],[2,2,1]]},{"sites":[[-2,2,1],[-1,-2,1],[-1,-1,1],[-1,0,1],[0,0,1],[2,-2,1],[2,0,1]]},{"sites":[[-2,0,1],[-2,2,1],[-1,-2,1],[1,0,1],[1,2,1],[2,-2,1],[2,-1,1]]},{"sites":[[-2,-1,1],[-1,-2,1],[-1,0,1],[1,0,1],[1,2,1],[2,-2,1],[2,0,1]]},{"sites":[[-2,0,1],[-2,2,1],[0,0,1],[1,0,1],[1,1,1],[1,2,1],[2,-2,1]]},{"sites":[[-2,1,1],[-2,2,1],[-1,-2,1],[-1,0,1],[1,2,1],[2,-2,1],[2,0,1]]},{"sites":[[-2,0,1],[-2,2,1],[-1,-2,1],[-1,0,1],[1,0,1],[1,2,1],[2,1,1]]}],"invert":[0,0,0,0],"probes":[{"cut":4,"ref":[0,0],"u":1,"v":2},{"cut":4,"ref":[0,0],"u":2,"v":2},{"cut":9,"ref":[0,0],"u":0,"v":2},{"cut":4,"ref":[0,0],"u":2,"v":1}]},"budget":3,"slot":4}}
+</script>
+<script id="choices" type="application/json">
+{"checker":[{"101385":1,"1045":1,"1065":1,"111617":2,"112641":3,"113705":1,"113706":1,"12321":2,"13":0,"1305":1,"131537":1,"1329":4,"1341":0,"1342":1,"137":0,"147793":4,"147989":1,"148161":3,"148437":3,"148438":3,"167249":0,"16901":1,"185361":0,"186433":0,"187761":4,"187762":4,"20513":2,"2089":1,"2241":0,"230417":1,"231617":0,"232921":2,"232922":1,"2401":4,"2505":0,"2537":4,"2538":1,"258561":0,"259605":2,"259606":2,"260801":3,"260802":3,"262143":0,"277":1,"29185":0,"29189":2,"29221":3,"29222":2,"297":0,"37":0,"39969":2,"449":1,"645":3,"65673":0,"73737":2,"74245":2,"74369":3,"74381":0,"74382":2,"8709":0},{"1045":0,"1065":1,"111617":2,"112641":3,"113705":1,"113706":1,"13":0,"131601":1,"1317":1,"1329":4,"1341":0,"1342":1,"137":0,"147793":3,"147989":1,"148161":3,"148437":3,"148438":3,"15393":1,"163857":0,"16837":1,"185361":0,"186433":0,"187761":4,"187762":4,"2089":1,"2241":0,"229889":0,"229905":2,"229913":3,"229914":2,"23905":0,"2401":0,"25":0,"2529":1,"2537":4,"2538":1,"258561":0,"259605":1,"259606":2,"260801":3,"260802":3,"262143":0,"277":1,"297":1,"29701":0,"30913":0,"32229":2,"32230":1,"39969":4,"449":1,"645":2,"66057":2,"73737":2,"74245":2,"74369":3,"74381":0,"74382":2,"8325":0,"98313":2}],"crossing":[{"102346":3,"102381":0,"10441":0,"117801":3,"117821":8,"117822":0,"118051":2,"119036":3,"1216":0,"122861":3,"122876":3,"122877":4,"13646":0,"138241":3,"138261":6,"138281":0,"138301":0,"138481":3,"138521":0,"143306":2,"143341":0,"158761":6,"158762":0,"158781":5,"158782":0,"159001":6,"159011":2,"159012":5,"159996":6,"16":0,"1601":4,"1621":1,"1622":1,"163821":6,"163836":6,"163837":4,"163861":6,"163862":6,"164486":2,"164821":6,"164826":2,"164827":10,"167041":4,"167046":2,"167047":1,"168661":6,"168662":4,"168666":2,"168667":4,"168668":10,"1691":4,"17":0,"174121":0,"174926":2,"177446":2,"177481":0,"177486":6,"177487":8,"18":0,"20426":2,"20461":0,"204801":7,"204802":7,"204803":7,"20491":1,"20492":1,"20496":1,"20497":0,"20498":1,"20521":5,"20522":5,"20531":1,"20532":1,"20533":1,"220181":7,"220221":7,"221386":2,"221421":7,"225221":7,"225226":2,"225227":6,"225261":0,"225262":6,"240701":5,"240702":0,"241901":5,"241916":7,"241917":2,"245741":5,"245742":0,"245756":7,"245757":4,"245758":8,"251":10,"256001":3,"256041":0,"256042":6,"25621":0,"256806":2,"256841":0,"256846":6,"256847":1,"259361":3,"259366":6,"259367":8,"259401":0,"259402":1,"259406":2,"259407":1,"259408":1,"27311":4,"302101":7,"302102":6,"302141":0,"302142":6,"303306":3,"303341":7,"307141":3,"307146":3,"307147":4,"307181":0,"307182":4,"3206":2,"322621":5,"322622":0,"322623":10,"323821":3,"323836":3,"323837":6,"327661":3,"327662":0,"327676":3,"327677":4,"327678":8,"327771":3,"327921":3,"327931":3,"327932":0,"328091":3,"328881":3,"328886":2,"328896":0,"328897":2,"329361":3,"329371":3,"329372":8,"332721":3,"332722":4,"332726":3,"332727":4,"332736":3,"332737":4,"332738":10,"334501":3,"3361":4,"3366":2,"3367":2,"341":1,"353371":3,"353711":2,"354981":4,"354991":2,"354992":0,"35901":8,"36131":2,"37116":10,"373841":3,"374181":3,"375461":3,"375462":1,"3841":10,"3842":10,"3843":10,"394321":6,"394331":2,"394332":0,"394661":6,"394671":2,"394672":0,"395941":4,"395942":8,"395951":4,"395952":0,"395953":1,"40941":5,"40956":0,"40957":2,"409601":1,"409602":1,"409603":1,"425201":9,"425241":0,"426186":2,"426221":9,"430021":9,"430026":2,"430027":3,"430061":0,"430062":3,"445721":9,"445731":2,"445732":5,"446701":5,"446716":9,"446717":2,"450541":5,"450542":0,"450556":9,"450557":4,"450558":10,"46101":6,"466161":9,"466162":3,"466201":9,"466202":3,"467146":6,"467181":9,"470981":6,"470986":6,"470987":4,"471021":6,"471022":4,"47781":4,"4801":4,"4806":2,"4807":4,"4821":1,"4826":2,"4827":4,"486681":9,"486682":0,"486691":2,"486692":5,"486693":1,"487661":9,"487676":6,"487677":3,"491501":6,"491502":3,"491516":6,"491517":4,"491518":1,"5041":10,"5046":2,"5056":0,"5057":4,"56561":6,"56601":0,"61386":6,"61421":6,"630981":7,"630986":2,"630987":3,"631021":0,"631022":6,"634821":9,"634822":4,"634826":9,"634827":4,"634828":10,"634861":0,"634862":4,"634863":1,"651501":5,"651502":0,"651516":7,"651517":6,"651518":1,"655341":5,"655342":4,"655343":1,"655359":1,"66561":0,"66581":0,"66582":0,"66651":6,"66991":6,"68261":0,"68271":4,"68272":0,"76841":6,"76861":5,"77081":5,"77091":2,"77092":5,"78076":6,"806":2,"81901":6,"81916":6,"81917":4,"92201":0,"92321":1,"92361":0,"92362":0,"93006":0,"95526":3,"95561":0,"95566":0,"95567":1,"966":2,"97301":3,"97341":0,"986":2},{"102346":3,"102381":3,"117801":3,"117821":3,"117822":0,"118051":2,"119036":3,"1216":0,"122861":3,"122876":3,"122877":4,"138241":3,"138261":3,"138281":0,"138301":0,"138481":3,"138521":0,"143306":2,"143341":0,"158761":6,"158762":0,"158781":5,"158782":0,"159001":3,"159011":6,"159012":5,"159996":6,"16":0,"1601":4,"1621":1,"163821":6,"163836":6,"163837":4,"163861":6,"163862":6,"164181":6,"164821":6,"164826":2,"164827":1,"165461":6,"165462":1,"1681":4,"168661":6,"168662":1,"168666":6,"168667":4,"168668":10,"168981":6,"1691":4,"1692":8,"169391":6,"17":0,"170661":6,"170671":4,"170672":1,"18":0,"20426":2,"20461":0,"204801":7,"204802":7,"204803":7,"20486":0,"20487":0,"20491":1,"20492":1,"20496":10,"20497":0,"20498":0,"20521":5,"20522":5,"20531":5,"20532":1,"20533":1,"220181":7,"220221":7,"221386":2,"221421":7,"225221":7,"225226":2,"225227":6,"225261":0,"225262":6,"240701":5,"240702":0,"241901":5,"241916":7,"241917":2,"245741":7,"245742":0,"245756":7,"245757":4,"245758":8,"250901":6,"250902":8,"251":10,"251301":6,"251311":3,"251312":8,"252581":6,"252582":1,"252591":3,"252592":1,"252593":1,"302101":7,"302102":10,"302141":7,"302142":8,"303306":3,"303341":7,"307141":3,"307146":3,"307147":4,"307181":3,"307182":4,"30761":0,"3201":4,"3206":2,"3207":2,"322621":7,"322622":6,"322623":10,"323821":3,"323836":3,"323837":6,"327661":3,"327662":0,"327676":3,"327677":4,"327678":0,"327841":3,"327921":3,"327931":3,"327932":10,"328486":2,"328881":3,"328886":2,"328896":0,"328897":2,"331041":3,"331046":4,"331047":8,"332721":3,"332722":4,"332726":3,"332727":4,"332736":3,"332737":4,"332738":10,"3366":2,"34126":2,"341286":2,"341321":0,"358601":3,"35901":5,"359246":3,"36131":2,"361801":3,"361806":2,"361807":0,"37116":10,"379041":3,"379081":0,"379686":2,"379721":0,"382241":4,"382246":6,"382247":1,"382281":4,"382282":8,"3841":10,"3842":10,"3843":10,"399561":6,"399562":0,"400201":5,"400206":2,"400207":5,"402761":4,"402762":0,"402766":3,"402767":0,"402768":1,"40941":5,"40956":0,"40957":2,"409601":1,"409602":1,"409603":1,"411":8,"425201":9,"425241":9,"426186":2,"426221":9,"430021":9,"430026":2,"430027":3,"430061":0,"430062":3,"445721":9,"445731":9,"445732":5,"446701":9,"446716":9,"446717":2,"450541":9,"450542":0,"450556":9,"450557":4,"450558":10,"466161":9,"466162":3,"466201":9,"466202":3,"467146":9,"467181":9,"470981":6,"470986":6,"470987":4,"471021":0,"471022":4,"4801":4,"4806":2,"4807":4,"4821":1,"4826":2,"4827":4,"486681":5,"486682":0,"486691":2,"486692":5,"486693":10,"487661":6,"487676":6,"487677":3,"491501":6,"491502":0,"491516":6,"491517":4,"491518":10,"5041":10,"5046":2,"5056":0,"5057":4,"51201":6,"51241":0,"5211":1,"54566":6,"54601":0,"56561":6,"56601":0,"61386":6,"61421":0,"630981":7,"630986":2,"630987":3,"631021":0,"631022":3,"634821":9,"634822":3,"634826":9,"634827":4,"634828":1,"634861":0,"634862":4,"634863":8,"646":2,"651501":9,"651502":0,"651516":7,"651517":2,"651518":0,"655341":9,"655342":4,"655343":8,"655359":10,"6831":0,"71721":5,"71722":0,"71881":1,"72526":6,"75081":6,"75086":2,"75087":0,"76841":6,"76861":6,"77081":5,"77091":2,"77092":5,"78076":6,"81901":6,"81916":6,"81917":4,"87041":3,"87061":3,"87121":1,"87131":3,"87132":1,"87471":0,"88741":3,"88751":3,"88752":1,"91":0,"966":2,"97301":3,"97341":3,"986":2}],"feature-tie":[{"1021":4,"1022":4,"11265":0,"11401":0,"11677":4,"11678":4,"125":0,"13313":1,"13441":1,"13989":3,"13990":3,"15361":0,"15362":0,"15561":0,"15562":2,"16383":1,"201":0,"2121":1,"2137":1,"2329":2,"2393":1,"2394":4,"273":2,"277":0,"3101":3,"345":1,"413":0,"4161":0,"4193":0,"4641":3,"4705":0,"4706":4,"5157":3,"53":0,"545":2,"549":1,"609":0,"677":4,"7169":0,"7241":0,"7293":3,"7294":3,"769":0,"821":0,"822":0,"8321":3,"8577":0,"8833":1,"897":0,"9089":0,"9090":4,"9349":4},{"1021":4,"1022":4,"11265":0,"11529":0,"11677":3,"11678":3,"125":0,"13313":1,"13345":2,"13989":3,"13990":3,"149":0,"15361":0,"15362":0,"15657":0,"15658":1,"16383":1,"2137":1,"2313":2,"2329":2,"2393":2,"2394":4,"297":0,"3101":3,"345":1,"4129":3,"413":0,"4193":0,"4641":2,"4705":0,"4706":4,"5157":4,"577":0,"609":0,"641":1,"645":1,"677":4,"7169":0,"7209":0,"725":0,"726":0,"7293":4,"7294":4,"81":1,"8449":0,"85":0,"8577":0,"8833":3,"897":0,"9089":0,"9090":4,"9349":3}],"fork":[{"10251":2,"10252":2,"103201":0,"103286":4,"103346":9,"10411":2,"10451":1,"10481":0,"10491":10,"10531":10,"10561":1,"10571":10,"10572":1,"112801":6,"113126":0,"113451":0,"113856":4,"113857":0,"114426":0,"11521":1,"115361":6,"116011":7,"116012":6,"116456":2,"117026":4,"117756":12,"117757":9,"11841":10,"11842":10,"11851":2,"11852":1,"121":0,"122":0,"122881":0,"123201":1,"123202":1,"123521":2,"123522":2,"123531":12,"123532":2,"123851":1,"123852":6,"123853":0,"126":0,"12801":0,"12811":2,"12812":2,"12961":12,"1301":12,"1302":12,"1303":12,"1306":3,"13081":3,"131":0,"13121":3,"13131":1,"13132":3,"132":1,"1341":12,"14081":0,"14082":0,"1426":0,"143521":11,"143526":11,"143546":7,"143586":0,"14401":0,"14402":1,"14411":9,"14412":2,"14413":9,"144161":0,"144162":10,"144246":11,"144247":0,"144286":11,"144306":11,"144307":0,"146":0,"153761":12,"153762":6,"154086":11,"154087":1,"154411":0,"154412":12,"154816":11,"154817":0,"154818":6,"155386":0,"155387":7,"156321":2,"156322":6,"156686":11,"156971":11,"156972":0,"156973":10,"157416":11,"157417":4,"157986":11,"157987":9,"158716":11,"158717":9,"158718":4,"1601":4,"1602":4,"1621":4,"1622":4,"1626":3,"1627":4,"1666":10,"168966":6,"168981":3,"168986":6,"169001":2,"169002":2,"169006":8,"169021":8,"169022":8,"169026":8,"169081":2,"169082":2,"169086":8,"169087":2,"169106":8,"169107":2,"169161":8,"169241":8,"169286":6,"169326":8,"169406":8,"169407":7,"170261":3,"170262":3,"170266":6,"170301":8,"170302":3,"170306":8,"170386":8,"170387":2,"170586":6,"170587":3,"170626":8,"170627":6,"170706":8,"170707":4,"170708":8,"171561":2,"171562":2,"172861":8,"172862":3,"172863":8,"1746":0,"1747":4,"179361":1,"179401":8,"179411":8,"179412":1,"179481":8,"179491":8,"179492":7,"181961":8,"182041":8,"182042":0,"189626":8,"189666":8,"189726":8,"189746":8,"189747":1,"190306":8,"190366":8,"199846":7,"199886":8,"199896":8,"199966":8,"199967":7,"199976":8,"199977":7,"200166":7,"200206":8,"200856":8,"200936":8,"200937":7,"201146":8,"201147":12,"201186":8,"201187":12,"201466":8,"201506":8,"202156":8,"202157":4,"202446":8,"202526":8,"202527":0,"203746":8,"203747":9,"203826":8,"203827":0,"203828":6,"20486":1,"20506":3,"20641":6,"20726":0,"20786":3,"21121":2,"21146":2,"21446":12,"21786":1,"21787":3,"22106":10,"2261":1,"2262":4,"22746":2,"22747":3,"230566":10,"230586":8,"230606":8,"230626":8,"230686":8,"230687":7,"231246":3,"231266":8,"231267":3,"231326":8,"231327":7,"240806":7,"240807":1,"240846":8,"240847":7,"240856":8,"240857":7,"240936":8,"240937":7,"240938":1,"241126":7,"241127":12,"241166":8,"241167":7,"241816":8,"241817":7,"241896":8,"241897":7,"241898":2,"242426":8,"242427":10,"242466":8,"242467":10,"243116":8,"243117":4,"243118":12,"251041":1,"251081":8,"251161":8,"251162":7,"2571":0,"2572":0,"26":3,"2601":0,"2602":0,"261281":1,"261282":1,"263881":8,"263882":1,"263971":8,"263972":10,"263973":2,"2641":1,"2642":1,"2681":0,"2682":0,"2691":10,"2692":1,"271546":8,"271586":8,"272286":8,"272306":8,"272307":5,"282086":7,"283386":8,"283387":9,"284686":8,"285416":8,"285417":4,"285986":8,"285987":9,"286716":8,"286717":9,"286718":4,"2881":0,"30881":6,"30886":1,"30891":6,"30966":12,"30967":6,"30976":0,"31006":7,"31016":10,"312486":7,"312506":0,"312507":7,"312526":8,"312546":8,"312547":3,"313246":8,"313247":7,"313266":8,"313267":4,"313268":8,"31531":3,"31856":6,"31936":0,"31976":7,"3201":0,"3202":0,"3211":6,"3212":6,"32186":1,"32226":2,"323046":7,"323047":3,"324346":8,"324347":9,"324348":3,"325646":8,"325647":2,"326":3,"326376":8,"326377":4,"326378":12,"326946":8,"326947":2,"326948":4,"327679":1,"331":1,"33196":12,"332":1,"3331":6,"3332":0,"3333":6,"33441":6,"33442":12,"33566":3,"34786":0,"34866":5,"34867":0,"3841":0,"3842":0,"3861":12,"3862":0,"3901":0,"3902":2,"406":0,"407":0,"40971":2,"40972":2,"41281":1,"41601":2,"4161":9,"41611":3,"4162":9,"41921":1,"41922":1,"41931":6,"41932":2,"446":0,"51":1,"61":2,"61441":10,"61446":10,"61447":10,"61466":10,"61601":10,"61686":10,"61726":0,"61766":11,"62081":10,"62082":2,"62086":11,"62106":4,"62107":3,"62241":11,"62246":1,"62306":11,"62326":3,"62366":3,"62406":12,"62407":10,"63066":11,"63067":1,"63706":2,"63707":4,"63708":3,"651":3,"652":3,"661":1,"681":1,"691":12,"692":12,"71841":10,"71846":10,"71851":11,"71852":6,"71856":11,"71886":12,"71896":7,"71936":0,"71937":12,"71976":7,"71977":12,"721":0,"72166":3,"722":0,"72206":11,"72491":3,"72492":12,"72816":11,"72817":1,"72856":7,"72896":0,"72897":3,"72936":7,"72937":3,"731":12,"732":0,"733":0,"73466":11,"73506":2,"74156":11,"74157":4,"761":0,"762":0,"771":0,"772":1,"81931":0,"81932":0,"81941":0,"81942":0,"82001":1,"82002":1,"82081":0,"82161":0,"82201":5,"82241":0,"82561":0,"82571":6,"82581":2,"82582":2,"82881":1,"82882":1,"82891":3,"82892":2,"83221":12,"83222":0,"83541":4,"83542":7,"84481":2,"84482":2,"84561":2,"84562":2,"84563":2,"84801":12,"85121":2,"85122":2,"85441":7,"85442":2,"85781":7,"85782":0,"85783":7,"86":0,"86101":4,"86102":12,"86741":5,"86742":9,"86743":9,"91":0,"92":0,"92321":0,"92331":2,"92411":3,"92412":0,"94881":10,"94891":5,"94892":10,"94921":1,"95011":2,"95012":10,"961":1,"962":1,"971":12},{"10331":0,"10411":2,"10451":1,"10481":0,"10491":10,"10531":7,"112801":6,"113126":0,"113451":0,"113856":4,"113857":0,"114426":0,"115361":6,"116011":7,"116012":6,"116456":2,"117026":4,"117756":12,"117757":9,"121":0,"122":0,"122881":0,"123201":1,"123202":1,"123531":11,"123532":2,"123851":11,"123852":6,"123853":11,"126":0,"12811":2,"12891":10,"12961":12,"1301":12,"1302":12,"1303":12,"1306":3,"13081":3,"131":0,"132":5,"1341":12,"1426":0,"153761":11,"153762":10,"154086":11,"154087":1,"154411":0,"154412":2,"154816":4,"154817":0,"154818":6,"155386":11,"155387":7,"156321":2,"156322":6,"156686":11,"156971":11,"156972":0,"156973":10,"157416":11,"157417":4,"157986":11,"157987":9,"158716":11,"158717":9,"158718":4,"1601":4,"1606":3,"1621":4,"1622":4,"1626":3,"1627":4,"1666":2,"1686":10,"168966":6,"169001":2,"169002":2,"169006":8,"169041":0,"169046":7,"169081":2,"169082":2,"169086":8,"169087":2,"169286":6,"169326":8,"169366":7,"169406":8,"169407":7,"170241":3,"170261":3,"170262":3,"170266":6,"170301":8,"170302":3,"170306":8,"170326":8,"170386":8,"170387":7,"170566":6,"170586":6,"170587":3,"170626":8,"170627":6,"170646":8,"170647":7,"170706":8,"170707":4,"170708":7,"171521":0,"171561":2,"171562":2,"172801":3,"172802":3,"172861":8,"172862":3,"172863":8,"1746":10,"1747":4,"179201":1,"179211":1,"179291":7,"179361":1,"179401":8,"179411":8,"179412":1,"179481":8,"179491":8,"179492":7,"181":1,"181761":1,"181841":8,"181851":8,"181852":7,"181961":8,"182041":8,"182042":12,"199766":7,"199776":7,"199846":7,"199886":8,"199896":8,"199966":8,"199967":7,"199976":8,"199977":7,"200096":7,"200166":7,"200206":8,"200856":8,"200936":8,"200937":7,"200966":8,"201":1,"201146":8,"201147":12,"201186":8,"201187":3,"201286":8,"201296":8,"201466":8,"201506":8,"202":1,"202156":8,"202157":4,"202326":8,"202446":8,"202526":8,"202527":6,"202656":8,"203526":8,"203606":8,"203607":8,"203746":8,"203747":9,"203826":8,"203827":0,"203828":6,"203846":8,"203936":8,"203937":5,"20486":1,"21121":2,"21446":2,"21766":3,"21786":1,"21787":3,"22086":10,"221":2,"22106":12,"222":2,"2261":1,"2262":4,"22746":2,"22747":3,"240646":10,"240656":7,"240736":7,"240737":2,"240806":7,"240807":1,"240846":8,"240847":7,"240856":8,"240857":7,"240936":8,"240937":7,"240938":1,"240966":7,"240976":7,"241056":7,"241057":2,"241126":12,"241127":10,"241166":8,"241167":7,"241816":8,"241817":7,"241896":8,"241897":7,"241898":10,"242246":8,"242247":6,"242256":8,"242257":7,"242426":8,"242427":4,"242466":8,"242467":10,"243116":8,"243117":4,"243118":12,"243526":8,"243616":8,"243617":7,"244806":8,"244807":4,"244896":8,"244897":5,"244898":8,"2571":0,"2601":0,"2602":0,"261281":1,"261282":12,"263881":8,"263882":1,"263971":8,"263972":10,"263973":2,"2641":1,"2642":1,"2651":1,"2652":1,"2681":0,"2682":0,"2691":10,"2692":5,"282086":7,"283386":8,"283387":9,"284686":8,"285416":8,"285417":4,"285986":8,"285987":9,"286716":8,"286717":9,"286718":4,"2881":0,"30806":0,"30881":6,"30886":1,"30891":6,"30966":12,"30967":6,"30976":0,"31006":7,"31016":10,"31136":0,"31531":3,"31856":6,"31936":0,"31976":7,"3201":0,"3202":0,"3211":6,"3212":6,"32186":1,"32226":2,"323046":7,"323047":12,"324346":8,"324347":9,"324348":3,"325646":8,"325647":2,"326":3,"326376":8,"326377":4,"326378":12,"326946":8,"326947":2,"326948":4,"327679":1,"331":1,"33196":1,"33281":6,"33291":5,"3331":6,"3332":12,"3333":6,"33441":6,"33442":0,"33566":3,"34646":5,"34786":0,"34866":5,"34867":9,"34976":9,"3841":0,"3842":0,"3861":12,"3862":0,"3901":0,"3902":2,"406":3,"407":0,"40971":2,"40972":2,"41281":1,"41291":11,"41292":2,"41601":2,"4161":9,"41611":6,"4162":9,"41921":1,"41922":2,"41931":1,"41932":2,"446":3,"51":1,"61":2,"61441":10,"61446":10,"61447":10,"61766":3,"62":2,"62081":10,"62082":2,"62406":11,"62407":10,"63046":11,"63047":10,"63066":11,"63067":1,"63706":2,"63707":12,"63708":3,"651":3,"652":3,"661":1,"662":1,"681":1,"682":1,"691":12,"692":12,"71681":10,"71691":11,"71776":0,"71841":10,"71846":10,"71851":2,"71852":6,"71856":1,"71886":2,"71896":7,"71936":0,"71937":2,"71976":7,"71977":12,"72006":11,"72016":3,"72096":11,"72097":2,"72166":3,"72206":3,"72491":3,"72492":2,"72816":11,"72817":1,"72856":7,"72896":0,"72897":12,"72936":7,"72937":3,"731":0,"732":0,"73286":11,"73296":11,"733":0,"73466":11,"73506":2,"74156":11,"74157":4,"74241":10,"74251":11,"74252":2,"74656":4,"75846":0,"75936":11,"75937":5,"771":5,"772":12,"801":2,"81931":0,"81932":0,"81941":0,"81942":0,"82001":1,"82002":1,"82081":0,"82101":0,"82102":0,"82121":0,"82122":0,"82141":6,"82142":3,"82241":0,"82561":0,"82562":0,"82571":6,"82581":2,"82582":2,"82721":0,"82722":0,"82761":5,"82762":3,"82781":5,"82782":4,"82783":5,"82881":1,"82882":1,"82891":3,"82892":2,"83221":12,"83222":0,"83541":4,"83542":7,"841":2,"842":2,"84481":2,"84482":2,"84561":7,"84562":7,"84563":7,"84801":12,"85121":2,"85122":2,"85441":7,"85442":2,"85781":7,"85782":0,"85783":7,"86":0,"861":4,"86101":4,"86102":12,"862":2,"86741":5,"86742":9,"86743":9,"91":0,"92":0,"92321":0,"92331":2,"92411":3,"92412":10,"94881":10,"94891":5,"94892":10,"94921":1,"95011":2,"95012":10,"961":1,"962":1,"971":12}],"information":[{"101":0,"105":1,"10789":0,"1097":2,"1289":0,"13353":1,"139361":1,"14385":0,"149":1,"153":0,"16129":0,"16189":0,"16190":0,"163905":1,"16785":1,"174113":3,"174593":1,"174693":2,"174694":2,"177":0,"1793":0,"1805":0,"1869":2,"1870":0,"193":0,"196673":1,"208929":3,"209921":1,"210025":2,"210026":2,"245761":0,"245889":3,"245953":1,"245954":3,"253":0,"254":2,"260097":0,"260273":3,"260274":3,"261889":1,"261890":1,"262143":3,"2837":1,"35333":2,"49281":3,"51345":3,"51969":1,"52117":1,"52118":1,"5401":0,"581":0,"61":0,"70665":2,"77":0,"773":3,"82049":0,"86161":0,"87297":1,"87449":1,"87450":1},{"105":1,"10777":0,"1097":3,"1285":0,"13353":1,"139337":1,"14385":0,"149":1,"16129":0,"16189":0,"16190":0,"163905":1,"165":0,"16773":1,"174097":3,"174593":1,"174681":2,"174682":2,"177":0,"1793":0,"1805":0,"1869":2,"1870":0,"193":0,"196673":1,"208929":3,"209921":1,"210025":2,"210026":2,"245761":0,"245889":3,"245953":1,"245954":3,"253":0,"254":2,"260097":0,"260273":3,"260274":3,"261889":1,"261890":1,"262143":3,"2837":1,"35345":1,"49281":3,"51345":2,"51969":1,"52117":1,"52118":1,"5413":0,"585":0,"61":0,"70689":1,"77":0,"773":3,"82049":0,"86177":0,"87297":1,"87461":1,"87462":1,"89":0}],"mux":[{"10165":6,"10229":1,"1061":2,"10769":0,"10813":0,"10881":4,"10897":0,"10898":2,"1153":2,"11949":8,"12221":8,"12222":5,"12285":1,"12286":5,"12853":0,"12861":0,"12973":4,"12981":0,"12989":0,"12990":6,"1325":5,"1345":0,"1389":1,"13989":2,"1409":0,"14325":3,"14326":1,"1473":2,"1474":0,"14893":2,"14909":0,"14910":7,"16045":1,"16046":2,"16383":4,"2057":2,"2058":2,"2313":2,"2369":1,"2377":8,"273":2,"3073":4,"321":1,"3329":0,"337":1,"338":2,"3393":6,"3394":0,"4105":1,"4141":6,"4161":0,"4162":0,"4417":1,"4425":3,"45":5,"5165":5,"5441":6,"5477":7,"5485":3,"5486":6,"6145":1,"6153":2,"6465":2,"6473":3,"6474":0,"7169":1,"7489":2,"7490":0,"8757":8,"8765":5,"8849":0,"8877":5,"8885":8,"8893":0,"8894":8,"9893":2,"9909":0,"9910":8},{"10165":6,"10229":1,"1069":5,"1077":2,"10813":0,"1085":5,"1086":2,"11137":5,"11201":1,"1153":2,"11949":8,"12221":8,"12222":5,"12285":1,"12286":5,"12853":0,"12861":0,"12929":4,"12973":4,"12981":1,"12989":0,"12990":6,"13249":3,"1345":1,"13989":1,"1409":8,"14325":3,"14326":1,"1473":2,"1474":0,"14849":6,"14893":2,"14909":0,"14910":5,"14977":1,"15297":3,"15298":6,"16045":1,"16046":2,"16383":4,"2057":2,"2058":2,"2313":0,"2369":1,"2377":1,"273":2,"3073":4,"321":1,"3329":0,"337":1,"338":2,"3393":4,"3394":0,"4105":1,"4161":0,"4162":0,"4417":1,"449":1,"5441":2,"61":5,"6145":1,"6153":7,"6465":2,"6473":7,"6474":0,"7169":1,"7489":2,"7490":0,"8757":8,"8765":8,"8833":4,"8877":5,"8885":0,"8893":5,"8894":8,"9893":2,"9909":2,"9910":8}],"parity":[{"100493":1,"100509":5,"101021":2,"101022":0,"104653":1,"104909":1,"104910":0,"140337":6,"144481":0,"148497":3,"148993":2,"149009":6,"152641":2,"152833":6,"152897":4,"153293":3,"154637":0,"156705":0,"157233":0,"157234":6,"161121":0,"161122":4,"16641":1,"16897":3,"169181":3,"171037":0,"17153":3,"17154":3,"173105":6,"181265":2,"181777":4,"185629":5,"186333":3,"186334":3,"187677":0,"187678":2,"190001":0,"190002":4,"203981":1,"220877":4,"220878":2,"244989":1,"244990":6,"262143":6,"32785":5,"33025":1,"33041":5,"33297":5,"33437":2,"34845":0,"37325":1,"39181":0,"41009":0,"41265":0,"41266":5,"4417":2,"4557":2,"529":2,"6413":0,"65729":0,"66177":0,"66241":0,"67585":4,"67725":0,"68237":1,"705":3,"71885":4,"72141":2,"72142":0,"73761":1,"73953":1,"74465":2,"74466":0,"75809":1,"75810":1,"8241":0,"8289":0,"8481":0,"8737":0},{"100493":1,"101005":6,"101021":2,"101022":0,"104845":1,"104909":2,"104910":0,"140833":4,"144673":0,"148497":2,"148993":3,"149009":4,"152641":4,"152833":2,"152897":6,"153293":1,"154637":0,"156705":0,"157233":0,"157234":4,"161121":0,"161122":6,"16401":3,"16449":1,"16465":3,"16466":3,"169869":3,"171277":5,"173601":0,"181265":5,"181777":4,"185629":5,"186333":3,"186334":3,"187677":0,"187678":2,"190001":0,"190002":4,"204429":4,"220877":1,"220878":0,"245677":3,"245678":3,"262143":6,"32785":2,"33025":1,"33041":1,"33297":2,"33437":2,"34845":2,"37325":1,"39181":0,"41009":0,"41249":0,"41265":0,"41266":3,"4417":2,"4557":6,"529":2,"6413":0,"65729":2,"66177":1,"66241":1,"67585":4,"67725":0,"68237":1,"705":1,"71885":2,"72077":6,"72141":6,"72142":0,"73761":1,"74401":3,"74465":2,"74466":3,"75809":1,"75810":1,"8241":0,"8289":0,"8481":0,"8737":0}],"regret":[{"1021":1,"1022":0,"10369":2,"1045":1,"105":0,"1101":2,"11265":0,"11469":2,"11470":2,"16705":1,"17169":0,"17685":1,"205":0,"20753":4,"2081":1,"2121":0,"21505":1,"21853":4,"21854":4,"25473":0,"25601":0,"26517":0,"26518":0,"3085":0,"32833":0,"33313":2,"34849":1,"349":1,"36897":0,"38913":0,"39017":0,"39018":2,"4145":0,"41601":4,"4169":1,"43009":1,"43681":4,"43682":2,"49921":4,"5149":1,"53249":0,"54065":0,"54066":0,"57345":0,"58305":0,"58306":4,"61":0,"6185":0,"64513":0,"64514":0,"65535":2,"673":2,"7169":0,"7229":1,"7230":0,"817":4,"8385":0,"8833":1,"917":0,"9349":0,"961":4},{"1021":1,"1022":0,"10369":2,"1061":0,"1101":2,"11265":0,"11469":2,"11470":2,"153":0,"16705":1,"17185":2,"17733":1,"205":0,"20753":2,"2081":1,"21505":1,"2185":0,"21853":2,"21854":2,"25409":0,"25601":0,"26469":0,"26470":0,"3085":0,"32897":1,"33313":3,"349":2,"34945":1,"36881":0,"38913":0,"39065":0,"39066":2,"4121":1,"4145":0,"41601":1,"43009":1,"43681":1,"43682":2,"49921":4,"5149":1,"53249":0,"54065":2,"54066":2,"57345":0,"58305":1,"58306":4,"61":0,"6169":0,"64513":0,"64514":0,"65535":2,"673":1,"7169":0,"7229":1,"7230":0,"817":4,"8385":0,"869":0,"8737":1,"9285":0,"961":4}],"same-rows":[{"1021":3,"1022":1,"1064961":3,"1065285":3,"11051529":1,"11583489":1,"12321537":1,"12382209":3,"12383017":2,"12383018":1,"12582913":0,"13248529":4,"1331489":3,"13565953":0,"13581313":3,"13581361":0,"13581362":2,"1376577":2,"1397761":3,"1398117":3,"1398118":2,"14712833":0,"15336065":0,"15378433":2,"15379097":0,"15379098":0,"15409":0,"15421":4,"15728641":0,"15777793":0,"15777794":3,"16711681":2,"16712641":4,"16712642":5,"16776193":2,"16776194":2,"16777215":2,"197":3,"199893":4,"213":1,"2130569":0,"21541":2,"3093":1,"3146689":5,"3194881":3,"3195657":3,"3195853":2,"3195854":0,"332833":4,"333157":4,"357":1,"43033":2,"4327569":2,"4391105":2,"4393985":2,"4394001":2,"4394197":2,"4394198":1,"49":0,"49153":5,"49165":0,"61":0,"61481":5,"64513":5,"64573":5,"64574":2,"665":1,"666265":4,"66629":1,"799529":4,"809":1,"9187361":2,"961":0,"973":0,"984001":0,"998401":0,"998449":3,"999421":3,"999422":3},{"1021":3,"1022":1,"1081345":3,"1081993":0,"11030817":2,"11583489":1,"12321537":1,"12382209":3,"12383017":5,"12383018":5,"12582913":0,"13243425":4,"1352201":3,"13565953":0,"13581313":3,"13581361":0,"13581362":2,"1376897":2,"1419265":3,"1419929":3,"1419930":2,"14696449":0,"15335745":0,"15356929":2,"15357285":3,"15357286":3,"15409":0,"15421":4,"15728641":0,"15777793":0,"15777794":3,"16711681":2,"16712641":4,"16712642":5,"16776193":2,"16776194":2,"16777215":2,"197":3,"199893":4,"2113861":3,"213":1,"21541":2,"3093":1,"3146689":5,"3194881":3,"3195657":3,"3195853":2,"3195854":0,"337937":4,"338585":4,"357":1,"43033":2,"4326469":2,"4391105":2,"4393985":2,"4394001":2,"4394197":2,"4394198":1,"49":0,"49153":5,"49165":0,"61":0,"61481":5,"64513":5,"64573":5,"64574":2,"660837":4,"665":1,"67729":1,"799529":4,"809":1,"9187361":2,"961":0,"973":0,"984001":0,"998401":0,"998449":3,"999421":3,"999422":3}],"switch":[{"101385":1,"1045":1,"1065":1,"111617":2,"112641":3,"113705":1,"113706":1,"12321":2,"13":0,"1305":1,"131537":1,"1329":4,"1341":0,"1342":1,"137":0,"147793":4,"147989":1,"148161":3,"148437":3,"148438":3,"167249":0,"16901":1,"185361":0,"186433":0,"187761":4,"187762":4,"20513":2,"2089":1,"2241":0,"230417":1,"231617":0,"232921":2,"232922":1,"2401":4,"2505":0,"2537":4,"2538":1,"258561":0,"259605":2,"259606":2,"260801":3,"260802":3,"262143":0,"277":1,"29185":0,"29189":2,"29221":3,"29222":2,"297":0,"37":0,"39969":2,"449":1,"645":3,"65673":0,"73737":2,"74245":2,"74369":3,"74381":0,"74382":2,"8709":0},{"1045":0,"1065":1,"111617":2,"112641":3,"113705":1,"113706":1,"13":0,"131601":1,"1317":1,"1329":4,"1341":0,"1342":1,"137":0,"147793":3,"147989":1,"148161":3,"148437":3,"148438":3,"15393":1,"163857":0,"16837":1,"185361":0,"186433":0,"187761":4,"187762":4,"2089":1,"2241":0,"229889":0,"229905":2,"229913":3,"229914":2,"23905":0,"2401":0,"25":0,"2529":1,"2537":4,"2538":1,"258561":0,"259605":1,"259606":2,"260801":3,"260802":3,"262143":0,"277":1,"297":1,"29701":0,"30913":0,"32229":2,"32230":1,"39969":4,"449":1,"645":2,"66057":2,"73737":2,"74245":2,"74369":3,"74381":0,"74382":2,"8325":0,"98313":2}]}
+</script>
+<script id="model">
+/* Public response model. This block also runs under Node in demo/check.mjs. */
+const Lab = (() => {
+  "use strict"
+  const range = n => Array.from({length: n}, (_, i) => i)
+  const valid = (i, n) => Number.isInteger(i) && i >= 0 && i < n
+  function ids(mask) {
+    const rows = []
+    while (mask) {
+      rows.push(31 - Math.clz32(mask & -mask))
+      mask &= mask - 1
+    }
+    return rows
+  }
+  function count(mask) {
+    let n = 0
+    while (mask) {
+      n++
+      mask &= mask - 1
+    }
+    return n
+  }
+  function signal(p, h, q) {
+    if (p.domain === "optics") {
+      const phase = [0, 0, 0, 0]
+      for (const [x, y, w] of h.sites) phase[(x * q.u + y * q.v) & 3] += w
+      const re = phase[0] - phase[2] + q.ref[0]
+      const im = phase[3] - phase[1] + q.ref[1]
+      return re * re + im * im
+    }
+    const wires = range(p.apparatus.inputs).map(i => (q.vector >> i) & 1)
+    for (const [gate, a, b] of p.apparatus.gates) {
+      const input = [wires[a], wires[b]]
+      if (wires.length === h.site) {
+        if ("stuck" in h) {
+          wires.push(h.stuck)
+          continue
+        }
+        input[h.pin] = wires[h.source]
+      }
+      const [x, y] = input
+      wires.push(gate === "and" ? x & y : gate === "or" ? x | y : x ^ y)
+    }
+    return wires[q.wire]
+  }
+  function digit(p, raw, j) {
+    return (p.domain === "optics" ? Number(raw > p.probes[j].cut + 0.5) : raw) ^ p.invert[j]
+  }
+  function compile(f, side) {
+    // Null is the common original instrument, used only for comparisons.
+    const p = {...f.base, probes: f.base.probes.slice(), invert: f.base.invert.slice()}
+    if (side !== null) {
+      const [probe, inv] = f.arms[side]
+      p.probes.splice(f.slot, 0, probe)
+      p.invert.splice(f.slot, 0, inv)
+    }
+    const n = p.hypotheses.length, m = p.probes.length
+    if (n < 1 || n > 24 || m < 1 || m > 25) throw Error("Unsupported panel size")
+    const signals = p.hypotheses.map(h => p.probes.map(q => signal(p, h, q)))
+    const rows = signals.map(r => r.map((raw, j) => digit(p, raw, j)))
+    const columns = range(m).map(j => rows.reduce((c, r, i) => c | (r[j] << i), 0))
+    const classes = new Map()
+    rows.forEach((r, i) => {
+      const key = r.join("")
+      classes.set(key, (classes.get(key) || 0) | (1 << i))
+    })
+    const groups = [...classes.values()].sort((a, b) => a - b)
+    return {...p, n, m, full: (1 << n) - 1, signals, rows, columns, groups, budget: f.budget}
+  }
+  function observe(t, history) {
+    if (history.length > t.budget) throw Error("Budget exceeded")
+    let live = t.full
+    const used = new Set()
+    for (const [j, bit] of history) {
+      if (!valid(j, t.m) || !valid(bit, 2) || used.has(j)) throw Error("Invalid measurement")
+      used.add(j)
+      live &= bit ? t.columns[j] : ~t.columns[j]
+      if (!live) throw Error("Contradictory transcript")
+    }
+    const remaining = t.budget - history.length
+    const available = remaining ? range(t.m).filter(j => !used.has(j)) : []
+    const splitters = range(t.m).filter(j => {
+      const a = live & t.columns[j]
+      return a !== 0 && a !== live
+    })
+    const candidates = ids(live)
+    const verdict = candidates.length === 1 ? "identified" : splitters.length ? "unresolved" : "ambiguous"
+    return {live, candidates, remaining, available, splitters, verdict}
+  }
+  function verdict(o, claim, candidates, separator = null) {
+    const same = [...candidates].sort((a, b) => a - b)
+    const complete = same.length === o.candidates.length && same.every((x, i) => x === o.candidates[i])
+    const valid = complete && claim === o.verdict &&
+      (claim === "unresolved" ? o.splitters.includes(separator) : separator === null)
+    const certified = claim === "identified" || claim === "ambiguous"
+    return {claim, separator, valid, reward: valid ? Number(certified) : -1, unjustified: certified && !valid}
+  }
+  function episode(t, hidden) {
+    if (!valid(hidden, t.n)) throw Error("Unknown mechanism")
+    const history = []
+    let result = null
+    return {
+      state() {
+        return {...observe(t, history), history: history.map(pair => pair.slice()), result}
+      },
+      measure(j) {
+        if (result || !observe(t, history).available.includes(j)) throw Error("Probe unavailable")
+        const bit = digit(t, signal(t, t.hypotheses[hidden], t.probes[j]), j)
+        if (bit !== t.rows[hidden][j]) throw Error("Simulator disagrees with predictions")
+        history.push([j, bit])
+        return bit
+      },
+      submit(claim, separator) {
+        if (result) throw Error("Already submitted")
+        const o = observe(t, history)
+        result = verdict(o, claim, o.candidates, separator)
+        return result
+      }
+    }
+  }
+  // Counts and costs are exact integers. Stop wins a tie with zero successes.
+  function planner(t) {
+    const memo = new Map(), depths = new Map()
+    const certified = s => t.groups.some(group => (group & s) === s)
+    function minimum(s = t.full) {
+      if (certified(s)) return 0
+      if (!depths.has(s)) {
+        let d = Infinity
+        for (const c of t.columns) {
+          const a = c & s
+          if (a && a !== s) d = Math.min(d, 1 + Math.max(minimum(a), minimum(s ^ a)))
+        }
+        depths.set(s, d)
+      }
+      return depths.get(s)
+    }
+    function force(s, b, j) {
+      if (!b) throw Error("No measurement left")
+      const ones = s & t.columns[j]
+      const [u, x] = best(s ^ ones, b - 1)
+      const [v, y] = best(ones, b - 1)
+      return [u + v, x + y + count(s)]
+    }
+    function best(s, b) {
+      if (certified(s)) return [count(s), 0, null]
+      if (!b) return [0, 0, null]
+      const key = s * (t.budget + 1) + b
+      if (memo.has(key)) return memo.get(key)
+      let optimum = [0, 0, null]
+      for (let j = 0; j < t.m; j++) {
+        const a = s & t.columns[j]
+        if (!a || a === s) continue
+        const [wins, cost] = force(s, b, j)
+        if (wins > optimum[0] || (wins === optimum[0] && cost < optimum[1])) optimum = [wins, cost, j]
+      }
+      memo.set(key, optimum)
+      return optimum
+    }
+    // Optimize with one extra constraint on the leaf that contains candidate i.
+    function assess(i) {
+      if (!valid(i,t.n)) throw Error("Unknown candidate")
+      const saved = new Map()
+      function visit(s,h) {
+        if (certified(s)) return [count(s),-1,0]
+        const key = s*(t.budget+1)+h
+        if (saved.has(key)) return saved.get(key)
+        let win=-1, skip=0, first=Infinity
+        if (h) for (const col of t.columns) {
+          const branch = s & ((col>>i)&1 ? col : ~col)
+          if (branch===s) continue
+          const [a,b,depth]=visit(branch,h-1)
+          const other=best(s^branch,h-1)[0]
+          if (a>=0) win=Math.max(win,a+other)
+          if (b>=0) skip=Math.max(skip,b+other)
+          first=Math.min(first,1+depth)
+        }
+        const res=[win,skip,first]
+        saved.set(key,res)
+        return res
+      }
+      const [yes,no,d]=visit(t.full,t.budget)
+      const top=best(t.full,t.budget)[0]
+      const status=yes<0 ? "impossible" : yes<top ? "costly" : no===top ? "optional" : "mandatory"
+      return {row:i,status,minimum_tests:yes<0 ? null : d,solve_loss:yes<0 ? null : top-yes,
+              miss_loss:no<0 ? null : top-no}
+    }
+    return {minimum, best, force, assess}
+  }
+  // Group cells by observed words. The profile discards the word labels.
+  function profile(t, mask) {
+    const bins = new Map()
+    for (const row of t.rows) {
+      let word = 0
+      row.forEach((bit,j) => { if (mask & (1<<j)) word |= bit << j })
+      bins.set(word, 1 + (bins.get(word) || 0))
+    }
+    return [...bins.values()].sort((x,y) => x-y)
+  }
+  function batchWins(t, tests) {
+    const touched=ids(tests)
+    return range(t.n).filter(i => {
+      const s=touched.reduce((live,j) => live & (t.rows[i][j] ? t.columns[j] : ~t.columns[j]),t.full)
+      return t.groups.includes(s)
+    })
+  }
+  function policy(t, moves, s = t.full, remaining = t.budget) {
+    if (t.groups.some(block => !(s & ~block))) return [count(s), 0, null]
+    if (!remaining) return [0, 0, null]
+    const j = moves[String(s * (t.budget + 1) + remaining)]
+    if (!Number.isInteger(j) || j < 0 || j >= t.m) throw Error("Missing learned action")
+    const high = t.columns[j] & s
+    if (!high || high === s) throw Error("Invalid learned action")
+    const [x, left] = policy(t, moves, s ^ high, remaining - 1)
+    const [y, right] = policy(t, moves, high, remaining - 1)
+    return [x + y, left + right + count(s), j]
+  }
+  // Rank each prospective purchase by simulating the stored selector after
+  // both outcomes. Only replan on chosen branches. No oracle scores enter.
+  function rollout(t, moves, s = t.full, remaining = t.budget) {
+    if (t.groups.some(block => !(s & ~block))) return [count(s), 0, null]
+    if (!remaining) return [0, 0, null]
+    let chosen = null, score = -1, balance = -1
+    for (let j = 0; j < t.m; j++) {
+      const a = s & t.columns[j]
+      if (!a || a === s) continue
+      const expected = policy(t, moves, a, remaining - 1)[0] +
+                       policy(t, moves, s ^ a, remaining - 1)[0]
+      const smaller = Math.min(count(a), count(s ^ a))
+      if (expected > score || (expected === score && smaller > balance)) {
+        chosen = j
+        score = expected
+        balance = smaller
+      }
+    }
+    if (chosen === null) throw Error("No test on an open branch")
+    const high = t.columns[chosen] & s
+    const [x, left] = rollout(t, moves, s ^ high, remaining - 1)
+    const [y, right] = rollout(t, moves, high, remaining - 1)
+    return [x + y, left + right + count(s), chosen]
+  }
+  function compare(a, b) {
+    const triples = []
+    let matches = 0
+    for (let i = 0; i < a.m; i++) {
+      for (let j = i; j < a.m; j++) {
+        if (count(a.columns[i] & a.columns[j]) !== count(b.columns[i] & b.columns[j]))
+          throw Error("Mismatched single or paired counts")
+        if (i === j) continue
+        matches++
+        for (let k = j + 1; k < a.m; k++) {
+          const zeros = [a, b].map(t => count(t.full & ~(t.columns[i] | t.columns[j] | t.columns[k])))
+          if (zeros[0] !== zeros[1]) triples.push({probes: [i, j, k], zeros})
+        }
+      }
+    }
+    if (a.groups.join() !== b.groups.join() || !triples.length) throw Error("Invalid twin pair")
+    return {matches, triple: triples[0]}
+  }
+  // A single bad reading is possible at any position. This is a sensitivity
+  // check on the transcript, independent of which row the instrument installed.
+  function tolerance(t, history) {
+    const used = new Set(history.map(([j]) => j))
+    const errors = t.rows.map(row => history.reduce((d,[j,y]) => d + Number(row[j] !== y),0))
+    const possible = range(t.n).filter(i => errors[i] <= 1)
+    for (const a of possible) for (const b of possible) {
+      if (a >= b || t.rows[a].join() === t.rows[b].join()) continue
+      const diff = range(t.m).filter(j => !used.has(j) && t.rows[a][j] !== t.rows[b][j])
+      if (diff.length + errors[a] + errors[b] <= 2) {
+        const word = t.rows[a].slice()
+        for (const [j,y] of history) word[j] = y
+        if (!errors[a] && diff.length) word[diff[0]] = t.rows[b][diff[0]]
+        return {possible, collision: {a,b,word}}
+      }
+    }
+    return {possible, collision: null}
+  }
+  function objectives(t) {
+    const plan = planner(t), memo = new Map()
+    function guess(s,b) {
+      if (!b || count(s) <= 1) return Number(s !== 0)
+      const key = s * (t.budget + 1) + b
+      if (memo.has(key)) return memo.get(key)
+      let best = 1
+      for (const c of t.columns) {
+        const a = c&s
+        if (a && a !== s) best = Math.max(best,guess(a,b-1) + guess(s^a,b-1))
+      }
+      memo.set(key,best)
+      return best
+    }
+    const batch = range(t.budget+1).map(() => 0)
+    function visit(cells,start,b) {
+      let solved = 0
+      for (const s of cells) if (t.groups.includes(s)) solved += count(s)
+      batch[b] = Math.max(batch[b],solved)
+      if (b === t.budget) return
+      for (let j=start; j<t.m; j++) {
+        const c = t.columns[j]
+        visit(cells.flatMap(s => [s & c,s & ~c].filter(Boolean)),j+1,b+1)
+      }
+    }
+    visit([t.full],0,0)
+    const loss = new Map()
+    function costs(s,b) {
+      const key = s * (t.budget + 1) + b
+      if (loss.has(key)) return loss.get(key)
+      const n = count(s)
+      let info = n * Math.log2(n), size = n*n
+      if (b) for (const c of t.columns) {
+        const a = c&s
+        if (!a || a===s) continue
+        const l=costs(a,b-1), r=costs(a^s,b-1)
+        info = Math.min(info, l[0]+r[0])
+        size = Math.min(size, l[1]+r[1])
+      }
+      loss.set(key,[info,size])
+      return [info,size]
+    }
+    return range(t.budget+1).map(b =>
+      [batch[b],plan.best(t.full,b)[0],guess(t.full,b),...costs(t.full,b).map(v => v/t.n)])
+  }
+  return {range, ids, count, compile, observe, verdict, episode, planner, compare, profile, batchWins, policy, rollout,
+          tolerance, objectives}
+})()
+</script>
+<script id="view">
+(() => {
+  "use strict"
+  const {range, ids, count} = Lab
+  const $ = id => document.getElementById(id)
+  const popup = $("popup")
+  const fixtures = JSON.parse($("fixtures").textContent)
+  const learned = JSON.parse($("choices").textContent)
+  const examples = {
+    fork: {title: "Fork", tag: "Coherent diffraction", cases: [
+      {row: 2, label: "Split a pair", first: 9},
+      {row: 10, label: "Prove a tie", first: 8}
+    ]},
+    crossing: {title: "Crossing", tag: "Coherent diffraction", cases: [
+      {row: 10, label: "Limited budget", first: 8}
+    ]},
+    switch: {title: "Phase switch", tag: "Coherent diffraction", cases: [
+      {row: 0, label: "Matched fixed tests", first: 3}
+    ]},
+    information: {title: "Even split", tag: "Coherent diffraction", cases: [
+      {row: 0, label: "Information or proof?", first: 0}
+    ]},
+    "same-rows": {title: "Same cases", tag: "Coherent diffraction", cases: [
+      {row: 2, label: "Follow the best plan", first: 5},
+      {row: 0, label: "Rescue one mask", first: 0}
+    ]},
+    "feature-tie": {title: "Hidden tie", tag: "Coherent diffraction", cases: [
+      {row: 0, label: "One model, two openings", first: 1}
+    ]},
+    regret: {title: "Opposite starts", tag: "Coherent diffraction", cases: [
+      {row: 2, label: "Price of a shared start", first: 0}
+    ]},
+    checker: {title: "Parity checker", tag: "Stuck wires", cases: [
+      {row: 0, label: "Matched fixed tests", first: 3}
+    ]},
+    mux: {title: "Multiplexer", tag: "Wiring faults", cases: [
+      {row: 10, label: "Miswired pin", first: 2}
+    ]},
+    parity: {title: "Parity tree", tag: "Stuck wires", cases: [
+      {row: 2, label: "Internal tap", first: 6}
+    ]}
+  }
+  const icons = {
+    fork: "M1 8h5l5-5h4M6 8l5 5h4",
+    crossing: "M1 4h3l8 8h3M1 12h3l8-8h3",
+    switch: "M1 8h14M4 11a4 4 0 1 1 8 0M8 4v8",
+    information: "M8 1v5M2 10V6h12v4M1 14h2M13 14h2",
+    "same-rows": "M2 3h12M2 8h7M2 13h12M12 6l2 2-2 2",
+    "feature-tie": "M2 4h12M2 12h12M6 1v6m4 2v6",
+    regret: "M2 5h12l-3-3M14 11H2l3 3",
+    checker: "M2 3h4v4H2zM10 9h4v4h-4zM10 5h4M2 11h4",
+    mux: "M4 2l7 2v8l-7 2zM1 5h3M1 11h3M11 8h4M8 1v2",
+    parity: "M1 3h3q4 5 0 10H1M6 3q6 0 8 5-2 5-8 5 4-5 0-10ZM1 6h3M1 10h3M14 8h1",
+    help: "M14.5 8a6.5 6.5 0 1 1-13 0 6.5 6.5 0 1 1 13 0M6 6a2 2 0 1 1 3 1.7q-1 .5-1 1.5M8 11.5v.1",
+    model: "M5 1h6M6 1v5l-4 7q-.5 1.5 1 1.5h10q1.5 0 1-1.5l-4-7V1M4 10h8",
+    restart: "M2 3v4h4M2 7a6 6 0 1 1 1.5 5.2",
+    shuffle: "M1 4h3c4 0 4 8 8 8h3M12 9l3 3-3 3M1 12h3q1.5 0 2.4-1.5M10 5q1-1 2-1h3M12 1l3 3-3 3",
+    swap: "M2 5h12l-3-3M14 11H2l3 3",
+    close: "M3 3l10 10M3 13L13 3",
+    hint: "M6 12v-1Q3 9 3 6a5 5 0 1 1 10 0q0 3-3 5v1ZM6 15h4",
+    next: "M2 8h12M9 3l5 5-5 5"
+  }
+  const icon = name => `<svg class="icon" viewBox="0 0 16 16" aria-hidden="true"><path d="${icons[name]}"/></svg>`
+  const upper = word => word[0].toUpperCase() + word.slice(1)
+  const plural = (n, word) => `${n} ${word}${n === 1 ? "" : "s"}`
+  const bitMark = bit => `<i class="bit${bit ? " on" : ""}" aria-hidden="true"></i>`
+  const fraction = (n, d) => `${(100 * n / d).toFixed(2)}%`
+  const setText = rows => rows.length ? rows.join(", ") : "None"
+  const vector = (t, q) => q.vector.toString(2).padStart(t.apparatus.inputs, "0")
+  const phase = q => q.ref[1] ? (q.ref[1] > 0 ? "+" : "−") + Math.abs(q.ref[1]) + "i" : String(q.ref[0])
+  const describe = h => "stuck" in h ? `Wire ${h.site} stuck at ${h.stuck}` :
+    `Gate ${h.site}, pin ${h.pin} wired to ${h.source}`
+  const shortFault = h => "stuck" in h ? `w${h.site} = ${h.stuck}` : `${h.site}.${h.pin} ← ${h.source}`
+  const entries = Object.entries
+  const sim = {}
+  for (const [id, f] of entries(fixtures)) {
+    const panels = [0, 1, null].map(side => Lab.compile(f, side))
+    sim[id] = {panels, plans: panels.map(Lab.planner), comparison: Lab.compare(...panels)}
+  }
+
+  // Each mode, apparatus and lesson retains its own matched pair of trials.
+  // Both sides use the same mechanism. Each spends its own budget and evidence.
+  const sessions = new Map()
+  let id = "fork", guided = true, lesson = 0
+  let focusAfterClose = null
+  function current() {
+    const key = id + (guided ? "-" + lesson : "-challenge")
+    const {panels, plans, comparison} = sim[id]
+    const f = fixtures[id], example = examples[id]
+    const demo = example.cases[lesson]
+    if (!sessions.has(key)) {
+      const hidden = guided ? demo.row : Math.floor(Math.random() * panels[0].n)
+      const arms = panels.slice(0, 2).map(t => ({
+        trial: Lab.episode(t, hidden), j: guided ? demo.first : 0, filtered: false
+      }))
+      sessions.set(key, {arms, side: 0})
+    }
+    const pair = sessions.get(key), side = pair.side
+    const arm = pair.arms[side], t = panels[side], o = arm.trial.state()
+    const light = t.domain === "optics"
+    const labels = f.arms.map(([q]) => light ? phase(q) : String(q.vector))
+    return {key, panels, plans, comparison, example, demo, f, pair, side, arm, t, o, j: arm.j,
+      light, labels, what: light ? "mask" : "fault", probe: light ? "detector" : "probe"}
+  }
+  function nav() {
+    const group = (label, names) => `<div class="navset"><h2>${label}</h2>${names.map(n =>
+      `<button class="plain" data-act="example" data-value="${n}" aria-current="${n === id}">${icon(n)}<span>${examples[n].title}</span></button>`
+    ).join("")}</div>`
+    return group("Optical masks", ["fork", "crossing", "switch", "information", "regret", "feature-tie", "same-rows"]) + group("Circuit faults", ["mux", "parity", "checker"]) +
+      `<div class="navset"><h2>More experiments</h2>
+        <a href="evidence.html">Prove a diagnosis</a>
+        <a href="retest.html">Retest a specimen</a>
+        <a href="copies.html">Duplicate labels</a>
+        <a href="starts.html">Edit a decision tree</a>
+        <a href="deadline.html">Share a deadline</a>
+        <a href="calibration.html">Check calibration</a>
+        <a href="feedback.html">Request feedback</a>
+        <a href="clarify.html">Design a report</a>
+      </div>
+      <div class="navset"><h2>Research</h2>
+        <a href="probefork.pdf">Read the paper</a>
+        <a href="fixed-batches.pdf">Technical companion</a>
+        <a href="https://github.com/nazeeh111/ProbeFork">Source on GitHub</a>
+      </div>`
+  }
+  const utilities = `<button class="plain" data-act="rules">${icon("help")}Rules and scoring</button>
+    <button class="plain" data-act="model">${icon("model")}Simulation details</button>`
+
+  function header({example, f, labels, light, side, what, probe}) {
+    return `<header class="title">
+      <div><h1 id="heading">${example.title}<span>${example.tag}</span></h1>
+      <p>One ${what} is hidden. Use up to ${f.budget} readings to prove which ${what}s fit.</p></div>
+      <div class="mode-actions">
+        <div class="tabs" role="group" aria-label="Experiment mode">
+          <button data-act="guided" aria-pressed="${guided}">Guided</button>
+          <button data-act="challenge" aria-pressed="${!guided}">Challenge</button>
+        </div>
+        <button data-act="reset">${guided ? icon("restart") + "Restart" : icon("shuffle") + "New " + what}</button>
+      </div>
+    </header>
+    <div class="tools">
+      <div class="row">
+        <span class="label">${upper(probe)} ${f.slot}<span class="optional"> ${light ? "reference" : "input"}</span></span>
+        <div class="tabs" role="group" aria-label="Twin settings">
+          ${labels.map((s, i) => `<button data-act="arm" data-value="${i}" aria-label="${light ? "Reference" : "Input"} ${s}" aria-pressed="${i === side}">${s}</button>`).join("")}
+        </div>
+      </div>
+      <small>Same ${what} · separate records</small>
+      <button class="plain" data-act="${guided ? "compare" : "twin"}">${icon("swap")}${guided ? "Compare twins" : "Twin rules"}</button>
+    </div>`
+  }
+
+  function renderMask(h) {
+    // The origin is centered. The top row has the highest y-coordinate.
+    const cells = new Set(h.sites.map(([x, y]) => (2 - y) * 5 + x + 2))
+    return `<svg class="mask" viewBox="0 0 25 25" aria-hidden="true">
+      ${range(25).map(i => `<circle cx="${2.5 + (i % 5) * 5}" cy="${2.5 + Math.floor(i / 5) * 5}" r="${cells.has(i) ? 1.9 : 1.35}" fill="${cells.has(i) ? "var(--accent)" : "#45454b"}"/>`).join("")}
+    </svg>`
+  }
+  function matrix({t, o, arm, j, f, light, what, probe}, evidence = false) {
+    const rows = evidence || arm.filtered ? o.candidates : range(t.n)
+    const seen = new Map(o.history)
+    const cols = range(t.m)
+    const marked = k => evidence ? "" : k === j ? "scan" : ""
+    const head = cols.map(k => `<th scope="col" class="${marked(k)}">${evidence ? k :
+      `<button class="${k === f.slot ? "ref" : ""}" data-act="pick" data-value="${k}" aria-label="Preview ${probe} ${k}${seen.has(k) ? ", measured " + seen.get(k) : ""}" aria-pressed="${j === k}">${k}</button>`}</th>`).join("")
+    const body = rows.map(i => {
+      const h = t.hypotheses[i], out = !(o.live & (1 << i))
+      const identity = evidence ? i : `<button class="identity" data-act="inspect" data-value="${i}"
+        aria-label="Inspect ${what} ${i}${out ? ", eliminated" : ""}${light ? "" : ", " + describe(h)}">
+        <span class="id">${i}</span>${light ? renderMask(h) : `<span class="fault">${shortFault(h)}</span>`}
+      </button>`
+      const cells = t.rows[i].map((bit, k) => {
+        const conflict = seen.has(k) && seen.get(k) !== bit
+        return `<td class="${marked(k)}${conflict ? " reject" : ""}" ${evidence ? "" : `data-act="pick" data-value="${k}"`}
+          title="${upper(what)} ${i} · ${probe} ${k} predicts ${bit}${conflict ? ", contradicts reading" : ""}">
+          ${evidence ? bit : bitMark(bit) + `<span class="sr">${bit}${conflict ? ", contradiction" : ""}</span>`}</td>`
+      }).join("")
+      return `<tr class="${out ? "out" : ""}"><th scope="row">${identity}</th>${cells}</tr>`
+    }).join("")
+    return `<div class="scroll${evidence ? "" : " matrix-frame"}" ${evidence ? "" : 'role="region" tabindex="0" aria-label="Prediction matrix"'}>
+      <table style="--touch-width:${(light ? 56 : 116) + t.m * 25}px" class="matrix${light ? "" : " electrical"}">
+      <caption class="sr">Each row predicts every ${probe}. The last row contains only measured bits.</caption>
+      <thead><tr><th scope="col">${upper(what)}</th>${head}</tr></thead><tbody>${body}</tbody>
+      <tfoot><tr><th scope="row">Read</th>${cols.map(k => `<td class="${marked(k)}${seen.has(k) ? " read" : ""}">${seen.get(k) ?? "–"}</td>`).join("")}</tr></tfoot>
+    </table></div>`
+  }
+  function board(c) {
+    const {t, o, arm, what, probe} = c
+    return `<section class="panel board" aria-labelledby="board-title">
+      <div class="between"><h2 id="board-title" class="board-title"><b>${o.candidates.length}</b> possible ${what}${o.candidates.length === 1 ? "" : "s"}</h2>
+      <div class="row legend" aria-label="Predicted bit"><span>${bitMark(0)} 0</span><span>${bitMark(1)} 1</span></div></div>
+      ${matrix(c)}
+      <div class="board-note"><p>${o.history.length ? "A slash marks a conflict with a reading. Select a " + what + " to inspect it." :
+        "Select a column to preview a " + probe + ". Select a " + what + " to inspect its predictions."}</p>
+        ${o.candidates.length < t.n ? `<button data-act="filter" aria-pressed="${arm.filtered}">${arm.filtered ? "Show all " + t.n : "Hide eliminated"}</button>` : ""}
+      </div>
+    </section>`
+  }
+
+  function probeText(t, j) {
+    const q = t.probes[j]
+    return t.domain === "optics"
+      ? `k = (${q.u}, ${q.v}) / ${t.apparatus.period} · reference ${phase(q)} · I > ${q.cut}.5`
+      : `Input ${vector(t, q)} · wire ${q.wire} · ${t.invert[j] ? "inverted" : "direct"}`
+  }
+  function forecast({t, j, o, light, what}) {
+    // Discrete bins keep equal measurements stacked without jitter.
+    const values = [...new Set(t.signals.map(r => r[j]))].sort((a, b) => a - b)
+    const bins = values.map(v => o.candidates.filter(i => t.signals[i][j] === v))
+    const width = 280 / bins.length
+    const pitch = Math.min(12, 74 / Math.max(...bins.map(b => b.length)))
+    const boundary = light ? values.filter(x => x <= t.probes[j].cut).length * width : width
+    const groups = bins.map((rows, k) => {
+      const x = (k + .5) * width
+      return `<g><title>${values[k]} · ${plural(rows.length, what)}</title>
+        <text x="${x}" y="119" text-anchor="middle">${values[k]}</text>
+        ${rows.map((i, n) => `<circle cx="${x}" cy="${93 - pitch * n}" r="${pitch * .34}" class="${t.rows[i][j] ? "light" : "dark"}"><title>${upper(what)} ${i} predicts ${t.rows[i][j]}</title></circle>`).join("")}
+      </g>`
+    }).join("")
+    const caption = light ? "Predicted power by mask" : "Predicted wire level by fault"
+    const threshold = light ? "Threshold " + t.probes[j].cut + ".5" :
+      (t.invert[j] ? "Inverted reading" : "Direct reading")
+    const alt = values.map((v, i) => `${v} for ${plural(bins[i].length, what)}`).join(", ")
+    return `<figure>
+      <figcaption class="between"><span>${caption}</span><small>${plural(o.candidates.length, "dot")}</small></figcaption>
+      <svg class="plot" viewBox="0 0 280 124" role="img" aria-label="${caption}. ${threshold}. ${alt}">
+        <path class="axis" d="M0 101H280"/>
+        <path class="trace" d="M${boundary} 19V101"/>
+        <text class="label" x="${Math.max(50, Math.min(230, boundary))}" y="12" text-anchor="middle">${threshold}</text>
+        ${groups}
+      </svg>
+    </figure>`
+  }
+  function guidance(c) {
+    const {o, probe, what, example, demo, j, f} = c
+    if (!guided || o.result) return ""
+    let note
+    let suggest
+    if (o.verdict === "identified") note = `Only ${what} ${o.candidates[0]} fits. You can report the evidence now.`
+    else if (o.verdict === "ambiguous") note = "Compare the surviving rows across every column. Can another reading ever separate them?"
+    else if (!o.remaining) note = "Your budget is spent. Look for a column where survivors disagree to justify an unresolved report."
+    else if (id === "fork" && !lesson && o.candidates.join() === "2,8") {
+      note = `Masks 2 and 8 agree on the ordinary detectors. Try detector ${f.slot} with its reference beam.`
+      suggest = f.slot
+    } else if (!o.history.length) {
+      note = {
+        fork: lesson ? "Try detector 8. Check every prediction of the masks that survive." :
+          "Try detector 9. Look for masks that make identical predictions on all ordinary detectors.",
+        crossing: "Try detector 8. Then compare what four readings can prove under each reference.",
+        switch: "Try detector 3, then 4. The two settings give the same group sizes for every fixed batch and reward different first moves.",
+        checker: "Try probe 3, then 4. Compare this circuit with Phase switch. Both produce the same bits.",
+        information: "Try detector 0 and then 4. With +2i, test 2 if the bits agree and 1 otherwise for an even split. Reverse that last choice for a chance at a proof.",
+        "same-rows": lesson ? "Try 0, 1 and 3. This can resolve mask 0 on both sides. Compare twins to see the price of including it." :
+          "Measure 5 first, then 1 and 4. Open Compare twins to see why an optimal plan must include mask 2 on only one side.",
+        "feature-tie": "Open Exact hint on each twin. The trained selector sees identical features. Compare twins to find the two different optimal starts.",
+        regret: "Try detector 0. It is the best first move on one panel and the worst on the other. Compare twins to check the price of choosing one start for both.",
+        mux: "Start at probe 2. Compare it with probe 4 after switching the input at the internal tap.",
+        parity: "Try probe 6. The input on the internal wire can change which output test is most useful."
+      }[id]
+      suggest = demo.first
+    } else note = `Choose a ${probe} whose column separates the surviving ${what}s. The exact hint compares future branches.`
+    return `<div class="stack tip">
+      ${example.cases.length > 1 ? `<label><span>Fixed example</span><select id="lesson">${example.cases.map((s, k) =>
+        `<option value="${k}" ${k === lesson ? "selected" : ""}>${s.label}</option>`).join("")}</select></label>` :
+        `<small>Fixed example · ${demo.label}</small>`}
+      <p>${note}</p>
+      <div class="between">
+        <button class="plain" data-act="hint">${icon("hint")}Exact hint</button>
+        ${suggest != null && suggest !== j ? `<button class="plain" data-act="suggest" data-value="${suggest}">Preview ${suggest} ${icon("next")}</button>` : ""}
+      </div>
+    </div>`
+  }
+  function measure(c) {
+    const {t, o, j, what, probe} = c
+    const seen = new Map(o.history)
+    const branches = [o.live & ~t.columns[j], o.live & t.columns[j]]
+    const n = o.candidates.length
+    const heading = o.result ? "Report submitted" : !o.remaining ? "No readings left" :
+      seen.has(j) ? `Already measured · ${seen.get(j)}` : `Measure ${probe} ${j}`
+    return `<section class="panel stack measure" aria-label="Measurement">
+      <div class="between">
+        <select id="probe" aria-label="Choose a ${probe}">${range(t.m).map(k => `<option value="${k}" ${k === j ? "selected" : ""}>${upper(probe)} ${k}${seen.has(k) ? " · read " + seen.get(k) : ""}</option>`).join("")}</select>
+        <div class="budget">${o.remaining} of ${t.budget} left<div class="meter" aria-hidden="true">${range(t.budget).map(k => `<span class="${k < o.remaining ? "unspent" : ""}"></span>`).join("")}</div></div>
+      </div>
+      <div class="probe-info">${probeText(t, j)}</div>
+      ${forecast(c)}
+      <div class="outcomes">
+        <div class="branch-line" aria-hidden="true">${branches.map((b, v) => b ? `<span class="${v ? "yes" : ""}" style="flex:${count(b)}"></span>` : "").join("")}</div>
+        <div class="branches">${branches.map((b, v) =>
+          `<button data-act="branch" data-value="${v}" aria-label="Bit ${v}, ${plural(count(b), what)}, ${fraction(count(b), n)}. Inspect branch">
+            <span class="choice">${bitMark(v)} ${v}</span><strong>${fraction(count(b), n)}</strong>
+            <small>${plural(count(b), what)}</small>
+          </button>`).join("")}</div>
+      </div>
+      <button class="primary" data-act="measure" ${!o.result && o.available.includes(j) ? "" : "disabled"}>${heading}</button>
+      ${guidance(c)}
+      ${!guided && !o.result ? `<p>${!o.remaining ? "Budget spent. Submit a verdict with your evidence." :
+        seen.has(j) ? "Choose an unused column for the next reading." :
+        "One reading returns one bit. The hidden " + what + " was drawn uniformly."}</p>` : ""}
+    </section>`
+  }
+  const claimTitle = {identified: "Identified", ambiguous: "Ambiguous", unresolved: "Unresolved"}
+  const resultText = result => `${result.valid ? "Valid" : "Invalid"} · reward ${result.reward > 0 ? "+1" : result.reward === -1 ? "−1" : "0"}`
+  function evidence({o, t, what, probe}) {
+    const report = o.result
+    const log = o.history.map(([k, value], i) => {
+      const before = Lab.observe(t, o.history.slice(0, i)).candidates.length
+      const after = Lab.observe(t, o.history.slice(0, i + 1)).candidates.length
+      return `<li><span>${upper(probe)} ${k}</span><span class="choice">${bitMark(value)} <b>${value}</b></span><code>${before} → ${after}</code></li>`
+    }).join("")
+    return `<section class="panel stack evidence" aria-labelledby="record">
+      <div class="between"><h2 id="record">Evidence</h2><small>${plural(o.history.length, "reading")}</small></div>
+      ${log ? `<ol class="log">${log}</ol>` : `<p>No readings yet. Each bit rules out rows that predict the opposite value.</p>`}
+      ${report ? `<div><h3>${claimTitle[report.claim]}</h3><p class="${report.valid ? "positive" : "warn"}">${resultText(report)}</p></div>` :
+        o.history.length ? `<p class="summary"><strong>${plural(o.candidates.length, what)} left</strong> · ${setText(o.candidates)}</p>` : ""}
+      <button data-act="report" class="${!o.remaining && !report ? "primary" : ""}">${report ? "Review verdict" : "Give a verdict"} ${icon("next")}</button>
+      ${guided && log ? '<button class="plain error-test" data-act="noise">What if one bit were wrong?</button>' : ""}
+    </section>`
+  }
+  function noise({o,t,what}) {
+    const {possible,collision} = Lab.tolerance(t,o.history)
+    const extra = possible.filter(i => !o.candidates.includes(i))
+    const remaining = new Set(possible.map(i => t.rows[i].join(""))).size
+    let test = remaining === 1 ? "Every possible explanation now predicts the same noiseless word." :
+      "Reading every unused test would guarantee recovery of the noiseless response group."
+    if (collision) {
+      const {a,b,word} = collision
+      const showWord = row => row.join("")
+      test = `<p>These two ${what}s predict different words. Even with every test, both could explain the same record with at most one error each.</p>
+        ${dataTable(["Source","Full sequence"],[
+          [upper(what)+" "+a, t.rows[a]], [upper(what)+" "+b,t.rows[b]], ["Possible record",word]
+        ].map(([tag,row]) => `<tr><th>${tag}</th><td><code>${showWord(row)}</code></td></tr>`))}
+        <p>Bits appear in column order, starting with test 0. This is one possible completion of your record. Other outcomes may still settle the diagnosis.</p>`
+    }
+    show("One possible error",`<p>Your run stays noiseless. Suppose instead that at most one of the ${t.m} tests could return a wrong bit.</p>
+      <div class="comparison"><div class="note"><h3>Exact readings</h3><strong>${plural(o.candidates.length,what)}</strong></div>
+      <div class="note"><h3>One error allowed</h3><strong>${plural(possible.length,what)}</strong></div></div>
+      <p>${extra.length ? "Back in contention · "+setText(extra) : "The same candidates remain possible."}</p>
+      <h3>Could every outcome settle it?</h3>${test}`)
+  }
+  function render(announce = "", focus = "") {
+    const c = current()
+    $("navigation").innerHTML = nav()
+    $("utilities").innerHTML = utilities
+    $("lab").innerHTML = `${header(c)}
+      <div class="workspace">${board(c)}
+        <div class="rail">${measure(c)}${evidence(c)}</div>
+      </div>
+      <p class="footnote">Noiseless simulation · One bit per reading · Forecasts assume equally likely surviving ${c.what}s</p>`
+    document.title = `${c.example.title} · ${guided ? "Guided" : "Challenge"} · ProbeFork`
+    if (announce) $("announce").textContent = announce
+    if (focus) document.querySelector(focus)?.focus({preventScroll: true})
+  }
+
+  function show(title, content, wide = false) {
+    popup.className = wide ? "wide" : ""
+    popup.innerHTML = `<header><h2 id="popup-title" tabindex="-1">${title}</h2>
+        <button class="plain" data-act="close" aria-label="Close">${icon("close")}</button></header>
+      <div class="body">${content}</div>`
+    if (!popup.open) popup.showModal()
+    popup.scrollTop = 0
+    $("popup-title").focus({preventScroll: true})
+  }
+  function dataTable(headings, rows) {
+    return `<div class="scroll"><table class="data"><thead><tr>${headings.map(h => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${rows.join("")}</tbody></table></div>`
+  }
+  function rules() {
+    show("Rules and scoring", `<ol>
+      <li><strong>Start with a hidden mechanism.</strong> Guided runs use fixed examples. Challenge runs draw a mask or fault uniformly and hide the hints.</li>
+      <li><strong>Inspect the predictions.</strong> A row describes one candidate. A column describes one available experiment. A filled circle means 1 and an empty circle means 0.</li>
+      <li><strong>Measure once per column.</strong> The hidden mechanism returns one bit. Keep every row that agrees with all readings so far.</li>
+      <li><strong>Report the full set.</strong> A single survivor proves identification. Several survivors prove ambiguity only if every column agrees across them. Both earn +1.</li>
+      <li><strong>Show what is unresolved.</strong> If a column still splits the survivors, name that column for a valid report worth 0. It can be a test beyond the remaining budget. An incorrect report earns −1.</li>
+    </ol><p>Submitting ends the current run. The referee checks only the readings from that side of the pair. Changing modes or experiments keeps your work until you reload the page.</p>`)
+  }
+  function model({t, light, what, probe}) {
+    const optics = `<p>Each mask is a 5 × 5 array. Bright sites transmit light with unit weight. Other sites are opaque. The origin is at the center, with positive y pointing up.</p>
+      <div class="note"><code>F = Σ (−i)^(u·x + v·y)</code><code>I = |F + reference|²</code>
+        <p>Sum over the open sites. The frequency is (u, v) / 4 cycles per site pitch. The detector returns 1 when the normalized power I exceeds its threshold.</p></div>
+      <p>The plot stacks a dot for each surviving mask in its power bin. Bin labels are discrete values. A vertical line marks the threshold between bins.</p>`
+    const circuit = light ? "" : `<p>The circuit has ${t.apparatus.inputs} input wires, ${t.apparatus.gates.length} logic gates and output wire ${t.apparatus.out}. Each row changes one ${id === "mux" ? "gate input. For example, " + shortFault(t.hypotheses[0]) + " means " + describe(t.hypotheses[0]).toLowerCase() : "wire to a constant value"}.</p>
+      <p>Each test applies one binary input, with wire 0 at the right. It reads one wire after the circuit settles. An inverted test flips the bit. The plot bins rows by wire level before inversion, and the circle fill encodes the reported bit.</p>
+      <details><summary>Gate connections</summary>
+        ${dataTable(["Wire", "Operation", "Pin 0", "Pin 1"], t.apparatus.gates.map(([gate, x, y], i) =>
+          `<tr><th scope="row">${i + t.apparatus.inputs}</th><td>${gate.toUpperCase()}</td><td>${x}</td><td>${y}</td></tr>`))}
+      </details>`
+    show("Simulation details", `${light ? optics : circuit}
+      <details open><summary>${t.m} legal ${probe}s</summary>
+        ${dataTable(["ID", "Setting"], t.probes.map((_, k) =>
+          `<tr><th scope="row">${k}</th><td>${probeText(t, k)}</td></tr>`))}
+      </details>
+      <p>These are exact, noiseless model predictions for the listed ${what}s and tests. A certificate applies only to this menu. Tests outside it or real hardware could behave differently.</p>`)
+  }
+  function inspect({t, o, light, what, probe, j}, i) {
+    const h = t.hypotheses[i], seen = new Map(o.history)
+    const rejected = o.history.filter(([k, value]) => t.rows[i][k] !== value)
+    const status = rejected.length ?
+      `Eliminated by ${probe} ${rejected[0][0]}. It returned ${rejected[0][1]}, while this row predicts ${1 - rejected[0][1]}.` :
+      o.history.length ? "This row agrees with every reading so far." : "No readings have been taken yet."
+    show(`${upper(what)} ${i}`, `<div class="inspection">
+      ${light ? renderMask(h) : ""}
+      <div class="stack tight">
+        <h3>${light ? plural(h.sites.length, "open site") : describe(h)}</h3>
+        <p>${status}</p>
+        <code>${t.rows[i].join("")}</code>
+      </div>
+    </div>
+    <p>${upper(probe)} ${j} · ${probeText(t, j)}. This candidate predicts <strong>${t.rows[i][j]}</strong>.</p>
+    ${dataTable([upper(probe), light ? "Power" : "Wire level", "Prediction", "Read"], t.rows[i].map((value, k) =>
+      `<tr class="${seen.has(k) && seen.get(k) !== value ? "warn" : ""}"><th scope="row">${k}</th><td>${t.signals[i][k]}</td><td>${value}</td><td>${seen.get(k) ?? "–"}</td></tr>`))}
+    <p>The table shows predictions for a public candidate. Only the Read column uses the hidden mechanism.</p>`)
+  }
+  function branch({o, t, what, probe, j}, value) {
+    const remain = o.candidates.filter(i => t.rows[i][j] === value)
+    const n = o.candidates.length
+    show(`${upper(probe)} ${j} returning ${value}`, `<p>${plural(remain.length, what)} out of ${n} predict${remain.length === 1 ? "s" : ""} this bit.
+      With equal weights, the probability is <strong>${fraction(remain.length, n)}</strong>.</p>
+      <div class="note"><h3>${upper(what)}s on this branch</h3><code>${setText(remain)}</code></div>
+      <p>${remain.length ? "A reading would keep only the rows that predict that bit." : "This outcome is impossible given the evidence."} Previewing it spends no budget.</p>`)
+  }
+  function twinRules({light, f, labels, what, probe}) {
+    return `The two panels use the same hidden ${what}. Only ${light ? "the reference at detector " + f.slot :
+      "the input on wire " + f.arms[0][0].wire + " at probe " + f.slot} changes, from ${labels[0]} to ${labels[1]}.
+      Each panel keeps its own budget and readings. A verdict can use only that panel’s evidence.`
+  }
+  function fixedDesign(c) {
+    if (!["checker","switch","information","regret","feature-tie","same-rows"].includes(id)) return ""
+    const [x,y] = c.panels
+    const rows = Lab.range(1<<x.m).map(mask => {
+      const [a,b] = [x,y].map(t => Lab.profile(t,mask))
+      if (a.join() !== b.join()) throw Error("Fixed subset differs")
+      if (id==="same-rows" && Lab.batchWins(x,mask).join() !== Lab.batchWins(y,mask).join())
+        throw Error("Identified candidates differ")
+      return {probes: Lab.ids(mask), groups: a, count: a.filter(n => n===1).length}
+    }).sort((a,b)=>a.probes.length-b.probes.length)
+    const fixed = Math.max(...rows.filter(z=>z.probes.length<=x.budget).map(z=>z.count))
+    return `<details><summary>Every fixed batch matches · ${rows.length} subsets</summary>
+      <p>Choose all three readings in advance and you can certify at most <strong>${fixed} of ${x.n}</strong> mechanisms in either panel. Each list below shows how many candidates share each observed word. The lists agree even when the words attached to the counts differ.</p>
+      ${dataTable(["Tests","Group sizes on both sides","Solved"], rows.map(r =>
+        `<tr><th>${r.probes.join(", ") || "None"}</th><td>${r.groups.join(" · ")}</td><td>${r.count}</td></tr>`))}
+      <p>Rows with more than ${x.budget} tests describe the apparatus and exceed the budget. The listed profiles ignore which bit pattern belongs to each group.</p>
+    </details>`
+  }
+  function budgetTable(c) {
+    const curves = c.panels.slice(0,2).map(Lab.objectives)
+    const [x,y]=curves.map(scores => scores[c.t.budget])
+    const note=id==="information" ? `<div class="stack note">
+      <h3>Information or proof?</h3>
+      <p>With three readings, the best information strategy leaves ${x[3].toFixed(3)} bits of uncertainty at ${c.labels[0]} and ${y[3].toFixed(3)} at ${c.labels[1]}. The minimum expected candidate counts are ${x[4]} and ${y[4]}.</p>
+      <p>At ${c.labels[0]}, tests 0 and 4 followed by 2 on agreement or 1 otherwise give eight equal pairs. No row is unique. Reverse that last choice to certify four rows.</p>
+    </div>` : ""
+    const table = range(c.t.budget+1).map(b => `<tr><th scope="row">${b}</th>` +
+      range(3).map(i => `<td>${curves[0][b][i]} · ${curves[1][b][i]}</td>`).join("") + "</tr>")
+    return `${note}<details><summary>How does the budget change the answer?</summary>
+      <p>Maximum counts out of ${c.t.n}, listed as ${c.labels[0]} then ${c.labels[1]}. Batch fixes all tests before any answers. Adaptive can choose again after each reading. Both need a complete proof.</p>
+      ${dataTable(["Budget","Batch","Adaptive","Guess"],table)}
+      <p>Guess rewards a correct name even if the evidence allows others. It gets one correct name per nonempty leaf. It can also score below a proof that certifies a whole ambiguous group.</p>
+    </details>`
+  }
+  let auditRow=0, auditSet=0
+  function auditCase(c, focus=null) {
+    const {t, panels, plans, labels, what, probe}=c
+    const key=id==="same-rows"
+    const descriptions={
+      mandatory: "Every plan with the highest score resolves this case.",
+      optional: "Some top-scoring plans resolve this case. Others miss it.",
+      costly: "Resolving this case means accepting a lower total score.",
+      impossible: "No sequence within this budget can resolve this case."
+    }
+    const picks=range(t.n).map(i =>
+      `<button data-act="audit-row" data-value="${i}" aria-label="${upper(what)} ${i}" aria-pressed="${auditRow===i}">${i}</button>`
+    ).join("")
+    const cards=labels.map((title,i)=>{
+      const {status,solve_loss,minimum_tests}=plans[i].assess(auditRow)
+      const maximum=plans[i].best(t.full,t.budget)[0]
+      const result=solve_loss==null ? "No feasible plan" :
+        `${maximum-solve_loss} of ${t.n} possible instead of ${maximum}`
+      const line=solve_loss===0 ? `${maximum} of ${t.n} possible, with no loss` : result
+      return `<div class="note"><h3>${c.light?"Reference":"Input"} ${title}</h3>
+       <strong>${upper(status)}</strong><p>${descriptions[status]}</p>
+       <p class="picked">${line}</p>
+       ${minimum_tests==null?"":`<p class="small">Shortest evidence for this case · ${plural(minimum_tests,"reading")}</p>`}
+      </div>`
+    }).join("")
+    const controls=range(t.m).map(j =>
+      `<button data-act="audit-test" data-value="${j}" aria-label="${upper(probe)} ${j}" aria-pressed="${Boolean(auditSet & (1<<j))}">${j}</button>`
+    ).join("")
+    const results=labels.map((label,i)=>{
+      const won=Lab.batchWins(panels[i],auditSet)
+      return `<div class="note"><h3>${label} · ${plural(won.length,"case")}</h3>
+       <code>${setText(won)}</code><p class="small ${won.includes(auditRow)?"picked":""}">${upper(what)} ${auditRow} ${won.includes(auditRow)?"resolved":"unresolved"}</p></div>`
+    }).join("")
+    const size=count(auditSet)
+    show("Which cases can a plan resolve?", `<p>Choose a ${what} to examine. Each plan starts with ${t.budget} readings and has to work without knowing the truth. The score counts how many cases it can resolve, including proven ties.</p>
+      <div class="audit-controls" role="group" aria-label="Select a case">${picks}</div>
+      <h3>Best adaptive plan including ${what} ${auditRow}</h3>
+      <div class="audit-cards" aria-live="polite">${cards}</div>
+      <div class="stack tight"><h3>Try a fixed batch</h3>
+        <p>Toggle ${probe}s to see the exact cases resolved by those readings. This preview leaves your experiment unchanged.</p></div>
+      <div class="audit-controls" role="group" aria-label="Toggle tests">${controls}</div>
+      <p>${plural(size,"test")} selected · ${size>t.budget?"exceeds the budget":"within budget"}</p>
+      <div class="audit-cards" aria-live="polite">${results}</div>
+      ${key?`<p>All 64 fixed choices resolve identical sets of masks. Try 2, 3 and 5. Both lists give 12, 13 and 18. Adaptive plans can change their next test after each reading.</p>`:""}
+      <button class="audit-link" data-act="compare">Back to comparison</button>`, true)
+    if (focus) document.querySelector(focus)?.focus()
+  }
+  function compare(c) {
+    const {t, labels, panels, plans, comparison, probe, what, f} = c
+    const {matches, triple} = comparison
+    const values = panels.map((p, s) => range(p.m).map(k => plans[s].force(p.full, p.budget, k)))
+    const wins = panels.map((p, s) => plans[s].best(p.full, p.budget)[0])
+    const starts = [0, 1].map(s => range(t.m).filter(k => values[s][k][0] === wins[s]))
+    const blind = Math.max(...range(t.m).map(k => values[0][k][0] + values[1][k][0]))
+    const rows = range(t.m).map(k => `<tr><th scope="row">${k}</th>${[0, 1].map(s => {
+      const n = values[s][k][0]
+      return `<td class="${starts[s].includes(k) ? "winner" : ""}"><div class="bars"><i style="width:${100 * n / t.n}%"></i>${n}/${t.n}</div></td>`
+    }).join("")}</tr>`)
+    const refs = labels.map(x => (c.light ? "Reference " : "Input ") + x)
+    const cards = refs.map((name, s) => `<section class="note"><h3>${name}</h3>
+      <strong>${wins[s]}/${t.n} certified</strong>
+      <p>Start with ${probe} ${starts[s].join(" or ")}</p></section>`).join("")
+    show("Compare twins", `<p>${twinRules(c)}</p>
+      <div class="comparison">${cards}</div>
+      ${id==="same-rows" ? `<div class="note"><h3>Same fixed results, different best plans</h3>
+        <p>All 64 fixed batches resolve the same named masks under both settings. Nine different masks can be resolved in three readings. Every optimal +2i plan resolves 2, 5, 12 and 18. At −2i each of the nine appears in some optimal plan.</p></div>` : ""}
+      <button class="audit-link" data-act="audit">Explore individual cases</button>
+      <div class="stack tight"><h3>What if you start elsewhere?</h3>
+        <p>Each row fixes the first ${probe}. An exact planner chooses the next ${t.budget - 1} tests adaptively. Underlined counts are the best results for each panel.</p></div>
+      ${dataTable(["First", ...refs], rows)}
+      <p>Without ${probe} ${f.slot}, the original panel certifies <strong>${wins[2]}/${t.n}</strong> under its own rules. Adding this probe changes the number of distinguishable groups from ${panels[2].groups.length} to ${t.groups.length}. A finer distinction can be harder to prove.</p>
+      ${id === "feature-tie" ? `<div class="stack note"><h3>Two decisions hidden by the same summaries</h3>
+        <p>All 34 features of each test match across the twins. Any rule using just those features must choose the same opening distribution. It can certify at most 11 of 24 cases, even if it plans perfectly afterward.</p>
+        <p>A planner using the full predictions can begin with 1 on the first panel and 2 on the other, reaching 12 of 24. Exact hint also lets you try the trained selector with and without lookahead.</p></div>` : ""}
+      ${fixedDesign(c)}
+      ${budgetTable(c)}
+      <details><summary>What can two-test summaries miss?</summary><div class="stack">
+        <p>Both twins separate exactly the same ${what}s. Counts match for each individual test and all ${matches} pairs of tests. For the three tests ${setText(triple.probes)}, the all-zero outcome occurs in ${triple.zeros[0]} rows with ${labels[0]} and ${triple.zeros[1]} rows with ${labels[1]}.</p>
+        <p>If both panels are equally likely and you must use the same first-choice distribution on both, even optimal follow-up reaches at most ${blind}/${2 * t.n} on average. This is the largest sum across a row of the table, divided by twice the candidate count. A policy that inspects the full predictions can choose differently.</p>
+      </div></details>
+      <p class="small">All ${t.n} ${what}s carry equal weight. Either identification or proven ambiguity counts as a success. The comparison starts with no readings. These examples illustrate differences in adaptive decisions.</p>`, true)
+  }
+  function hint({t, o, plans, side, j, probe}) {
+    const plan = plans[side], n = o.candidates.length
+    const [wins, cost, pick] = plan.best(o.live, o.remaining)
+    const depth = plan.minimum(o.live)
+    const intro = pick === null ? (wins ? "Every remaining candidate agrees on all legal tests. You can report now." :
+      "No plan can certify a candidate within the remaining budget. Report an unresolved set with a separating test.") :
+      `Try <strong>${probe} ${pick}</strong>. With optimal follow-up, ${wins} of the ${n} surviving rows can be certified at a total cost of ${cost} readings across all ${n} rows.`
+    const list = o.available.map(k => {
+      const [score, expense] = plan.force(o.live, o.remaining, k)
+      return `<tr><th scope="row">${k}</th><td>${score}/${n}</td><td>${expense}</td></tr>`
+    })
+    const [earned, spent, learnedPick] = Lab.policy(t, learned[id][side], o.live, o.remaining)
+    const [improved, used, next] = Lab.rollout(t, learned[id][side], o.live, o.remaining)
+    const agentHint = learnedPick === null ? "" : `
+      <section class="note"><h3>What the trained policy would do</h3>
+        <p>Start with ${probe} ${learnedPick}. Following this policy from here certifies ${earned} of ${n} survivors in ${spent} total readings across those ${n} rows.</p>
+        <button data-act="suggest" data-value="${learnedPick}">Preview its choice ${icon("next")}</button>
+        <details><summary>Try one step of lookahead</summary>
+          <p>First simulate both outcomes of each possible reading. Follow the trained policy to the end of each simulation, then choose the test with the most certified survivors. Repeat after each real reading.</p>
+          <p>Start with ${probe} ${next}. Replanning certifies ${improved} of ${n} in ${used} total readings across the ${n} rows.</p>
+          <button data-act="suggest" data-value="${next}">Preview with lookahead ${icon("next")}</button>
+        </details>
+        <p class="small">Stored actions from the numerical SmolLM2 policy, seed 101, trained on circuit faults. It chooses tests. An exact evidence reader makes its report.</p>
+      </section>`
+    show("Exact hint", `<p>${intro}</p>
+      ${pick === null || pick === j ? "" : `<button data-act="suggest" data-value="${pick}">Preview ${probe} ${pick}</button>`}
+      ${agentHint}
+      <p>Guaranteeing a certificate for every survivor requires ${plural(depth, "more reading")}. You have ${o.remaining} left.</p>
+      ${list.length ? dataTable([upper(probe), "Certified", "Total readings"], list) : ""}
+      <p class="small">The oracle searches both branches of every useful test. It maximizes certified rows, minimizes total future readings over all survivors, then takes the lowest index. Each row above forces one next reading. Stopping can cost less.</p>`)
+  }
+
+  function explain({o, t, what, probe}) {
+    const {claim, separator, valid} = o.result
+    const n = o.candidates.length
+    const first = o.candidates[0]
+    let proof
+    if (o.verdict === "identified") {
+      proof = `Only ${what} ${first} matches every recorded bit. A second candidate would be needed to claim ambiguity or show a separating test.`
+    } else if (o.verdict === "ambiguous") {
+      proof = `All ${n} survivors have the same response on all ${t.m} legal tests. Their common bit string is ${t.rows[first].join("")}. No test in this panel can distinguish them.`
+    } else {
+      const split = o.splitters.includes(separator) ? separator : o.splitters[0]
+      const zero = o.candidates.find(i => !t.rows[i][split])
+      const one = o.candidates.find(i => t.rows[i][split])
+      proof = `${upper(what)}s ${zero} and ${one} both fit every recorded bit. ${upper(probe)} ${split} predicts 0 for ${zero} and 1 for ${one}. This disagreement remains even if the budget has run out.`
+      if (!valid && claim === "unresolved") {
+        proof = `${upper(probe)} ${separator} predicts ${t.rows[first][separator]} for every survivor, so it fails as a separator. ${proof}`
+      }
+    }
+    return `<div class="note proof">
+      <h3 class="${valid ? "positive" : "warn"}">${resultText(o.result)}</h3>
+      <p>You reported <strong>${claimTitle[claim]}</strong>${separator == null ? "" : " with " + probe + " " + separator}. The evidence supports <strong>${claimTitle[o.verdict]}</strong>.</p>
+      <p>${proof}</p></div>`
+  }
+  function report(c) {
+    const {t, o, what, probe, j} = c
+    const proof = `<div class="stack tight"><h3>Complete set of surviving ${what}s</h3>
+      <code>${setText(o.candidates)}</code></div>
+      <details ${o.result ? "open" : ""}><summary>Check all ${t.m} legal tests</summary>
+        <p>The final row shows measured bits. A dash means the test was never run.</p>${matrix(c, true)}
+      </details>`
+    if (o.result) {
+      show("Verdict review", `${explain(c)}${proof}<button data-act="close">Back to experiment</button>`, true)
+      return
+    }
+    const descriptions = {
+      identified: "Only one candidate matches the readings.",
+      ambiguous: "Multiple candidates fit and agree on every legal test.",
+      unresolved: "At least two survivors disagree on a test I can name."
+    }
+    show("Choose a verdict", `${proof}
+      <form class="report stack" id="claim-form">
+        <fieldset>
+          <legend>What do these readings prove?</legend>
+          ${entries(claimTitle).map(([v, label]) => `<label>
+            <input type="radio" name="claim" value="${v}" required><span>${label}<small>${descriptions[v]}</small></span>
+          </label>`).join("")}
+        </fieldset>
+        <label for="separator" id="separator-line" hidden>Separating test
+          <select name="separator" id="separator">
+            ${range(t.m).map(k => `<option value="${k}" ${j === k ? "selected" : ""}>${upper(probe)} ${k}</option>`).join("")}
+          </select>
+        </label>
+        <p>Submitting ends this run. A valid certificate earns +1, a valid unresolved report earns 0 and an incorrect report earns −1.</p>
+        <button type="submit" class="primary" id="submit" disabled>Submit verdict</button>
+      </form>`, true)
+  }
+
+  function choose(k, selector) {
+    const c = current()
+    if (popup.open) popup.close()
+    c.arm.j = k
+    render(`Previewing ${c.probe} ${k}. No budget spent.`, selector)
+    if (window.matchMedia("(max-width: 900px)").matches && selector !== "#probe")
+      $("probe").scrollIntoView({block: "center"})
+  }
+  function changeRun(announcement, focus) {
+    if (popup.open) popup.close()
+    render(announcement, focus)
+    window.scrollTo(0, 0)
+  }
+  document.addEventListener("change", event => {
+    const field = event.target
+    if (field.id === "probe") choose(Number(field.value), "#probe")
+    if (field.id === "lesson") {
+      lesson = Number(field.value)
+      changeRun("Guided example selected.", "#lesson")
+    }
+    if (field.name === "claim") {
+      $("separator-line").hidden = field.value !== "unresolved"
+      $("submit").disabled = false
+    }
+  })
+  document.addEventListener("submit", event => {
+    if (event.target.id !== "claim-form") return
+    event.preventDefault()
+    const c = current()
+    const data = new FormData(event.target)
+    const claim = data.get("claim")
+    if (!Object.hasOwn(claimTitle, claim) || c.o.result) return
+    const result = c.arm.trial.submit(claim, claim === "unresolved" ? Number(data.get("separator")) : null)
+    render(resultText(result))
+    focusAfterClose = '[data-act="report"]'
+    report(current())
+  })
+  popup.addEventListener("close", () => {
+    if (focusAfterClose) document.querySelector(focusAfterClose)?.focus({preventScroll: true})
+    focusAfterClose = null
+  })
+  document.addEventListener("click", event => {
+    const target = event.target.closest("[data-act]")
+    if (!target || target.disabled) return
+    const {act, value} = target.dataset
+    const c = current(), {o, arm, pair, j, probe, what} = c
+    const index = Number(value)
+    const selector = `[data-act="${act}"]${value == null ? "" : `[data-value="${value}"]`}`
+    switch (act) {
+      case "close": popup.close(); break
+      case "menu": show("Experiments", `<nav class="stack menu">${nav()}<div class="navset">${utilities}</div></nav>`); break
+      case "example": {
+        const mobile = popup.open
+        if (id !== value) lesson = 0
+        id = value
+        changeRun(examples[id].title, mobile ? "#menu" : selector)
+        break
+      }
+      case "guided":
+      case "challenge":
+        guided = act === "guided"
+        changeRun(guided ? "Fixed example restored." : "Random challenge selected.", selector)
+        break
+      case "reset": {
+        const side = pair.side
+        sessions.delete(c.key)
+        current().pair.side = side
+        changeRun(guided ? "Fixed example restarted on both panels." : `New hidden ${what} drawn for both panels.`, selector)
+        break
+      }
+      case "arm":
+        pair.side = index
+        render(`${c.labels[index]}. Same hidden ${what}, separate readings.`, selector)
+        break
+      case "filter":
+        arm.filtered = !arm.filtered
+        render(arm.filtered ? "Showing survivors only." : "All predictions shown.", selector)
+        break
+      case "pick": choose(index, `button${selector}`); break
+      case "suggest": choose(index, "#probe"); break
+      case "inspect": inspect(c, index); break
+      case "branch": branch(c, index); break
+      case "measure": {
+        if (o.result || !o.available.includes(j)) return
+        const bit = arm.trial.measure(j)
+        const next = arm.trial.state()
+        const focus = next.remaining && next.splitters.length ? "#probe" : '[data-act="report"]'
+        render(`${upper(probe)} ${j} returned ${bit}. ${plural(next.candidates.length, what)} left. ${plural(next.remaining, "reading")} available.`, focus)
+        break
+      }
+      case "rules": rules(); break
+      case "model": model(c); break
+      case "twin": show("Twin rules", `<p>${twinRules(c)}</p><p>Compare optimal first choices in Guided mode. Your challenge record will stay here.</p>`); break
+      case "compare": if (guided) compare(c); break
+      case "audit": {
+        if (!guided) break
+        auditRow = 0
+        auditSet = id==="same-rows" ? (1<<2)|(1<<3)|(1<<5) : 0
+        auditCase(c)
+        break
+      }
+      case "audit-row": if (guided && Number.isInteger(index) && index>=0 && index<c.t.n) {
+        auditRow=index
+        auditCase(c,selector)
+      }
+      break
+      case "audit-test": if (guided && Number.isInteger(index) && index>=0 && index<c.t.m) {
+        auditSet^=1<<index
+        auditCase(c,selector)
+      }
+      break
+      case "hint": if (guided) hint(c); break
+      case "noise": if (guided) noise(c); break
+      case "report": report(c); break
+    }
+  })
+  render()
+})()
+</script>
+</body>
+</html>

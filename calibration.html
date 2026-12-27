@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · Instrument calibration</title>
+<style>
+:root{--ink:#142f3b;--muted:#465e69;--paper:#f8f8f4;--line:#ccd7d4;--a:#006b5b;--b:#a54422;
+ --wash:#e2f2ec;--sand:#f8eae3;--mono:ui-monospace,SFMono-Regular,Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+header,main,footer{max-width:1230px;padding-inline:clamp(16px,4vw,56px);margin:auto}
+header,footer,.row,.brand,.steps,.tools,.tabs,.meters,.foot{display:flex;align-items:center;gap:12px}
+header,footer,.row,.tools{justify-content:space-between}
+header{min-height:69px}
+.brand{font-weight:710;font-size:18px}
+.brand svg{width:27px;color:var(--a)}
+header small,footer{color:var(--muted)}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(34px,4.2vw,59px)/1.1 Georgia,serif;letter-spacing:-.04em;text-wrap:balance}
+h2{font-size:19px;line-height:1.3;letter-spacing:-.025em}
+h3{font-size:16px;line-height:1.3}
+p{color:var(--muted);text-wrap:pretty}
+a{color:var(--a);text-underline-offset:3px}
+.intro{border-top:1px solid var(--ink);padding:27px 0 25px}
+.intro p{margin-top:10px;max-width:84ch}
+button,select{font:inherit;border:1px solid #9baead;border-radius:6px;background:white;color:inherit;padding:8px 13px;min-height:42px;cursor:pointer}
+button{font-size:14px;font-weight:650}
+button:hover:not(:disabled),select:hover{border-color:var(--a);background:var(--wash)}
+button:disabled{cursor:default;color:#647983;background:#f2f4f4;border-color:var(--line)}
+button:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #29639c;outline-offset:3px}
+button.primary{border-color:var(--a);background:var(--a);color:white}
+button.primary:hover:not(:disabled){background:#045345;color:white}
+button.primary:disabled{background:#e1e7e6;color:#52646c;border-color:var(--line)}
+.board{background:white;border:1px solid #bfcfca;border-radius:12px;overflow:hidden}
+.tools{padding:14px clamp(15px,2vw,26px);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.tools label{display:flex;gap:9px;align-items:center;font-size:14px;font-weight:620}
+.tabs{background:#edf1ef;border-radius:8px;gap:3px;padding:4px}
+.tabs button{min-height:36px;border:1px solid transparent;background:transparent;color:var(--muted)}
+.tabs button[aria-pressed=true]{background:white;color:var(--ink);border-color:#acc2bc}
+.columns{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,1fr)}
+section{padding:clamp(18px,2.5vw,30px)}
+.meta{font:600 12px/1.45 var(--mono);letter-spacing:.05em;color:var(--muted)}
+.subtle{font-size:14px;margin-top:6px}
+#meter{font-family:var(--mono);font-size:13px;background:#eef3f3;border-radius:4px;padding:4px 8px;white-space:nowrap}
+#sensors{display:grid;grid-template-columns:repeat(7,1fr);gap:7px;margin:18px 0}
+#sensors button{display:grid;place-items:center;gap:3px;padding:8px 0 9px}
+#sensors button b{font:600 19px/1.3 var(--mono)}
+#sensors small{font-size:12px;font-weight:500}
+#sensors .taken{background:var(--ink);color:white;border-color:var(--ink)}
+.steps{flex-wrap:wrap;min-height:42px;gap:7px}
+#record{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:36px;margin:9px 0}
+.pair{font:14px var(--mono);padding:7px 8px;border-radius:4px;background:#edf2f1}
+#compare{border-left:1px solid var(--line);background:#fbfcfa}
+.meters{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
+.meters p{font-size:13px}
+.meters strong{font:500 clamp(30px,3.65vw,48px)/1.15 Georgia,serif}
+.a{color:var(--a)}.b{color:var(--b)}
+.b{text-align:right}
+#bar{display:flex;height:12px;border-radius:3px;background:var(--b);margin:10px 0 19px;overflow:hidden}
+#chanceA{height:100%;width:50%;background:var(--a)}
+#reading-note{min-height:69px;margin:14px 0 6px;font-size:14px;color:var(--ink)}
+.support{margin-top:21px;border-top:1px solid var(--line);padding-top:16px}
+.support h3{margin-bottom:12px}
+#namegrids{display:grid;grid-template-columns:1fr 1fr;gap:24px}
+#namegrids svg{display:block;width:100%;height:auto}
+.gridtitle{font-size:13px;margin-bottom:7px}
+#comparison{margin-top:13px;line-height:1.4}
+.projection{border-top:1px solid var(--line);margin-top:16px;padding-top:12px}
+.projection small{color:var(--muted);font-size:13px}
+.projection b{font-family:var(--mono);font-size:15px}
+.decision{margin-top:20px;padding-top:17px;border-top:1px solid var(--line)}
+.decision button{flex:1}
+.decision .row{margin-top:12px}
+#answer{font-size:15px;margin-top:12px;color:var(--ink)}
+#answer:empty{display:none}
+.chosen{outline:2px solid var(--ink);outline-offset:1px}
+.hint{margin-top:17px;font-size:14px;background:#f0f4f4;padding:13px 14px;border-radius:6px}
+.hint b{color:var(--ink)}
+details{margin:24px 0 30px}
+summary{font-weight:650;cursor:pointer;width:fit-content}
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:32px;padding-top:14px}
+.explain h3{margin-bottom:8px}
+.explain p{font-size:15px}
+footer{font-size:14px;border-top:1px solid var(--line);padding-block:22px 34px;flex-wrap:wrap}
+.foot{flex-wrap:wrap}
+@media(max-width:880px){.columns{grid-template-columns:1fr}#compare{border:0;border-top:1px solid var(--line)}#reading-note{min-height:auto}.tools,.tools .row{flex-wrap:wrap}}
+@media(max-width:610px){.explain{grid-template-columns:1fr;gap:15px}.tabs{width:100%}.tabs button{flex:1;padding:6px 3px}
+section{padding:17px 14px}.row{gap:9px}.tools{padding:12px 14px}.tools>.row{width:100%;justify-content:space-between}
+#sensors{gap:4px}#sensors button small{font-size:11px}.steps button{padding-inline:9px}#namegrids{gap:12px}
+header small{max-width:125px;text-align:right}h2{font-size:18px}.decision .row{align-items:stretch}
+.meters{gap:6px}.intro p{font-size:15px}.projection b{font-size:13px}.projection small{font-size:12px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M5 24V13L15 5 25 13V24M15 5V20" fill="none" stroke="currentColor" stroke-width="2.2"/><g fill="currentColor"><circle cx="5" cy="24" r="3.5"/><circle cx="15" cy="20" r="3.5"/><circle cx="25" cy="24" r="3.5"/></g></svg>ProbeFork</div>
+  <small>Calibration experiment</small>
+</header>
+<main>
+  <div class="intro">
+    <h1>Which instrument is on the bench?</h1>
+    <p>Two optical instruments differ only at detector 6. Both are equally likely. Use a randomly drawn mask to learn which one you have, then choose how to measure a fresh mask.</p>
+  </div>
+  <div class="board">
+    <div class="tools">
+      <div class="tabs" role="group" aria-label="Evidence available">
+        <button type="button" id="raw" aria-pressed="true">Readings only</button>
+        <button type="button" id="extra" aria-pressed="false">Add forecasts</button>
+      </div>
+      <div class="row">
+        <label>Budget
+          <select id="budget">
+            <option>1</option><option>2</option><option selected>3</option><option>4</option>
+            <option>5</option><option>6</option><option>7</option>
+          </select>
+        </label>
+        <button type="button" id="next">New experiment</button>
+      </div>
+    </div>
+    <div class="columns">
+      <section aria-labelledby="calibrate-title">
+        <div class="row">
+          <h2 id="calibrate-title">1. Measure the calibration mask</h2>
+          <span id="meter">0 / 3</span>
+        </div>
+        <p class="subtle">Pick an unused detector. Each reading is a zero or a one.</p>
+        <div id="sensors" role="group" aria-label="Choose a detector"></div>
+        <div class="meta">YOUR MEASUREMENTS</div>
+        <div id="record" aria-live="polite"></div>
+        <div class="steps">
+          <button class="primary" id="guided">Read 3, 4 and 5</button>
+          <button id="undo">Undo</button>
+          <button id="reset">Start over</button>
+        </div>
+        <div class="support">
+          <h3>Masks consistent with your readings</h3>
+          <div id="namegrids"></div>
+          <p class="subtle">Each dot represents the same candidate on both sides. Filled dots are still possible under that model.</p>
+        </div>
+        <p class="hint"><b>Try this.</b> With a budget of three, read detectors 3, 4 and 5. Switch to <b>Add forecasts</b> without taking another measurement. Then try 0, 1 and 2 instead.</p>
+      </section>
+      <section id="compare" aria-labelledby="belief-title">
+        <h2 id="belief-title">2. Weigh the evidence</h2>
+        <p class="subtle" id="mode">The probability of each instrument after the readings.</p>
+        <div style="margin-top:15px" aria-live="polite" aria-atomic="true">
+          <div class="meters">
+            <div><h3 class="a">Instrument A</h3><strong id="pa" class="a">50%</strong></div>
+            <div class="b"><h3>Instrument B</h3><strong id="pb">50%</strong></div>
+          </div>
+          <div id="bar" aria-hidden="true"><div id="chanceA"></div></div>
+          <p id="reading-note"></p>
+        </div>
+        <div class="projection">
+          <div class="row">
+            <h3>Forecast check</h3>
+            <label><select id="forecast" aria-label="Unmeasured detector to compare"></select></label>
+          </div>
+          <p class="subtle" id="forecast-title">Compatible mask counts for each possible reading.</p>
+          <div id="comparison"></div>
+        </div>
+        <div class="decision">
+          <h2>3. Pick a strategy for the target</h2>
+          <p class="subtle">The next mask is independent. You get four readings on the same instrument. Choose a tree to check its performance on all 54 possible targets.</p>
+          <div class="row"><button id="pickA">A tree · start at 6</button><button id="pickB">B tree · start at 3</button></div>
+          <div id="answer" role="status"></div>
+        </div>
+      </section>
+    </div>
+  </div>
+  <details>
+    <summary>How can a forecast give away the instrument?</summary>
+    <div class="explain">
+      <div><h3>Every triple has the same distribution</h3>
+        <p>With up to three readings, every possible transcript occurs equally often on A and B. Their surviving mask counts agree, although individual names can differ. Even unlimited independent masks could not help under that cap. Buying all four tests 3 through 6 can change the odds.</p>
+      </div>
+      <div><h3>A forecast is another observation</h3>
+        <p>Forecasts give the true instrument’s exact counts of possible answers for every unused test. After 3, 4 and 5, the forecast for detector 6 always differs between instruments. An agent can compare that message with both known models. It still has to pick a useful measurement on the next mask.</p>
+      </div>
+      <div><h3>Why a single diagnosis matters</h3>
+        <p>The A tree identifies six masks on A and four on B. The B tree identifies five on either instrument. The best first tests are disjoint. Making the wrong choice costs one of 54 diagnoses even if an exact planner takes over immediately.</p>
+      </div>
+      <div><h3>What the replay holds fixed</h3>
+        <p>Switch views to compare the same purchases with and without the forecasts, including forecasts from earlier steps. Undo and budget changes edit the replay. New experiment resamples the instrument and mask independently. This teaching page is an open simulator. It is unsuitable for blinded evaluation.</p>
+      </div>
+    </div>
+  </details>
+  <noscript>Enable JavaScript to run this offline experiment.</noscript>
+</main>
+<footer>
+  <div class="foot"><a href="index.html">Experiment bench</a><a href="starts.html">Decision trees</a><a href="deadline.html">Shared deadline</a><a href="feedback.html">The last bit</a></div>
+  <span>54 masks · 7 detectors · No network requests</span>
+</footer>
+<script id="design" type="application/json">
+{"names":[64,2,66,3,67,4,68,6,70,7,11,75,14,78,79,20,84,87,25,89,26,90,29,93,31,37,101,103,40,104,41,105,42,106,44,108,46,110,47,50,114,51,115,55,120,58,122,59,123,60,124,62,126,127],"words":[[64,2,66,3,67,4,68,6,70,7,11,75,14,78,79,20,84,87,25,89,26,90,29,93,31,37,101,103,40,104,41,105,42,106,44,108,46,110,47,50,114,51,115,55,120,58,122,59,123,60,124,62,126,127],[64,2,66,67,3,4,68,70,6,71,75,11,78,14,15,84,20,23,25,89,90,26,93,29,95,101,37,39,40,104,105,41,42,106,44,108,110,46,111,50,114,115,51,119,120,58,122,123,59,60,124,126,62,63]],"trees":[[6,[4,[5,[1,null,null],[3,null,null]],[5,[3,null,null],[1,null,null]]],[3,[0,[5,null,null],[1,null,null]],[0,[1,null,null],[1,null,null]]]],[3,[1,[0,[2,null,null],[6,null,null]],[4,[5,null,null],[5,null,null]]],[0,[1,[2,null,null],[2,null,null]],[1,[2,null,null],[2,null,null]]]]]}
+</script>
+<script id="engine">
+"use strict";
+const Calibration = (() => {
+  const bits = (word, j) => (word >> j) & 1;
+  const indices = Array.from({length:7}, (_,i) => i);
+  function model(words, history) {
+    const used = new Set();
+    for (const [j,y] of history) {
+      if (!indices.includes(j) || used.has(j) || ![0,1].includes(y)) throw Error("invalid reading");
+      used.add(j);
+    }
+    const live = words.map(w => history.every(([j,y]) => bits(w,j) === y));
+    const n = live.filter(Boolean).length;
+    const forecast = n ? {} : null;
+    if (n) {
+      for (const j of indices) {
+        if (used.has(j)) continue;
+        const yes = words.reduce((s,w,i) => s + (live[i] ? bits(w,j) : 0), 0);
+        forecast[j] = [n-yes,yes];
+      }
+    }
+    return {n,live,forecast};
+  }
+  function evidence(data, history, reveal, reported=[]) {
+    const pair = data.words.map(words => model(words, history));
+    const compatible = [true,true];
+    let witness = null;
+    if (reveal) {
+      if (reported.length !== history.length + 1) throw Error("missing forecasts");
+      for (let t=0; t<=history.length; ++t) {
+        const h = history.slice(0,t);
+        const records = data.words.map(words => model(words,h).forecast);
+        for (let i=0; i<2; ++i) {
+          if (JSON.stringify(records[i]) !== JSON.stringify(reported[t])) compatible[i]=false;
+        }
+        if (!witness && records.every(Boolean)) {
+          for (const j of indices) {
+            const a=records[0][j], b=records[1][j];
+            if (a && (a[0]!==b[0] || a[1]!==b[1])) {
+              witness = {step:t,test:j,a,b};
+              break;
+            }
+          }
+        }
+      }
+    }
+    const weights = pair.map((item,i) => compatible[i] ? item.n : 0);
+    const total = weights[0]+weights[1];
+    if (!total) throw Error("inconsistent evidence");
+    return {pair,witness,weights,chance:weights.map(v => v/total)};
+  }
+  function record(words, truth, tests) {
+    if (!Number.isInteger(truth) || truth<0 || truth>=words.length) throw Error("invalid specimen");
+    const history = tests.map(j => [j, bits(words[truth],j)]);
+    const reported = Array.from({length:tests.length+1}, (_,t) =>
+      model(words, history.slice(0,t)).forecast);
+    return {history,reported};
+  }
+  function score(words, tree) {
+    function visit(live, node, used) {
+      if (node===null) return live.length===1 ? live : [];
+      if (used.length===4 || used.includes(node[0]) || !indices.includes(node[0])) throw Error("bad tree");
+      const j = node[0];
+      return [0,1].flatMap(y => visit(live.filter(i => bits(words[i],j)===y), node[1+y], [...used,j]));
+    }
+    return visit(words.map((_,i) => i),tree,[]);
+  }
+  function matrix(data) {
+    return data.words.map(words => data.trees.map(tree => score(words,tree).length));
+  }
+  return {model,evidence,record,score,matrix,indices};
+})();
+</script>
+<script id="interface">
+"use strict";
+const get = id => document.getElementById(id);
+const data = JSON.parse(get("design").textContent);
+const armNames = ["A","B"];
+const counts = Calibration.matrix(data);
+const style = ["a","b"];
+const percent = x => (x*100).toFixed(x===0 || x===.5 || x===1 ? 0 : 1)+"%";
+function draw(n) {
+  const value = new Uint32Array(1);
+  do { crypto.getRandomValues(value); } while (value[0] >= Math.floor(4294967296/n)*n);
+  return value[0] % n;
+}
+const state = {tests:[], budget:3, reveal:false, choice:null, forecast:6};
+let arm, truth;
+function restart(fresh) {
+  if (fresh) { arm=draw(2); truth=draw(data.names.length); }
+  state.tests=[];
+  state.choice=null;
+  state.forecast=6;
+  paint();
+}
+function read(j) {
+  if (!Calibration.indices.includes(j) || state.tests.includes(j) ||
+      state.tests.length>=state.budget || state.choice!==null) return;
+  state.tests.push(j);
+  paint();
+}
+function choose(choice) {
+  if (state.choice!==null) return;
+  state.choice=choice;
+  paint();
+}
+function dots(live, side, size) {
+  const color = side===0 ? "#006b5b" : "#a54422";
+  const circles = live.map((keep,i) => {
+    const x=7+14*(i%18), y=7+14*Math.floor(i/18);
+    return '<circle cx="'+x+'" cy="'+y+'" r="4.9" fill="'+(keep?color:"#fff")+
+      '" stroke="'+(keep?color:"#b8c8c7")+'" stroke-width="1.2"><title>Mask '+
+      data.names[i]+(keep?", compatible":", excluded")+'</title></circle>';
+  });
+  return '<div><div class="gridtitle" style="color:'+color+'"><b>'+armNames[side]+
+    '</b> · '+size+' of 54</div><svg role="img" aria-label="'+size+' compatible masks on '+
+    armNames[side]+'" viewBox="0 0 252 42">'+circles.join("")+'</svg></div>';
+}
+function projection(view, forecasts) {
+  const available = Calibration.indices.filter(j => !state.tests.includes(j));
+  const displayed = get("forecast");
+  displayed.disabled = !available.length;
+  displayed.innerHTML = available.map(j => '<option value="'+j+'">Detector '+j+'</option>').join("");
+  if (!available.includes(state.forecast)) state.forecast = available.at(-1);
+  const target = state.forecast;
+  if (target===undefined) {
+    get("forecast-title").textContent="All seven readings have been purchased.";
+    get("comparison").innerHTML="";
+    return;
+  }
+  displayed.value=String(target);
+  get("forecast-title").textContent="If this test reads zero or one, how many masks remain?";
+  function line(label, split) {
+    const value = split ? "0 → "+split[0]+"   ·   1 → "+split[1] : "Excluded";
+    return '<div class="row"><small>'+label+'</small><b>'+value+'</b></div>';
+  }
+  const expected = view.pair.map((item,i) => line("Model "+armNames[i], item.forecast?.[target]));
+  const actual = state.reveal ? line("Simulator",forecasts.at(-1)[target]) :
+    '<div class="row"><small>Simulator</small><small>Hidden in this view</small></div>';
+  get("comparison").innerHTML=expected.join("")+actual;
+}
+function paint() {
+  const {tests, budget, reveal, choice} = state;
+  const closed = choice!==null;
+  const {history,reported} = Calibration.record(data.words[arm],truth,tests);
+  const view = Calibration.evidence(data,history,reveal,reported);
+  const [a,b] = view.pair;
+  const [p,q] = view.chance;
+  get("raw").setAttribute("aria-pressed",String(!reveal));
+  get("extra").setAttribute("aria-pressed",String(reveal));
+  get("mode").textContent = reveal ? "Using readings and every forecast along this path." :
+    "Using only the acquired readings and the two known models.";
+  get("meter").textContent = tests.length+" / "+budget;
+  get("budget").value = String(budget);
+  get("budget").disabled = closed;
+  get("sensors").innerHTML = Calibration.indices.map(j => {
+    const i=tests.indexOf(j), occupied=i>=0;
+    const label = occupied ? "Bit "+history[i][1] : "Read";
+    const disabled = occupied || closed || tests.length===budget;
+    return '<button type="button" data-probe="'+j+'" aria-label="Detector '+j+', '+label+
+      '" '+(occupied?'class="taken" ':"")+(disabled?"disabled":"")+'><b>'+j+
+      '</b><small>'+label+'</small></button>';
+  }).join("");
+  get("record").innerHTML = history.length ?
+    history.map(([j,y]) => '<span class="pair">'+j+' → '+y+'</span>').join("") :
+    '<span class="subtle">No readings yet</span>';
+  get("guided").disabled = closed || budget<3 || !!tests.length;
+  get("undo").disabled = closed || !tests.length;
+  get("reset").disabled = closed || !tests.length;
+  get("pickA").disabled = get("pickB").disabled = closed;
+  get("pickA").className = choice===0 ? "chosen" : "";
+  get("pickB").className = choice===1 ? "chosen" : "";
+  get("namegrids").innerHTML = dots(a.live,0,a.n)+dots(b.live,1,b.n);
+  get("pa").textContent = percent(p);
+  get("pb").textContent = percent(q);
+  get("chanceA").style.width = (100*p)+"%";
+  let explanation;
+  if (!a.n || !b.n) {
+    explanation = "The readings alone rule out instrument "+(a.n ? "B" : "A")+
+      ". No mask on that instrument produces this record.";
+  } else if (view.witness) {
+    const w=view.witness;
+    explanation = "After "+w.step+" purchases, detector "+w.test+" had forecast ("+
+      w.a.join(", ")+") on A and ("+w.b.join(", ")+") on B. The simulator disclosed the one on "+
+      (p===1 ? "A" : "B")+".";
+  } else if (a.n===b.n) {
+    explanation = "The record fits "+a.n+" masks on each instrument. "+
+      (reveal ? "The forecasts also agree up to this point." :
+       (tests.length===3 ? "Every triple keeps the odds even. Compare forecasts to see what else the simulator knows." :
+       "With equal starting odds, neither model is favored."));
+  } else {
+    explanation = "The likelihood ratio is "+a.n+" to "+b.n+
+      ". Equal starting odds make A’s probability "+a.n+" / "+(a.n+b.n)+".";
+  }
+  get("reading-note").textContent = explanation;
+  projection(view,reported);
+  get("answer").textContent="";
+  if (closed) {
+    const solved=counts[arm][choice], best=Math.max(...counts[arm]);
+    get("answer").textContent="Instrument "+armNames[arm]+", calibration mask "+data.names[truth]+
+      ". Your tree identifies "+solved+" of 54 targets. "+
+      (solved===best ? "This is optimal." : "The other tree identifies one more.");
+  }
+}
+get("sensors").addEventListener("click", event => {
+  const button = event.target.closest("button[data-probe]");
+  if (!button || button.disabled) return;
+  read(Number(button.dataset.probe));
+  const first=get("sensors").querySelector("button:not(:disabled)");
+  (first || get("undo")).focus({preventScroll:true});
+});
+get("budget").addEventListener("change", event => {
+  const next = Number(event.target.value);
+  if (Number.isInteger(next) && next>=1 && next<=7 && state.choice===null) {
+    state.budget=next;
+    state.tests=state.tests.slice(0,next);
+    paint();
+  }
+});
+get("forecast").addEventListener("change", event => {
+  state.forecast=Number(event.target.value);
+  paint();
+});
+get("guided").addEventListener("click", () => {
+  if (!state.tests.length && state.budget>=3 && state.choice===null) {
+    state.tests=[3,4,5];
+    state.forecast=6;
+    paint();
+  }
+});
+get("undo").addEventListener("click", () => {
+  if (state.choice===null) {state.tests.pop();paint();}
+});
+get("raw").addEventListener("click", () => { state.reveal=false; paint(); });
+get("extra").addEventListener("click", () => { state.reveal=true; paint(); });
+get("next").addEventListener("click", () => restart(true));
+get("reset").addEventListener("click", () => {if(state.choice===null) restart(false);});
+get("pickA").addEventListener("click", () => choose(0));
+get("pickB").addEventListener("click", () => choose(1));
+restart(true);
+</script>
+</body>
+</html>

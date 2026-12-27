@@ -1,0 +1,425 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>ProbeFork · What can one more reading prove?</title>
+<style>
+:root{--ink:#132f3b;--muted:#4c646d;--paper:#f7f7f3;--line:#c9d7d5;--deep:#006957;--mint:#daf1e9;--rust:#9d411b;--peach:#feeadb;--blue:#255f86;--mono:ui-monospace,"SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;font-variant-numeric:tabular-nums}
+main,header,footer{max-width:1180px;margin:0 auto;padding-inline:clamp(16px,4vw,48px)}
+header,footer,.row,.actions,.group,.brand,nav,.label,.switch{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+header,footer,.row{justify-content:space-between}
+header{min-height:70px;padding-block:12px;border-bottom:1px solid var(--line)}
+a{color:var(--deep);text-underline-offset:4px}
+.brand{font-size:19px;font-weight:770;color:var(--ink);text-decoration:none;gap:9px}
+.brand svg{width:26px;color:var(--deep)}
+nav,footer,.small,small{font-size:.875rem;color:var(--muted)}
+nav{gap:18px}
+h1,h2,h3,p{margin:0}
+h1{font:normal clamp(36px,4.7vw,62px)/1.04 Georgia,serif;letter-spacing:-.041em;text-wrap:balance}
+h2{font-size:1.28rem;line-height:1.25;letter-spacing:-.022em}
+h3{font-size:1rem}
+p{color:var(--muted);text-wrap:pretty}
+p+p,h2+p{margin-top:9px}
+strong{color:var(--ink)}
+.lead{padding-block:clamp(22px,3vw,36px) 22px}
+.lead p{font-size:clamp(16px,1.5vw,18px);margin-top:11px;max-width:82ch}
+.mono,.tag,code,.num{font-family:var(--mono)}
+.tag{font-size:.75rem;letter-spacing:.082em;text-transform:uppercase;color:var(--muted);font-weight:650}
+button,select{color:var(--ink);font:600 .92rem/1.28 system-ui;border:1px solid #a5b7b6;border-radius:6px;min-height:42px;padding:9px 13px;background:white;cursor:pointer;touch-action:manipulation}
+button:disabled,select:disabled{cursor:default;opacity:.56}
+:focus-visible{outline:3px solid #1471ad;outline-offset:3px}
+button:enabled:hover,select:enabled:hover{border-color:var(--deep);background:var(--mint)}
+button[aria-pressed=true],button[aria-pressed=true]:enabled:hover{color:white;background:var(--ink);border-color:var(--ink)}
+button.solid{color:white;background:var(--deep);border-color:var(--deep);min-height:46px}
+button.solid:enabled:hover{color:white;background:#084c43}
+button.subtle{background:transparent;border-color:transparent;color:var(--deep);text-decoration:underline;text-underline-offset:4px}
+button.subtle:enabled:hover{text-decoration-thickness:2px}
+[hidden]{display:none!important}
+.actions,.group,.switch{gap:7px}
+.switch{border-radius:7px;border:1px solid #9cafae;background:white;gap:0;flex-wrap:nowrap}
+.switch button{flex:1;background:none;border-color:transparent;min-width:78px;border-radius:5px}
+.controls{padding:14px 0;border-top:1px solid var(--line)}
+.work{border-block:1px solid #94afad;background:#fff;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(290px,1fr)}
+.evidence,.choose{padding:clamp(16px,2.5vw,27px);min-width:0}
+.evidence{display:flex;flex-direction:column;gap:16px}
+.choose{border-left:1px solid var(--line);background:#f1f5f3}
+.trace{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.trace div{display:flex;justify-content:space-between;align-items:center;padding:8px 13px;border-radius:6px;background:#ebf1f2;gap:6px}
+.trace b{font:700 21px var(--mono)}
+.trace span{color:var(--muted);font-size:.86rem}
+.trace div.open{background:transparent;border:1px dashed #9ab4b1}
+.plates{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:auto 0}
+figure{margin:0;padding:13px;background:var(--ink);color:white;display:grid;grid-template-columns:minmax(68px,1fr) minmax(82px,1.04fr);align-items:center;border-radius:7px;gap:12px}
+figure svg{width:100%;max-width:148px;display:block;justify-self:center}
+figcaption{font:600 15px/1.45 system-ui}
+figcaption b{font-size:19px}
+figcaption small{display:block;color:#c1d7d7;font-size:12px;font-weight:500}
+figcaption .readout{font:500 13px/1.4 var(--mono);color:#99f0d5;display:block}
+.plates.solo{grid-template-columns:1fr;max-width:365px;width:100%;align-self:center}
+.plates.many{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+.plates.many figure{grid-template-columns:1fr;gap:2px;padding:6px 3px;text-align:center}
+.plates.many svg{width:62px}
+.plates.many b{font-size:14px}
+.plates.many small{font-size:12px}
+.guide{padding-left:13px;border-left:3px solid var(--deep);font-size:.95rem}
+.choose h2{margin:6px 0 13px}
+.detectors{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+.detectors button{padding:0;font:650 16px var(--mono);min-width:0}
+.detectors button:disabled{background:transparent;text-decoration:line-through}
+#probeNote{font-size:.89rem;margin-block:10px 14px;min-height:2.65em}
+#measure{flex:1;min-width:134px}
+#suggest{font-weight:600}
+button:disabled.solid{background:#758987;border-color:#758987}
+#verdict{display:grid;gap:9px;margin-top:21px;border-top:1px solid #bdcfcc;padding-top:16px}
+#verdict label{font-size:.91rem;font-weight:630}
+#verdict select{width:100%;min-width:0;max-width:100%;font-weight:500}
+#verdict button{width:100%}
+.review{padding:16px 19px;background:var(--mint);color:#005748;border-radius:5px}
+.review p{color:inherit;font-size:.94rem;margin-top:7px}
+.review.warn{background:var(--peach);color:#803414}
+#status{color:var(--deep);font-size:.88rem}
+details{border-bottom:1px solid var(--line);padding-block:15px}
+summary{cursor:pointer;font-weight:620}
+.formula{font:600 .9rem var(--mono);margin:14px 0;line-height:1.55}
+details p{max-width:79ch;font-size:.94rem}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;font-size:.88rem;font-family:var(--mono);text-align:right;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:7px 13px}
+th{color:var(--muted)}
+#compare{margin-top:36px}
+#compare h2{font:normal clamp(27px,3.1vw,39px)/1.12 Georgia,serif;letter-spacing:-.027em}
+#compare p{max-width:72ch}
+.compare-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(240px,1fr);gap:clamp(20px,4vw,56px);margin-top:20px;align-items:center}
+.bars{display:grid;grid-template-columns:repeat(7,1fr);align-items:end;gap:10px;border-bottom:1px solid var(--line);padding-top:10px}
+.bin{display:flex;flex-direction:column;align-items:center;min-width:0}
+.pair{display:flex;align-items:end;height:145px;gap:3px}
+.pair span{display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:2px;font:600 .8rem var(--mono)}
+.pair i{width:clamp(12px,1.9vw,22px);display:block}
+.series0{background:var(--deep)}
+.series1{background:var(--rust)}
+.bin b{border-top:1px solid #a2b8b6;width:100%;padding-block:8px;text-align:center;font-size:.91rem}
+.key{font-size:.875rem;gap:18px}
+.key i{display:inline-block;width:10px;height:10px;margin-right:7px}
+#objective{max-width:100%}
+#comparison{margin-top:13px}
+.caption{font-size:.83rem;text-align:center;padding-top:7px}
+footer{border-top:1px solid var(--line);padding-block:18px 26px;margin-top:36px}
+@media(max-width:1020px){figure{display:flex;flex-direction:column;text-align:center;gap:7px}.plates:not(.many) svg{width:114px}.plates.many{grid-template-columns:repeat(4,1fr)}.plates.many figure{gap:2px}}
+@media(max-width:830px){.work,.compare-grid{grid-template-columns:1fr}.choose{border-left:0;border-top:1px solid var(--line)}.evidence{gap:13px}figure{display:grid;grid-template-columns:1fr 1fr;text-align:left}.plates:not(.many) svg{width:100%}.plates.many figure{text-align:center}.plates.many svg{width:65px}}
+@media(max-width:620px){.controls .actions{width:100%}.controls .actions button{padding-inline:8px;flex:1}header{align-items:flex-start;gap:4px}nav{gap:6px 14px}figure{display:flex;flex-direction:column;text-align:center;gap:7px}figcaption b{font-size:16px}.plates:not(.many) svg{width:clamp(75px,21vw,120px)}.plates.many{grid-template-columns:repeat(4,1fr)}.plates.many svg{width:90%}.plates.many figcaption b{font-size:12px}.plates.many figcaption small{font-size:10px}.trace div{display:grid;justify-items:center;gap:1px;padding:6px 1px}.trace span{font-size:.79rem}.trace b{font-size:17px}.pair{gap:2px}.bars{gap:3px}.key{gap:10px}.tag{font-size:.69rem}}
+@media(max-width:365px){.evidence,.choose{padding:12px}.plates{gap:7px}.detectors{gap:3px}figure{padding:8px}.plates.many{grid-template-columns:repeat(3,minmax(0,1fr))}button,select{font-size:.84rem}}
+</style>
+</head>
+<body>
+<header>
+<a class="brand" href="index.html"><svg viewBox="0 0 28 28" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 5v8q0 3 3 3h10q3 0 3 3v4m0-18v3q0 3-3 3H9q-3 0-3 3v9"/><circle cx="6" cy="4" r="2.5"/><circle cx="22" cy="4" r="2.5"/></g></svg>ProbeFork</a>
+<nav><a href="#compare">Compare openings</a><a href="starts.html">Edit a tree</a><a href="index.html">Experiment bench</a></nav>
+</header>
+<main>
+<section class="lead">
+<h1>What can one more reading prove?</h1>
+<p id="intro">Two masks still fit the evidence. The calibration of detector 2 is unknown. Take the last reading, then switch the setup and see whether the same record supports the same conclusion.</p>
+</section>
+<div class="row controls">
+<div class="group"><div class="switch" role="group" aria-label="Installed setup"><button id="a">Setup A</button><button id="b">Setup B</button></div><span class="tag" id="mode"></span></div>
+<div class="actions"><button id="example">Reset example</button><button id="blind">New blind trial</button></div>
+</div>
+<div class="work">
+<section class="evidence">
+<div class="row"><h2 id="remaining"></h2><span class="small" id="worlds"></span></div>
+<div class="trace" id="trace" aria-label="Observation history"></div>
+<div id="plates" class="plates"></div>
+<p id="guide" class="guide"></p>
+</section>
+<section class="choose">
+<div class="row"><span class="tag" id="budget"></span><button class="subtle" id="undo">Undo</button></div>
+<div id="purchase">
+<h2>Choose a detector</h2>
+<div id="options" class="detectors" role="group" aria-label="Select detector"></div>
+<p id="probeNote"></p>
+<div class="actions"><button class="solid" id="measure">Measure</button><button id="suggest">Show best next</button></div>
+<p id="status" role="status"></p>
+</div>
+<div id="end" hidden><h2>Readings complete</h2><p>Check every surviving mask and setting. You can prove the mask even if the setting is uncertain.</p></div>
+<div id="verdict">
+<label for="answer">What is the strongest supported conclusion?</label>
+<select id="answer"></select>
+<button id="submit">Check my report</button>
+</div>
+<div class="review" id="review" hidden role="status"></div>
+</section>
+</div>
+<p class="small" style="margin-top:10px" id="annotation" aria-live="polite"></p>
+<details>
+<summary>Inspect the optical model and all candidate predictions</summary>
+<p>Each dot is an opening in a thin mask on a five-by-five grid. A reading sums the complex field at a detector, adds a known reference and compares the squared magnitude with its threshold. A wired inversion may reverse the bit.</p>
+<div class="formula">I = |reference + Σ (−i)^(u·x + v·y)|²</div>
+<p id="setup"></p>
+<div class="scroll" tabindex="0" role="region" aria-label="Prediction table, 16 masks"><table id="matrix"></table></div>
+<p>The two settings of the installed setup are equally likely and independent of the mask. Each stays fixed for a trial. Switching A to B replaces only the second possible configuration of detector 2. All readings here are calculated locally from the simulated apertures.</p>
+</details>
+<section id="compare">
+<h2>Which detector should go first?</h2>
+<p>Commit to one opening and make the best possible choices afterward. Each bar counts successes across all 32 mask and setting pairs, including the ones you cannot diagnose.</p>
+<div class="compare-grid">
+<div>
+<div class="key group"><span><i class="series0"></i>Setup A</span><span><i class="series1"></i>Setup B</span><span>Successful trials out of 32</span></div>
+<div id="bars" class="bars"></div><p class="caption">First detector</p>
+</div>
+<div>
+<label for="objective" class="tag" style="display:block;margin-bottom:7px">What counts as success?</label>
+<select id="objective"><option value="0">Prove which mask</option><option value="1">Tell an expert who knows the setting</option><option value="2">Prove a full response class</option></select>
+<p id="comparison" aria-live="polite"></p>
+<p class="small">This is the first aperture from a challenge selected for incompatible public openings. It illustrates a possibility. It gives no estimate of how common the problem is.</p>
+</div>
+</div>
+</section>
+</main>
+<footer><span>Optical simulation · aperture-00000 · 16 masks</span><nav><a href="retest.html">Retest a specimen</a><a href="copies.html">Duplicate labels</a><a href="https://github.com/nazeeh111/ProbeFork/blob/main/docs/unknown.md">Evidence rules</a><a href="probefork.pdf">Read the study</a><a href="https://github.com/nazeeh111/ProbeFork">GitHub</a></nav></footer>
+<noscript>This interactive simulation needs JavaScript. The article includes a static version of the example.</noscript>
+<script type="application/json" id="fixture">{"shared":[[{"cut":17,"ref":[0,-2],"u":1,"v":3},1],[{"cut":20,"ref":[0,-3],"u":1,"v":1},0],[{"cut":5,"ref":[0,2],"u":1,"v":0},0],[{"cut":4,"ref":[0,-1],"u":1,"v":3},1],[{"cut":9,"ref":[-2,0],"u":1,"v":1},0],[{"cut":1,"ref":[2,0],"u":0,"v":2},1]],"sites":[[[-1,-2,1],[1,-1,1],[1,0,1],[2,-2,1],[2,0,1],[2,1,1],[2,2,1]],[[-2,0,1],[-1,-1,1],[-1,1,1],[0,-2,1],[0,1,1],[0,2,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[0,-2,1],[0,0,1],[0,1,1],[1,0,1]],[[-2,1,1],[-2,2,1],[-1,2,1],[0,-2,1],[1,2,1],[2,-2,1],[2,1,1]],[[-2,-1,1],[-2,0,1],[-1,0,1],[-1,2,1],[1,-1,1],[2,-1,1],[2,0,1]],[[-2,0,1],[-1,-2,1],[-1,0,1],[-1,2,1],[1,-2,1],[1,0,1],[2,2,1]],[[-2,2,1],[-1,-1,1],[0,-1,1],[0,0,1],[1,-2,1],[1,2,1],[2,-2,1]],[[-2,1,1],[-1,2,1],[0,-2,1],[0,-1,1],[0,0,1],[1,1,1],[1,2,1]],[[-1,-2,1],[0,-1,1],[1,-1,1],[1,2,1],[2,-2,1],[2,-1,1],[2,2,1]],[[-2,1,1],[-1,-2,1],[-1,-1,1],[-1,2,1],[0,1,1],[1,2,1],[2,-1,1]],[[-2,1,1],[-1,0,1],[0,1,1],[1,1,1],[2,0,1],[2,1,1],[2,2,1]],[[-2,-2,1],[-2,-1,1],[-2,1,1],[-1,-1,1],[-1,2,1],[2,-1,1],[2,1,1]],[[-2,0,1],[0,-2,1],[0,-1,1],[0,2,1],[1,-1,1],[1,1,1],[2,0,1]],[[-2,0,1],[-1,-1,1],[0,0,1],[1,-2,1],[1,-1,1],[1,2,1],[2,0,1]],[[-2,-2,1],[-2,-1,1],[-2,0,1],[-1,-1,1],[0,-1,1],[1,0,1],[2,-1,1]],[[-1,-2,1],[-1,-1,1],[0,-2,1],[0,0,1],[1,2,1],[2,-1,1],[2,0,1]]],"slot":2,"x":[{"cut":4,"ref":[0,-1],"u":1,"v":2},1],"y":[{"cut":10,"ref":[0,-3],"u":0,"v":1},1],"z":[{"cut":0,"ref":[1,0],"u":2,"v":2},0]}</script>
+<script id="engine">
+"use strict"
+function apparatus(config) {
+  const range=n=>Array.from({length:n},(_,i)=>i)
+  const names=range(16), tests=range(7), all=range(32)
+  function optics(h, [p, invert]) {
+    const phase=[0,0,0,0]
+    for (const [x,y,w] of config.sites[h]) phase[((p.u*x+p.v*y)%4+4)%4]+=w
+    const re=phase[0]-phase[2]+p.ref[0], im=phase[3]-phase[1]+p.ref[1]
+    const intensity=re*re+im*im
+    return {intensity,bit:Number(intensity>p.cut)^invert}
+  }
+  const settings=[config.x,config.y,config.z].map((extra,idx)=>{
+    const table=config.shared.slice()
+    table.splice(config.slot,0,extra)
+    return {name:"XYZ"[idx],probes:table,
+      power:names.map(i=>table.map(p=>optics(i,p).intensity)),
+      bits:names.map(i=>table.map(p=>optics(i,p).bit))}
+  })
+  function device(side) {
+    const models=[settings[0],settings[1+side]]
+    const response=models.flatMap(s=>s.bits)
+    const split=(live,j)=>[0,1].map(b=>live.filter(i=>response[i][j]===b))
+    const separates=(live,j)=>live.some(i=>response[i][j]!==response[live[0]][j])
+    const keep=history=>all.filter(i=>history.every(([j,b])=>response[i][j]===b))
+    const distinct=live=>[...new Set(live.map(i=>i%16))].sort((a,b)=>a-b)
+    function report(live){
+      if(!live.length)throw Error("Impossible transcript")
+      const same=distinct(live)
+      const separator=tests.find(j=>separates(live,j))??null
+      return {live,names:same,public:Number(same.length===1),
+        report:live.length===1?"identified":separator===null?"ambiguous":"unresolved",separator}
+    }
+    function award(live,goal) {
+      if(goal===1){
+        const a=live.filter(i=>i<16).length
+        return Number(a===1)+Number(live.length-a===1)
+      }
+      if(goal===0)return distinct(live).length===1?live.length:0
+      return !tests.some(j=>separates(live,j))?live.length:0
+    }
+    const memo=new Map()
+    function force(live,left,goal,j){
+      let won=0,cost=live.length
+      for(const group of split(live,j)) if(group.length){
+        const [s,c]=best(group,left-1,goal)
+        won+=s;cost+=c
+      }
+      return [won,cost]
+    }
+    function best(live,left,goal=0){
+      const key=goal+"."+left+"."+live.join(",")
+      if(memo.has(key))return memo.get(key)
+      let value=[award(live,goal),0,null]
+      if(left>0&&value[0]<live.length)for(const j of tests) if(separates(live,j)){
+        const [s,c]=force(live,left,goal,j)
+        if(s>value[0]||(s===value[0]&&c<value[1]))value=[s,c,j]
+      }
+      memo.set(key,value);return value
+    }
+    const openings=range(3).map(k=>tests.map(j=>force(all,3,k,j)))
+    return {models,response,keep,report,separates,best,openings}
+  }
+  const devices=[device(0),device(1)]
+  function grade(evidence,claim){
+    if(claim==="tie")return !evidence.public&&evidence.report==="ambiguous"
+    if(claim==="open")return !evidence.public&&evidence.report==="unresolved"
+    return evidence.public===1&&claim==="mask-"+evidence.names[0]
+  }
+  return {settings,devices,tests,names,grade}
+}
+</script>
+<script id="app">
+"use strict"
+const byId=id=>document.getElementById(id)
+const config=JSON.parse(byId("fixture").textContent)
+const Lab=apparatus(config)
+const guideIntro=byId("intro").textContent
+const setupName=i=>i?"B":"A"
+const trial={side:0,hidden:1,guide:true,history:[[1,1],[4,0]],selected:2,claim:null}
+const device=()=>Lab.devices[trial.side]
+const current=()=>device().report(device().keep(trial.history))
+function aperture(name) {
+  let dots=""
+  const points=config.sites[name]
+  for(let y=2;y>=-2;--y)for(let x=-2;x<=2;++x){
+    const open=points.some(p=>p[0]===x&&p[1]===y)
+    dots+=`<circle cx="${54+20*x}" cy="${54-20*y}" r="${open?6.8:2.1}" fill="${open?"#adf6dd":"#526e7b"}"/>`
+  }
+  return `<svg viewBox="0 0 108 108" aria-label="Aperture pattern of mask ${name}" role="img"><rect x="1" y="1" width="106" height="106" rx="5" fill="#0c2633" stroke="#52707a"/>${dots}</svg>`
+}
+function card(i,e){
+  const settings=device().models.filter((_,s)=>e.live.includes(16*s+i))
+  const count=settings.map(s=>s.name).join(" / ")
+  const j=trial.selected
+  let next=""
+  if(e.names.length<=4&&j!=null){
+    next=`<span class="readout">${settings.map(s=>s.name+" → "+s.bits[i][j]).join("<br>")}</span>`
+  }
+  return `<figure>${aperture(i)}<figcaption><b>Mask ${i}</b><small>${next?"Test "+j:"Setting "+count}</small>${next}</figcaption></figure>`
+}
+function remark(e) {
+  if(trial.guide && trial.history.length===2 && trial.history[0][0]===1 && trial.history[1][0]===4){
+    return trial.side===0?"Test 2 separates the two masks in either possible setting. Read the predicted bits above before measuring.":"In setup B, test 2 reverses its meaning between settings. Either answer still fits both masks."
+  }
+  if(e.public)return "Every compatible world now contains the same mask. The setting can remain uncertain."
+  if(e.report==="ambiguous")return "These possibilities predict the same answer on every detector. Even a larger budget cannot separate them."
+  if(trial.history.length===3)return "The budget is spent, but detector "+e.separator+" could still split the surviving possibilities."
+  return "Each mask shows the settings in which it still fits the measurements. One mask can be compatible with two different settings."
+}
+function review(e) {
+  const good=Lab.grade(e,trial.claim)
+  const where=trial.hidden>=16?1:0
+  const match=e.live.filter(i=>(i>=16?1:0)===where)
+  const guessed=trial.claim==="mask-"+trial.hidden%16&&!e.public
+  const publicResult=e.public?"Every survivor implies mask "+e.names[0]+".":e.report==="ambiguous"?
+    "These masks are tied for every detector.":"Detector "+e.separator+" could distinguish at least two worlds."
+  const verdict=good?"Report verified":guessed?"Right mask, insufficient proof":"Report rejected"
+  const informed=match.length===1?"A reader given the setting can prove the identity.":"Even a reader given the setting still has "+match.length+" possible masks."
+  const truth="The hidden world was mask "+trial.hidden%16+" in setting "+device().models[where].name+"."
+  const a=byId("review")
+  a.className=good?"review":"review warn"
+  a.innerHTML=`<h3>${verdict}</h3><p>${publicResult}</p><p>${truth} ${informed}</p><p>Public identity ${e.public}/1 · World class ${Number(e.report!=="unresolved")}/1</p>`
+}
+function predictions() {
+  const models=device().models
+  const j=trial.selected??config.slot
+  byId("setup").textContent="Detector "+j+". "+models.map(model=>{
+    const [p,inv]=model.probes[j]
+    return "Setting "+model.name+" uses ("+p.u+", "+p.v+"), reference ("+p.ref.join(", ")+") and threshold "+(p.cut+.5)+(inv?" with the output inverted.":".")
+  }).join(" ")
+  byId("matrix").innerHTML=`<thead><tr><th>Mask</th>${models.map(s=>"<th>"+s.name+" · bits 0–6</th>").join("")}${models.map(s=>"<th>"+s.name+" · power "+j+"</th>").join("")}</tr></thead><tbody>${Lab.names.map(i=>"<tr><th>"+i+"</th>"+models.map(s=>"<td>"+s.bits[i].join("")+"</td>").join("")+models.map(s=>"<td>"+s.power[i][j]+"</td>").join("")+"</tr>").join("")}</tbody>`
+}
+function render(info="") {
+  const e=current(),n=trial.history.length,done=trial.claim!==null
+  const candidates=e.names
+  byId("a").setAttribute("aria-pressed",String(trial.side===0))
+  byId("b").setAttribute("aria-pressed",String(trial.side===1))
+  byId("a").disabled=byId("b").disabled=!trial.guide&&n>0
+  byId("mode").textContent=trial.guide?"Worked example":"Blind trial"
+  byId("intro").textContent=trial.guide?guideIntro:"A fresh mask and setting have been drawn. You can buy three readings. Only detector 2 depends on the hidden setting."
+  byId("remaining").textContent=candidates.length===1?"One possible mask":candidates.length+" possible masks"
+  byId("worlds").textContent=e.live.length+(e.live.length===1?" world":" worlds")+" remain"+(e.live.length===1?"s":"")
+  byId("budget").textContent=n===3?"No readings left":(3-n)+(n===2?" reading left":" readings left")
+  byId("trace").innerHTML=[0,1,2].map(k=>{
+    const t=trial.history[k]
+    return t?`<div><span>Test ${t[0]}</span><b>→ ${t[1]}</b></div>`:`<div class="open"><span>Step ${k+1}</span><b>·</b></div>`
+  }).join("")
+  byId("plates").className="plates"+(candidates.length>4?" many":candidates.length===1?" solo":"")
+  byId("plates").innerHTML=candidates.map(i=>card(i,e)).join("")
+  byId("guide").textContent=remark(e)
+  byId("purchase").hidden=n===3||done
+  byId("end").hidden=n!==3||done
+  byId("undo").hidden=!trial.guide
+  byId("undo").disabled=!n
+  for (const j of Lab.tests){
+    const btn=byId("detector"+j)
+    const used=trial.history.some(v=>v[0]===j)
+    btn.disabled=used||n===3||done
+    btn.setAttribute("aria-pressed",String(j===trial.selected))
+  }
+  const j=trial.selected
+  byId("probeNote").textContent=j===null?"":(j===2?"This detector can respond differently in the two settings.":"Both settings use the same measurement here.")+
+    (!device().separates(e.live,j)?" All survivors give the same bit.":"")
+  byId("measure").textContent="Measure test "+(j??"")
+  byId("measure").disabled=j===null||n===3||done
+  byId("status").textContent=info
+  byId("verdict").hidden=done
+  byId("review").hidden=!done
+  if(done)review(e)
+  else{
+    byId("answer").innerHTML='<option value="">Choose a report…</option>'+candidates.map(i=>`<option value="mask-${i}">Only mask ${i} is possible</option>`).join("")+'<option value="tie">The masks can never be separated</option><option value="open">Multiple masks, a test still splits worlds</option>'
+    byId("answer").value=""
+    byId("submit").disabled=true
+  }
+  byId("annotation").textContent=trial.guide?"Switch A and B at any time to compare the same record. A new blind trial starts with all sixteen masks.":"A blind trial locks the setup after the first reading. The checker displays the full surviving set and supplies a witness for your report."
+  predictions()
+}
+function read() {
+  const j=trial.selected
+  if(j==null||trial.claim!==null||trial.history.length>=3||trial.history.some(t=>t[0]===j))return
+  const bit=device().response[trial.hidden][j]
+  trial.history.push([j,bit])
+  trial.selected=trial.history.length<3?Lab.tests.find(k=>!trial.history.some(t=>t[0]===k)):null
+  render("Detector "+j+" returned "+bit+".")
+  if(trial.history.length===3)byId("answer").focus()
+}
+function switchSide(side){
+  if(!trial.guide&&trial.history.length)return
+  if(side===trial.side)return
+  trial.side=side;trial.claim=null;render()
+}
+function reset(example){
+  trial.guide=example
+  if(example)trial.side=0
+  trial.hidden=example?1:Math.floor(Math.random()*32)
+  trial.history=example?[[1,1],[4,0]]:[]
+  trial.selected=example?2:0;trial.claim=null;render()
+}
+function compare(){
+  const goal=Number(byId("objective").value)
+  const counts=Lab.devices.map(d=>d.openings[goal].map(x=>x[0]))
+  const limit=Math.max(...counts.flat())
+  byId("bars").innerHTML=Lab.tests.map(j=>`<div class="bin"><div class="pair">${counts.map((row,i)=>`<span aria-label="Setup ${setupName(i)} test ${j} solves ${row[j]}">${row[j]}<i aria-hidden="true" class="series${i}" style="height:${114*row[j]/limit}px"></i></span>`).join("")}</div><b>${j}</b></div>`).join("")
+  const winners=counts.map(row=>row.flatMap((n,j)=>n===Math.max(...row)?[j]:[]))
+  const together=Math.max(...counts[0].map((n,j)=>n+counts[1][j]))
+  const apart=counts.reduce((n,row)=>n+Math.max(...row),0)
+  const targets=["All surviving possibilities must name the same mask.","The expert gets the true setting only after the last reading.","Every survivor has to predict all remaining readings identically. Proving a permanent tie counts."]
+  byId("comparison").innerHTML=`<strong>A starts best with ${winners[0].join(" or ")}. B starts best with ${winners[1].join(" or ")}.</strong> ${targets[goal]} Using a single first test for both setups gives ${together} successes out of 64 with optimal follow-ups. Choosing separately gives ${apart}.`
+}
+byId("options").innerHTML=Lab.tests.map(j=>`<button id="detector${j}" aria-label="Detector ${j}">${j}</button>`).join("")
+for(const j of Lab.tests)byId("detector"+j).onclick=()=>{
+  if(byId("detector"+j).disabled)return
+  trial.selected=j;render()
+}
+byId("example").onclick=()=>reset(true)
+byId("blind").onclick=()=>reset(false)
+byId("a").onclick=()=>switchSide(0)
+byId("b").onclick=()=>switchSide(1)
+byId("undo").onclick=()=>{
+  if(!trial.guide||!trial.history.length)return
+  trial.selected=trial.history.pop()[0];trial.claim=null;render()
+}
+byId("measure").onclick=read
+byId("suggest").onclick=()=>{
+  const [solved,,j]=device().best(current().live,3-trial.history.length)
+  if(j!==null)trial.selected=j
+  render(j===null?"Stopping is already optimal for a public identity.":"Test "+j+" starts a plan that solves "+solved+" of "+current().live.length+" remaining worlds.")
+}
+byId("answer").onchange=()=>{byId("submit").disabled=!byId("answer").value}
+byId("submit").onclick=()=>{
+  if(trial.claim!==null||!byId("answer").value)return
+  trial.claim=byId("answer").value;render()
+  byId("review").setAttribute("tabindex","-1");byId("review").focus()
+}
+byId("objective").onchange=compare
+compare();render()
+</script>
+</body>
+</html>
