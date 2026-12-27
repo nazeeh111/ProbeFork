@@ -21,7 +21,17 @@ python -m pip install "https://raw.githubusercontent.com/nazeeh111/ProbeFork/291
 python -m probefork placement
 ~~~
 
-The [full source archive](https://github.com/nazeeh111/ProbeFork/archive/refs/tags/v0.1.0.zip) adds training code, raw evidence and example files. From its root, compare two planners on a wind-tunnel record.
+To run the wind-tunnel example below and all nine offline labs in a few megabytes, start a new sparse checkout. If you have a full checkout, skip these commands.
+
+~~~sh
+git clone --depth 1 --filter=blob:none --sparse https://github.com/nazeeh111/ProbeFork.git
+cd ProbeFork
+git sparse-checkout set probefork examples demo
+~~~
+
+The [full source archive](https://github.com/nazeeh111/ProbeFork/archive/refs/tags/v0.1.0.zip) adds the training code and raw evidence. You can [verify the ZIP without extracting it](docs/reproduce.md#check-a-download-without-extracting-it).
+
+From either checkout, compare two planners on a wind-tunnel record.
 
 ~~~sh
 python -m probefork unknown examples/recorded/airfoil-uncertain.json --budget 4 --row 1 --plan learned

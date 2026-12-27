@@ -1,6 +1,6 @@
 # Reproduce ProbeFork
 
-Start at the root of the complete repository. The wheel contains the environment, portable trained policies, finite-population samplers and two recorded datasets. The source checkout also contains the experiment programs, full evidence, both manuscripts, formal proofs and nine offline demonstrations. Unless a command says otherwise, write new work under `work/`. Keep `results/` unchanged for comparison.
+For the research studies, start at the root of the complete repository. The wheel contains the environment, portable trained policies, finite-population samplers and two recorded datasets. The [small checkout](../README.md#try-it-now) also provides the examples and nine offline demonstrations. The complete checkout adds the experiment programs, full evidence, both manuscripts and formal proofs. Unless a command says otherwise, write new work under `work/`. Keep `results/` unchanged for comparison.
 
 | Goal | Entry point | Requirements |
 |---|---|---|
@@ -21,6 +21,8 @@ The [claim ledger](claims.md) distinguishes prior design decisions, exploratory 
 
 ## Set up
 
+If you started with the sparse checkout, `git sparse-checkout disable` downloads the remaining files at the checked-out revision. Keep one checkout and use a new `work/` subdirectory for each run.
+
 The dependency-free route runs from a checkout without installing anything.
 
 ~~~sh
@@ -30,6 +32,18 @@ python3 -IBS tools/replicate.py --examples --summary-only
 ~~~
 
 The first command checks every file listed in [SHA256SUMS](../SHA256SUMS). Use `--evidence-only` to restrict it to results, packaged data and supplemental evidence. This checks integrity relative to a manifest obtained from a trusted copy. It does not authenticate the distributor. The second command runs all 128 candidate trials on eight independently executable menus, checks proof acceptance and rejection, and exercises both packaged policies. The third uses a second solver with no project imports.
+
+### Check a download without extracting it
+
+For [v0.1.0](https://github.com/nazeeh111/ProbeFork/releases/tag/v0.1.0), save the current [standalone verifier](https://raw.githubusercontent.com/nazeeh111/ProbeFork/main/tools/evidence.py) as `evidence.py` beside the source ZIP. This command needs Python 3.11 or newer. It works without Git, installed packages or a second copy of the uncompressed files. The original tagged script predates this option.
+
+~~~sh
+python3 -IBS evidence.py --verify-zip ProbeFork-0.1.0.zip ac0ef82c6b54bce2decf3cfb7b76604c5e65d8e2d15088435ecbdcc606b794e4
+~~~
+
+The final argument is the SHA-256 digest of `SHA256SUMS` inside the archive. Obtain it independently from a trusted copy. The [v0.1.0 download checksums](https://raw.githubusercontent.com/nazeeh111/ProbeFork/291420337236fdf243334d395687b7f345255316/releases/v0.1.0/SHA256SUMS.txt) list it as `repository-SHA256SUMS.txt`. The verifier checks the manifest first, then streams all 9,430 files. ZIP compression and timestamps can vary. This checks file paths and contents, without running the experiments or verifying a signature.
+
+### Install training dependencies
 
 For the learning studies, create an isolated environment. These examples use a POSIX shell. The Makefile is optional. If the environment's interpreter is `python`, set `make PYTHON=python` or export `PYTHON=python`.
 

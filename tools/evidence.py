@@ -1,7 +1,8 @@
 """Check the release manifest using the Python standard library.
 
-Run 'python -BS -m tools.evidence'. This catches file damage and local
-drift. It is not a signature or a claim that every result is correct.
+Run 'python -BS -m tools.evidence' in a complete checkout. For a download,
+pass --verify-zip and the expected SHA-256 of the manifest. These checks
+detect file damage and local drift. They do not establish scientific validity.
 Generation uses the complete staged Git file list and refuses unstaged
 edits. A verified extracted checkout needs no Git.
 """
@@ -9,12 +10,13 @@ edits. A verified extracted checkout needs no Git.
 from __future__ import annotations
 
 import argparse
-from hashlib import file_digest, sha256
-from pathlib import Path, PurePosixPath
 import re
 import stat
 import subprocess
-from zipfile import ZipFile, ZipInfo, ZIP_STORED, ZIP_DEFLATED
+import zlib
+from hashlib import file_digest
+from pathlib import Path, PurePosixPath
+from zipfile import ZIP_DEFLATED, ZIP_STORED, BadZipFile, ZipFile, ZipInfo
 
 ROOT = Path(__file__).resolve().parents[1]
 MANIFEST = "SHA256SUMS"
@@ -48,7 +50,7 @@ def parse(text):
         if validate(key) in data:
             raise ValueError(f"duplicate path {key}")
         data[key] = digest
-    if not data or list(data) != sorted(data) or len(set(k.casefold() for k in data)) != len(data):
+    if not data or list(data) != sorted(data) or len({k.casefold() for k in data}) != len(data):
         raise ValueError("expected sorted distinct paths")
     return data
 
@@ -114,10 +116,7 @@ def check(root, *, current_index=False, evidence_only=False):
     selected = {
         k: v
         for k, v in records.items()
-        if not evidence_only
-        or k.startswith("results/")
-        or "/evidence/" in k
-        or k.startswith("probefork/data/")
+        if not evidence_only or k.startswith(("results/", "probefork/data/")) or "/evidence/" in k
     }
     if not selected:
         raise ValueError("no files selected")
@@ -140,22 +139,73 @@ def make_zip(path, root, records):
             dest.writestr(z, p.read_bytes())
 
 
+def _member_digest(z, member):
+    with z.open(member) as f:
+        value = file_digest(f, "sha256").hexdigest()
+        if f.tell() != member.file_size:
+            raise ValueError(f"incorrect ZIP size at {member.filename}")
+        return value
+
+
+def _check_members(z, prefix, records, *, allow_git=False):
+    """Check the exact inventory and hash files one chunk at a time."""
+    wanted = {prefix + k for k in (*records, MANIFEST)}
+    folders = set()
+    if allow_git:
+        # Git also emits directories and can omit the POSIX type on ordinary files.
+        for key in records:
+            folders.update(prefix + str(p) + "/" for p in PurePosixPath(key).parents if p.parts)
+        folders.add(prefix)
+    for member in z.infolist():
+        name = member.filename
+        mode = stat.S_IFMT(member.external_attr >> 16)
+        if name != member.orig_filename:
+            raise ValueError("noncanonical ZIP name")
+        if name in folders:
+            if member.file_size or mode not in (0, stat.S_IFDIR):
+                raise ValueError(f"invalid ZIP directory at {name}")
+            # An empty directory still has a local header distinct from its index entry.
+            with z.open(member) as f:
+                if f.read(1):
+                    raise ValueError(f"nonempty ZIP directory at {name}")
+            folders.remove(name)
+            continue
+        if name not in wanted:
+            raise ValueError(f"unexpected ZIP member at {name}")
+        wanted.remove(name)
+        if mode != stat.S_IFREG and not (allow_git and mode == 0):
+            raise ValueError(f"expected regular ZIP file at {name}")
+    if wanted:
+        raise ValueError(f"missing ZIP member at {min(wanted)}")
+    for key, expected in records.items():
+        if _member_digest(z, z.getinfo(prefix + key)) != expected:
+            raise ValueError(f"archive mismatch for {key}")
+
+
 def inspect_zip(path, root, records):
-    with ZipFile(path, "r") as z:
-        wanted = sorted(PREFIX + k for k in [*records, MANIFEST])
-        if (
-            sorted(z.namelist()) != wanted
-            or z.read(PREFIX + MANIFEST) != (root / MANIFEST).read_bytes()
-        ):
-            raise ValueError("unexpected ZIP contents")
-        for key, value in records.items():
-            p = PREFIX + key
-            member = z.getinfo(p)
-            if not stat.S_ISREG(member.external_attr >> 16):
-                raise ValueError(f"expected regular ZIP file at {key}")
-            if sha256(z.read(p)).hexdigest() != value:
-                raise ValueError(f"archive mismatch for {key}")
+    with ZipFile(path) as z:
+        _check_members(z, PREFIX, records)
+        if z.read(PREFIX + MANIFEST) != (root / MANIFEST).read_bytes():
+            raise ValueError("unexpected ZIP manifest")
     return digest(path)
+
+
+def verify_zip(path, manifest_sha256):
+    """Check a download against an independently obtained manifest digest, without extraction."""
+    if not re.fullmatch("[0-9a-f]{64}", manifest_sha256):
+        raise ValueError("expected the 64 lowercase hex digits of the SHA256SUMS digest")
+    with ZipFile(path) as z:
+        manifests = [m for m in z.infolist() if m.filename.partition("/")[2] == MANIFEST]
+        if len(manifests) != 1:
+            raise ValueError("expected a single top-level repository manifest")
+        manifest = manifests[0]
+        prefix = validate(manifest.filename.partition("/")[0]) + "/"
+        # Compare with the external digest before parsing the path list.
+        if _member_digest(z, manifest) != manifest_sha256:
+            raise ValueError("SHA256SUMS digest mismatch")
+        records = parse(z.read(manifest).decode("utf-8"))
+        _check_members(z, prefix, records, allow_git=True)
+        return len(records)
 
 
 def main():
@@ -170,7 +220,22 @@ def main():
         "--zip", type=Path, help="write and test a new ZIP from the checked manifest"
     )
     action.add_argument("--check-zip", type=Path)
+    action.add_argument(
+        "--verify-zip",
+        nargs=2,
+        metavar=("ZIP", "MANIFEST_SHA256"),
+        help="verify a release or GitHub ZIP without a checkout or extraction",
+    )
     args = parser.parse_args()
+    if args.verify_zip:
+        if args.index:
+            parser.error("--verify-zip checks an archive and cannot verify a Git index")
+        try:
+            n = verify_zip(*args.verify_zip)
+        except (BadZipFile, EOFError, OSError, ValueError, RuntimeError, zlib.error) as exc:
+            parser.error(str(exc))
+        print(f"Verified the pinned {MANIFEST} and {n:,} files without extracting the ZIP.")
+        return
     if args.write:
         create(ROOT)
     data, n = check(ROOT, current_index=args.index, evidence_only=args.evidence_only)

@@ -143,7 +143,7 @@ def test_resume_only_promotes_a_matching_staged_archive(tmp_path):
 
 def test_stats_require_complete_study_or_explicit_diagnostics(tmp_path, monkeypatch):
     for path in PATHS.glob("optics-*.npz"):
-        np.savez(tmp_path / path.name, **subset(merge.load(path), SEEDS[:4]))
+        np.savez_compressed(tmp_path / path.name, **subset(merge.load(path), SEEDS[:4]))
     reports = tmp_path / "tables"
     with pytest.raises(ValueError, match="seed order"):
         stats.analyze(tmp_path, reports, cohorts=["optics"])
