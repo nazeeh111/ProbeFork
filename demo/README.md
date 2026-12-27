@@ -1,26 +1,26 @@
 # ProbeFork experiment bench
 
-Open [index.html](index.html) directly in a modern browser with JavaScript enabled. On GitHub, download the file first. The single file includes ten pairs of experiments, forward simulators, a verifier, an exact planner and the actions of a trained selector. There is no server, account, build or network requirement. Reloading clears progress.
+[Open the experiment bench](https://nazeeh111.github.io/ProbeFork/) or download [index.html](index.html) for offline use in a modern browser with JavaScript enabled. The single file includes ten pairs of experiments, forward simulators, a verifier, an exact planner and the actions of a trained selector. There is no server, account, build or network requirement. Reloading clears progress.
 
 ## Prove a diagnosis
 
-Open [evidence.html](evidence.html). Two readings have left masks 1 and 4 in play. Measure detector **2** in setup A. Submit mask 1. Change to B and try the same inference. If nothing can separate the two candidates, certify the ambiguity instead. Switch to a blind trial to start with no readings. The suggested next detector depends on who is allowed to see the instrument setting.
+[Play online](https://nazeeh111.github.io/ProbeFork/evidence.html) or open [evidence.html](evidence.html) locally. Two readings have left masks 1 and 4 in play. Measure detector **2** in setup A. Submit mask 1. Change to B and try the same inference. If nothing can separate the two candidates, certify the ambiguity instead. Switch to a blind trial to start with no readings. The suggested next detector depends on who is allowed to see the instrument setting.
 
 The page uses the [first held-out aperture pair](../docs/placement.md). Run `python -BS -m demo.evidence` to compare 336 optical powers and readings, 638 distinct nonempty cells, 11,484 verdicts and 64 blind trials with Python.
 
 ## Guess or prove
 
-Open [retest.html](retest.html). The teaching example has already bought five measurements. B has probability two thirds. Click **F5** to eliminate A. Set the budget to five to see whether *any* history can prove a setup at that deadline. Compare **Frozen** and **Redraw each time**, then run the strategies in the [comparison](retest.html#comparison). The [derivation](../docs/retest.md) explains the three regimes. Run `python -BS -m demo.retest` to verify the controls and exact outcomes.
+[Play online](https://nazeeh111.github.io/ProbeFork/retest.html) or open [retest.html](retest.html) locally. The teaching example has already bought five measurements. B has probability two thirds. Click **F5** to eliminate A. Set the budget to five to see whether *any* history can prove a setup at that deadline. Compare **Frozen** and **Redraw each time**, then run the strategies in the [comparison](retest.html#comparison). The [derivation](../docs/retest.md) explains the three regimes. Run `python -BS -m demo.retest` to verify the controls and exact outcomes.
 
 ## Change labels without changing the physics
 
-Open [copies.html](copies.html) and slide from one label to two, then eleven. The left-hand graph shows the number of public diagnoses out of 64 trials. Select **Normalize copies** or **Verified sign** and compare the new first tests. Use **Find a lost diagnosis** to inspect one mask and its measured bits.
+[Play online](https://nazeeh111.github.io/ProbeFork/copies.html) or open [copies.html](copies.html) locally and slide from one label to two, then eleven. The left-hand graph shows the number of public diagnoses out of 64 trials. Select **Normalize copies** or **Verified sign** and compare the new first tests. Use **Find a lost diagnosis** to inspect one mask and its measured bits.
 
 These are [two examples chosen after evaluation](../tools/labelwitness/README.md). For frequencies across the whole study see the [population results](../experiments/refinement/README.md). Run `python -BS -m demo.copies` to compare 2,304 trajectories with Python and check all 96 combinations of example, policy and slider position. To refresh embedded data, append `--refresh` to either page's command. Run `make demo` to test all nine pages locally with Node and Python.
 
 ## Edit the opening figure
 
-Open [starts.html](starts.html) to change an entire decision tree. The same strategy runs against both sets of optical responses. The initial strategy is the only complete tree that identifies four masks on B. Switch to **Best for A**, or click any circle to edit its test. If the incoming detector occurs below it, the two tests exchange places on those paths. Use **Undo** to back up.
+[Play online](https://nazeeh111.github.io/ProbeFork/starts.html) or open [starts.html](starts.html) locally to change an entire decision tree. The same strategy runs against both sets of optical responses. The initial strategy is the only complete tree that identifies four masks on B. Switch to **Best for A**, or click any circle to edit its test. If the incoming detector occurs below it, the two tests exchange places on those paths. Use **Undo** to back up.
 
 - Select a final box to see exactly which masks it still admits in each instrument.
 - Trace mask 36. It changes branches on test 6. Check the received power against the cutoff.
@@ -32,7 +32,7 @@ Run `python -BS -m demo.starts` for the optical replay and cross-check of all 12
 
 ## Eight instruments, one report
 
-Open [clarify.html](clarify.html). Choose which of five yes-or-no questions to send to every instrument. The highlighted rows show a pair still sending the same reply despite having different optimal scores. Use **Show shortest code**, then switch between **All eight tables** and **One detector changes**. Try removing bits again. The shortest message shrinks from four bits to two when the possibilities are limited to the three optical settings.
+[Play online](https://nazeeh111.github.io/ProbeFork/clarify.html) or open [clarify.html](clarify.html) locally. Choose which of five yes-or-no questions to send to every instrument. The highlighted rows show a pair still sending the same reply despite having different optimal scores. Use **Show shortest code**, then switch between **All eight tables** and **One detector changes**. Try removing bits again. The shortest message shrinks from four bits to two when the possibilities are limited to the three optical settings.
 
 Under **Follow a diagnosis**, start with table B and case 10. Detector 0 gives zero and detectors 2 and 1 each give one. Force a different opening and see which cases the new tree identifies. The page reconstructs the eight response tables from the published counts in JavaScript and sums fields at the actual openings in each of the sixteen gratings. It also recomputes every optimal tree shown.
 
@@ -40,13 +40,13 @@ Run `python -BS -m demo.clarify` to compare all 4,608 aperture sites, 64 message
 
 ## What is one bit worth?
 
-Open [feedback.html](feedback.html). Four possibilities remain, two on each setting of the instrument. Try committing to **Buy X** from raw readings, then draw again and use **Ask for one bit**. The reply is about the current specimen. A trusted reader interprets the resulting measurement under the true setting.
+[Play online](https://nazeeh111.github.io/ProbeFork/feedback.html) or open [feedback.html](feedback.html) locally. Four possibilities remain, two on each setting of the instrument. Try committing to **Buy X** from raw readings, then draw again and use **Ask for one bit**. The reply is about the current specimen. A trusted reader interprets the resulting measurement under the true setting.
 
 Slide **Signal strength** through 1/6, 1/4 and 1/3. The best strategy for the whole experiment changes at each point at order six. For the separate 38-mask example, switch between **Sometimes wrong** and **Sometimes missing**. They give the same success probability but can cost different numbers of measurements. The [proof and channels](../docs/feedback.md) explain why. Run `python -BS -m demo.feedback` to recheck 366 plotted values, 122 cost comparisons and the four physical possibilities at the displayed decision.
 
 ## Find out what the forecast reveals
 
-Open [calibration.html](calibration.html). An unknown instrument stays fixed. Each possible arm has 54 equally likely masks.
+[Play online](https://nazeeh111.github.io/ProbeFork/calibration.html) or open [calibration.html](calibration.html) locally. An unknown instrument stays fixed. Each possible arm has 54 equally likely masks.
 
 1. Leave the budget at three and choose **Read 3, 4 and 5**. Either instrument can produce that sequence equally often.
 2. Choose **Add forecasts**. The simulator's exact survivor counts for detector 6 now reveal which arm is in use. These counts are additional observations.
@@ -57,7 +57,7 @@ Undo and budget changes are available before grading. They edit the replay. To e
 
 ## Share a single deadline
 
-Open [deadline.html](deadline.html) to investigate **two devices in nine readings**. Choose a detector on either device. The number under it counts how many of the remaining mask pairs an optimal strategy can still identify if you buy that measurement first. The two branches are previewed without revealing the reading. Mint apertures predict one. Dark masks disagree with an acquired reading.
+[Play online](https://nazeeh111.github.io/ProbeFork/deadline.html) or open [deadline.html](deadline.html) locally to investigate **two devices in nine readings**. Choose a detector on either device. The number under it counts how many of the remaining mask pairs an optimal strategy can still identify if you buy that measurement first. The two branches are previewed without revealing the reading. Mint apertures predict one. Dark masks disagree with an acquired reading.
 
 Choose **load an example**, then use **Measure** until the run ends. The selection automatically advances to a best next test. **Replay both strategies** compares the exact serial and switching policies on those same hidden masks. In this example the serial policy misses the deadline on both instruments. **New pair** replaces the teaching example with two independent uniform draws. The example is selected for contrast. Neither strategy wins on every pair.
 

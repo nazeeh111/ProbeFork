@@ -4,6 +4,9 @@ type: software
 title: "ProbeFork"
 abstract: "Adaptive measurement selection, fault diagnosis and verifiable ambiguity in finite mechanism libraries."
 version: 0.1.0
+date-released: 2026-12-27
+repository-code: "https://github.com/nazeeh111/ProbeFork"
+url: "https://github.com/nazeeh111/ProbeFork/releases/tag/v0.1.0"
 authors:
   - given-names: Nazeeh
     family-names: Abdul-Hadi
