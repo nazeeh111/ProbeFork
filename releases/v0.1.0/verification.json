@@ -1,0 +1,130 @@
+{
+  "release": "ProbeFork 0.1.0",
+  "commit": "e3be2b1261785e4fb3ab5401a5df66ffb72d1bf6",
+  "tree": "9caa0f0c2f04876e748c7815d450e981c5fafda9",
+  "files_including_manifest": 9431,
+  "artifacts": [
+    {
+      "name": "probefork-0.1.0-py3-none-any.whl",
+      "sha256": "e98942da1b542b367acc75fb6cb384cbd35c2dff5d50888b328c0e399467fb80",
+      "bytes": 582448
+    },
+    {
+      "name": "probefork-0.1.0.tar.gz",
+      "sha256": "3ca56c74417713b5c470bd057c5fc938e9e5b6aecb465a2855709b26fcf3f568",
+      "bytes": 547413
+    },
+    {
+      "name": "probefork.pdf",
+      "sha256": "b02926c434d22045990ecd8bf7aea2ec3d320bf78eb8896b9b88e1cf1703e386",
+      "bytes": 721436
+    },
+    {
+      "name": "probefork-arxiv.tar.gz",
+      "sha256": "e5063548c8245d2ece408f4adbd729e02dcadd7b507fdf147ceaf446b8c6198d",
+      "bytes": 238755
+    },
+    {
+      "name": "fixed-batches.pdf",
+      "sha256": "c8441c1a0afaffa1f9f0af89cb74f05c602aa8e7c962ac97d561f3c808dfa2e0",
+      "bytes": 1661033
+    },
+    {
+      "name": "fixed-batches-source.tar.gz",
+      "sha256": "19279c2b3010613af3dd8b5f334e49921c1b46903cfcabd8a5e64fc21bdeab5e",
+      "bytes": 774451
+    },
+    {
+      "name": "repository-SHA256SUMS.txt",
+      "sha256": "ac0ef82c6b54bce2decf3cfb7b76604c5e65d8e2d15088435ecbdcc606b794e4",
+      "bytes": 1002139
+    }
+  ],
+  "local_tests": {
+    "research": {
+      "passed": 809,
+      "skipped": 0,
+      "subtests": 76,
+      "native_model_replays": [
+        "test_full_native_replay[smol]",
+        "test_full_native_replay[qwen]",
+        "test_full_native_replay[smol-rich]",
+        "test_full_native_replay[qwen-rich]"
+      ]
+    },
+    "minimal": {
+      "passed": 545,
+      "skipped": 92,
+      "subtests": 76
+    },
+    "clean_extraction": {
+      "passed": 35,
+      "skipped": 0,
+      "subtests": 0
+    }
+  },
+  "extraction": {
+    "all_payload_hashes_checked_after_training": true,
+    "python_examples_parsed": 62,
+    "local_links_checked": 3632,
+    "offline_pages": [
+      "calibration.html",
+      "clarify.html",
+      "copies.html",
+      "deadline.html",
+      "evidence.html",
+      "feedback.html",
+      "index.html",
+      "retest.html",
+      "starts.html"
+    ],
+    "interaction_check": "Offline replay using Node.js and Python.",
+    "training_checks": [
+      "make example-public",
+      "make example"
+    ]
+  },
+  "manuscripts": [
+    {
+      "pages": 58,
+      "same_pdf_from_bundled_source": true
+    },
+    {
+      "pages": 175,
+      "same_pdf_from_bundled_source": true
+    }
+  ],
+  "checks": {
+    "separately_implemented_training": "tools/structurefit/receipt.json",
+    "independent_decisions": "tools/extensioncheck/audit.json",
+    "certified_budgets": [
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9,
+      10,
+      11,
+      12,
+      13,
+      14,
+      15,
+      16,
+      17,
+      18,
+      19,
+      20,
+      24,
+      32,
+      48,
+      64,
+      96,
+      128
+    ]
+  },
+  "scope": "Checks on the local release candidate before GitHub publication. Independent programs were run within one project. No external laboratory replication or arXiv submission. Use SHA256SUMS in the source tag to check the files extracted from GitHub’s automatic ZIP or tarball. The generated archive bytes can change.",
+  "source": "https://github.com/nazeeh111/ProbeFork/tree/v0.1.0",
+  "actions": "https://github.com/nazeeh111/ProbeFork/actions/runs/52070666791"
+}
